@@ -204,6 +204,85 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
     expect(previewEl?.textContent).toContain("background-color: #0842A0 !important;");
     expect(previewEl?.textContent).not.toContain(":hover");
 
+    // Passing stateKey: "default" removes the preview style tag cleanly
+    setLiveStatePreview({
+      groupId: "6",
+      selector: g6.selector,
+      stateKey: "default",
+      group: g6,
+      activeTheme: "cl",
+      designTokens: [],
+    });
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
+
+    // Re-injecting Hover and clearing with null removes the preview style tag cleanly
+    setLiveStatePreview({
+      groupId: "6",
+      selector: g6.selector,
+      stateKey: "hover",
+      group: g6,
+      activeTheme: "cl",
+      designTokens: [],
+    });
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
+    setLiveStatePreview(null);
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
+  });
+
+  it("auto-previews active non-default states in EcmdDynamicGroupManagerControl, supports pause toggle & tab switching, and cleans up on Default or unmount", () => {
+    const base = buildInitialGroupsFromProps({}, undefined);
+    const payload: DynamicGroupsPayload = {
+      ...base,
+      selectedId: 6,
+      multiIds: [6],
+    };
+
+    function Harness() {
+      const [json, setJson] = useState<string>(() => JSON.stringify(payload));
+      return (
+        <EcmdDynamicGroupManagerControl
+          value={json}
+          updateValue={(next: string) => setJson(next)}
+          componentProps={{ presetTheme: "coastal-light" }}
+        />
+      );
+    }
+
+    const { unmount } = render(<Harness />);
+
+    // Open Theme Groups Inspector
+    act(() => {
+      fireEvent.click(document.querySelector('button[title="Open Theme Groups Inspector"]')!);
+    });
+
+    // Default state has no live preview overlay
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
+
+    // Selecting Hover activates live canvas state preview
+    act(() => {
+      fireEvent.click(document.querySelector('[data-ecmd-state-tab="hover"]')!);
+    });
+    const hoverPreview = document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID);
+    expect(hoverPreview).not.toBeNull();
+    expect(hoverPreview?.getAttribute("data-ecmd-preview-state")).toBe("hover");
+
+    // Pausing live preview toggle removes the overlay; toggling back restores it
+    act(() => {
+      fireEvent.click(document.querySelector('[data-ecmd-live-state-preview-toggle="true"]')!);
+    });
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
+
+    act(() => {
+      fireEvent.click(document.querySelector('[data-ecmd-live-state-preview-toggle="true"]')!);
+    });
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
+
+    // Switching studio tab away from Groups clears the live state preview
+    act(() => {
+      fireEvent.click(document.querySelector('[data-ecmd-studio-tab="images"]')!);
+    });
+    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
+
     // Switching back to Groups restores Hover preview; closing/switching to Default clears it
     act(() => {
       fireEvent.click(document.querySelector('[data-ecmd-studio-tab="groups"]')!);

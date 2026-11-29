@@ -3,7 +3,7 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T02:54:23.649Z",
+  "generatedAt": "2026-11-29T03:00:49.380Z",
   "latestTurn": "TURN-056",
   "counts": {
     "totalFiles": 428,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T02:54:09.636Z",
+    "exportedAt": "2026-11-29T03:00:30.039Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 9818,
+      "sizeBytes": 9941,
       "purpose": "JSON data / config"
     },
     {
@@ -2935,8 +2935,8 @@
       "section": "hub",
       "path": "hub/src/test/theme-live-state-preview.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/theme-live-state-preview.test.tsx",
-      "sizeBytes": 8883,
-      "purpose": "Vitest automated test suite"
+      "sizeBytes": 11804,
+      "purpose": "exports: Harness"
     },
     {
       "section": "hub",
