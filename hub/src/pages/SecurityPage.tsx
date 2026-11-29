@@ -204,6 +204,7 @@ function describeRisk(
 
 function readSupabaseSnapshot(): LiveTableItem[] {
   if (typeof document === "undefined") return FULL_57_TABLES;
+  if (typeof document === "undefined") return FULL_57_TABLES;
   const hostEl = document.getElementById("ecmd-supabase-live-json");
   if (hostEl?.textContent) {
     try {

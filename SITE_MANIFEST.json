@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T05:12:47.249Z",
+  "generatedAt": "2026-11-29T05:15:11.606Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 441,
-    "hubFiles": 295,
+    "totalFiles": 443,
+    "hubFiles": 297,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T05:12:32.813Z",
+    "exportedAt": "2026-11-29T05:14:55.073Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1211,
+      "sizeBytes": 1880,
       "purpose": "JSON data / config"
     },
     {
@@ -1715,6 +1715,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_line112.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_line112.mjs",
+      "sizeBytes": 535,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_packages_and_ssr.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_packages_and_ssr.mjs",
       "sizeBytes": 14558,
@@ -1796,6 +1803,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_header_copy_and_autoclean.mjs",
       "sizeBytes": 2795,
       "purpose": "exports: handleHeaderCopyErrors"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_inspect_113_and_sec.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_113_and_sec.mjs",
+      "sizeBytes": 880,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -2767,7 +2781,7 @@
       "section": "hub",
       "path": "hub/src/pages/PackagesPage.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/PackagesPage.tsx",
-      "sizeBytes": 13496,
+      "sizeBytes": 13559,
       "purpose": "exports: DetailScope, ServicePackageRow, PackagesPage"
     },
     {
@@ -2781,7 +2795,7 @@
       "section": "hub",
       "path": "hub/src/pages/SecurityPage.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/SecurityPage.tsx",
-      "sizeBytes": 28053,
+      "sizeBytes": 28115,
       "purpose": "exports: SecurityPage"
     },
     {

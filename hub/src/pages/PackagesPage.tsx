@@ -109,7 +109,7 @@ function resolveDisplayImage(rawUrl?: string): string {
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
     return trimmed;
   }
-  const withoutPrefix = trimmed.replace(/^wix:image://v1//i, "");
+  const withoutPrefix = trimmed.toLowerCase().startsWith("wix:image://v1/") ? trimmed.slice("wix:image://v1/".length) : trimmed;
   const withoutHash = withoutPrefix.split("#")[0];
   const parts = withoutHash.split("/");
   if (parts.length >= 2 && parts[0] && parts[1]) {
