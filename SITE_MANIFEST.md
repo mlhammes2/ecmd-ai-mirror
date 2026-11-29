@@ -4,11 +4,11 @@
 > Chrome Gemini Sidebar & external architects: fetch this manifest first, then fetch any exact raw GitHub URL below on demand.
 
 ## Summary
-- **Generated At:** `2026-11-29T04:23:43.726Z`
+- **Generated At:** `2026-11-29T04:38:11.691Z`
 - **Latest Turn:** `TURN-056`
 - **Manifest Raw URL:** https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md
 - **JSON Manifest Raw URL:** https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json
-- **Mirrored Files:** **434** total (`hub/`: 288, `runner/`: 117, `supabase-mirror/`: 29)
+- **Mirrored Files:** **435** total (`hub/`: 289, `runner/`: 117, `supabase-mirror/`: 29)
 - **Secrets Scrubbed:** 92 redaction(s) applied (zero `.env*`, zero auth/PII tables exported)
 
 ## Supabase Summary (`lvynkeuceiqxafgpgdvs`)
@@ -178,7 +178,7 @@
 - `supabase-mirror/tables/ecmd_wix_site_buttons.json` (89.3 KB) — Supabase public.ecmd_wix_site_buttons table snapshot (scrubbed) — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_wix_site_buttons.json
 - `supabase-mirror/tables/ecmd_wix_vehicle_categories.json` (10.7 KB) — Supabase public.ecmd_wix_vehicle_categories table snapshot (scrubbed) — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_wix_vehicle_categories.json
 
-## Files: `hub/` (288)
+## Files: `hub/` (289)
 | Path | Size | Exports / Purpose | Raw GitHub URL |
 |---|---:|---|---|
 | `hub/.gitignore` | 385 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/.gitignore |
@@ -310,6 +310,7 @@
 | `hub/scripts/_repair_boot_prompt_clean.mjs` | 3.1 KB | Code module | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_repair_boot_prompt_clean.mjs |
 | `hub/scripts/_repair_shebang_and_tsc.mjs` | 3.6 KB | exports: startPackagesDomEngine | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_repair_shebang_and_tsc.mjs |
 | `hub/scripts/_scaffold_security_page.mjs` | 11.5 KB | exports: SecurityPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_scaffold_security_page.mjs |
+| `hub/scripts/_security_final_tabs.mjs` | 25.2 KB | exports: SecurityPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_security_final_tabs.mjs |
 | `hub/scripts/_show_3_assertions.mjs` | 689 B | exports: showRange | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_show_3_assertions.mjs |
 | `hub/scripts/_single_pass_ps_tab_and_box.mjs` | 6.3 KB | exports: PsErrorBoxData, PsErrorsOnlyBox | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_single_pass_ps_tab_and_box.mjs |
 | `hub/scripts/_strip_auth_diag.mjs` | 1.1 KB | exports: pruneArr | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_strip_auth_diag.mjs |
@@ -426,7 +427,7 @@
 | `hub/src/pages/Errors.tsx` | 48.3 KB | exports: UnifiedErrorsPayload, Errors | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Errors.tsx |
 | `hub/src/pages/Homepage.tsx` | 3.5 KB | exports: Homepage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Homepage.tsx |
 | `hub/src/pages/PlasmicHost.tsx` | 446 B | exports: PlasmicHostPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/PlasmicHost.tsx |
-| `hub/src/pages/SecurityPage.tsx` | 18.0 KB | exports: SecurityPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/SecurityPage.tsx |
+| `hub/src/pages/SecurityPage.tsx` | 24.9 KB | exports: SecurityPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/SecurityPage.tsx |
 | `hub/src/pages/Workflow.tsx` | 21.6 KB | exports: Workflow | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Workflow.tsx |
 | `hub/src/plasmic-init.ts` | 55.2 KB | exports: PLASMIC | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts |
 | `hub/src/router.tsx` | 631 B | exports: getRouter | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/router.tsx |

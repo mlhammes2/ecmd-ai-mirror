@@ -6,9 +6,65 @@ interface LiveTableItem {
   rls_enabled?: boolean;
 }
 
+interface SecuritySuggestion {
+  id: string;
+  title: string;
+  severity: "High" | "Medium" | "Pre-Launch";
+  summary: string;
+  prompt: string;
+}
+
 const DEFAULT_PASSCODE = "ECMD_AI!";
 const PASSCODE_STORAGE_KEY = "ecmd_security_passcode_v1";
 const RLS_OVERRIDES_STORAGE_KEY = "ecmd_security_rls_overrides_v1";
+
+const SECURITY_SUGGESTIONS: SecuritySuggestion[] = [
+  {
+    id: "anon-write-guards",
+    title: "Block Anonymous Writes on CRM, Bookings & Queue Tables",
+    severity: "High",
+    summary:
+      "Even when a table has RLS ON or stays open during dev, ensure anon/public roles cannot insert, update, or delete customer jobs, payments, or runner queues without authentication.",
+    prompt:
+      "Audit my Supabase RLS policies across ecmd_crm_*, ecmd_wix_bookings, ecmd_wix_payment_methods, and ecmd_cli_queue so public/anon read access stays usable during dev while unauthenticated writes are blocked, and show me the exact SQL policies.",
+  },
+  {
+    id: "edge-auth-origin",
+    title: "Verify Origin, Rate Limits & Auth on Edge Functions",
+    severity: "High",
+    summary:
+      "Protect ecmd-carbon-bridge, ecmd-dev-gateway, and geminiAssistant against unauthorized requests, replay bursts, or missing origin/auth checks when called from browser or runner clients.",
+    prompt:
+      "Review ecmd-carbon-bridge, ecmd-dev-gateway, and geminiAssistant for origin checks, request validation, and abuse/rate protection without breaking my local dev and mirror sync workflow.",
+  },
+  {
+    id: "mirror-secret-scrubber",
+    title: "Audit Mirror Redactions Before Pushing Public Snapshots",
+    severity: "Medium",
+    summary:
+      "Confirm sync-ai-mirror.mjs never includes service keys, private webhooks, customer PII, or internal auth tokens in SITE_MANIFEST or mirrored JSON/CSV files.",
+    prompt:
+      "Check sync-ai-mirror.mjs and SITE_MANIFEST generation rules to make sure no secrets, tokens, or restricted tables leak into mlhammes2/ecmd-ai-mirror.",
+  },
+  {
+    id: "client-storage-hygiene",
+    title: "Review localStorage Session & Passcode Handling",
+    severity: "Medium",
+    summary:
+      "Keep dev passcodes and temporary local overrides scoped strictly to local dev tooling, and avoid storing sensitive auth tokens or PII in unencrypted browser storage.",
+    prompt:
+      "Inspect how localStorage is used across src/ for auth state, cached data, and dev passcodes, and suggest safe cleanup or expiration rules for production.",
+  },
+  {
+    id: "pre-launch-rls-lock",
+    title: "One-Click Pre-Launch RLS Hardening Checklist",
+    severity: "Pre-Launch",
+    summary:
+      "Once /packages and other pages are built and ready for real customers, flip legacy/dev-open tables to proper RLS policies and test queries under an anon Supabase client.",
+    prompt:
+      "Generate a pre-launch Supabase RLS hardening checklist and verification script for all 57 public tables in lvynkeuceiqxafgpgdvs, separating public catalog tables from private CRM/ops tables.",
+  },
+];
 
 const FULL_57_TABLES: LiveTableItem[] = [
   { table_name: "ecmd_advanced_suggestions", live_rows: 31, rls_enabled: false },
@@ -118,7 +174,10 @@ function getStoredRlsOverrides(): Record<string, boolean> {
   }
 }
 
-function describeRisk(tableName: string, rlsOn: boolean): { tier: "high" | "ops" | "public"; note: string } {
+function describeRisk(
+  tableName: string,
+  rlsOn: boolean
+): { tier: "high" | "ops" | "public"; note: string } {
   if (HIGH_RISK_PREFIXES.some((p) => tableName.startsWith(p))) {
     return {
       tier: "high",
@@ -160,6 +219,7 @@ function readSupabaseSnapshot(): LiveTableItem[] {
 
 export default function SecurityPage() {
   const initialTables = useMemo(() => readSupabaseSnapshot(), []);
+  const [viewMode, setViewMode] = useState<"rls" | "suggestions">("rls");
   const [filter, setFilter] = useState<"all" | "off" | "on" | "high" | "ops">("all");
   const [search, setSearch] = useState("");
   const [passcodeInput, setPasscodeInput] = useState("");
@@ -168,6 +228,7 @@ export default function SecurityPage() {
   const [rlsOverrides, setRlsOverrides] = useState<Record<string, boolean>>(() =>
     getStoredRlsOverrides()
   );
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Change password fields
   const [prevPassword, setPrevPassword] = useState("");
@@ -201,7 +262,7 @@ export default function SecurityPage() {
   }, [initialTables, rlsOverrides, filter, search]);
 
   const onCount = initialTables.filter(
-    (t) => (rlsOverrides[t.table_name] ?? Boolean(t.rls_enabled))
+    (t) => rlsOverrides[t.table_name] ?? Boolean(t.rls_enabled)
   ).length;
   const offCount = initialTables.length - onCount;
 
@@ -255,6 +316,16 @@ export default function SecurityPage() {
     });
   }
 
+  async function handleCopyPrompt(item: SecuritySuggestion) {
+    try {
+      await navigator.clipboard.writeText(item.prompt);
+      setCopiedId(item.id);
+      window.setTimeout(() => setCopiedId((cur) => (cur === item.id ? null : cur)), 1800);
+    } catch {
+      setCopiedId(item.id);
+    }
+  }
+
   const sqlPreview = useMemo(() => {
     return initialTables
       .map((t) => {
@@ -266,21 +337,59 @@ export default function SecurityPage() {
 
   return (
     <main style={{ maxWidth: 1120, margin: "0 auto", padding: 24, fontFamily: "system-ui, sans-serif" }}>
-      <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, marginBottom: 20 }}>
+      <header
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 12,
+          paddingBottom: 14,
+          borderBottom: "1px solid #334155",
+          marginBottom: 20,
+        }}
+      >
         <div>
           <h1 style={{ margin: 0, fontSize: 24 }}>ECMD Security &amp; RLS Matrix</h1>
           <p style={{ margin: "4px 0 0", opacity: 0.8 }}>
             Build Mode Active — open read/mirror access preserved while developing; review toggles before launch.
           </p>
         </div>
-        <nav style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <a href="/">Live Site (/)</a>
-          <a href="/workflow">Workflow &amp; Boot-Up</a>
-          <a href="/errors">Errors &amp; Issues 2</a>
+        <nav style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+          <a href="/" style={{ padding: "6px 10px", border: "1px solid #334155", borderRadius: 6 }}>
+            Live Site (/)
+          </a>
+          <a
+            href="/workflow"
+            style={{ padding: "6px 10px", border: "1px solid #334155", borderRadius: 6 }}
+          >
+            Workflow &amp; Boot-Up
+          </a>
+          <a href="/errors" style={{ padding: "6px 10px", border: "1px solid #334155", borderRadius: 6 }}>
+            Errors &amp; Issues 2
+          </a>
+          <a
+            href="/security"
+            style={{
+              padding: "6px 10px",
+              border: "1px solid #64748b",
+              borderRadius: 6,
+              fontWeight: 700,
+            }}
+          >
+            Security
+          </a>
         </nav>
       </header>
 
-      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 20 }}>
+      <section
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: 12,
+          marginBottom: 20,
+        }}
+      >
         <div style={{ padding: 12, border: "1px solid #334155", borderRadius: 8 }}>
           <div style={{ fontSize: 12, opacity: 0.75 }}>Tables Indexed</div>
           <div style={{ fontSize: 22, fontWeight: 700 }}>{initialTables.length}</div>
@@ -377,69 +486,157 @@ export default function SecurityPage() {
       </section>
 
       <section style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
-        {(["all", "off", "on", "high", "ops"] as const).map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            onClick={() => setFilter(tab)}
-            style={{
-              padding: "6px 12px",
-              borderRadius: 6,
-              cursor: "pointer",
-              fontWeight: filter === tab ? 700 : 400,
-            }}
-          >
-            {tab === "all" && "All Tables"}
-            {tab === "off" && "RLS OFF"}
-            {tab === "on" && "RLS ON"}
-            {tab === "high" && "High Risk / PII"}
-            {tab === "ops" && "Ops & Logs"}
-          </button>
-        ))}
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Filter table name..."
-          style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569", minWidth: 200 }}
-        />
+        <button
+          type="button"
+          onClick={() => {
+            setViewMode("rls");
+            setFilter("all");
+          }}
+          style={{
+            padding: "6px 12px",
+            borderRadius: 6,
+            cursor: "pointer",
+            fontWeight: viewMode === "rls" && filter === "all" ? 700 : 400,
+          }}
+        >
+          All Tables
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewMode("suggestions")}
+          style={{
+            padding: "6px 12px",
+            borderRadius: 6,
+            cursor: "pointer",
+            fontWeight: viewMode === "suggestions" ? 700 : 400,
+          }}
+        >
+          Security Suggestions ({SECURITY_SUGGESTIONS.length})
+        </button>
+
+        {viewMode === "rls" && (
+          <>
+            {(["off", "on", "high", "ops"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setFilter(tab)}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: 6,
+                  cursor: "pointer",
+                  fontWeight: filter === tab ? 700 : 400,
+                }}
+              >
+                {tab === "off" && "RLS OFF"}
+                {tab === "on" && "RLS ON"}
+                {tab === "high" && "High Risk / PII"}
+                {tab === "ops" && "Ops & Logs"}
+              </button>
+            ))}
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter table name..."
+              style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569", minWidth: 200 }}
+            />
+          </>
+        )}
       </section>
 
-      <section style={{ display: "grid", gap: 8, marginBottom: 24 }}>
-        {rows.map((r) => (
-          <div
-            key={r.name}
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 12,
-              padding: "10px 14px",
-              border: "1px solid #334155",
-              borderRadius: 8,
-            }}
-          >
-            <div style={{ flex: "1 1 360px" }}>
-              <strong>{r.name}</strong> <span style={{ opacity: 0.7 }}>({r.liveRows} rows)</span>
-              <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{r.note}</div>
-            </div>
-            <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-              <input
-                type="checkbox"
-                checked={Boolean(r.rlsOn)}
-                onChange={() => toggleTableRls(r.name, Boolean(r.rlsOn))}
-              />
-              <span>RLS {r.rlsOn ? "ON" : "OFF"}</span>
-            </label>
-          </div>
-        ))}
-      </section>
+      {viewMode === "rls" ? (
+        <>
+          <section style={{ display: "grid", gap: 8, marginBottom: 24 }}>
+            {rows.map((r) => (
+              <div
+                key={r.name}
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 12,
+                  padding: "10px 14px",
+                  border: "1px solid #334155",
+                  borderRadius: 8,
+                }}
+              >
+                <div style={{ flex: "1 1 360px" }}>
+                  <strong>{r.name}</strong> <span style={{ opacity: 0.7 }}>({r.liveRows} rows)</span>
+                  <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{r.note}</div>
+                </div>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(r.rlsOn)}
+                    onChange={() => toggleTableRls(r.name, Boolean(r.rlsOn))}
+                  />
+                  <span>RLS {r.rlsOn ? "ON" : "OFF"}</span>
+                </label>
+              </div>
+            ))}
+          </section>
 
-      <section style={{ padding: 14, border: "1px solid #334155", borderRadius: 8 }}>
-        <h2 style={{ margin: "0 0 8px", fontSize: 15 }}>Staged SQL Preview (Copy When Ready to Apply)</h2>
-        <pre style={{ margin: 0, maxHeight: 220, overflow: "auto", fontSize: 12 }}>{sqlPreview}</pre>
-      </section>
+          <section style={{ padding: 14, border: "1px solid #334155", borderRadius: 8 }}>
+            <h2 style={{ margin: "0 0 8px", fontSize: 15 }}>Staged SQL Preview (Copy When Ready to Apply)</h2>
+            <pre style={{ margin: 0, maxHeight: 220, overflow: "auto", fontSize: 12 }}>{sqlPreview}</pre>
+          </section>
+        </>
+      ) : (
+        <section style={{ display: "grid", gap: 12 }}>
+          {SECURITY_SUGGESTIONS.map((item) => {
+            const isCopied = copiedId === item.id;
+            return (
+              <article
+                key={item.id}
+                style={{
+                  padding: 14,
+                  border: "1px solid #334155",
+                  borderRadius: 8,
+                  display: "grid",
+                  gap: 8,
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 8,
+                  }}
+                >
+                  <div>
+                    <strong>{item.title}</strong>{" "}
+                    <span style={{ fontSize: 12, opacity: 0.75 }}>[{item.severity}]</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyPrompt(item)}
+                    style={{ padding: "5px 12px", borderRadius: 6, cursor: "pointer" }}
+                  >
+                    {isCopied ? "Copied Prompt!" : "Copy Prompt"}
+                  </button>
+                </div>
+                <p style={{ margin: 0, fontSize: 13, opacity: 0.88 }}>{item.summary}</p>
+                <pre
+                  style={{
+                    margin: 0,
+                    padding: 10,
+                    borderRadius: 6,
+                    fontSize: 12,
+                    whiteSpace: "pre-wrap",
+                    border: "1px solid #1e293b",
+                  }}
+                >
+                  {item.prompt}
+                </pre>
+              </article>
+            );
+          })}
+        </section>
+      )}
     </main>
   );
 }
