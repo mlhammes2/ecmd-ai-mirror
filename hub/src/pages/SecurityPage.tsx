@@ -217,6 +217,33 @@ function readSupabaseSnapshot(): LiveTableItem[] {
   return FULL_57_TABLES;
 }
 
+const cardStyle: React.CSSProperties = {
+  backgroundColor: "#0b161a",
+  border: "1px solid #19343c",
+  borderRadius: 12,
+  padding: 16,
+};
+
+const pillBtnStyle = (active: boolean): React.CSSProperties => ({
+  padding: "6px 12px",
+  borderRadius: 8,
+  cursor: "pointer",
+  fontSize: 13,
+  fontWeight: active ? 700 : 500,
+  backgroundColor: active ? "#0f2e29" : "#0b161a",
+  color: active ? "#34d399" : "#cbd5e1",
+  border: active ? "1px solid #10b981" : "1px solid #1e3a42",
+});
+
+const inputStyle: React.CSSProperties = {
+  padding: "7px 11px",
+  borderRadius: 8,
+  border: "1px solid #1e3a42",
+  backgroundColor: "#060d10",
+  color: "#e2e8f0",
+  fontSize: 13,
+};
+
 export default function SecurityPage() {
   const initialTables = useMemo(() => readSupabaseSnapshot(), []);
   const [viewMode, setViewMode] = useState<"rls" | "suggestions">("rls");
@@ -230,7 +257,6 @@ export default function SecurityPage() {
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Change password fields
   const [prevPassword, setPrevPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -268,8 +294,7 @@ export default function SecurityPage() {
 
   function handleUnlock(e: React.FormEvent) {
     e.preventDefault();
-    const activePasscode = getStoredPasscode();
-    if (passcodeInput === activePasscode) {
+    if (passcodeInput === getStoredPasscode()) {
       setUnlocked(true);
       setAuthError("");
     } else {
@@ -336,307 +361,382 @@ export default function SecurityPage() {
   }, [initialTables, rlsOverrides]);
 
   return (
-    <main style={{ maxWidth: 1120, margin: "0 auto", padding: 24, fontFamily: "system-ui, sans-serif" }}>
-      <header
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 12,
-          paddingBottom: 14,
-          borderBottom: "1px solid #334155",
-          marginBottom: 20,
-        }}
-      >
-        <div>
-          <h1 style={{ margin: 0, fontSize: 24 }}>ECMD Security &amp; RLS Matrix</h1>
-          <p style={{ margin: "4px 0 0", opacity: 0.8 }}>
-            Build Mode Active — open read/mirror access preserved while developing; review toggles before launch.
-          </p>
-        </div>
-        <nav style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-          <a href="/" style={{ padding: "6px 10px", border: "1px solid #334155", borderRadius: 6 }}>
-            Live Site (/)
-          </a>
-          <a
-            href="/workflow"
-            style={{ padding: "6px 10px", border: "1px solid #334155", borderRadius: 6 }}
-          >
-            Workflow &amp; Boot-Up
-          </a>
-          <a href="/errors" style={{ padding: "6px 10px", border: "1px solid #334155", borderRadius: 6 }}>
-            Errors &amp; Issues 2
-          </a>
-          <a
-            href="/security"
-            style={{
-              padding: "6px 10px",
-              border: "1px solid #64748b",
-              borderRadius: 6,
-              fontWeight: 700,
-            }}
-          >
-            Security
-          </a>
-        </nav>
-      </header>
-
-      <section
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          gap: 12,
-          marginBottom: 20,
-        }}
-      >
-        <div style={{ padding: 12, border: "1px solid #334155", borderRadius: 8 }}>
-          <div style={{ fontSize: 12, opacity: 0.75 }}>Tables Indexed</div>
-          <div style={{ fontSize: 22, fontWeight: 700 }}>{initialTables.length}</div>
-        </div>
-        <div style={{ padding: 12, border: "1px solid #334155", borderRadius: 8 }}>
-          <div style={{ fontSize: 12, opacity: 0.75 }}>RLS ON</div>
-          <div style={{ fontSize: 22, fontWeight: 700 }}>{onCount}</div>
-        </div>
-        <div style={{ padding: 12, border: "1px solid #334155", borderRadius: 8 }}>
-          <div style={{ fontSize: 12, opacity: 0.75 }}>RLS OFF</div>
-          <div style={{ fontSize: 22, fontWeight: 700 }}>{offCount}</div>
-        </div>
-      </section>
-
-      <section style={{ padding: 16, border: "1px solid #334155", borderRadius: 8, marginBottom: 20 }}>
-        <h2 style={{ margin: "0 0 8px", fontSize: 16 }}>Keys &amp; Endpoints (Passcode Protected)</h2>
-        {!unlocked ? (
-          <form onSubmit={handleUnlock} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-            <input
-              type="password"
-              value={passcodeInput}
-              onChange={(e) => setPasscodeInput(e.target.value)}
-              placeholder="Enter dev passcode"
-              style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
-            />
-            <button type="submit" style={{ padding: "6px 12px", borderRadius: 6, cursor: "pointer" }}>
-              Reveal Keys
-            </button>
-            {authError && <span style={{ color: "#f87171", fontSize: 13 }}>{authError}</span>}
-          </form>
-        ) : (
-          <div style={{ fontSize: 13, lineHeight: 1.6 }}>
-            <div><strong>Project Ref:</strong> lvynkeuceiqxafgpgdvs</div>
-            <div><strong>Supabase URL:</strong> https://lvynkeuceiqxafgpgdvs.supabase.co</div>
-            <div><strong>Edge Endpoints:</strong> ecmd-carbon-bridge, ecmd-dev-gateway, geminiAssistant</div>
-
-            <form
-              onSubmit={handleChangePassword}
-              style={{
-                marginTop: 14,
-                paddingTop: 14,
-                borderTop: "1px solid #334155",
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 8,
-                alignItems: "center",
-              }}
-            >
-              <strong style={{ width: "100%", fontSize: 14 }}>Change Dev Passcode</strong>
-              <input
-                type="password"
-                value={prevPassword}
-                onChange={(e) => setPrevPassword(e.target.value)}
-                placeholder="Previous password"
-                style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
-              />
-              <input
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="New password"
-                style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
-              />
-              <input
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm new password"
-                style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
-              />
-              <button type="submit" style={{ padding: "6px 12px", borderRadius: 6, cursor: "pointer" }}>
-                Update Passcode
-              </button>
-              {pwStatus && (
-                <span style={{ color: pwStatus.ok ? "#4ade80" : "#f87171", fontSize: 13 }}>
-                  {pwStatus.msg}
-                </span>
-              )}
-            </form>
-
-            <button
-              type="button"
-              onClick={() => {
-                setUnlocked(false);
-                setPasscodeInput("");
-                setPwStatus(null);
-              }}
-              style={{ marginTop: 12, padding: "4px 10px", borderRadius: 6, cursor: "pointer" }}
-            >
-              Lock Keys
-            </button>
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#060d10",
+        color: "#e2e8f0",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+      }}
+    >
+      <main style={{ maxWidth: 1160, margin: "0 auto", padding: "24px 20px 48px" }}>
+        <header
+          style={{
+            ...cardStyle,
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 12,
+            marginBottom: 18,
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 11, letterSpacing: "0.08em", color: "#34d399", fontWeight: 700 }}>
+              ECMD CARBON 4 · BUILD MODE
+            </div>
+            <h1 style={{ margin: "2px 0 0", fontSize: 24, color: "#f8fafc" }}>
+              Security &amp; RLS Matrix
+            </h1>
+            <p style={{ margin: "4px 0 0", fontSize: 13, color: "#94a3b8" }}>
+              Open read/mirror access preserved while building; review toggles before launch.
+            </p>
           </div>
-        )}
-      </section>
+          <nav style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+            <a
+              href="/workflow"
+              style={{
+                padding: "7px 12px",
+                borderRadius: 8,
+                backgroundColor: "#060d10",
+                border: "1px solid #1e3a42",
+                color: "#cbd5e1",
+                textDecoration: "none",
+                fontSize: 13,
+              }}
+            >
+              Workflow &amp; Boot-Up
+            </a>
+            <a
+              href="/errors"
+              style={{
+                padding: "7px 12px",
+                borderRadius: 8,
+                backgroundColor: "#060d10",
+                border: "1px solid #1e3a42",
+                color: "#cbd5e1",
+                textDecoration: "none",
+                fontSize: 13,
+              }}
+            >
+              Errors &amp; Issues
+            </a>
+            <a
+              href="/security"
+              style={{
+                padding: "7px 12px",
+                borderRadius: 8,
+                backgroundColor: "#0f2e29",
+                border: "1px solid #10b981",
+                color: "#34d399",
+                textDecoration: "none",
+                fontSize: 13,
+                fontWeight: 700,
+              }}
+            >
+              Security
+            </a>
+            <a
+              href="/"
+              style={{
+                padding: "7px 12px",
+                borderRadius: 8,
+                backgroundColor: "#10b981",
+                color: "#04100c",
+                textDecoration: "none",
+                fontSize: 13,
+                fontWeight: 700,
+              }}
+            >
+              Live Site (/) ↗
+            </a>
+          </nav>
+        </header>
 
-      <section style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
-        <button
-          type="button"
-          onClick={() => {
-            setViewMode("rls");
-            setFilter("all");
-          }}
+        <section
           style={{
-            padding: "6px 12px",
-            borderRadius: 6,
-            cursor: "pointer",
-            fontWeight: viewMode === "rls" && filter === "all" ? 700 : 400,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+            gap: 12,
+            marginBottom: 18,
           }}
         >
-          All Tables
-        </button>
-        <button
-          type="button"
-          onClick={() => setViewMode("suggestions")}
-          style={{
-            padding: "6px 12px",
-            borderRadius: 6,
-            cursor: "pointer",
-            fontWeight: viewMode === "suggestions" ? 700 : 400,
-          }}
-        >
-          Security Suggestions ({SECURITY_SUGGESTIONS.length})
-        </button>
+          <div style={cardStyle}>
+            <div style={{ fontSize: 11, color: "#94a3b8", textTransform: "uppercase" }}>
+              Tables Indexed
+            </div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: "#f8fafc", marginTop: 4 }}>
+              {initialTables.length}
+            </div>
+          </div>
+          <div style={cardStyle}>
+            <div style={{ fontSize: 11, color: "#94a3b8", textTransform: "uppercase" }}>
+              RLS ON
+            </div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: "#34d399", marginTop: 4 }}>
+              {onCount}
+            </div>
+          </div>
+          <div style={cardStyle}>
+            <div style={{ fontSize: 11, color: "#94a3b8", textTransform: "uppercase" }}>
+              RLS OFF
+            </div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: "#fbbf24", marginTop: 4 }}>
+              {offCount}
+            </div>
+          </div>
+        </section>
 
-        {viewMode === "rls" && (
-          <>
-            {(["off", "on", "high", "ops"] as const).map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setFilter(tab)}
-                style={{
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  cursor: "pointer",
-                  fontWeight: filter === tab ? 700 : 400,
-                }}
-              >
-                {tab === "off" && "RLS OFF"}
-                {tab === "on" && "RLS ON"}
-                {tab === "high" && "High Risk / PII"}
-                {tab === "ops" && "Ops & Logs"}
+        <section style={{ ...cardStyle, marginBottom: 18 }}>
+          <h2 style={{ margin: "0 0 10px", fontSize: 16, color: "#f8fafc" }}>
+            Keys &amp; Endpoints (Passcode Protected)
+          </h2>
+          {!unlocked ? (
+            <form onSubmit={handleUnlock} style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+              <input
+                type="password"
+                value={passcodeInput}
+                onChange={(e) => setPasscodeInput(e.target.value)}
+                placeholder="Enter dev passcode"
+                style={inputStyle}
+              />
+              <button type="submit" style={pillBtnStyle(true)}>
+                Reveal Keys
               </button>
-            ))}
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter table name..."
-              style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569", minWidth: 200 }}
-            />
-          </>
-        )}
-      </section>
+              {authError && <span style={{ color: "#f87171", fontSize: 13 }}>{authError}</span>}
+            </form>
+          ) : (
+            <div style={{ fontSize: 13, lineHeight: 1.7, color: "#cbd5e1" }}>
+              <div>
+                <strong style={{ color: "#f8fafc" }}>Project Ref:</strong> lvynkeuceiqxafgpgdvs
+              </div>
+              <div>
+                <strong style={{ color: "#f8fafc" }}>Supabase URL:</strong>{" "}
+                https://lvynkeuceiqxafgpgdvs.supabase.co
+              </div>
+              <div>
+                <strong style={{ color: "#f8fafc" }}>Edge Endpoints:</strong> ecmd-carbon-bridge,
+                ecmd-dev-gateway, geminiAssistant
+              </div>
 
-      {viewMode === "rls" ? (
-        <>
-          <section style={{ display: "grid", gap: 8, marginBottom: 24 }}>
-            {rows.map((r) => (
-              <div
-                key={r.name}
+              <form
+                onSubmit={handleChangePassword}
                 style={{
+                  marginTop: 14,
+                  paddingTop: 14,
+                  borderTop: "1px solid #19343c",
                   display: "flex",
                   flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "10px 14px",
-                  border: "1px solid #334155",
-                  borderRadius: 8,
-                }}
-              >
-                <div style={{ flex: "1 1 360px" }}>
-                  <strong>{r.name}</strong> <span style={{ opacity: 0.7 }}>({r.liveRows} rows)</span>
-                  <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{r.note}</div>
-                </div>
-                <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-                  <input
-                    type="checkbox"
-                    checked={Boolean(r.rlsOn)}
-                    onChange={() => toggleTableRls(r.name, Boolean(r.rlsOn))}
-                  />
-                  <span>RLS {r.rlsOn ? "ON" : "OFF"}</span>
-                </label>
-              </div>
-            ))}
-          </section>
-
-          <section style={{ padding: 14, border: "1px solid #334155", borderRadius: 8 }}>
-            <h2 style={{ margin: "0 0 8px", fontSize: 15 }}>Staged SQL Preview (Copy When Ready to Apply)</h2>
-            <pre style={{ margin: 0, maxHeight: 220, overflow: "auto", fontSize: 12 }}>{sqlPreview}</pre>
-          </section>
-        </>
-      ) : (
-        <section style={{ display: "grid", gap: 12 }}>
-          {SECURITY_SUGGESTIONS.map((item) => {
-            const isCopied = copiedId === item.id;
-            return (
-              <article
-                key={item.id}
-                style={{
-                  padding: 14,
-                  border: "1px solid #334155",
-                  borderRadius: 8,
-                  display: "grid",
                   gap: 8,
+                  alignItems: "center",
                 }}
               >
+                <strong style={{ width: "100%", fontSize: 14, color: "#f8fafc" }}>
+                  Change Dev Passcode
+                </strong>
+                <input
+                  type="password"
+                  value={prevPassword}
+                  onChange={(e) => setPrevPassword(e.target.value)}
+                  placeholder="Previous password"
+                  style={inputStyle}
+                />
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="New password"
+                  style={inputStyle}
+                />
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm new password"
+                  style={inputStyle}
+                />
+                <button type="submit" style={pillBtnStyle(true)}>
+                  Update Passcode
+                </button>
+                {pwStatus && (
+                  <span style={{ color: pwStatus.ok ? "#34d399" : "#f87171", fontSize: 13 }}>
+                    {pwStatus.msg}
+                  </span>
+                )}
+              </form>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setUnlocked(false);
+                  setPasscodeInput("");
+                  setPwStatus(null);
+                }}
+                style={{ ...pillBtnStyle(false), marginTop: 12 }}
+              >
+                Lock Keys
+              </button>
+            </div>
+          )}
+        </section>
+
+        <section style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode("rls");
+              setFilter("all");
+            }}
+            style={pillBtnStyle(viewMode === "rls" && filter === "all")}
+          >
+            All Tables
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("suggestions")}
+            style={pillBtnStyle(viewMode === "suggestions")}
+          >
+            Security Suggestions ({SECURITY_SUGGESTIONS.length})
+          </button>
+
+          {viewMode === "rls" && (
+            <>
+              {(["off", "on", "high", "ops"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  style={pillBtnStyle(filter === tab)}
+                >
+                  {tab === "off" && "RLS OFF"}
+                  {tab === "on" && "RLS ON"}
+                  {tab === "high" && "High Risk / PII"}
+                  {tab === "ops" && "Ops & Logs"}
+                </button>
+              ))}
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Filter table name..."
+                style={{ ...inputStyle, minWidth: 200 }}
+              />
+            </>
+          )}
+        </section>
+
+        {viewMode === "rls" ? (
+          <>
+            <section style={{ display: "grid", gap: 8, marginBottom: 20 }}>
+              {rows.map((r) => (
                 <div
+                  key={r.name}
                   style={{
+                    ...cardStyle,
+                    padding: "12px 16px",
                     display: "flex",
                     flexWrap: "wrap",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    gap: 8,
+                    gap: 12,
                   }}
                 >
-                  <div>
-                    <strong>{item.title}</strong>{" "}
-                    <span style={{ fontSize: 12, opacity: 0.75 }}>[{item.severity}]</span>
+                  <div style={{ flex: "1 1 360px" }}>
+                    <strong style={{ color: "#f8fafc" }}>{r.name}</strong>{" "}
+                    <span style={{ color: "#94a3b8", fontSize: 12 }}>({r.liveRows} rows)</span>
+                    <div style={{ fontSize: 13, color: "#cbd5e1", marginTop: 3 }}>{r.note}</div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyPrompt(item)}
-                    style={{ padding: "5px 12px", borderRadius: 6, cursor: "pointer" }}
+                  <label
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      cursor: "pointer",
+                      color: r.rlsOn ? "#34d399" : "#fbbf24",
+                      fontSize: 13,
+                      fontWeight: 600,
+                    }}
                   >
-                    {isCopied ? "Copied Prompt!" : "Copy Prompt"}
-                  </button>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(r.rlsOn)}
+                      onChange={() => toggleTableRls(r.name, Boolean(r.rlsOn))}
+                    />
+                    <span>RLS {r.rlsOn ? "ON" : "OFF"}</span>
+                  </label>
                 </div>
-                <p style={{ margin: 0, fontSize: 13, opacity: 0.88 }}>{item.summary}</p>
-                <pre
-                  style={{
-                    margin: 0,
-                    padding: 10,
-                    borderRadius: 6,
-                    fontSize: 12,
-                    whiteSpace: "pre-wrap",
-                    border: "1px solid #1e293b",
-                  }}
-                >
-                  {item.prompt}
-                </pre>
-              </article>
-            );
-          })}
-        </section>
-      )}
-    </main>
+              ))}
+            </section>
+
+            <section style={cardStyle}>
+              <h2 style={{ margin: "0 0 8px", fontSize: 15, color: "#f8fafc" }}>
+                Staged SQL Preview (Copy When Ready to Apply)
+              </h2>
+              <pre
+                style={{
+                  margin: 0,
+                  maxHeight: 240,
+                  overflow: "auto",
+                  fontSize: 12,
+                  backgroundColor: "#060d10",
+                  padding: 12,
+                  borderRadius: 8,
+                  border: "1px solid #19343c",
+                  color: "#a7f3d0",
+                }}
+              >
+                {sqlPreview}
+              </pre>
+            </section>
+          </>
+        ) : (
+          <section style={{ display: "grid", gap: 12 }}>
+            {SECURITY_SUGGESTIONS.map((item) => {
+              const isCopied = copiedId === item.id;
+              return (
+                <article key={item.id} style={{ ...cardStyle, display: "grid", gap: 8 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 8,
+                    }}
+                  >
+                    <div>
+                      <strong style={{ color: "#f8fafc" }}>{item.title}</strong>{" "}
+                      <span style={{ fontSize: 12, color: "#34d399" }}>[{item.severity}]</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyPrompt(item)}
+                      style={pillBtnStyle(isCopied)}
+                    >
+                      {isCopied ? "Copied Prompt!" : "Copy Prompt"}
+                    </button>
+                  </div>
+                  <p style={{ margin: 0, fontSize: 13, color: "#cbd5e1" }}>{item.summary}</p>
+                  <pre
+                    style={{
+                      margin: 0,
+                      padding: 10,
+                      borderRadius: 8,
+                      fontSize: 12,
+                      whiteSpace: "pre-wrap",
+                      backgroundColor: "#060d10",
+                      border: "1px solid #19343c",
+                      color: "#e2e8f0",
+                    }}
+                  >
+                    {item.prompt}
+                  </pre>
+                </article>
+              );
+            })}
+          </section>
+        )}
+      </main>
+    </div>
   );
 }

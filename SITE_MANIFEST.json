@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T04:38:11.691Z",
+  "generatedAt": "2026-11-29T04:42:16.465Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 435,
-    "hubFiles": 289,
+    "totalFiles": 436,
+    "hubFiles": 290,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T04:37:55.875Z",
+    "exportedAt": "2026-11-29T04:42:02.353Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1087,
+      "sizeBytes": 1073,
       "purpose": "JSON data / config"
     },
     {
@@ -1535,7 +1535,7 @@
       "section": "hub",
       "path": "hub/public/runtime-errors.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/runtime-errors.json",
-      "sizeBytes": 80,
+      "sizeBytes": 1066,
       "purpose": "DEV browser runtime errors store"
     },
     {
@@ -1810,6 +1810,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_preview_and_ctrl.mjs",
       "sizeBytes": 897,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_match_dark_theme_security.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_match_dark_theme_security.mjs",
+      "sizeBytes": 28837,
+      "purpose": "exports: SecurityPage"
     },
     {
       "section": "hub",
@@ -2746,7 +2753,7 @@
       "section": "hub",
       "path": "hub/src/pages/SecurityPage.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/SecurityPage.tsx",
-      "sizeBytes": 25463,
+      "sizeBytes": 27991,
       "purpose": "exports: SecurityPage"
     },
     {
