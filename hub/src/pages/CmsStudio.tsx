@@ -1,5 +1,5 @@
-import { broadcastEcmdCmsUpdate } from "../lib/ecmdServicePackagesCsvLoader";
 import React, { useEffect, useMemo, useState } from "react";
+import { broadcastEcmdCmsUpdate } from "../lib/ecmdServicePackagesCsvLoader";
 
 interface CsvCatalogItem {
   file: string;
@@ -17,6 +17,20 @@ const PRIORITY_FILES = [
   "Promo+Codes.csv",
 ];
 
+function smartCompareCells(aRaw: string, bRaw: string): number {
+  const a = (aRaw ?? "").trim();
+  const b = (bRaw ?? "").trim();
+  if (a === b) return 0;
+  if (a === "") return 1;
+  if (b === "") return -1;
+  const numA = Number(a);
+  const numB = Number(b);
+  if (!Number.isNaN(numA) && !Number.isNaN(numB) && /^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b)) {
+    return numA - numB;
+  }
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+}
+
 export default function CmsStudio() {
   const [catalog, setCatalog] = useState<CsvCatalogItem[]>([]);
   const [activeFile, setActiveFile] = useState<string>("servicePackages.csv");
@@ -24,6 +38,9 @@ export default function CmsStudio() {
   const [rows, setRows] = useState<string[][]>([]);
   const [search, setSearch] = useState("");
   const [levelFilter, setLevelFilter] = useState<string>("ALL");
+  const [sortField, setSortField] = useState<string>("__ROW_ORDER__");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  const [sortTriggerVersion, setSortTriggerVersion] = useState<number>(0);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string>("");
@@ -45,9 +62,8 @@ export default function CmsStudio() {
         });
         setCatalog(sorted);
       }
-    } catch (err: unknown) {
+    } catch {
       setStatusMsg("Failed to connect to /__ecmd_cms_api dev middleware.");
-      void err;
     }
   };
 
@@ -57,12 +73,26 @@ export default function CmsStudio() {
       const res = await fetch(`/__ecmd_cms_api?file=${encodeURIComponent(filename)}`);
       const data = await res.json();
       if (data?.ok) {
+        const nextHeaders: string[] = data.headers || [];
         setActiveFile(filename);
-        setHeaders(data.headers || []);
+        setHeaders(nextHeaders);
         setRows(data.rows || []);
         setDirty(false);
-        broadcastEcmdCmsUpdate(activeFile);
         setLevelFilter("ALL");
+        // Default smart sort: tierSort if present, else sort/Sort if present, else original CSV order
+        const hasTierSort = nextHeaders.find((h) => h.toLowerCase() === "tiersort");
+        const hasSort = nextHeaders.find((h) => h.toLowerCase() === "sort" || h.toLowerCase() === "sort_order");
+        if (hasTierSort) {
+          setSortField(hasTierSort);
+          setSortDir("asc");
+        } else if (hasSort) {
+          setSortField(hasSort);
+          setSortDir("asc");
+        } else {
+          setSortField("__ROW_ORDER__");
+          setSortDir("asc");
+        }
+        setSortTriggerVersion((v) => v + 1);
         setStatusMsg(`Loaded ${filename} (${(data.rows || []).length} rows)`);
       } else {
         setStatusMsg(data?.error || "Error loading CSV");
@@ -82,6 +112,11 @@ export default function CmsStudio() {
     [headers]
   );
 
+  const secondarySortColIdx = useMemo(
+    () => headers.findIndex((h) => h.toLowerCase() === "sort" || h.toLowerCase() === "sort_order"),
+    [headers]
+  );
+
   const uniqueLevels = useMemo(() => {
     if (levelColIdx < 0) return [];
     const set = new Set<string>();
@@ -92,17 +127,72 @@ export default function CmsStudio() {
     return Array.from(set);
   }, [rows, levelColIdx]);
 
+  // Compute sorted row index order ONLY when file loads, rows are added/deleted, or user changes sort controls
+  // so editing a cell value mid-typing never causes the active input row to jump away!
+  const orderedIndices = useMemo(() => {
+    const base = rows.map((_, idx) => idx);
+    if (sortField === "__ROW_ORDER__") {
+      return sortDir === "asc" ? base : [...base].reverse();
+    }
+    const colIdx = headers.indexOf(sortField);
+    if (colIdx < 0) return base;
+    const dirMult = sortDir === "asc" ? 1 : -1;
+    return [...base].sort((idxA, idxB) => {
+      const rowA = rows[idxA] || [];
+      const rowB = rows[idxB] || [];
+      const primary = smartCompareCells(rowA[colIdx] ?? "", rowB[colIdx] ?? "");
+      if (primary !== 0) return primary * dirMult;
+      if (secondarySortColIdx >= 0 && secondarySortColIdx !== colIdx) {
+        const sec = smartCompareCells(rowA[secondarySortColIdx] ?? "", rowB[secondarySortColIdx] ?? "");
+        if (sec !== 0) return sec;
+      }
+      return idxA - idxB;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows.length, headers, sortField, sortDir, sortTriggerVersion, secondarySortColIdx]);
+
+  const filteredRowIndices = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return orderedIndices.filter((rIdx) => {
+      const r = rows[rIdx] || [];
+      if (levelFilter !== "ALL" && levelColIdx >= 0) {
+        if ((r[levelColIdx] || "").trim() !== levelFilter) return false;
+      }
+      if (!q) return true;
+      return r.some((cell) => (cell || "").toLowerCase().includes(q));
+    });
+  }, [orderedIndices, rows, search, levelFilter, levelColIdx]);
+
+  const handleHeaderSortClick = (colName: string) => {
+    if (sortField === colName) {
+      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortField(colName);
+      setSortDir("asc");
+    }
+    setSortTriggerVersion((v) => v + 1);
+  };
+
+  const handleCommitSortToCsvOrder = () => {
+    if (sortField === "__ROW_ORDER__" && sortDir === "asc") return;
+    setRows((prev) => orderedIndices.map((idx) => prev[idx]!));
+    setSortField("__ROW_ORDER__");
+    setSortDir("asc");
+    setSortTriggerVersion((v) => v + 1);
+    setDirty(true);
+    setStatusMsg(`Reordered ${rows.length} CSV rows to match current sort. Click Save & Sync to persist.`);
+  };
+
   const updateCell = (rowIndex: number, colIndex: number, val: string) => {
-    setRows((prev) => {
-      const next = prev.map((r, i) => {
+    setRows((prev) =>
+      prev.map((r, i) => {
         if (i !== rowIndex) return r;
         const copy = [...r];
         while (copy.length < headers.length) copy.push("");
         copy[colIndex] = val;
         return copy;
-      });
-      return next;
-    });
+      })
+    );
     setDirty(true);
   };
 
@@ -134,7 +224,10 @@ export default function CmsStudio() {
     ];
     const colIdx = (name: string) => headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
     const tierSortCol = colIdx("tierSort");
-    const maxExistingTierSort = tierSortCol >= 0 ? rows.reduce((mx, r) => Math.max(mx, Number(r[tierSortCol]) || 0), 0) : uniqueLevels.length;
+    const maxExistingTierSort =
+      tierSortCol >= 0
+        ? rows.reduce((mx, r) => Math.max(mx, Number(r[tierSortCol]) || 0), 0)
+        : uniqueLevels.length;
     const nextTierSortVal = String(maxExistingTierSort + 1);
     const baseSort = rows.length + 40;
     const created: string[][] = [];
@@ -172,8 +265,9 @@ export default function CmsStudio() {
     }
     setRows((prev) => [...prev, ...created]);
     setNewTierName("");
+    setSortTriggerVersion((v) => v + 1);
     setDirty(true);
-    setStatusMsg(`Added 12 matrix rows (Full/Interior/Exterior x 4 vehicle sizes) for "${tier}"! Click Save & Sync to publish.`);
+    setStatusMsg(`Added 12 matrix rows (tierSort=${nextTierSortVal}) for "${tier}"! Click Save & Sync to publish.`);
   };
 
   const handleSaveAndSync = async () => {
@@ -188,6 +282,7 @@ export default function CmsStudio() {
       const data = await res.json();
       if (data?.ok) {
         setDirty(false);
+        broadcastEcmdCmsUpdate(activeFile);
         setStatusMsg(`Saved ${data.savedRows} rows to public/data/wix-cms-exports/${activeFile} + synced Supabase & triggered 4-Way GitHub push!`);
         loadCatalogList();
       } else {
@@ -199,20 +294,6 @@ export default function CmsStudio() {
       setSaving(false);
     }
   };
-
-  const filteredRowIndices = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return rows
-      .map((r, idx) => ({ r, idx }))
-      .filter(({ r }) => {
-        if (levelFilter !== "ALL" && levelColIdx >= 0) {
-          if ((r[levelColIdx] || "").trim() !== levelFilter) return false;
-        }
-        if (!q) return true;
-        return r.some((cell) => (cell || "").toLowerCase().includes(q));
-      })
-      .map((x) => x.idx);
-  }, [rows, search, levelFilter, levelColIdx]);
 
   return (
     <div style={{ minHeight: "100dvh", background: "#060D14", color: "#F8FAFC", fontFamily: "Inter, system-ui, sans-serif", padding: "20px 24px" }}>
@@ -298,15 +379,64 @@ export default function CmsStudio() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter rows..."
-                style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "7px 12px", fontSize: 13, minWidth: 210 }}
+                style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "7px 12px", fontSize: 13, minWidth: 185 }}
               />
+
+              {/* Universal Column Sort Dropdown (available for EVERY CSV collection!) */}
+              <div style={{ display: "flex", alignItems: "center", gap: 4, background: "#060D14", border: "1px solid #334155", borderRadius: 8, padding: "2px 6px" }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", paddingLeft: 4 }}>Sort by:</span>
+                <select
+                  value={sortField}
+                  onChange={(e) => {
+                    setSortField(e.target.value);
+                    setSortTriggerVersion((v) => v + 1);
+                  }}
+                  style={{ background: "#060D14", color: "#5EEAD4", border: "none", padding: "5px 6px", fontSize: 12, fontWeight: 600, outline: "none", cursor: "pointer" }}
+                >
+                  <option value="__ROW_ORDER__">CSV File Order (#)</option>
+                  {headers.map((h) => (
+                    <option key={h} value={h}>{h}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+                    setSortTriggerVersion((v) => v + 1);
+                  }}
+                  title="Toggle Ascending / Descending"
+                  style={{ background: "#1E293B", color: "#F8FAFC", border: "none", borderRadius: 6, padding: "4px 8px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}
+                >
+                  {sortDir === "asc" ? "↑ Asc" : "↓ Desc"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortTriggerVersion((v) => v + 1)}
+                  title="Re-sort after editing values"
+                  style={{ background: "transparent", color: "#94A3B8", border: "none", padding: "4px 6px", fontSize: 12, cursor: "pointer" }}
+                >
+                  ↻
+                </button>
+              </div>
+
+              {sortField !== "__ROW_ORDER__" && (
+                <button
+                  type="button"
+                  onClick={handleCommitSortToCsvOrder}
+                  title="Write this sorted order permanently into the CSV row sequence"
+                  style={{ background: "rgba(20, 184, 166, 0.14)", color: "#5EEAD4", border: "1px solid rgba(20, 184, 166, 0.4)", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                >
+                  ⇅ Apply Order to CSV
+                </button>
+              )}
+
               {uniqueLevels.length > 0 && (
                 <select
                   value={levelFilter}
                   onChange={(e) => setLevelFilter(e.target.value)}
-                  style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "7px 10px", fontSize: 13 }}
+                  style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "7px 10px", fontSize: 12 }}
                 >
-                  <option value="ALL">All Package Levels ({uniqueLevels.length})</option>
+                  <option value="ALL">All Levels ({uniqueLevels.length})</option>
                   {uniqueLevels.map((lvl) => (
                     <option key={lvl} value={lvl}>{lvl}</option>
                   ))}
@@ -353,12 +483,39 @@ export default function CmsStudio() {
             <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 12 }}>
               <thead>
                 <tr style={{ background: "#0F172A", position: "sticky", top: 0, zIndex: 2 }}>
-                  <th style={{ padding: "8px 10px", borderBottom: "1px solid #334155", color: "#94A3B8", textAlign: "left" }}>#</th>
-                  {headers.map((h) => (
-                    <th key={h} style={{ padding: "8px 10px", borderBottom: "1px solid #334155", color: "#5EEAD4", textAlign: "left", whiteSpace: "nowrap" }}>
-                      {h}
-                    </th>
-                  ))}
+                  <th
+                    onClick={() => {
+                      setSortField("__ROW_ORDER__");
+                      setSortDir((d) => (sortField === "__ROW_ORDER__" && d === "asc" ? "desc" : "asc"));
+                      setSortTriggerVersion((v) => v + 1);
+                    }}
+                    style={{ padding: "8px 10px", borderBottom: "1px solid #334155", color: sortField === "__ROW_ORDER__" ? "#5EEAD4" : "#94A3B8", textAlign: "left", cursor: "pointer", userSelect: "none" }}
+                    title="Click to sort by CSV row #"
+                  >
+                    # {sortField === "__ROW_ORDER__" ? (sortDir === "asc" ? "↑" : "↓") : ""}
+                  </th>
+                  {headers.map((h) => {
+                    const isSorted = sortField === h;
+                    return (
+                      <th
+                        key={h}
+                        onClick={() => handleHeaderSortClick(h)}
+                        title={`Click to sort by ${h}`}
+                        style={{
+                          padding: "8px 10px",
+                          borderBottom: isSorted ? "2px solid #14B8A6" : "1px solid #334155",
+                          color: isSorted ? "#FFFFFF" : "#5EEAD4",
+                          background: isSorted ? "rgba(20, 184, 166, 0.14)" : "transparent",
+                          textAlign: "left",
+                          whiteSpace: "nowrap",
+                          cursor: "pointer",
+                          userSelect: "none",
+                        }}
+                      >
+                        {h} {isSorted ? (sortDir === "asc" ? "↑" : "↓") : ""}
+                      </th>
+                    );
+                  })}
                   <th style={{ padding: "8px 10px", borderBottom: "1px solid #334155", color: "#94A3B8" }}>Del</th>
                 </tr>
               </thead>

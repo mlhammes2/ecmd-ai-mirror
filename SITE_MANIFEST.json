@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T19:58:27.880Z",
-  "latestTurn": "TURN-065",
+  "generatedAt": "2026-11-29T20:03:02.106Z",
+  "latestTurn": "TURN-066",
   "counts": {
-    "totalFiles": 469,
-    "hubFiles": 323,
+    "totalFiles": 470,
+    "hubFiles": 324,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 9,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T19:58:13.099Z",
+    "exportedAt": "2026-11-29T20:02:49.062Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 61,
+        "row_count": 62,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -981,7 +981,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2348,
+      "sizeBytes": 2333,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1226,14 +1226,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 200189,
+      "sizeBytes": 200224,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1619,
+      "sizeBytes": 1866,
       "purpose": "JSON data / config"
     },
     {
@@ -1263,6 +1263,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/README.md",
       "sizeBytes": 1328,
       "purpose": "Markdown documentation"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_cms_column_sorter.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_cms_column_sorter.mjs",
+      "sizeBytes": 28576,
+      "purpose": "exports: CmsStudio"
     },
     {
       "section": "hub",
@@ -2808,7 +2815,7 @@
       "section": "hub",
       "path": "hub/src/pages/CmsStudio.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/CmsStudio.tsx",
-      "sizeBytes": 18081,
+      "sizeBytes": 25318,
       "purpose": "exports: CmsStudio"
     },
     {
@@ -4054,7 +4061,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 484661,
+      "sizeBytes": 485124,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
