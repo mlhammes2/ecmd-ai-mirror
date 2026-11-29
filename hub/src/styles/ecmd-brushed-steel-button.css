@@ -168,3 +168,23 @@
     transform: none;
   }
 }
+
+/* ECMD_PERCENT_WIDTH_SUPPORT */
+.ecmd-steel-button-root.button-mount {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ecmd-steel-button-root .steel-button,
+.ecmd-steel-button-root .ecmd-steel-button {
+  width: var(--button-width, 220px);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.ecmd-steel-button-root .steel-face {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

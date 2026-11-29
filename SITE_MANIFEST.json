@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T05:41:58.561Z",
+  "generatedAt": "2026-11-29T07:07:48.377Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 445,
-    "hubFiles": 299,
+    "totalFiles": 453,
+    "hubFiles": 307,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
-    "registeredPlasmicComponents": 7,
+    "registeredPlasmicComponents": 8,
     "supabasePublicTables": 57,
     "supabaseMirroredTables": 25,
     "secretsRedacted": 92
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T05:41:44.253Z",
+    "exportedAt": "2026-11-29T07:07:33.319Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -487,6 +487,12 @@
       "name": "EcmdVehicleDropdown",
       "displayName": "Dropdown: Vehicle Selector",
       "importPath": "./src/components/EcmdVehicleDropdown"
+    },
+    {
+      "symbol": "EcmdPackagesRepeater",
+      "name": "EcmdPackagesRepeater",
+      "displayName": "Repeater: Service Packages (3x3x4 Matrix)",
+      "importPath": "./src/components/EcmdPackagesRepeater"
     }
   ],
   "wixToPlasmicMigrationFiles": [
@@ -791,6 +797,18 @@
       "purpose": "Text/config file"
     },
     {
+      "path": "hub/scripts/_dump_public_packagesEngine_js.js",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_public_packagesEngine_js.js",
+      "sizeBytes": 3618,
+      "purpose": "Code module"
+    },
+    {
+      "path": "hub/scripts/_dump_src_public_packagesEngine_js.js",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_src_public_packagesEngine_js.js",
+      "sizeBytes": 25506,
+      "purpose": "exports: clearActivePackageMemory, clearCustomVehicleDropdown, syncPackagesVehicles"
+    },
+    {
       "path": "hub/scripts/archive-wix-vault.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/archive-wix-vault.mjs",
       "sizeBytes": 10101,
@@ -817,7 +835,7 @@
     {
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 1938,
+      "sizeBytes": 2676,
       "purpose": "exports: EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
@@ -843,6 +861,12 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngine.ts",
       "sizeBytes": 992,
       "purpose": "exports: startPackagesDomEngine"
+    },
+    {
+      "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
+      "sizeBytes": 27714,
+      "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl, useEcmdPackagesEngineDom"
     },
     {
       "path": "hub/src/test/wix-vault.test.ts",
@@ -1500,7 +1524,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 272035,
+      "sizeBytes": 275691,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1514,14 +1538,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 54334,
+      "sizeBytes": 240574,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1003,
+      "sizeBytes": 1254,
       "purpose": "JSON data / config"
     },
     {
@@ -1565,6 +1589,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_apply_workflow_and_copy_ui.mjs",
       "sizeBytes": 8223,
       "purpose": "exports: PowerShellResultsData, EcmdPowerShellResultsCard"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_bootup_and_inspect.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_bootup_and_inspect.mjs",
+      "sizeBytes": 3762,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -1631,10 +1662,38 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_dump_public_packagesEngine_js.js",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_public_packagesEngine_js.js",
+      "sizeBytes": 3618,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_dump_src_pages_packages_kujb1_js.js",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_src_pages_packages_kujb1_js.js",
+      "sizeBytes": 6254,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_dump_src_public_packagesEngine_js.js",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_src_public_packagesEngine_js.js",
+      "sizeBytes": 25506,
+      "purpose": "exports: clearActivePackageMemory, clearCustomVehicleDropdown, syncPackagesVehicles"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_finish_routes_and_results_card.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_finish_routes_and_results_card.mjs",
       "sizeBytes": 6139,
       "purpose": "exports: PowerShellResultsRecord, EcmdPowerShellResultsCard"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_finish_wire_packages.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_finish_wire_packages.mjs",
+      "sizeBytes": 11301,
+      "purpose": "exports: EcmdDeviceGlobalContext"
     },
     {
       "section": "hub",
@@ -1740,6 +1799,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_preview_and_inspect_ctrl.mjs",
       "sizeBytes": 1354,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_preview_images_and_percent_btn.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_preview_images_and_percent_btn.mjs",
+      "sizeBytes": 36707,
+      "purpose": "exports: EcmdBrushedSteelButton, WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
       "section": "hub",
@@ -1932,6 +1998,20 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_read_full_repeater_and_engine.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_read_full_repeater_and_engine.mjs",
+      "sizeBytes": 824,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_read_remaining_engine.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_read_remaining_engine.mjs",
+      "sizeBytes": 375,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_remove_11_components.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_remove_11_components.mjs",
       "sizeBytes": 3194,
@@ -2020,6 +2100,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_drive_and_supabase_visuals.mjs",
       "sizeBytes": 19993,
       "purpose": "exports: SupabaseTableStat, SupabaseTurnRow, SupabaseVisualSnapshot, EcmdSupabaseVisualPanel, Route"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_wire_plasmic_packages_engine.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_plasmic_packages_engine.mjs",
+      "sizeBytes": 37297,
+      "purpose": "exports: EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton, WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
       "section": "hub",
@@ -2158,14 +2245,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 1938,
+      "sizeBytes": 2676,
       "purpose": "exports: EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdDeviceGlobalContext.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDeviceGlobalContext.tsx",
-      "sizeBytes": 1950,
+      "sizeBytes": 7647,
       "purpose": "exports: EcmdDeviceGlobalContext"
     },
     {
@@ -2702,6 +2789,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
+      "sizeBytes": 27714,
+      "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl, useEcmdPackagesEngineDom"
+    },
+    {
+      "section": "hub",
       "path": "hub/src/lib/ecmdRootSizing.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdRootSizing.ts",
       "sizeBytes": 4017,
@@ -2793,13 +2887,6 @@
     },
     {
       "section": "hub",
-      "path": "hub/src/pages/PackagesPage.tsx",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/PackagesPage.tsx",
-      "sizeBytes": 13627,
-      "purpose": "exports: DetailScope, ServicePackageRow, PackagesPage"
-    },
-    {
-      "section": "hub",
       "path": "hub/src/pages/PlasmicHost.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/PlasmicHost.tsx",
       "sizeBytes": 446,
@@ -2816,14 +2903,14 @@
       "section": "hub",
       "path": "hub/src/pages/Workflow.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Workflow.tsx",
-      "sizeBytes": 22162,
+      "sizeBytes": 22942,
       "purpose": "exports: Workflow"
     },
     {
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 56507,
+      "sizeBytes": 57472,
       "purpose": "exports: PLASMIC"
     },
     {
@@ -2852,13 +2939,6 @@
       "path": "hub/src/routes/index.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/index.tsx",
       "sizeBytes": 178,
-      "purpose": "exports: Route"
-    },
-    {
-      "section": "hub",
-      "path": "hub/src/routes/packages.tsx",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/packages.tsx",
-      "sizeBytes": 192,
       "purpose": "exports: Route"
     },
     {
@@ -2893,7 +2973,7 @@
       "section": "hub",
       "path": "hub/src/routeTree.gen.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routeTree.gen.ts",
-      "sizeBytes": 4957,
+      "sizeBytes": 4302,
       "purpose": "exports: FileRoutesByFullPath, FileRoutesByTo, FileRoutesById, FileRouteTypes, RootRouteChildren, routeTree"
     },
     {
@@ -2914,7 +2994,7 @@
       "section": "hub",
       "path": "hub/src/styles/ecmd-brushed-steel-button.css",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/styles/ecmd-brushed-steel-button.css",
-      "sizeBytes": 4221,
+      "sizeBytes": 4663,
       "purpose": "Stylesheet"
     },
     {

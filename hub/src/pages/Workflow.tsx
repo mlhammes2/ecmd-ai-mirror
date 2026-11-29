@@ -87,6 +87,15 @@ export default function Workflow() {
       {/* Hero Header */}
       <div className="border-b border-emerald-500/20 bg-gradient-to-b from-[#062825] to-[#040B14] px-4 py-10 sm:px-8">
         <div className="mx-auto max-w-5xl">
+        {/* PowerShell 7.6 LTS MSI Boot-Up Rule */}
+        <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-950/30 px-4 py-3 text-xs text-emerald-200">
+          <strong className="text-emerald-400">Shell Environment (Active):</strong> Unrestricted{" "}
+          <code className="text-white">pwsh (PowerShell 7.6 LTS MSI)</code> at{" "}
+          <code className="text-emerald-300">C:\Program Files\PowerShell\7\pwsh.exe</code>. Future AI
+          sessions MUST emit <code className="text-white">pwsh</code> commands (supports{" "}
+          <code className="text-white">&amp;&amp;</code>, <code className="text-white">||</code>,{" "}
+          <code className="text-white">??</code>, and UTF-8 defaults) instead of legacy PowerShell 5.1.
+        </div>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">

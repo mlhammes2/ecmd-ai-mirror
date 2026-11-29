@@ -2,16 +2,35 @@
 import "../styles/ecmd-brushed-steel-button.css";
 
 export interface EcmdBrushedSteelButtonProps {
+  id?: string;
+  elementId?: string;
   label?: string;
-  width?: number;
-  height?: number;
+  width?: string | number;
+  height?: string | number;
   pressed?: boolean;
   defaultPressed?: boolean;
   onPressedChange?: (pressed: boolean) => void;
   className?: string;
 }
 
+
+function resolveCssSize(val: string | number | undefined, fallback: string): string {
+  if (typeof val === "number") {
+    return Number.isFinite(val) && val > 0 ? `${val}px` : fallback;
+  }
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed) return fallback;
+    if (/^\d+(\.\d+)?$/.test(trimmed)) return `${trimmed}px`;
+    if (trimmed.toLowerCase() === "stretch") return "100%";
+    return trimmed;
+  }
+  return fallback;
+}
+
 export function EcmdBrushedSteelButton({
+  id,
+  elementId,
   label = "Exterior",
   width = 220,
   height = 35,
@@ -34,11 +53,14 @@ export function EcmdBrushedSteelButton({
 
   return (
     <div
+      id={elementId || id || undefined}
       className={`ecmd-steel-button-root button-mount ${className}`.trim()}
       style={
         {
-          "--button-width": `${width}px`,
-          "--button-height": `${height}px`,
+          "--button-width": resolveCssSize(width, "220px"),
+          width: typeof width === "string" && width.trim().endsWith("%") ? width.trim() : undefined,
+          maxWidth: "100%",
+          "--button-height": resolveCssSize(height, "35px"),
         } as CSSProperties
       }
     >

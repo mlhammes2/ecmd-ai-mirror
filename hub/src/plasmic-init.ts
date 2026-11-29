@@ -743,7 +743,6 @@ safePlasmicRegister("registerGlobalContext:EcmdDeviceGlobalContext", () => {
 
 // === ECMD_BRUSHED_STEEL_BUTTON_START ===
 import { EcmdBrushedSteelButton } from "./components/EcmdBrushedSteelButton";
-
 registerEcmdComponent(EcmdBrushedSteelButton, {
   name: "EcmdBrushedSteelButton",
   displayName: "Button: Brushed Steel",
@@ -760,14 +759,14 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
       displayName: "Button Label",
     },
     width: {
-      type: "number",
-      defaultValue: 220,
-      displayName: "Width (px)",
+      type: "string",
+      defaultValue: "220px",
+      displayName: "Width (%, px, rem — e.g. 100% or 220px)",
     },
     height: {
-      type: "number",
-      defaultValue: 35,
-      displayName: "Height (px)",
+      type: "string",
+      defaultValue: "35px",
+      displayName: "Height (px, %, rem — e.g. 35px)",
     },
     defaultPressed: {
       type: "boolean",
@@ -820,3 +819,20 @@ registerEcmdComponent(EcmdVehicleDropdown, {
 
 
 
+
+// === ECMD_PACKAGES_REPEATER_START ===
+import { EcmdPackagesRepeater } from "./components/EcmdPackagesRepeater";
+registerEcmdComponent(EcmdPackagesRepeater, {
+  name: "EcmdPackagesRepeater",
+  displayName: "Repeater: Service Packages (3x3x4 Matrix)",
+  importPath: "./src/components/EcmdPackagesRepeater",
+  providesData: true,
+  props: {
+    id: { type: "string", defaultValue: "packageRep", displayName: "Repeater ID" },
+    levelOrder: { type: "string", defaultValue: "Classic,Premium,Luxury", displayName: "Package Level Order" },
+    orientation: { type: "choice", options: ["vertical", "grid", "horizontal-wrap", "horizontal-scroll"], defaultValue: "vertical", displayName: "Desktop Orientation" },
+    gap: { type: "number", defaultValue: 20, displayName: "Card Gap (px)" },
+    itemTemplate: { type: "slot", displayName: "Package Card Template" },
+  },
+});
+// === ECMD_PACKAGES_REPEATER_END ===
