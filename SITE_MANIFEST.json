@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T02:10:19.573Z",
+  "generatedAt": "2026-11-29T02:25:56.464Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 421,
-    "hubFiles": 275,
+    "totalFiles": 423,
+    "hubFiles": 277,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T02:10:06.938Z",
+    "exportedAt": "2026-11-29T02:25:41.981Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2164,
+      "sizeBytes": 4475,
       "purpose": "JSON data / config"
     },
     {
@@ -1610,6 +1610,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_dump_2_test_blocks.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_2_test_blocks.mjs",
+      "sizeBytes": 778,
+      "purpose": "exports: dumpAround"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_finish_routes_and_results_card.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_finish_routes_and_results_card.mjs",
       "sizeBytes": 6139,
@@ -1655,6 +1662,13 @@
       "path": "hub/scripts/_fix_exact_3_lines.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_exact_3_lines.mjs",
       "sizeBytes": 3432,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_final_2_clean.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_final_2_clean.mjs",
+      "sizeBytes": 2507,
       "purpose": "Code module"
     },
     {
