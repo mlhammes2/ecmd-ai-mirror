@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ErrorsRouteImport } from './routes/errors'
 import { Route as PlasmicHostRouteImport } from './routes/plasmic-host'
+import { Route as SecurityRouteImport } from './routes/security'
 import { Route as WorkflowRouteImport } from './routes/workflow'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const PlasmicHostRoute = PlasmicHostRouteImport.update({
   path: '/plasmic-host',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkflowRoute = WorkflowRouteImport.update({
   id: '/workflow',
   path: '/workflow',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/errors': typeof ErrorsRoute
   '/plasmic-host': typeof PlasmicHostRoute
+  '/security': typeof SecurityRoute
   '/workflow': typeof WorkflowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/errors': typeof ErrorsRoute
   '/plasmic-host': typeof PlasmicHostRoute
+  '/security': typeof SecurityRoute
   '/workflow': typeof WorkflowRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/errors': typeof ErrorsRoute
   '/plasmic-host': typeof PlasmicHostRoute
+  '/security': typeof SecurityRoute
   '/workflow': typeof WorkflowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/errors' | '/plasmic-host' | '/workflow'
+  fullPaths: '/' | '/errors' | '/plasmic-host' | '/security' | '/workflow'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/errors' | '/plasmic-host' | '/workflow'
-  id: '__root__' | '/' | '/errors' | '/plasmic-host' | '/workflow'
+  to: '/' | '/errors' | '/plasmic-host' | '/security' | '/workflow'
+  id: '__root__' | '/' | '/errors' | '/plasmic-host' | '/security' | '/workflow'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ErrorsRoute: typeof ErrorsRoute
   PlasmicHostRoute: typeof PlasmicHostRoute
+  SecurityRoute: typeof SecurityRoute
   WorkflowRoute: typeof WorkflowRoute
 }
 
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlasmicHostRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/workflow': {
       id: '/workflow'
       path: '/workflow'
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ErrorsRoute: ErrorsRoute,
   PlasmicHostRoute: PlasmicHostRoute,
+  SecurityRoute: SecurityRoute,
   WorkflowRoute: WorkflowRoute,
 }
 export const routeTree = rootRouteImport

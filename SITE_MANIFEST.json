@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T03:06:37.900Z",
+  "generatedAt": "2026-11-29T04:19:28.975Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 428,
-    "hubFiles": 282,
+    "totalFiles": 433,
+    "hubFiles": 287,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T03:06:23.728Z",
+    "exportedAt": "2026-11-29T04:19:14.944Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 9941,
+      "sizeBytes": 1453,
       "purpose": "JSON data / config"
     },
     {
@@ -1743,6 +1743,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_sec_and_inspect_routes.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_sec_and_inspect_routes.mjs",
+      "sizeBytes": 673,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_sidemenu_and_pkg_init.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_sidemenu_and_pkg_init.mjs",
       "sizeBytes": 1053,
@@ -1911,6 +1918,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_scaffold_security_page.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_scaffold_security_page.mjs",
+      "sizeBytes": 11811,
+      "purpose": "exports: SecurityPage"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_show_3_assertions.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_show_3_assertions.mjs",
       "sizeBytes": 689,
@@ -1943,6 +1957,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_drive_and_supabase_visuals.mjs",
       "sizeBytes": 19993,
       "purpose": "exports: SupabaseTableStat, SupabaseTurnRow, SupabaseVisualSnapshot, EcmdSupabaseVisualPanel, Route"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_wire_security_route.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_security_route.mjs",
+      "sizeBytes": 2054,
+      "purpose": "exports: Route"
     },
     {
       "section": "hub",
@@ -2193,7 +2214,7 @@
       "section": "hub",
       "path": "hub/src/components/layout/nav-links.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/layout/nav-links.ts",
-      "sizeBytes": 138,
+      "sizeBytes": 180,
       "purpose": "exports: NAV_LINKS"
     },
     {
@@ -2709,6 +2730,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/src/pages/SecurityPage.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/SecurityPage.tsx",
+      "sizeBytes": 10776,
+      "purpose": "exports: SecurityPage"
+    },
+    {
+      "section": "hub",
       "path": "hub/src/pages/Workflow.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Workflow.tsx",
       "sizeBytes": 22162,
@@ -2765,6 +2793,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/src/routes/security.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/security.tsx",
+      "sizeBytes": 192,
+      "purpose": "exports: Route"
+    },
+    {
+      "section": "hub",
       "path": "hub/src/routes/workflow.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/workflow.tsx",
       "sizeBytes": 404,
@@ -2774,7 +2809,7 @@
       "section": "hub",
       "path": "hub/src/routeTree.gen.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routeTree.gen.ts",
-      "sizeBytes": 3685,
+      "sizeBytes": 4302,
       "purpose": "exports: FileRoutesByFullPath, FileRoutesByTo, FileRoutesById, FileRouteTypes, RootRouteChildren, routeTree"
     },
     {
