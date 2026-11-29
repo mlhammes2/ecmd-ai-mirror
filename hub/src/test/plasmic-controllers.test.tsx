@@ -605,8 +605,8 @@ describe("Plasmic Controllers Regression Tests", () => {
       act(() => {
         fireEvent.mouseDown(trig); fireEvent.click(trig);
       });
-      expect(document.querySelector('[data-ecmd-open-groups-btn="true"]') || ((studioCtrl.querySelector('[data-ecmd-open-groups-btn="true"]') || document.querySelector('[data-ecmd-open-groups-btn="true"]')) || document.querySelector('[data-ecmd-open-groups-btn="true"]'))).toBeInTheDocument();
-      const attrBtn = (document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') || ((studioCtrl.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') || document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]')) || document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]'))) as HTMLElement;
+      expect(document.querySelector('[data-ecmd-open-groups-btn="true"]') || (((studioCtrl.querySelector('[data-ecmd-open-groups-btn="true"]') || document.querySelector('[data-ecmd-open-groups-btn="true"]')) || document.querySelector('[data-ecmd-open-groups-btn="true"]')) || document.querySelector('[data-ecmd-open-groups-btn="true"]'))).toBeInTheDocument();
+      const attrBtn = (document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') || (((studioCtrl.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') || document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]')) || document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]')) || document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]'))) as HTMLElement;
       expect(attrBtn).toBeInTheDocument();
       act(() => {
         fireEvent.click(attrBtn);
