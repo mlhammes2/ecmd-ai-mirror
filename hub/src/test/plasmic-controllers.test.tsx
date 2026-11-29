@@ -601,7 +601,7 @@ describe("Plasmic Controllers Regression Tests", () => {
       expect(document.querySelector('[data-ecmd-attr-profiles-modal="true"]')).not.toBeInTheDocument();
 
       // Open dropdown card and click 🎛️ Attributes button right next to 📂 Groups
-      const trig = (studioCtrl.querySelector("#ecmd-theme-trigger") || document.querySelector("#ecmd-theme-trigger"))!;
+      const trig = ((studioCtrl.querySelector("#ecmd-theme-trigger") || document.querySelector("#ecmd-theme-trigger")) || document.querySelector("#ecmd-theme-trigger"))!;
       act(() => {
         fireEvent.click(trig);
       });

@@ -3,7 +3,7 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T01:28:23.878Z",
+  "generatedAt": "2026-11-29T01:29:05.765Z",
   "latestTurn": "TURN-056",
   "counts": {
     "totalFiles": 410,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T01:28:09.373Z",
+    "exportedAt": "2026-11-29T01:28:52.761Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -2732,7 +2732,7 @@
       "section": "hub",
       "path": "hub/src/test/plasmic-controllers.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/plasmic-controllers.test.tsx",
-      "sizeBytes": 52599,
+      "sizeBytes": 52650,
       "purpose": "Vitest automated test suite"
     },
     {
