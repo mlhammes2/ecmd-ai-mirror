@@ -343,10 +343,10 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
       (b) => b.textContent?.trim() === "✕"
     );
     if (closeBtn) {
-    act(() => {
-      fireEvent.click(closeBtn);
+      act(() => {
+        fireEvent.click(closeBtn);
+      });
     }
-    });
     expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
 
     // Re-open, switch to Default -> still null, then activate Disabled and unmount -> MUST clear with zero leftovers!
