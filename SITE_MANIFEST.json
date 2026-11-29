@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T01:45:22.606Z",
+  "generatedAt": "2026-11-29T01:51:37.436Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 411,
-    "hubFiles": 265,
+    "totalFiles": 414,
+    "hubFiles": 268,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T01:45:08.336Z",
+    "exportedAt": "2026-11-29T01:51:24.611Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 12739,
+      "sizeBytes": 12899,
       "purpose": "JSON data / config"
     },
     {
@@ -1645,6 +1645,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_remaining_3_tests.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_remaining_3_tests.mjs",
+      "sizeBytes": 5322,
+      "purpose": "exports: readSrc"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_routes_and_copy_card.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_routes_and_copy_card.mjs",
       "sizeBytes": 5762,
@@ -1684,6 +1691,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_header_copy_and_autoclean.mjs",
       "sizeBytes": 2795,
       "purpose": "exports: handleHeaderCopyErrors"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_inspect_3_tests.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_3_tests.mjs",
+      "sizeBytes": 993,
+      "purpose": "exports: showContext"
     },
     {
       "section": "hub",
@@ -1796,6 +1810,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_repair_shebang_and_tsc.mjs",
       "sizeBytes": 3695,
       "purpose": "exports: startPackagesDomEngine"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_show_3_assertions.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_show_3_assertions.mjs",
+      "sizeBytes": 689,
+      "purpose": "exports: showRange"
     },
     {
       "section": "hub",
@@ -2739,7 +2760,7 @@
       "section": "hub",
       "path": "hub/src/test/plasmic-controllers.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/plasmic-controllers.test.tsx",
-      "sizeBytes": 52650,
+      "sizeBytes": 52872,
       "purpose": "Vitest automated test suite"
     },
     {

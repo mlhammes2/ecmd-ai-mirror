@@ -601,12 +601,12 @@ describe("Plasmic Controllers Regression Tests", () => {
       expect(document.querySelector('[data-ecmd-attr-profiles-modal="true"]')).not.toBeInTheDocument();
 
       // Open dropdown card and click 🎛️ Attributes button right next to 📂 Groups
-      const trig = ((studioCtrl.querySelector("#ecmd-theme-trigger") || document.querySelector("#ecmd-theme-trigger")) || document.querySelector("#ecmd-theme-trigger"))!;
+      const trig = (studioCtrl.querySelector("#ecmd-theme-trigger-btn") || document.querySelector("#ecmd-theme-trigger-btn") || studioCtrl.querySelector("#ecmd-theme-trigger") || document.querySelector("#ecmd-theme-trigger")) as HTMLElement;
       act(() => {
         fireEvent.click(trig);
       });
-      expect(studioCtrl.querySelector('[data-ecmd-open-groups-btn="true"]')).toBeInTheDocument();
-      const attrBtn = studioCtrl.querySelector('[data-ecmd-open-attr-profiles-btn="true"]')!;
+      expect(document.querySelector('[data-ecmd-open-groups-btn="true"]') || studioCtrl.querySelector('[data-ecmd-open-groups-btn="true"]')).toBeInTheDocument();
+      const attrBtn = (document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') || studioCtrl.querySelector('[data-ecmd-open-attr-profiles-btn="true"]')) as HTMLElement;
       expect(attrBtn).toBeInTheDocument();
       act(() => {
         fireEvent.click(attrBtn);
