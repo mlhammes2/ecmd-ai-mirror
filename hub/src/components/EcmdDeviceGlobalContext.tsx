@@ -1,3 +1,4 @@
+import { syncDeclarativeStickToAttributes } from "../lib/ecmdStickTo";
 import React, { useEffect, useState } from "react";
 import { DataProvider } from "@plasmicapp/host";
 import {
@@ -22,6 +23,38 @@ const DEFAULT_SSR_DEVICE_PROFILE: EcmdDeviceProfile = {
   systemPrefersDark: false,
 };
 
+function useGlobalDeclarativeStickTo() {
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const doc = document;
+    syncDeclarativeStickToAttributes(doc);
+    let internal = false;
+    const obs = new MutationObserver(() => {
+      if (internal) return;
+      internal = true;
+      try {
+        syncDeclarativeStickToAttributes(doc);
+      } finally {
+        internal = false;
+      }
+    });
+    obs.observe(doc.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: [
+        "data-ecmd-stick-to",
+        "data-ecmd-stick-target",
+        "data-ecmd-stick-side",
+        "data-ecmd-stick-gap",
+        "data-ecmd-stick-mode",
+        "data-ecmd-stick-match-width",
+      ],
+    });
+    return () => obs.disconnect();
+  }, []);
+}
+
 export function EcmdDeviceGlobalContext({
   children,
   previewEcosystem = "auto",
@@ -31,6 +64,7 @@ export function EcmdDeviceGlobalContext({
 }) {
   const [profile, setProfile] = useState<EcmdDeviceProfile>(DEFAULT_SSR_DEVICE_PROFILE);
   const pkgEngine = useEcmdPackagesEngineDom();
+  useGlobalDeclarativeStickTo();
 
   useEffect(() => {
     const detected = detectEcmdDeviceProfile();

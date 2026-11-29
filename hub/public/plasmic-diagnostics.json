@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-11-29T19:58:54.728Z",
+  "updatedAt": "2026-11-29T20:16:29.128Z",
   "totalActive": 0,
   "totalDismissed": 0,
   "dismissedIds": [],
   "removedEntries": {
-    "EcmdSideMenuController::desktop-1440": "2026-11-29T19:58:53.661Z",
-    "EcmdThemeGroupController::desktop-1440": "2026-11-29T19:58:53.671Z",
-    "EcmdAuthModalController::desktop-1440": "2026-11-29T19:58:53.680Z",
-    "EcmdBrushedSteelButton::desktop-1440": "2026-11-29T19:58:53.689Z",
-    "EcmdVehicleDropdown::desktop-1440": "2026-11-29T19:58:53.702Z",
+    "EcmdSideMenuController::desktop-1440": "2026-11-29T20:16:26.479Z",
+    "EcmdThemeGroupController::desktop-1440": "2026-11-29T20:16:26.493Z",
+    "EcmdAuthModalController::desktop-1440": "2026-11-29T20:16:26.506Z",
+    "EcmdBrushedSteelButton::desktop-1440": "2026-11-29T20:16:26.524Z",
+    "EcmdVehicleDropdown::desktop-1440": "2026-11-29T20:16:26.548Z",
     "EcmdAuthModalController::desktop-1602": "2026-11-28T21:54:21.142Z",
     "EcmdBrushedSteelButton::desktop-1602": "2026-11-28T21:54:21.161Z",
     "EcmdSideMenuController::desktop-1602": "2026-11-28T21:54:21.123Z",
@@ -4760,7 +4760,8 @@
     "EcmdAuthModalController::desktop-2593": "2026-11-29T08:59:08.440Z",
     "EcmdBrushedSteelButton::desktop-2593": "2026-11-29T08:59:08.446Z",
     "EcmdVehicleDropdown::desktop-2593": "2026-11-29T08:59:08.452Z",
-    "EcmdPackagesRepeater::desktop-1440": "2026-11-29T18:15:22.113Z"
+    "EcmdPackagesRepeater::desktop-1440": "2026-11-29T18:15:22.113Z",
+    "EcmdStickTo::desktop-1440": "2026-11-29T20:16:26.536Z"
   },
   "removedComponents": {},
   "rescanResetAt": "2026-11-28T03:20:29.831Z",

@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T20:03:02.106Z",
-  "latestTurn": "TURN-066",
+  "generatedAt": "2026-11-29T20:16:53.390Z",
+  "latestTurn": "TURN-067",
   "counts": {
-    "totalFiles": 470,
-    "hubFiles": 324,
+    "totalFiles": 471,
+    "hubFiles": 325,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 9,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T20:02:49.062Z",
+    "exportedAt": "2026-11-29T20:16:38.178Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 62,
+        "row_count": 63,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -981,14 +981,14 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2333,
+      "sizeBytes": 2329,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13264,
+      "sizeBytes": 13267,
       "purpose": "JSON data / config"
     },
     {
@@ -1212,7 +1212,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 339703,
+      "sizeBytes": 339764,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1226,14 +1226,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 200224,
+      "sizeBytes": 804572,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1866,
+      "sizeBytes": 1650,
       "purpose": "JSON data / config"
     },
     {
@@ -1417,6 +1417,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_src_public_packagesEngine_js.js",
       "sizeBytes": 25506,
       "purpose": "exports: clearActivePackageMemory, clearCustomVehicleDropdown, syncPackagesVehicles"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_enable_global_html_stickto.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_enable_global_html_stickto.mjs",
+      "sizeBytes": 13047,
+      "purpose": "exports: StickToSide, StickToMode, StickToConfig, attachStickToTarget, syncDeclarativeStickToAttributes, EcmdStickToProps"
     },
     {
       "section": "hub",
@@ -1744,7 +1751,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13264,
+      "sizeBytes": 13267,
       "purpose": "JSON data / config"
     },
     {
@@ -2178,7 +2185,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdDeviceGlobalContext.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDeviceGlobalContext.tsx",
-      "sizeBytes": 8863,
+      "sizeBytes": 9771,
       "purpose": "exports: EcmdDeviceGlobalContext"
     },
     {
@@ -2234,7 +2241,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdStickTo.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdStickTo.tsx",
-      "sizeBytes": 1627,
+      "sizeBytes": 1834,
       "purpose": "exports: EcmdStickToProps, EcmdStickTo"
     },
     {
@@ -2759,8 +2766,8 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdStickTo.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdStickTo.ts",
-      "sizeBytes": 2572,
-      "purpose": "exports: StickToSide, StickToMode, StickToConfig, attachStickToTarget"
+      "sizeBytes": 7181,
+      "purpose": "exports: StickToSide, StickToMode, StickToConfig, attachStickToTarget, syncDeclarativeStickToAttributes"
     },
     {
       "section": "hub",
@@ -4061,7 +4068,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 485124,
+      "sizeBytes": 485583,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

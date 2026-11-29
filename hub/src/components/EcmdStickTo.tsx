@@ -15,6 +15,7 @@ export interface EcmdStickToProps {
   targetId?: string;
   gapPx?: number;
   mode?: StickToMode;
+  matchTargetWidth?: boolean;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -24,20 +25,21 @@ export function EcmdStickTo({
   stickTo,
   enabled = true,
   side = "above",
-  targetId = "",
+  targetId = "siteFooter",
   gapPx = 0,
   mode = "fixed-relative",
+  matchTargetWidth = false,
   children,
   className = "",
   style,
 }: EcmdStickToProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-
   const resolvedEnabled = stickTo?.enabled ?? enabled;
   const resolvedSide = stickTo?.side ?? side;
   const resolvedTargetId = stickTo?.targetId ?? targetId;
   const resolvedGapPx = stickTo?.gapPx ?? gapPx;
   const resolvedMode = stickTo?.mode ?? mode;
+  const resolvedMatchWidth = stickTo?.matchTargetWidth ?? matchTargetWidth;
 
   useEffect(() => {
     return attachStickToTarget(rootRef.current, {
@@ -46,8 +48,9 @@ export function EcmdStickTo({
       targetId: resolvedTargetId,
       gapPx: resolvedGapPx,
       mode: resolvedMode,
+      matchTargetWidth: resolvedMatchWidth,
     });
-  }, [resolvedEnabled, resolvedSide, resolvedTargetId, resolvedGapPx, resolvedMode]);
+  }, [resolvedEnabled, resolvedSide, resolvedTargetId, resolvedGapPx, resolvedMode, resolvedMatchWidth]);
 
   return (
     <div
