@@ -111,7 +111,8 @@ function resolveDisplayImage(rawUrl?: string): string {
   }
   const withoutPrefix = trimmed.toLowerCase().startsWith("wix:image://v1/") ? trimmed.slice("wix:image://v1/".length) : trimmed;
   const withoutHash = withoutPrefix.split("#")[0];
-  const parts = withoutHash.split("/");
+  const safeHash = typeof withoutHash === "string" ? withoutHash : "";
+  const parts = safeHash.split("/");
   if (parts.length >= 2 && parts[0] && parts[1]) {
     return "https://static.wixstatic.com/media/" + parts[0] + "_" + parts[1];
   }
