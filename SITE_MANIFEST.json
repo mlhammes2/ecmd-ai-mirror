@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T02:03:06.327Z",
+  "generatedAt": "2026-11-29T02:05:30.690Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 417,
-    "hubFiles": 271,
+    "totalFiles": 418,
+    "hubFiles": 272,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T02:02:52.937Z",
+    "exportedAt": "2026-11-29T02:05:17.240Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 11920,
+      "sizeBytes": 14190,
       "purpose": "JSON data / config"
     },
     {
@@ -1565,6 +1565,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_apply_workflow_and_copy_ui.mjs",
       "sizeBytes": 8223,
       "purpose": "exports: PowerShellResultsData, EcmdPowerShellResultsCard"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_clean_2_tests.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_clean_2_tests.mjs",
+      "sizeBytes": 1886,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -2781,7 +2788,7 @@
       "section": "hub",
       "path": "hub/src/test/plasmic-controllers.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/plasmic-controllers.test.tsx",
-      "sizeBytes": 52104,
+      "sizeBytes": 51438,
       "purpose": "Vitest automated test suite"
     },
     {
@@ -2858,7 +2865,7 @@
       "section": "hub",
       "path": "hub/src/test/theme-live-state-preview.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/theme-live-state-preview.test.tsx",
-      "sizeBytes": 14832,
+      "sizeBytes": 14776,
       "purpose": "exports: InspectorHarness"
     },
     {
