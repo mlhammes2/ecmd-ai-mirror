@@ -7,6 +7,68 @@ interface LiveTableItem {
 }
 
 const DEFAULT_PASSCODE = "ECMD_AI!";
+const PASSCODE_STORAGE_KEY = "ecmd_security_passcode_v1";
+const RLS_OVERRIDES_STORAGE_KEY = "ecmd_security_rls_overrides_v1";
+
+const FULL_57_TABLES: LiveTableItem[] = [
+  { table_name: "ecmd_advanced_suggestions", live_rows: 31, rls_enabled: false },
+  { table_name: "ecmd_ai_inbox", live_rows: 1, rls_enabled: true },
+  { table_name: "ecmd_ai_registry", live_rows: 31, rls_enabled: true },
+  { table_name: "ecmd_brain", live_rows: 78, rls_enabled: true },
+  { table_name: "ecmd_bridge_logs", live_rows: 23, rls_enabled: true },
+  { table_name: "ecmd_cli_queue", live_rows: 12, rls_enabled: false },
+  { table_name: "ecmd_codebase", live_rows: 78, rls_enabled: true },
+  { table_name: "ecmd_conversations", live_rows: 1, rls_enabled: true },
+  { table_name: "ecmd_crm_availability", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_crm_contacts", live_rows: 5, rls_enabled: true },
+  { table_name: "ecmd_crm_contractors", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_crm_customers", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_crm_jobs", live_rows: 7, rls_enabled: true },
+  { table_name: "ecmd_crm_locations", live_rows: 5, rls_enabled: true },
+  { table_name: "ecmd_crm_subscriptions", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_crm_temp_cart", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_crm_vehicles", live_rows: 6, rls_enabled: true },
+  { table_name: "ecmd_dev_jobs", live_rows: 0, rls_enabled: false },
+  { table_name: "ecmd_diagnostic_runs", live_rows: 1, rls_enabled: false },
+  { table_name: "ecmd_external_ai_cms", live_rows: 41, rls_enabled: false },
+  { table_name: "ecmd_files_mirror", live_rows: 99, rls_enabled: false },
+  { table_name: "ecmd_members", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_messages", live_rows: 6, rls_enabled: true },
+  { table_name: "ecmd_packages", live_rows: 4, rls_enabled: false },
+  { table_name: "ecmd_pen_turns", live_rows: 55, rls_enabled: false },
+  { table_name: "ecmd_plasmic_hydration", live_rows: 1, rls_enabled: false },
+  { table_name: "ecmd_service_packages", live_rows: 36, rls_enabled: true },
+  { table_name: "ecmd_site_blueprints", live_rows: 106, rls_enabled: true },
+  { table_name: "ecmd_site_menu_buttons", live_rows: 17, rls_enabled: false },
+  { table_name: "ecmd_sql_logs", live_rows: 20, rls_enabled: false },
+  { table_name: "ecmd_telemetry", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_whats_included", live_rows: 30, rls_enabled: true },
+  { table_name: "ecmd_wix_active_subscriptions", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_wix_ai_brain_master_index", live_rows: 7, rls_enabled: true },
+  { table_name: "ecmd_wix_ai_capabilities_rules", live_rows: 15, rls_enabled: true },
+  { table_name: "ecmd_wix_ai_persona_response_rules", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_wix_availability_rules", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_wix_bookings", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_wix_calendar_time_slots", live_rows: 3, rls_enabled: true },
+  { table_name: "ecmd_wix_code_and_blueprints", live_rows: 80, rls_enabled: true },
+  { table_name: "ecmd_wix_contractors", live_rows: 4, rls_enabled: true },
+  { table_name: "ecmd_wix_customer_contacts", live_rows: 5, rls_enabled: true },
+  { table_name: "ecmd_wix_customer_locations", live_rows: 5, rls_enabled: true },
+  { table_name: "ecmd_wix_customer_profiles", live_rows: 3, rls_enabled: true },
+  { table_name: "ecmd_wix_customer_vehicles", live_rows: 6, rls_enabled: true },
+  { table_name: "ecmd_wix_discounts", live_rows: 1, rls_enabled: true },
+  { table_name: "ecmd_wix_global_settings", live_rows: 1, rls_enabled: true },
+  { table_name: "ecmd_wix_legacy_vault", live_rows: 106, rls_enabled: false },
+  { table_name: "ecmd_wix_login_security", live_rows: 7, rls_enabled: true },
+  { table_name: "ecmd_wix_payment_methods", live_rows: 15, rls_enabled: true },
+  { table_name: "ecmd_wix_profile_buttons", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_wix_promo_codes", live_rows: 0, rls_enabled: true },
+  { table_name: "ecmd_wix_scheduled_jobs", live_rows: 7, rls_enabled: true },
+  { table_name: "ecmd_wix_site_buttons", live_rows: 81, rls_enabled: true },
+  { table_name: "ecmd_wix_sync_errors", live_rows: 9, rls_enabled: true },
+  { table_name: "ecmd_wix_temporary_data", live_rows: 2, rls_enabled: true },
+  { table_name: "ecmd_wix_vehicle_categories", live_rows: 14, rls_enabled: true },
+];
 
 const HIGH_RISK_PREFIXES = [
   "ecmd_crm_",
@@ -35,6 +97,26 @@ const OPS_LOG_TABLES = new Set([
   "ecmd_wix_sync_errors",
   "ecmd_wix_temporary_data",
 ]);
+
+function getStoredPasscode(): string {
+  try {
+    const saved = window.localStorage.getItem(PASSCODE_STORAGE_KEY);
+    return saved && saved.length > 0 ? saved : DEFAULT_PASSCODE;
+  } catch {
+    return DEFAULT_PASSCODE;
+  }
+}
+
+function getStoredRlsOverrides(): Record<string, boolean> {
+  try {
+    const raw = window.localStorage.getItem(RLS_OVERRIDES_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
 function describeRisk(tableName: string, rlsOn: boolean): { tier: "high" | "ops" | "public"; note: string } {
   if (HIGH_RISK_PREFIXES.some((p) => tableName.startsWith(p))) {
@@ -66,23 +148,14 @@ function readSupabaseSnapshot(): LiveTableItem[] {
   if (hostEl?.textContent) {
     try {
       const parsed = JSON.parse(hostEl.textContent);
-      if (Array.isArray(parsed?.tables)) return parsed.tables;
+      if (Array.isArray(parsed?.tables) && parsed.tables.length > 0) {
+        return parsed.tables;
+      }
     } catch {
-      // ignore malformed JSON
+      // fallback below
     }
   }
-  return [
-    { table_name: "ecmd_service_packages", live_rows: 36, rls_enabled: true },
-    { table_name: "ecmd_whats_included", live_rows: 30, rls_enabled: true },
-    { table_name: "ecmd_packages", live_rows: 4, rls_enabled: false },
-    { table_name: "ecmd_wix_legacy_vault", live_rows: 106, rls_enabled: false },
-    { table_name: "ecmd_external_ai_cms", live_rows: 41, rls_enabled: false },
-    { table_name: "ecmd_site_menu_buttons", live_rows: 17, rls_enabled: false },
-    { table_name: "ecmd_crm_customers", live_rows: 4, rls_enabled: true },
-    { table_name: "ecmd_wix_bookings", live_rows: 0, rls_enabled: true },
-    { table_name: "ecmd_cli_queue", live_rows: 12, rls_enabled: false },
-    { table_name: "ecmd_sql_logs", live_rows: 20, rls_enabled: false },
-  ];
+  return FULL_57_TABLES;
 }
 
 export default function SecurityPage() {
@@ -92,7 +165,15 @@ export default function SecurityPage() {
   const [passcodeInput, setPasscodeInput] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [authError, setAuthError] = useState("");
-  const [rlsOverrides, setRlsOverrides] = useState<Record<string, boolean>>({});
+  const [rlsOverrides, setRlsOverrides] = useState<Record<string, boolean>>(() =>
+    getStoredRlsOverrides()
+  );
+
+  // Change password fields
+  const [prevPassword, setPrevPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwStatus, setPwStatus] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const rows = useMemo(() => {
     return initialTables
@@ -119,14 +200,15 @@ export default function SecurityPage() {
       });
   }, [initialTables, rlsOverrides, filter, search]);
 
-  const onCount = initialTables.filter((t) =>
-    (rlsOverrides[t.table_name] ?? Boolean(t.rls_enabled))
+  const onCount = initialTables.filter(
+    (t) => (rlsOverrides[t.table_name] ?? Boolean(t.rls_enabled))
   ).length;
   const offCount = initialTables.length - onCount;
 
   function handleUnlock(e: React.FormEvent) {
     e.preventDefault();
-    if (passcodeInput.trim() === DEFAULT_PASSCODE) {
+    const activePasscode = getStoredPasscode();
+    if (passcodeInput === activePasscode) {
       setUnlocked(true);
       setAuthError("");
     } else {
@@ -134,8 +216,43 @@ export default function SecurityPage() {
     }
   }
 
+  function handleChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    const activePasscode = getStoredPasscode();
+    if (prevPassword !== activePasscode) {
+      setPwStatus({ ok: false, msg: "Previous password is incorrect." });
+      return;
+    }
+    if (newPassword.length < 4) {
+      setPwStatus({ ok: false, msg: "New password must be at least 4 characters." });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwStatus({ ok: false, msg: "New password and confirmation do not match." });
+      return;
+    }
+    try {
+      window.localStorage.setItem(PASSCODE_STORAGE_KEY, newPassword);
+    } catch {
+      // ignore storage errors
+    }
+    setPrevPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    setPwStatus({ ok: true, msg: "Dev passcode updated and saved." });
+  }
+
   function toggleTableRls(tableName: string, current: boolean) {
-    setRlsOverrides((prev) => ({ ...prev, [tableName]: !current }));
+    const nextVal = !current;
+    setRlsOverrides((prev) => {
+      const updated = { ...prev, [tableName]: nextVal };
+      try {
+        window.localStorage.setItem(RLS_OVERRIDES_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // ignore storage errors
+      }
+      return updated;
+    });
   }
 
   const sqlPreview = useMemo(() => {
@@ -199,10 +316,59 @@ export default function SecurityPage() {
             <div><strong>Project Ref:</strong> lvynkeuceiqxafgpgdvs</div>
             <div><strong>Supabase URL:</strong> https://lvynkeuceiqxafgpgdvs.supabase.co</div>
             <div><strong>Edge Endpoints:</strong> ecmd-carbon-bridge, ecmd-dev-gateway, geminiAssistant</div>
+
+            <form
+              onSubmit={handleChangePassword}
+              style={{
+                marginTop: 14,
+                paddingTop: 14,
+                borderTop: "1px solid #334155",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 8,
+                alignItems: "center",
+              }}
+            >
+              <strong style={{ width: "100%", fontSize: 14 }}>Change Dev Passcode</strong>
+              <input
+                type="password"
+                value={prevPassword}
+                onChange={(e) => setPrevPassword(e.target.value)}
+                placeholder="Previous password"
+                style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
+              />
+              <input
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="New password"
+                style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
+              />
+              <input
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Confirm new password"
+                style={{ padding: "6px 10px", borderRadius: 6, border: "1px solid #475569" }}
+              />
+              <button type="submit" style={{ padding: "6px 12px", borderRadius: 6, cursor: "pointer" }}>
+                Update Passcode
+              </button>
+              {pwStatus && (
+                <span style={{ color: pwStatus.ok ? "#4ade80" : "#f87171", fontSize: 13 }}>
+                  {pwStatus.msg}
+                </span>
+              )}
+            </form>
+
             <button
               type="button"
-              onClick={() => { setUnlocked(false); setPasscodeInput(""); }}
-              style={{ marginTop: 8, padding: "4px 10px", borderRadius: 6, cursor: "pointer" }}
+              onClick={() => {
+                setUnlocked(false);
+                setPasscodeInput("");
+                setPwStatus(null);
+              }}
+              style={{ marginTop: 12, padding: "4px 10px", borderRadius: 6, cursor: "pointer" }}
             >
               Lock Keys
             </button>
@@ -261,7 +427,7 @@ export default function SecurityPage() {
             <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
               <input
                 type="checkbox"
-                checked={r.rlsOn}
+                checked={Boolean(r.rlsOn)}
                 onChange={() => toggleTableRls(r.name, Boolean(r.rlsOn))}
               />
               <span>RLS {r.rlsOn ? "ON" : "OFF"}</span>
