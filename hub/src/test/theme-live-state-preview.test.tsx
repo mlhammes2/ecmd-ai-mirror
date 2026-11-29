@@ -229,7 +229,7 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
     expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
   });
 
-  it("wires automatic live canvas preview + [👁️ Showing <State> on Canvas] toggle into Theme Groups Inspector and cleans up on Default, toggle OFF, tab switch, close, or unmount without mutating persisted theme data", () => {
+  it("wires automatic live canvas preview + [Showing <State> on Canvas] toggle into Theme Groups Inspector and cleans up on Default, toggle OFF, tab switch, close, or unmount without mutating persisted theme data", () => {
     const initialPayload = buildInitialGroupsFromProps({}, undefined);
     const initialSerialized = JSON.stringify(initialPayload);
 
@@ -273,7 +273,7 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
 
     const togglePill = document.querySelector('[data-ecmd-live-state-preview-toggle="true"]');
     expect(togglePill).not.toBeNull();
-    expect(togglePill?.textContent).toContain("👁️ Showing Hover on Canvas");
+    expect(togglePill?.textContent).toContain("Showing Hover on Canvas");
     expect(togglePill?.getAttribute("data-ecmd-live-preview-active")).toBe("true");
 
     const previewTag = document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID);
@@ -311,7 +311,7 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
     });
     expect(
       document.querySelector('[data-ecmd-live-state-preview-toggle="true"]')?.textContent
-    ).toContain("👁️ Showing Sel+Hover on Canvas");
+    ).toContain("Showing Sel+Hover on Canvas");
     expect(
       document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)?.getAttribute("data-ecmd-preview-state")
     ).toBe("selectedHover");

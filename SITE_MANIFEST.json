@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T01:23:38.922Z",
+  "generatedAt": "2026-11-29T01:28:23.878Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 408,
-    "hubFiles": 262,
+    "totalFiles": 410,
+    "hubFiles": 264,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T01:23:21.627Z",
+    "exportedAt": "2026-11-29T01:28:09.373Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1540,6 +1540,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/public/supabase-live-snapshot.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-live-snapshot.json",
+      "sizeBytes": 6432,
+      "purpose": "JSON data / config"
+    },
+    {
+      "section": "hub",
       "path": "hub/README.md",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/README.md",
       "sizeBytes": 1328,
@@ -1705,6 +1712,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_mount_ps_errors_box.mjs",
       "sizeBytes": 5732,
       "purpose": "exports: PsErrorsOnlyBox"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_polish_tests_and_supabase_snap.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_polish_tests_and_supabase_snap.mjs",
+      "sizeBytes": 4766,
+      "purpose": "exports: buildRichLocalSupabaseSnapshot"
     },
     {
       "section": "hub",
@@ -1990,7 +2004,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdSupabaseVisualPanel.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdSupabaseVisualPanel.tsx",
-      "sizeBytes": 9695,
+      "sizeBytes": 10266,
       "purpose": "exports: SupabaseTableStat, SupabaseTurnRow, SupabaseVisualSnapshot, EcmdSupabaseVisualPanel"
     },
     {
@@ -2718,7 +2732,7 @@
       "section": "hub",
       "path": "hub/src/test/plasmic-controllers.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/plasmic-controllers.test.tsx",
-      "sizeBytes": 52548,
+      "sizeBytes": 52599,
       "purpose": "Vitest automated test suite"
     },
     {
@@ -2767,7 +2781,7 @@
       "section": "hub",
       "path": "hub/src/test/theme-copy-attributes.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/theme-copy-attributes.test.tsx",
-      "sizeBytes": 20818,
+      "sizeBytes": 20810,
       "purpose": "Vitest automated test suite"
     },
     {
@@ -2795,7 +2809,7 @@
       "section": "hub",
       "path": "hub/src/test/theme-live-state-preview.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/theme-live-state-preview.test.tsx",
-      "sizeBytes": 14810,
+      "sizeBytes": 14786,
       "purpose": "exports: InspectorHarness"
     },
     {

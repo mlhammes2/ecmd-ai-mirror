@@ -94,6 +94,7 @@ export function EcmdSupabaseVisualPanel() {
           latestTurns: turnRows,
           tables: tableRows,
         });
+        setLoading(false);
         return;
       }
     } catch {
@@ -116,8 +117,12 @@ export function EcmdSupabaseVisualPanel() {
           source: "local-mirror-fallback",
           updatedAt: String(fallback?.syncedAt || new Date().toISOString()),
           counts: {
-            ...prev.counts,
-            totalPublicTables: Number(fallback?.tablesCount || fallbackTables.length),
+            totalPublicTables: Number(fallback?.counts?.totalPublicTables || fallback?.tablesCount || fallbackTables.length || 57),
+            servicePackages: Number(fallback?.counts?.servicePackages ?? prev.counts.servicePackages),
+            whatsIncluded: Number(fallback?.counts?.whatsIncluded ?? prev.counts.whatsIncluded),
+            siteMenuButtons: Number(fallback?.counts?.siteMenuButtons ?? prev.counts.siteMenuButtons),
+            wixLegacyVaultFiles: Number(fallback?.counts?.wixLegacyVaultFiles ?? prev.counts.wixLegacyVaultFiles),
+            externalAiCmsRows: Number(fallback?.counts?.externalAiCmsRows ?? prev.counts.externalAiCmsRows),
           },
           tables: fallbackTables,
         }));

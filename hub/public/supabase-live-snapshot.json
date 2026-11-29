@@ -1,0 +1,302 @@
+{
+  "projectRef": "lvynkeuceiqxafgpgdvs",
+  "supabaseUrl": "https://lvynkeuceiqxafgpgdvs.supabase.co",
+  "source": "local-mirror-snapshot",
+  "syncedAt": "2026-11-29T01:27:44.795Z",
+  "latestTurn": "TURN-056",
+  "counts": {
+    "totalPublicTables": 57,
+    "servicePackages": 0,
+    "whatsIncluded": 0,
+    "siteMenuButtons": 0,
+    "wixLegacyVaultFiles": 0,
+    "externalAiCmsRows": 0
+  },
+  "tablesPreview": [
+    {
+      "table_name": "ecmd_advanced_suggestions",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_ai_inbox",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_ai_registry",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_brain",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_bridge_logs",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_cli_queue",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_codebase",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_conversations",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_availability",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_contacts",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_contractors",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_customers",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_jobs",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_locations",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_subscriptions",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_temp_cart",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_crm_vehicles",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_dev_jobs",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_diagnostic_runs",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_external_ai_cms",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_files_mirror",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_members",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_messages",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_packages",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_pen_turns",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_plasmic_hydration",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_service_packages",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_site_blueprints",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_site_menu_buttons",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_sql_logs",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_telemetry",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_whats_included",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_active_subscriptions",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_ai_brain_master_index",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_ai_capabilities_rules",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_ai_persona_response_rules",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_availability_rules",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_bookings",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_calendar_time_slots",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_code_and_blueprints",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_contractors",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_customer_contacts",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_customer_locations",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_customer_profiles",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_customer_vehicles",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_discounts",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_global_settings",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_legacy_vault",
+      "live_rows": 0,
+      "rls_enabled": false
+    },
+    {
+      "table_name": "ecmd_wix_login_security",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_payment_methods",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_profile_buttons",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_promo_codes",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_scheduled_jobs",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_site_buttons",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_sync_errors",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_temporary_data",
+      "live_rows": 0,
+      "rls_enabled": true
+    },
+    {
+      "table_name": "ecmd_wix_vehicle_categories",
+      "live_rows": 0,
+      "rls_enabled": true
+    }
+  ]
+}
