@@ -3,7 +3,7 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T03:00:49.380Z",
+  "generatedAt": "2026-11-29T03:06:37.900Z",
   "latestTurn": "TURN-056",
   "counts": {
     "totalFiles": 428,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T03:00:30.039Z",
+    "exportedAt": "2026-11-29T03:06:23.728Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
