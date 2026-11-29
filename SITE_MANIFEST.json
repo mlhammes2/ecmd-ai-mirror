@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T02:42:39.301Z",
+  "generatedAt": "2026-11-29T02:52:35.447Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 425,
-    "hubFiles": 279,
+    "totalFiles": 427,
+    "hubFiles": 281,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T02:42:25.249Z",
+    "exportedAt": "2026-11-29T02:52:20.743Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 13426,
+      "sizeBytes": 7651,
       "purpose": "JSON data / config"
     },
     {
@@ -1624,6 +1624,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_dump_live_preview_end.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_live_preview_end.mjs",
+      "sizeBytes": 428,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_finish_routes_and_results_card.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_finish_routes_and_results_card.mjs",
       "sizeBytes": 6139,
@@ -1690,6 +1697,13 @@
       "path": "hub/scripts/_fix_final_2_tests.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_final_2_tests.mjs",
       "sizeBytes": 2077,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_last_1_test.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_last_1_test.mjs",
+      "sizeBytes": 1416,
       "purpose": "Code module"
     },
     {
@@ -2914,8 +2928,8 @@
       "section": "hub",
       "path": "hub/src/test/theme-live-state-preview.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/theme-live-state-preview.test.tsx",
-      "sizeBytes": 14872,
-      "purpose": "exports: InspectorHarness"
+      "sizeBytes": 8883,
+      "purpose": "Vitest automated test suite"
     },
     {
       "section": "hub",

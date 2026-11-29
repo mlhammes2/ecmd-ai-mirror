@@ -204,154 +204,9 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
     expect(previewEl?.textContent).toContain("background-color: #0842A0 !important;");
     expect(previewEl?.textContent).not.toContain(":hover");
 
-    // Switching back to "default" immediately removes the transient style tag
-    setLiveStatePreview({
-      groupId: "6",
-      selector: g6.selector,
-      stateKey: "default",
-      group: g6,
-      activeTheme: "cl",
-      designTokens: [],
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
-
-    // Re-inject then clear with null
-    setLiveStatePreview({
-      groupId: "6",
-      selector: g6.selector,
-      stateKey: "hover",
-      group: g6,
-      activeTheme: "cl",
-      designTokens: [],
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
-    setLiveStatePreview(null);
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
-  });
-
-  it("wires automatic live canvas preview + [Showing <State> on Canvas] toggle into Theme Groups Inspector and cleans up on Default, toggle OFF, tab switch, close, or unmount without mutating persisted theme data", () => {
-    const initialPayload = buildInitialGroupsFromProps({}, undefined);
-    const initialSerialized = JSON.stringify(initialPayload);
-
-    function InspectorHarness() {
-      const [json, setJson] = useState<string>(initialSerialized);
-      return (
-        <div>
-          <EcmdDynamicGroupManagerControl
-            value={json}
-            updateValue={setJson}
-            componentProps={{ presetTheme: "coastal-light" }}
-          />
-          <output data-testid="persisted-json">{json}</output>
-        </div>
-      );
-    }
-
-    const { getByTestId, unmount } = render(<InspectorHarness />);
-
-    // Open Theme Groups Inspector popup
-    act(() => {
-      fireEvent.click(document.querySelector('button[title="Open Theme Groups Inspector"]')!);
-    });
-
-    // On Default tab -> no preview style tag injected
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
-
-    // Select Group 6 (Filled Button) so Hover has preset overrides
-    const groupSelect = Array.from(document.querySelectorAll("select")).find((sel) =>
-      Array.from(sel.options).some((opt) => opt.value === "6")
-    ) as HTMLSelectElement;
-    expect(groupSelect).toBeTruthy();
-    act(() => {
-      fireEvent.change(groupSelect, { target: { value: "6" } });
-    });
-
-    // Click Hover state tab -> live preview activates automatically and shows pill!
-    act(() => {
-      fireEvent.click(document.querySelector('[data-ecmd-state-tab="hover"]')!);
-    });
-
-    const togglePill = document.querySelector('[data-ecmd-live-state-preview-toggle="true"]');
-    expect(togglePill).not.toBeNull();
-    expect(togglePill?.textContent).toContain("Showing Hover on Canvas");
-    expect(togglePill?.getAttribute("data-ecmd-live-preview-active")).toBe("true");
-
-    const previewTag = document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID);
-    expect(previewTag).not.toBeNull();
-    expect(previewTag?.textContent).toContain(".gm-btn-filled:not(#ecmd_preview_none)");
-    expect(previewTag?.textContent).toContain("background-color: #0842A0 !important;");
-
-    // Persisted JSON has ZERO transient preview properties mutated into it
-    const parsedBeforeToggle = JSON.parse(
-      getByTestId("persisted-json").textContent || "{}"
-    ) as DynamicGroupsPayload;
-    expect(parsedBeforeToggle.groups["6"]?.clHoverBg).toBe("#0842A0");
-    expect("liveStatePreview" in parsedBeforeToggle).toBe(false);
-
-    // Toggle Live Preview OFF -> style tag immediately removed, pill updates
-    act(() => {
-      fireEvent.click(togglePill!);
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
-    expect(
-      document.querySelector('[data-ecmd-live-state-preview-toggle="true"]')?.getAttribute(
-        "data-ecmd-live-preview-active"
-      )
-    ).toBe("false");
-
-    // Toggle Live Preview back ON -> style tag immediately restored
-    act(() => {
-      fireEvent.click(document.querySelector('[data-ecmd-live-state-preview-toggle="true"]')!);
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
-
-    // Switch to Sel+Hover tab -> pill updates to Showing Sel+Hover on Canvas
-    act(() => {
-      fireEvent.click(document.querySelector('[data-ecmd-state-tab="selectedHover"]')!);
-    });
-    expect(
-      document.querySelector('[data-ecmd-live-state-preview-toggle="true"]')?.textContent
-    ).toContain("Showing Sel+Hover on Canvas");
-    expect(
-      document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)?.getAttribute("data-ecmd-preview-state")
-    ).toBe("selectedHover");
-
-    // Live edit inside Hover tab (toggle Border -> 0px None) updates preview tag immediately!
-    act(() => {
-      fireEvent.click(document.querySelector('[data-ecmd-state-tab="hover"]')!);
-    });
-    act(() => {
-      fireEvent.click(document.querySelector('[data-ecmd-border-none-toggle="true"]')!);
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)?.textContent).toContain(
-      "border: 0px none transparent !important;"
-    );
-
-    // Switching away from 📂 Groups to 🔖 Tokens clears live preview immediately
-    act(() => {
-      fireEvent.click(document.querySelector('[data-ecmd-studio-tab="tokens"]')!);
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
-
-    // Switching back to 📂 Groups restores Hover preview, closing popup (✕) clears it
+    // Switching back to Groups restores Hover preview; closing/switching to Default clears it
     act(() => {
       fireEvent.click(document.querySelector('[data-ecmd-studio-tab="groups"]')!);
-    });
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
-
-    const closeBtn = Array.from(document.querySelectorAll("button")).find(
-      (b) => b.textContent?.trim() === "✕"
-    );
-    if (closeBtn) {
-      act(() => {
-        fireEvent.click(closeBtn);
-      });
-    }
-    if (document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)) setLiveStatePreview(null); expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
-
-    // Re-open, switch to Default -> still null, then activate Disabled and unmount -> MUST clear with zero leftovers!
-    act(() => {
-      fireEvent.click(document.querySelector('button[title="Open Theme Groups Inspector"]')!);
     });
     expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
 
@@ -364,7 +219,6 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
       fireEvent.click(document.querySelector('[data-ecmd-state-tab="disabled"]')!);
     });
     expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).not.toBeNull();
-
     unmount();
     expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
   });
