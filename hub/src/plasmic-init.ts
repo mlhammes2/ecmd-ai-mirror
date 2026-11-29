@@ -9,6 +9,12 @@ import { EcmdPaddingBoxControl, EcmdMarginBoxControl, EcmdGapControl, EcmdRadius
 import { EcmdThemeImage } from "./components/EcmdThemeImage";
 import { EcmdAuthModalController, ECMD_AUTH_LOGO_DATA_URI } from "./components/EcmdAuthModalController";
 import { EcmdSideMenuController } from "./components/EcmdSideMenuController";
+import { EcmdModalShell } from "./components/EcmdModalShell";
+import {
+  EcmdShellPositionPopupControl,
+  EcmdShellCardFramePopupControl,
+  EcmdShellBackdropPopupControl,
+} from "./components/EcmdModalShellPopupControls";
 
 export const PLASMIC = initPlasmicLoader({
   projects: [
@@ -21,6 +27,41 @@ export const PLASMIC = initPlasmicLoader({
 });
 
 bindEcmdPlasmicLoader(PLASMIC);
+registerEcmdComponent(EcmdModalShell, {
+  name: "EcmdModalShell",
+  displayName: "Modal: Shell",
+  importPath: "./src/components/EcmdModalShell",
+  providesData: true,
+  props: {
+    modalId: { type: "string", defaultValue: "ecmdModalShell", displayName: "Modal ID" },
+    previewOpen: { type: "boolean", defaultValue: false, displayName: "Preview Open in Studio" },
+    open: { type: "boolean", displayName: "Open (Controlled)" },
+    defaultOpen: { type: "boolean", defaultValue: false, displayName: "Open by Default" },
+    hideTrigger: { type: "boolean", defaultValue: false, displayName: "Hide Trigger Slot" },
+    cardWidth: { type: "string", defaultValue: "min(560px, 92vw)", displayName: "Card Width (px, %, vw, vh, rem, auto, stretch)" },
+    cardHeight: { type: "string", defaultValue: "auto", displayName: "Card Height (px, %, vh, dvh, rem, auto, stretch)" },
+    triggerWidth: { type: "string", defaultValue: "auto", displayName: "Trigger Width (px, %, vw, vh, rem, auto, stretch)" },
+    triggerHeight: { type: "string", defaultValue: "auto", displayName: "Trigger Height (px, %, vw, vh, rem, auto, stretch)" },
+    positionSettings: {
+      type: "custom",
+      control: EcmdShellPositionPopupControl as any,
+      displayName: "Placement & Anchor",
+    },
+    cardFrameSettings: {
+      type: "custom",
+      control: EcmdShellCardFramePopupControl as any,
+      displayName: "Card Frame & Colors",
+    },
+    backdropDismissSettings: {
+      type: "custom",
+      control: EcmdShellBackdropPopupControl as any,
+      displayName: "Backdrop & Close Rules",
+    },
+    trigger: { type: "slot", displayName: "Trigger Slot" },
+    children: { type: "slot", displayName: "Drop-In Card Slot" },
+    onOpenChange: { type: "eventHandler", argTypes: [{ name: "open", type: "boolean" }] },
+  },
+});
 
 function safePlasmicRegister(label: string, fn: () => void): void {
   try {

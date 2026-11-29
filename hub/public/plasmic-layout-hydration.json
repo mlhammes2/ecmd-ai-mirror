@@ -1,8 +1,18 @@
 {
   "projectId": "mrkoQykvpZZfVbEc1yjabw",
   "tokenConfigured": true,
-  "componentsCount": 9,
+  "componentsCount": 10,
   "registeredComponents": [
+    {
+      "symbol": "EcmdModalShell",
+      "name": "EcmdModalShell",
+      "displayName": "Modal: Shell",
+      "importPath": "./src/components/EcmdModalShell",
+      "slots": [
+        "trigger",
+        "children"
+      ]
+    },
     {
       "symbol": "EcmdAuthModalController",
       "name": "EcmdAuthModalController",
@@ -95,5 +105,5 @@
   },
   "livePages": [],
   "liveComponents": [],
-  "updatedAt": "2026-11-29T21:40:33.406Z"
+  "updatedAt": "2026-11-29T23:05:37.513Z"
 }

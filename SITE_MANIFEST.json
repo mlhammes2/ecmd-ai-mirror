@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T21:40:49.638Z",
-  "latestTurn": "TURN-070",
+  "generatedAt": "2026-11-29T23:05:54.595Z",
+  "latestTurn": "TURN-071",
   "counts": {
-    "totalFiles": 475,
-    "hubFiles": 329,
+    "totalFiles": 478,
+    "hubFiles": 332,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
-    "registeredPlasmicComponents": 9,
+    "registeredPlasmicComponents": 10,
     "supabasePublicTables": 57,
     "supabaseMirroredTables": 25,
     "secretsRedacted": 83
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T21:40:35.491Z",
+    "exportedAt": "2026-11-29T23:05:39.839Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 64,
+        "row_count": 65,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -446,6 +446,12 @@
     "error": null
   },
   "registeredComponents": [
+    {
+      "symbol": "EcmdModalShell",
+      "name": "EcmdModalShell",
+      "displayName": "Modal: Shell",
+      "importPath": "./src/components/EcmdModalShell"
+    },
     {
       "symbol": "EcmdAuthModalController",
       "name": "EcmdAuthModalController",
@@ -981,14 +987,14 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2328,
+      "sizeBytes": 2334,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13264,
+      "sizeBytes": 6986,
       "purpose": "JSON data / config"
     },
     {
@@ -1219,21 +1225,21 @@
       "section": "hub",
       "path": "hub/public/plasmic-layout-hydration.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-layout-hydration.json",
-      "sizeBytes": 2663,
+      "sizeBytes": 2898,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 254323,
+      "sizeBytes": 308690,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 3361,
+      "sizeBytes": 1842,
       "purpose": "JSON data / config"
     },
     {
@@ -1368,6 +1374,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_clear_stale_runtime_errors.mjs",
       "sizeBytes": 468,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_create_modal_shell.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_create_modal_shell.mjs",
+      "sizeBytes": 35492,
+      "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellPositionConfig, ShellCardFrameConfig, ShellBackdropDismissConfig"
     },
     {
       "section": "hub",
@@ -1765,7 +1778,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13264,
+      "sizeBytes": 6986,
       "purpose": "JSON data / config"
     },
     {
@@ -2222,6 +2235,20 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdHoverTooltip.tsx",
       "sizeBytes": 6670,
       "purpose": "exports: EcmdHoverTooltipProps, EcmdHoverTooltip"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdModalShell.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShell.tsx",
+      "sizeBytes": 15735,
+      "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellPositionConfig, ShellCardFrameConfig, ShellBackdropDismissConfig"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdModalShellPopupControls.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShellPopupControls.tsx",
+      "sizeBytes": 11764,
+      "purpose": "exports: EcmdShellPositionPopupControl, EcmdShellCardFramePopupControl, EcmdShellBackdropPopupControl"
     },
     {
       "section": "hub",
@@ -2906,7 +2933,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 59277,
+      "sizeBytes": 61305,
       "purpose": "exports: PLASMIC"
     },
     {
@@ -4096,7 +4123,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 486041,
+      "sizeBytes": 486503,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
