@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-11-29T19:33:28.945Z",
-  "totalRowsInDb": 58,
-  "exportedRowCount": 58,
+  "exportedAt": "2026-11-29T19:35:51.602Z",
+  "totalRowsInDb": 59,
+  "exportedRowCount": 59,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-062",
+      "tsc_clean": true,
+      "created_at": "2026-11-29T19:35:50.604926+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-062: Fix ENAMETOOLONG in CSV-to-Supabase Sync",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-061",

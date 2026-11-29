@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T19:33:44.156Z",
-  "latestTurn": "TURN-061",
+  "generatedAt": "2026-11-29T19:36:05.166Z",
+  "latestTurn": "TURN-062",
   "counts": {
-    "totalFiles": 463,
-    "hubFiles": 317,
+    "totalFiles": 465,
+    "hubFiles": 319,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 9,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T19:33:28.945Z",
+    "exportedAt": "2026-11-29T19:35:51.602Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 58,
+        "row_count": 59,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -981,7 +981,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2326,
+      "sizeBytes": 2325,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1233,7 +1233,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1155,
+      "sizeBytes": 13034,
       "purpose": "JSON data / config"
     },
     {
@@ -1340,6 +1340,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_clear_stale_runtime_errors.mjs",
       "sizeBytes": 468,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_csv_sync_state.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_csv_sync_state.json",
+      "sizeBytes": 150,
+      "purpose": "JSON data / config"
     },
     {
       "section": "hub",
@@ -1487,6 +1494,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_copy_ref.mjs",
       "sizeBytes": 667,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_csv_enametoolong.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_csv_enametoolong.mjs",
+      "sizeBytes": 8097,
+      "purpose": "exports: extractBridgeKey, runSqlHttp, parseCsv, sqlLit, main"
     },
     {
       "section": "hub",
@@ -2052,8 +2066,8 @@
       "section": "hub",
       "path": "hub/scripts/sync-csv-catalog.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-csv-catalog.mjs",
-      "sizeBytes": 6337,
-      "purpose": "exports: parseCsv, sqlLit, runSql, main"
+      "sizeBytes": 6636,
+      "purpose": "exports: extractBridgeKey, runSqlHttp, parseCsv, sqlLit, main"
     },
     {
       "section": "hub",
@@ -4012,7 +4026,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 483264,
+      "sizeBytes": 483719,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
@@ -4026,7 +4040,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_service_packages.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_service_packages.json",
-      "sizeBytes": 150059,
+      "sizeBytes": 150167,
       "purpose": "Supabase public.ecmd_service_packages table snapshot (scrubbed)"
     },
     {

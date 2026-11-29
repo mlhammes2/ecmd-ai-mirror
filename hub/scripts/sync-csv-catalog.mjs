@@ -2,14 +2,37 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { execFileSync } from "node:child_process";
 
-const rootDir = "C:\\ECMD";
 const hubDir = "C:\\ECMD\\emerald-coast-detailing-hub";
 const ecmdSqlScript = path.join(hubDir, "scripts", "ecmd-sql.mjs");
 const stateFile = path.join(hubDir, "scripts", "_csv_sync_state.json");
+const canonicalCsv = path.join(hubDir, "public", "data", "wix-cms-exports", "servicePackages.csv");
+const BRIDGE_URL = "https://lvynkeuceiqxafgpgdvs.supabase.co/functions/v1/ecmd-carbon-bridge";
 
-const csvCopies = [path.join(hubDir, "public", "data", "wix-cms-exports", "servicePackages.csv")];
+function extractBridgeKey() {
+  if (process.env.ECMD_BRIDGE_KEY) return process.env.ECMD_BRIDGE_KEY;
+  const src = fs.readFileSync(ecmdSqlScript, "utf8");
+  const m = src.match(/["']x-bridge-key["']\s*:\s*["']([^"']+)["']/i);
+  if (!m || !m[1]) throw new Error("Could not extract x-bridge-key from ecmd-sql.mjs");
+  return m[1];
+}
+
+async function runSqlHttp(sql) {
+  const res = await fetch(BRIDGE_URL, {
+    method: "POST",
+    headers: {
+      "x-bridge-key": extractBridgeKey(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ action: "run_sql", sql }),
+    signal: AbortSignal.timeout(30000),
+  });
+  const parsed = await res.json();
+  if (!res.ok || !parsed.ok) {
+    throw new Error(parsed?.error || `HTTP ${res.status}`);
+  }
+  return parsed.rows || [];
+}
 
 function parseCsv(text) {
   const rows = [];
@@ -43,37 +66,9 @@ function sqlLit(val) {
   return `convert_from(decode('${b64}','base64'),'UTF8')`;
 }
 
-function runSql(sql) {
-  const out = execFileSync(process.execPath, [ecmdSqlScript, sql], {
-    cwd: hubDir,
-    encoding: "utf8",
-    maxBuffer: 32 * 1024 * 1024,
-    timeout: 25000,
-  });
-  const parsed = JSON.parse(out.trim());
-  if (!parsed.ok) throw new Error(parsed.error || "SQL failed");
-  return parsed.rows || [];
-}
-
-function main() {
-  const existing = csvCopies.filter((p) => fs.existsSync(p));
-  if (existing.length === 0) return;
-
-  // Pick newest modified servicePackages.csv across all 3 locations and unify them
-  let newestPath = existing[0];
-  let newestMtime = fs.statSync(newestPath).mtimeMs;
-  for (const p of existing.slice(1)) {
-    const m = fs.statSync(p).mtimeMs;
-    if (m > newestMtime) { newestMtime = m; newestPath = p; }
-  }
-  const content = fs.readFileSync(newestPath, "utf8");
-  for (const p of csvCopies) {
-    fs.mkdirSync(path.dirname(p), { recursive: true });
-    if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== content) {
-      fs.writeFileSync(p, content, "utf8");
-    }
-  }
-
+async function main() {
+  if (!fs.existsSync(canonicalCsv)) return;
+  const content = fs.readFileSync(canonicalCsv, "utf8");
   const sha = crypto.createHash("sha256").update(content).digest("hex");
   let prevSha = "";
   try { prevSha = JSON.parse(fs.readFileSync(stateFile, "utf8")).servicePackagesSha || ""; } catch {}
@@ -121,42 +116,51 @@ function main() {
     ].join(", ")})`;
   });
 
-  const upsertSql = `
-    INSERT INTO public.ecmd_service_packages (
-      wix_id, title, sub_title, package_level, detail_type, sub_category, service_category,
-      price, sale_price, discount_percent, sale_title, mobile_fee, duration, description,
-      main_display_image, bi_weekly_percent, monthly_percent, quarterly_percent, sort_order,
-      enabled, raw_wix_data, updated_at
-    ) VALUES ${tuples.join(",\n")}
-    ON CONFLICT (wix_id) DO UPDATE SET
-      title = EXCLUDED.title,
-      sub_title = EXCLUDED.sub_title,
-      package_level = EXCLUDED.package_level,
-      detail_type = EXCLUDED.detail_type,
-      sub_category = EXCLUDED.sub_category,
-      service_category = EXCLUDED.service_category,
-      price = EXCLUDED.price,
-      sale_price = EXCLUDED.sale_price,
-      discount_percent = EXCLUDED.discount_percent,
-      sale_title = EXCLUDED.sale_title,
-      mobile_fee = EXCLUDED.mobile_fee,
-      duration = EXCLUDED.duration,
-      description = EXCLUDED.description,
-      main_display_image = EXCLUDED.main_display_image,
-      bi_weekly_percent = EXCLUDED.bi_weekly_percent,
-      monthly_percent = EXCLUDED.monthly_percent,
-      quarterly_percent = EXCLUDED.quarterly_percent,
-      sort_order = EXCLUDED.sort_order,
-      enabled = EXCLUDED.enabled,
-      raw_wix_data = EXCLUDED.raw_wix_data,
-      updated_at = NOW();
-  `;
-  runSql(upsertSql);
+  // Upsert in safe 15-row HTTP batches
+  const chunkSize = 15;
+  for (let start = 0; start < tuples.length; start += chunkSize) {
+    const slice = tuples.slice(start, start + chunkSize);
+    const upsertSql = `
+      INSERT INTO public.ecmd_service_packages (
+        wix_id, title, sub_title, package_level, detail_type, sub_category, service_category,
+        price, sale_price, discount_percent, sale_title, mobile_fee, duration, description,
+        main_display_image, bi_weekly_percent, monthly_percent, quarterly_percent, sort_order,
+        enabled, raw_wix_data, updated_at
+      ) VALUES ${slice.join(",\n")}
+      ON CONFLICT (wix_id) DO UPDATE SET
+        title = EXCLUDED.title,
+        sub_title = EXCLUDED.sub_title,
+        package_level = EXCLUDED.package_level,
+        detail_type = EXCLUDED.detail_type,
+        sub_category = EXCLUDED.sub_category,
+        service_category = EXCLUDED.service_category,
+        price = EXCLUDED.price,
+        sale_price = EXCLUDED.sale_price,
+        discount_percent = EXCLUDED.discount_percent,
+        sale_title = EXCLUDED.sale_title,
+        mobile_fee = EXCLUDED.mobile_fee,
+        duration = EXCLUDED.duration,
+        description = EXCLUDED.description,
+        main_display_image = EXCLUDED.main_display_image,
+        bi_weekly_percent = EXCLUDED.bi_weekly_percent,
+        monthly_percent = EXCLUDED.monthly_percent,
+        quarterly_percent = EXCLUDED.quarterly_percent,
+        sort_order = EXCLUDED.sort_order,
+        enabled = EXCLUDED.enabled,
+        raw_wix_data = EXCLUDED.raw_wix_data,
+        updated_at = NOW();
+    `;
+    await runSqlHttp(upsertSql);
+  }
+
   if (wixIds.length > 0) {
-    runSql(`DELETE FROM public.ecmd_service_packages WHERE wix_id NOT IN (${wixIds.map(sqlLit).join(", ")});`);
+    await runSqlHttp(`DELETE FROM public.ecmd_service_packages WHERE wix_id NOT IN (${wixIds.map(sqlLit).join(", ")});`);
   }
   fs.writeFileSync(stateFile, JSON.stringify({ servicePackagesSha: sha, syncedAt: new Date().toISOString(), rows: dataRows.length }, null, 2), "utf8");
-  console.log(`[sync-csv-catalog] Synced ${dataRows.length} servicePackages.csv rows -> Supabase public.ecmd_service_packages!`);
+  console.log(`[sync-csv-catalog] Synced ${dataRows.length} servicePackages.csv rows -> Supabase public.ecmd_service_packages over HTTP!`);
 }
 
-main();
+main().catch((err) => {
+  console.error("[sync-csv-catalog] ERROR:", err?.message || err);
+  process.exit(1);
+});
