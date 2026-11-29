@@ -25,9 +25,6 @@
 - **NEVER pass `type: "string"` to `PLASMIC.registerToken`** (ONLY `color|spacing|opacity|line-height|font-size|font-family`) or call `registerDataToken`; expose `ecmdImgClass_*` via `DataProvider` & `[Copy Class]`. `PlasmicHost.tsx` renders ONLY `<PlasmicCanvasHost />` (`ssr: false`+DEV `<head>` bridge). Tests: `plasmic-init-styles.test.ts`, `plasmic-host-boot.test.tsx`.
 
 ## Deterministic PowerShell + GitHub/Drive/Supabase Eyes Workflow (Low-Turn Default)
-- **0ms Eyes & Mirror:** Chrome Side Panel reads `#ecmd-unified-errors-json` & `#ecmd-supabase-live-json` on `/errors` & `/workflow` automatically (0ms), plus `mlhammes2/ecmd-ai-mirror` (`SITE_MANIFEST.md`).
-- **Role Split:** PowerShell runs single-paste scripts updating files, running `node scripts/ecmd-sql.mjs` on `lvynkeuceiqxafgpgdvs`, verifying `npx tsc --noEmit` & `npx vitest run`, and running `node C:\ECMD\scripts\sync-ai-mirror.mjs --push` (syncs GitHub mirror + `G:\My Drive\ECMD AI Reference`).
-- **Optional `agy` Path:** Use `epen` (`agy.exe` with `-p` LAST) only when interactive CLI execution is desired (< 10 turns).
-- **4-Target Sync Rule:** Workflow/script updates sync `src/lib/ecmdBootPrompt.ts`, `AGENTS.md`, `GEMINI.md` (< 6 KB), and `public.ecmd_external_ai_cms` in-turn.
-- **Plain-English Rule:** Owner is a hands-on small business owner (not a coder); explain architecture, bugs, SQL, and fixes in clear, everyday plain English.
-- **PowerShell Paste Rule:** End every PowerShell script with `Write-Host "DONE"` + trailing blank line.
+- **0ms Eyes & Mirror:** Side Panel reads `#ecmd-unified-errors-json` & `#ecmd-supabase-live-json` on `/errors` & `/workflow` (0ms), plus `https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md`.
+- **Mandatory Full Sync (PowerShell):** Single-paste PS scripts update local files + Supabase (`node scripts/ecmd-sql.mjs`), pass `npx tsc --noEmit` & `npx vitest run`, and run `node C:\ECMD\scripts\sync-ai-mirror.mjs --push` so GitHub, Supabase, & `G:\My Drive\ECMD AI Reference` stay in sync.
+- **4-Target Sync & Rules:** Sync workflow edits to `ecmdBootPrompt.ts` (`/workflow`), `AGENTS.md`, `GEMINI.md` (< 6 KB), & `ecmd_external_ai_cms`. Plain-English explanations. End PS scripts with `Write-Host "DONE"` + blank line.

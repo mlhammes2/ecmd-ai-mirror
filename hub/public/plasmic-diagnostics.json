@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-11-29T00:29:56.141Z",
-  "totalActive": 0,
+  "updatedAt": "2026-11-29T01:33:39.148Z",
+  "totalActive": 2,
   "totalDismissed": 0,
   "dismissedIds": [],
   "removedEntries": {
-    "EcmdSideMenuController::desktop-1440": "2026-11-28T23:20:59.839Z",
-    "EcmdThemeGroupController::desktop-1440": "2026-11-28T23:20:59.848Z",
-    "EcmdAuthModalController::desktop-1440": "2026-11-28T23:20:59.856Z",
-    "EcmdBrushedSteelButton::desktop-1440": "2026-11-28T23:20:59.866Z",
-    "EcmdVehicleDropdown::desktop-1440": "2026-11-28T23:20:59.876Z",
+    "EcmdSideMenuController::desktop-1440": "2026-11-29T01:33:13.431Z",
+    "EcmdThemeGroupController::desktop-1440": "2026-11-29T01:33:13.437Z",
+    "EcmdAuthModalController::desktop-1440": "2026-11-29T01:33:13.442Z",
+    "EcmdBrushedSteelButton::desktop-1440": "2026-11-29T01:33:13.447Z",
+    "EcmdVehicleDropdown::desktop-1440": "2026-11-29T01:33:13.452Z",
     "EcmdAuthModalController::desktop-1602": "2026-11-28T21:54:21.142Z",
     "EcmdBrushedSteelButton::desktop-1602": "2026-11-28T21:54:21.161Z",
     "EcmdSideMenuController::desktop-1602": "2026-11-28T21:54:21.123Z",
@@ -3812,6 +3812,64 @@
   },
   "removedComponents": {},
   "rescanResetAt": "2026-11-28T03:20:29.831Z",
-  "diagnostics": [],
-  "activeDiagnostics": []
+  "diagnostics": [
+    {
+      "id": "ecmdvehicledropdown::mobile-430::horizontal_overflow::div-ecmd-vehicle-dropdown-root-__wab_instance-ecmd-vehicle-dropdown-root-ecmd-ve-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "mobile",
+      "componentName": "EcmdVehicleDropdown",
+      "artboardTag": "mobile-430",
+      "viewportMode": "mobile",
+      "element": "div.ecmd-vehicle-dropdown-root.__wab_instance (\".ecmd-vehicle-dropdown-root .ecmd-ve\")",
+      "message": "Horizontal overflow detected (+300px: scrollWidth=710px > clientWidth=410px, overflowX=\"visible\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.ecmd-vehicle-dropdown-root.__wab_instance (\".ecmd-vehicle-dropdown-root .ecmd-ve\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-11-29T01:33:15.388Z"
+    },
+    {
+      "id": "ecmdvehicledropdown::mobile-430::horizontal_overflow::div-vehicleselectdropbutton-select-your-vehicle-for-detail-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "mobile",
+      "componentName": "EcmdVehicleDropdown",
+      "artboardTag": "mobile-430",
+      "viewportMode": "mobile",
+      "element": "div#vehicleSelectDropButton (\"Select your vehicle for detail..\")",
+      "message": "Horizontal overflow detected (+300px: scrollWidth=710px > clientWidth=410px, overflowX=\"visible\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#vehicleSelectDropButton (\"Select your vehicle for detail..\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-11-29T01:33:15.388Z"
+    }
+  ],
+  "activeDiagnostics": [
+    {
+      "id": "ecmdvehicledropdown::mobile-430::horizontal_overflow::div-ecmd-vehicle-dropdown-root-__wab_instance-ecmd-vehicle-dropdown-root-ecmd-ve-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "mobile",
+      "componentName": "EcmdVehicleDropdown",
+      "artboardTag": "mobile-430",
+      "viewportMode": "mobile",
+      "element": "div.ecmd-vehicle-dropdown-root.__wab_instance (\".ecmd-vehicle-dropdown-root .ecmd-ve\")",
+      "message": "Horizontal overflow detected (+300px: scrollWidth=710px > clientWidth=410px, overflowX=\"visible\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.ecmd-vehicle-dropdown-root.__wab_instance (\".ecmd-vehicle-dropdown-root .ecmd-ve\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-11-29T01:33:15.388Z"
+    },
+    {
+      "id": "ecmdvehicledropdown::mobile-430::horizontal_overflow::div-vehicleselectdropbutton-select-your-vehicle-for-detail-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "mobile",
+      "componentName": "EcmdVehicleDropdown",
+      "artboardTag": "mobile-430",
+      "viewportMode": "mobile",
+      "element": "div#vehicleSelectDropButton (\"Select your vehicle for detail..\")",
+      "message": "Horizontal overflow detected (+300px: scrollWidth=710px > clientWidth=410px, overflowX=\"visible\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#vehicleSelectDropButton (\"Select your vehicle for detail..\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-11-29T01:33:15.388Z"
+    }
+  ]
 }

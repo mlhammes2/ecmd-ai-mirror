@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T01:29:05.765Z",
+  "generatedAt": "2026-11-29T01:45:22.606Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 410,
-    "hubFiles": 264,
+    "totalFiles": 411,
+    "hubFiles": 265,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T01:28:52.761Z",
+    "exportedAt": "2026-11-29T01:45:08.336Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1045,7 +1045,7 @@
       "section": "hub",
       "path": "hub/AGENTS.md",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/AGENTS.md",
-      "sizeBytes": 28960,
+      "sizeBytes": 29112,
       "purpose": "Markdown documentation"
     },
     {
@@ -1262,7 +1262,7 @@
       "section": "hub",
       "path": "hub/GEMINI.md",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/GEMINI.md",
-      "sizeBytes": 5887,
+      "sizeBytes": 5573,
       "purpose": "Markdown documentation"
     },
     {
@@ -1500,7 +1500,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 272035,
+      "sizeBytes": 275691,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1514,14 +1514,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 86,
+      "sizeBytes": 231435,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 13126,
+      "sizeBytes": 12739,
       "purpose": "JSON data / config"
     },
     {
@@ -1542,7 +1542,7 @@
       "section": "hub",
       "path": "hub/public/supabase-live-snapshot.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-live-snapshot.json",
-      "sizeBytes": 6432,
+      "sizeBytes": 448,
       "purpose": "JSON data / config"
     },
     {
@@ -1607,6 +1607,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_finish_routes_and_results_card.mjs",
       "sizeBytes": 6139,
       "purpose": "exports: PowerShellResultsRecord, EcmdPowerShellResultsCard"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_3_tests_and_boot_sync.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_3_tests_and_boot_sync.mjs",
+      "sizeBytes": 14843,
+      "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT"
     },
     {
       "section": "hub",
@@ -2452,7 +2459,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdBootPrompt.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdBootPrompt.ts",
-      "sizeBytes": 2817,
+      "sizeBytes": 4561,
       "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT"
     },
     {
