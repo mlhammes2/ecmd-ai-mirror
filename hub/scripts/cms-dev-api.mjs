@@ -40,7 +40,7 @@ export function serializeRfc4180(headers, rows) {
   return [headerLine, ...bodyLines].join("\r\n") + "\r\n";
 }
 
-export function attachEcmdCmsMiddleware(middlewares) {
+export function attachEcmdCmsMiddleware(middlewares, viteServer) {
   middlewares.use("/__ecmd_cms_api", (req, res) => {
     res.setHeader("Content-Type", "application/json");
     try {
@@ -122,6 +122,7 @@ export function attachEcmdCmsMiddleware(middlewares) {
               child.unref();
             }
 
+            try { viteServer?.ws?.send({ type: "custom", event: "ecmd:cms-updated", data: { file: safeName, ts: Date.now() } }); } catch {}
             res.end(JSON.stringify({
               ok: true,
               file: safeName,

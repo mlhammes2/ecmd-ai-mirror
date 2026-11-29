@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";
 import { carbonQuery } from "../integrations/supabase/client";
-import { fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages } from "../lib/ecmdServicePackagesCsvLoader";
+import { fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages, subscribeToEcmdCmsUpdates } from "../lib/ecmdServicePackagesCsvLoader";
 import {
   useEcmdBreakpoint,
   resolveBreakpointAction,
@@ -457,6 +457,7 @@ export function EcmdPackagesRepeater({
     };
 
     fetchPackages();
+    const unsubCms = subscribeToEcmdCmsUpdates(() => fetchPackages());
     setAddOnsMap(loadSavedAddOnsMap());
 
     let savedVehicle: string | null = null;
@@ -489,6 +490,7 @@ export function EcmdPackagesRepeater({
     }
     return () => {
       cancelled = true;
+      unsubCms();
       if (typeof window !== "undefined") {
         window.removeEventListener("ecmd-vehicle-change", handleVehicleChange);
         window.removeEventListener("ecmd-addons-change", handleAddOnsUpdated);

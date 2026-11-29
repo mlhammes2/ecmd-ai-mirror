@@ -1,5 +1,54 @@
 import type { EcmdServicePackageRow } from "./ecmdPackageMatcher";
 
+export const ECMD_CMS_SYNC_CHANNEL = "ecmd-cms-live-sync";
+export const ECMD_CMS_STORAGE_PING = "ecmd_cms_last_sync_ts";
+
+export function broadcastEcmdCmsUpdate(file = "servicePackages.csv"): void {
+  if (typeof window === "undefined") return;
+  const payload = { file, ts: Date.now() };
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      const bc = new BroadcastChannel(ECMD_CMS_SYNC_CHANNEL);
+      bc.postMessage(payload);
+      bc.close();
+    }
+  } catch {}
+  try {
+    window.localStorage.setItem(ECMD_CMS_STORAGE_PING, JSON.stringify(payload));
+  } catch {}
+  window.dispatchEvent(new CustomEvent("ecmd-cms-updated", { detail: payload }));
+}
+
+export function subscribeToEcmdCmsUpdates(onUpdate: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  let bc: BroadcastChannel | null = null;
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      bc = new BroadcastChannel(ECMD_CMS_SYNC_CHANNEL);
+      bc.onmessage = () => onUpdate();
+    }
+  } catch {}
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === ECMD_CMS_STORAGE_PING) onUpdate();
+  };
+  const onDomEvent = () => onUpdate();
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("ecmd-cms-updated", onDomEvent);
+  // Also hook Vite dev WebSocket custom event so cross-origin Studio iframes hot-reload without F5!
+  const hot = (import.meta as any).hot;
+  if (hot && typeof hot.on === "function") {
+    hot.on("ecmd:cms-updated", onDomEvent);
+  }
+  return () => {
+    try { bc?.close(); } catch {}
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("ecmd-cms-updated", onDomEvent);
+    if (hot && typeof hot.off === "function") {
+      hot.off("ecmd:cms-updated", onDomEvent);
+    }
+  };
+}
+
 export function parseRfc4180Csv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
@@ -10,46 +59,22 @@ export function parseRfc4180Csv(text: string): string[][] {
     const ch = clean[i]!;
     if (inQuotes) {
       if (ch === '"') {
-        if (clean[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ",") {
-      row.push(field);
-      field = "";
-    } else if (ch === "\r") {
-      if (clean[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else if (ch === "\n") {
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += ch;
-    }
+        if (clean[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; }
+      } else { field += ch; }
+    } else if (ch === '"') { inQuotes = true; }
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\r") { if (clean[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+    else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else { field += ch; }
   }
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
+  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
   return rows.filter((r) => !(r.length === 1 && r[0] === ""));
 }
 
 export async function fetchLocalServicePackagesCsv(): Promise<EcmdServicePackageRow[]> {
   if (typeof window === "undefined" || typeof fetch !== "function") return [];
   try {
-    const res = await fetch("/data/wix-cms-exports/servicePackages.csv", {
+    const res = await fetch(`/data/wix-cms-exports/servicePackages.csv?_=${Date.now()}`, {
       cache: "no-store",
     });
     if (!res.ok) return [];
@@ -58,13 +83,13 @@ export async function fetchLocalServicePackagesCsv(): Promise<EcmdServicePackage
     const parsed = parseRfc4180Csv(text);
     if (parsed.length < 2) return [];
     const headers = parsed[0]!.map((h) => h.trim());
-    const idxOf = (name: string) =>
-      headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
+    const idxOf = (name: string) => headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
 
     const iId = idxOf("ID");
     const iTitle = idxOf("title");
     const iSubTitle = idxOf("subTitle");
     const iLevel = idxOf("packageLevel");
+    const iTierSort = idxOf("tierSort");
     const iDetailType = idxOf("detailType");
     const iSubCat = idxOf("subCategory");
     const iCat = idxOf("Category");
@@ -91,11 +116,15 @@ export async function fetchLocalServicePackagesCsv(): Promise<EcmdServicePackage
       const level = get(iLevel).trim();
       if (!level) continue;
       const sortNum = parseInt(get(iSort).trim(), 10);
+      const tierNum = parseInt(get(iTierSort).trim(), 10);
+      const lvlKey = level.toLowerCase();
+      const defaultTier = lvlKey === "classic" ? 1 : lvlKey === "premium" ? 2 : lvlKey === "luxury" ? 3 : 4;
       out.push({
         wix_id: get(iId).trim() || `csv-pkg-${r}`,
         title: get(iTitle).trim() || `${level} Detail`,
         sub_title: get(iSubTitle).trim(),
         package_level: level,
+        tier_sort: Number.isFinite(tierNum) ? tierNum : defaultTier,
         detail_type: get(iDetailType).trim() || "Full",
         sub_category: get(iSubCat).trim() || "Sedan",
         service_category: get(iCat).trim() || "Auto",
@@ -121,35 +150,32 @@ export async function fetchLocalServicePackagesCsv(): Promise<EcmdServicePackage
 }
 
 /**
- * Merges Supabase rows with local CSV rows so any newly added CSV rows/levels
- * show up immediately on localhost/Studio even before the next CLI sync,
- * while preserving full 4-way parity once synced.
+ * When local CSV rows are available, treat CSV as the authoritative active row set
+ * (so deleted rows in /cms disappear immediately and edited tierSort/prices win immediately),
+ * while enriching any DB-only fields when IDs match.
  */
 export function mergeSupabaseAndCsvPackages(
   dbRows: EcmdServicePackageRow[],
   csvRows: EcmdServicePackageRow[]
 ): EcmdServicePackageRow[] {
   if (csvRows.length === 0) return dbRows;
-  if (dbRows.length === 0) return csvRows;
-  // CSV is treated as authoritative when row counts or level sets differ (e.g. user just added/edited CSV rows)
-  const byKey = new Map<string, EcmdServicePackageRow>();
-  const makeKey = (r: EcmdServicePackageRow, idx: number) => {
+  const dbMap = new Map<string, EcmdServicePackageRow>();
+  dbRows.forEach((r) => {
     const wid = String(r.wix_id ?? r._id ?? "").trim();
-    if (wid) return `id:${wid}`;
-    const lvl = String(r.package_level ?? r.packageLevel ?? "").trim().toLowerCase();
-    const dt = String(r.detail_type ?? r.detailType ?? "").trim().toLowerCase();
-    const sub = String(r.sub_category ?? r.subCategory ?? "").trim().toLowerCase();
-    return lvl ? `combo:${lvl}|${dt}|${sub}` : `idx:${idx}`;
-  };
-  dbRows.forEach((r, i) => byKey.set(makeKey(r, i), r));
-  csvRows.forEach((r, i) => {
-    const k = makeKey(r, i);
-    const existing = byKey.get(k);
-    byKey.set(k, existing ? { ...existing, ...r } : r);
+    if (wid) dbMap.set(wid, r);
   });
-  return Array.from(byKey.values()).sort((a, b) => {
-    const sa = Number(a.sort_order ?? a.sort ?? 999);
-    const sb = Number(b.sort_order ?? b.sort ?? 999);
-    return sa - sb;
-  });
+  return csvRows
+    .map((r) => {
+      const wid = String(r.wix_id ?? "").trim();
+      const dbMatch = wid ? dbMap.get(wid) : undefined;
+      return dbMatch ? { ...dbMatch, ...r } : r;
+    })
+    .sort((a, b) => {
+      const ta = Number(a.tier_sort ?? a.tierSort ?? 999);
+      const tb = Number(b.tier_sort ?? b.tierSort ?? 999);
+      if (ta !== tb) return ta - tb;
+      const sa = Number(a.sort_order ?? a.sort ?? 999);
+      const sb = Number(b.sort_order ?? b.sort ?? 999);
+      return sa - sb;
+    });
 }

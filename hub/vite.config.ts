@@ -134,7 +134,7 @@ export default defineConfig({
     {
       name: "ecmd-cms-live-editor-api",
       configureServer(server) {
-        attachEcmdCmsMiddleware(server.middlewares);
+        attachEcmdCmsMiddleware(server.middlewares, server);
       },
     },
       {

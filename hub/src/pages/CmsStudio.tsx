@@ -1,3 +1,4 @@
+import { broadcastEcmdCmsUpdate } from "../lib/ecmdServicePackagesCsvLoader";
 import React, { useEffect, useMemo, useState } from "react";
 
 interface CsvCatalogItem {
@@ -60,6 +61,7 @@ export default function CmsStudio() {
         setHeaders(data.headers || []);
         setRows(data.rows || []);
         setDirty(false);
+        broadcastEcmdCmsUpdate(activeFile);
         setLevelFilter("ALL");
         setStatusMsg(`Loaded ${filename} (${(data.rows || []).length} rows)`);
       } else {
@@ -131,6 +133,9 @@ export default function CmsStudio() {
       { sub: "Lg. SUV", mult: 1.3 },
     ];
     const colIdx = (name: string) => headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
+    const tierSortCol = colIdx("tierSort");
+    const maxExistingTierSort = tierSortCol >= 0 ? rows.reduce((mx, r) => Math.max(mx, Number(r[tierSortCol]) || 0), 0) : uniqueLevels.length;
+    const nextTierSortVal = String(maxExistingTierSort + 1);
     const baseSort = rows.length + 40;
     const created: string[][] = [];
     let n = 0;
@@ -149,6 +154,7 @@ export default function CmsStudio() {
         setCol("Updated Date", new Date().toISOString());
         setCol("title", dt === "Full" ? `Full ${tier} Detail` : `${tier} ${dt} Detail`);
         setCol("packageLevel", tier);
+        setCol("tierSort", nextTierSortVal);
         setCol("detailType", dt);
         setCol("subCategory", veh.sub);
         setCol("Category", "Auto");

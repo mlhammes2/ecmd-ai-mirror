@@ -51,6 +51,8 @@ export interface EcmdServicePackageRow {
   monthlyPercent?: number | string | null;
   quarterly_percent?: number | string | null;
   quarterlyPercent?: number | string | null;
+  tier_sort?: number | string | null;
+  tierSort?: number | string | null;
   sort_order?: number | string | null;
   sort?: number | string | null;
   enabled?: boolean | null;
@@ -351,31 +353,37 @@ export function extractOrderedPackageLevels(
   if (!Array.isArray(packages) || packages.length === 0) return [];
   const preferredOrder = parsePackageLevelOrder(levelOrder);
   const preferredMap = new Map<string, number>();
-  preferredOrder.forEach((lvl, idx) => preferredMap.set(lvl.toLowerCase(), idx));
-
-  const seen = new Map<string, { label: string; minSort: number }>();
+  preferredOrder.forEach((lvl, idx) => preferredMap.set(lvl.toLowerCase(), idx + 1));
+  const seen = new Map<string, { label: string; minTierSort: number; minRowSort: number }>();
   for (const row of packages) {
     const rawLevel = String(row.package_level ?? row.packageLevel ?? "").trim();
     if (!rawLevel) continue;
     const key = rawLevel.toLowerCase();
+    const rawTier = row.tier_sort ?? row.tierSort;
+    const parsedTier = rawTier !== null && rawTier !== undefined && String(rawTier).trim() !== "" ? Number(rawTier) : NaN;
     const rowSort = Number(row.sort_order ?? row.sort ?? 999);
+    const effectiveTier = Number.isFinite(parsedTier)
+      ? parsedTier
+      : (preferredMap.get(key) ?? 999);
     const existing = seen.get(key);
     if (!existing) {
-      seen.set(key, { label: rawLevel, minSort: Number.isFinite(rowSort) ? rowSort : 999 });
-    } else if (Number.isFinite(rowSort) && rowSort < existing.minSort) {
-      existing.minSort = rowSort;
+      seen.set(key, {
+        label: rawLevel,
+        minTierSort: effectiveTier,
+        minRowSort: Number.isFinite(rowSort) ? rowSort : 999,
+      });
+    } else {
+      if (effectiveTier < existing.minTierSort) existing.minTierSort = effectiveTier;
+      if (Number.isFinite(rowSort) && rowSort < existing.minRowSort) existing.minRowSort = rowSort;
     }
   }
-
-  return Array.from(seen.entries())
-    .sort(([keyA, a], [keyB, b]) => {
-      const prefA = preferredMap.has(keyA) ? preferredMap.get(keyA)! : Number.MAX_SAFE_INTEGER;
-      const prefB = preferredMap.has(keyB) ? preferredMap.get(keyB)! : Number.MAX_SAFE_INTEGER;
-      if (prefA !== prefB) return prefA - prefB;
-      if (a.minSort !== b.minSort) return a.minSort - b.minSort;
+  return Array.from(seen.values())
+    .sort((a, b) => {
+      if (a.minTierSort !== b.minTierSort) return a.minTierSort - b.minTierSort;
+      if (a.minRowSort !== b.minRowSort) return a.minRowSort - b.minRowSort;
       return a.label.localeCompare(b.label);
     })
-    .map(([, val]) => val.label);
+    .map((val) => val.label);
 }
 
 export function getAddOnMemoryKey(level: string, detailType: string): string {

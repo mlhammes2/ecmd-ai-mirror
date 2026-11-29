@@ -82,6 +82,7 @@ async function main() {
   const dataRows = parsed.slice(1);
   const idx = (n) => headers.findIndex((h) => h.toLowerCase() === n.toLowerCase());
 
+  await runSqlHttp("ALTER TABLE public.ecmd_service_packages ADD COLUMN IF NOT EXISTS tier_sort INTEGER;");
   const wixIds = [];
   const tuples = dataRows.map((r, i) => {
     const g = (col) => { const k = idx(col); return k >= 0 ? (r[k] ?? "") : ""; };
@@ -90,6 +91,10 @@ async function main() {
     const rawObj = {};
     headers.forEach((h, hi) => { rawObj[h] = r[hi] ?? ""; });
     const sortNum = parseInt(g("sort").trim(), 10);
+    const rawTierSort = parseInt(g("tierSort").trim(), 10);
+    const lvlLower = g("packageLevel").trim().toLowerCase();
+    const fallbackTier = lvlLower === "classic" ? 1 : lvlLower === "premium" ? 2 : lvlLower === "luxury" ? 3 : 4;
+    const tierSortNum = Number.isFinite(rawTierSort) ? rawTierSort : fallbackTier;
     return `(${[
       sqlLit(wid),
       sqlLit(g("title").trim() || "Service Package"),
@@ -110,6 +115,7 @@ async function main() {
       Number(g("monthlyPercent")) || 10,
       Number(g("quarterlyPercent")) || 5,
       Number.isFinite(sortNum) ? sortNum : 100 + i,
+      tierSortNum,
       "TRUE",
       `${sqlLit(JSON.stringify(rawObj))}::jsonb`,
       "NOW()"
@@ -124,7 +130,7 @@ async function main() {
       INSERT INTO public.ecmd_service_packages (
         wix_id, title, sub_title, package_level, detail_type, sub_category, service_category,
         price, sale_price, discount_percent, sale_title, mobile_fee, duration, description,
-        main_display_image, bi_weekly_percent, monthly_percent, quarterly_percent, sort_order,
+        main_display_image, bi_weekly_percent, monthly_percent, quarterly_percent, sort_order, tier_sort,
         enabled, raw_wix_data, updated_at
       ) VALUES ${slice.join(",\n")}
       ON CONFLICT (wix_id) DO UPDATE SET
@@ -146,6 +152,7 @@ async function main() {
         monthly_percent = EXCLUDED.monthly_percent,
         quarterly_percent = EXCLUDED.quarterly_percent,
         sort_order = EXCLUDED.sort_order,
+        tier_sort = EXCLUDED.tier_sort,
         enabled = EXCLUDED.enabled,
         raw_wix_data = EXCLUDED.raw_wix_data,
         updated_at = NOW();

@@ -1,6 +1,6 @@
 -- ============================================================================
 -- ECMD Supabase Schema Overview (lvynkeuceiqxafgpgdvs)
--- Generated: 2026-11-29T19:41:31.666Z
+-- Generated: 2026-11-29T19:58:15.788Z
 -- Public schema tables, columns, constraints, triggers, RLS policies & custom SQL functions
 -- ============================================================================
 
@@ -390,7 +390,7 @@ CREATE TABLE IF NOT EXISTS public.ecmd_packages (
 --   CONSTRAINT ecmd_packages_pkey (PRIMARY KEY): PRIMARY KEY (id)
 --   CONSTRAINT ecmd_packages_slug_key (UNIQUE): UNIQUE (slug)
 
--- Table: public.ecmd_pen_turns (rows: 60, rls: OFF)
+-- Table: public.ecmd_pen_turns (rows: 61, rls: OFF)
 CREATE TABLE IF NOT EXISTS public.ecmd_pen_turns (
   ref_code text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
@@ -456,7 +456,8 @@ CREATE TABLE IF NOT EXISTS public.ecmd_service_packages (
   duration_ui text,
   payout_l1 numeric,
   payout_l2 numeric,
-  raw_wix_data jsonb NOT NULL DEFAULT '{}'::jsonb
+  raw_wix_data jsonb NOT NULL DEFAULT '{}'::jsonb,
+  tier_sort integer
 );
 --   CONSTRAINT ecmd_service_packages_pkey (PRIMARY KEY): PRIMARY KEY (id)
 --   CONSTRAINT ecmd_service_packages_wix_id_key (UNIQUE): UNIQUE (wix_id)

@@ -1,6 +1,6 @@
 {
   "projectRef": "lvynkeuceiqxafgpgdvs",
-  "exportedAt": "2026-11-29T19:41:29.347Z",
+  "exportedAt": "2026-11-29T19:58:13.099Z",
   "tableCount": 57,
   "tables": [
     {
@@ -2795,7 +2795,7 @@
     },
     {
       "table_name": "ecmd_pen_turns",
-      "row_count": 60,
+      "row_count": 61,
       "rls_enabled": false,
       "mirrored": true,
       "columns": [
@@ -3329,6 +3329,15 @@
           "is_nullable": "NO",
           "column_default": "'{}'::jsonb",
           "ordinal_position": 34
+        },
+        {
+          "udt_name": "int4",
+          "data_type": "integer",
+          "table_name": "ecmd_service_packages",
+          "column_name": "tier_sort",
+          "is_nullable": "YES",
+          "column_default": null,
+          "ordinal_position": 35
         }
       ],
       "constraints": [

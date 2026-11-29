@@ -10,6 +10,7 @@ import {
 import {
   fetchLocalServicePackagesCsv,
   mergeSupabaseAndCsvPackages,
+  subscribeToEcmdCmsUpdates,
 } from "./ecmdServicePackagesCsvLoader";
 
 export type WixVehicleSizeId = "Car" | "Truck" | "SmSuv" | "LgSuv";
@@ -265,61 +266,54 @@ function syncSteelButtonVisual(
   }
 }
 
-function findRepeatedCardElements(doc: Document, desiredCount?: number): HTMLElement[] {
-  const repeatedById = Array.from(doc.querySelectorAll<HTMLElement>('[id="packageRep"]'));
-  if (repeatedById.length >= 1 && !repeatedById[0]!.classList.contains("ecmd-packages-repeater-root")) {
-    const parent = repeatedById[0]!.parentElement;
-    if (parent && typeof desiredCount === "number" && desiredCount > 0) {
-      const existingClones = Array.from(
-        parent.querySelectorAll<HTMLElement>('[data-ecmd-dynamic-clone="true"]')
-      );
-      const nativeCards = repeatedById.filter((el) => el.getAttribute("data-ecmd-dynamic-clone") !== "true");
-      const totalNeededClones = Math.max(0, desiredCount - nativeCards.length);
-      while (existingClones.length > totalNeededClones) {
-        existingClones.pop()?.remove();
-      }
-      const templateCard = nativeCards[nativeCards.length - 1] || nativeCards[0];
-      if (templateCard) {
-        while (existingClones.length < totalNeededClones) {
-          const clone = templateCard.cloneNode(true) as HTMLElement;
-          clone.setAttribute("data-ecmd-dynamic-clone", "true");
-          const afterNode = existingClones[existingClones.length - 1] || templateCard;
-          afterNode.insertAdjacentElement("afterend", clone);
-          existingClones.push(clone);
-        }
-      }
-      const allCards = [...nativeCards, ...existingClones];
-      allCards.forEach((card, idx) => {
-        if (idx >= desiredCount && !isStudioCanvas()) {
-          card.style.display = "none";
-        } else if (card.style.display === "none") {
-          card.style.display = "";
-        }
-      });
-      return allCards.slice(0, desiredCount);
-    }
-    return repeatedById;
-  }
-  const explicitRepeater = doc.querySelector<HTMLElement>(
-    '[id="packagesRep"], [id="EcmdPackagesRepeater"], .ecmd-packages-repeater-root, .packageRep'
+function findRepeatedCardGroups(doc: Document, desiredCount?: number): HTMLElement[][] {
+  // Exclude any outer wrapper [id="packageRep"] that itself contains inner [id="packageRep"] cards!
+  const allPkgRepNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="packageRep"]')).filter(
+    (el) => !el.classList.contains("ecmd-packages-repeater-root") && !el.querySelector('[id="packageRep"]')
   );
-  if (explicitRepeater) {
-    const taggedCards = Array.from(
-      explicitRepeater.querySelectorAll<HTMLElement>(".ecmd-package-card, [id='packageRepCard']")
-    );
-    if (taggedCards.length > 0) return taggedCards;
-    const directChildren = Array.from(explicitRepeater.children).filter(
-      (c): c is HTMLElement => c instanceof HTMLElement && c.tagName !== "STYLE" && c.tagName !== "SCRIPT"
-    );
-    if (directChildren.length >= 2) return directChildren;
-    const firstChild = directChildren[0];
-    if (firstChild) {
-      const nested = Array.from(firstChild.children).filter((c): c is HTMLElement => c instanceof HTMLElement);
-      if (nested.length >= 2) return nested;
-      return [firstChild];
+  if (allPkgRepNodes.length >= 1) {
+    const byParent = new Map<HTMLElement, HTMLElement[]>();
+    for (const card of allPkgRepNodes) {
+      const parent = card.parentElement;
+      if (!parent) continue;
+      const list = byParent.get(parent) || [];
+      list.push(card);
+      byParent.set(parent, list);
     }
+    const groups: HTMLElement[][] = [];
+    for (const [parent, cardsInGroup] of byParent.entries()) {
+      if (typeof desiredCount === "number" && desiredCount > 0) {
+        const existingClones = cardsInGroup.filter((el) => el.getAttribute("data-ecmd-dynamic-clone") === "true");
+        const nativeCards = cardsInGroup.filter((el) => el.getAttribute("data-ecmd-dynamic-clone") !== "true");
+        const neededClones = Math.max(0, desiredCount - nativeCards.length);
+        while (existingClones.length > neededClones) {
+          existingClones.pop()?.remove();
+        }
+        const templateCard = nativeCards[nativeCards.length - 1] || nativeCards[0];
+        if (templateCard) {
+          while (existingClones.length < neededClones) {
+            const clone = templateCard.cloneNode(true) as HTMLElement;
+            clone.setAttribute("data-ecmd-dynamic-clone", "true");
+            const afterNode = existingClones[existingClones.length - 1] || templateCard;
+            afterNode.insertAdjacentElement("afterend", clone);
+            existingClones.push(clone);
+          }
+        }
+        const combined = [...nativeCards, ...existingClones];
+        combined.forEach((c, idx) => {
+          if (idx >= desiredCount) c.style.display = "none";
+          else if (c.style.display === "none") c.style.display = "";
+        });
+        groups.push(combined.slice(0, desiredCount));
+      } else {
+        void parent;
+        groups.push(cardsInGroup);
+      }
+    }
+    if (groups.length > 0) return groups;
   }
-  return Array.from(doc.querySelectorAll<HTMLElement>(".ecmd-package-card"));
+  const fallbackCards = Array.from(doc.querySelectorAll<HTMLElement>(".ecmd-package-card"));
+  return fallbackCards.length > 0 ? [fallbackCards] : [];
 }
 
 let cachedCatalogPromise: Promise<{
@@ -327,7 +321,8 @@ let cachedCatalogPromise: Promise<{
   whatsIncluded: WhatsIncludedRow[];
 }> | null = null;
 
-function fetchCatalogOnce() {
+function fetchCatalogOnce(forceRefresh = false) {
+  if (forceRefresh) cachedCatalogPromise = null;
   if (!cachedCatalogPromise) {
     cachedCatalogPromise = Promise.all([
       carbonQuery<EcmdServicePackageRow>(
@@ -370,13 +365,18 @@ export function useEcmdPackagesEngineDom() {
 
   useEffect(() => {
     let alive = true;
-    fetchCatalogOnce().then(({ packages: pkgs, whatsIncluded: wi }) => {
-      if (!alive) return;
-      if (pkgs.length > 0) setPackages(pkgs);
-      if (wi.length > 0) setWhatsIncluded(wi);
-    });
+    const load = (force = false) => {
+      fetchCatalogOnce(force).then(({ packages: pkgs, whatsIncluded: wi }) => {
+        if (!alive) return;
+        setPackages(pkgs);
+        if (wi.length > 0) setWhatsIncluded(wi);
+      });
+    };
+    load(false);
+    const unsub = subscribeToEcmdCmsUpdates(() => load(true));
     return () => {
       alive = false;
+      unsub();
     };
   }, []);
 
@@ -468,8 +468,9 @@ export function useEcmdPackagesEngineDom() {
     };
 
     const paintAllCards = () => {
-      const cardEls = findRepeatedCardElements(doc, levels.length);
-      cardEls.forEach((cardEl, idx) => {
+      const cardGroups = findRepeatedCardGroups(doc, levels.length);
+      cardGroups.forEach((cardEls) => {
+        cardEls.forEach((cardEl, idx) => {
         const level = levels[idx];
         if (!level) return;
         const activeType: WixDetailType = repPackageState[level] || "Full";
@@ -600,6 +601,7 @@ export function useEcmdPackagesEngineDom() {
         queryCardNodes(cardEl, ["packageRepCartButton", "addToCartBtn"]).forEach((el) =>
           syncSteelButtonVisual(el, { fallbackLabel: "Add to Cart" })
         );
+        });
       });
     };
 

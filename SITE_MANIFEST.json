@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T19:41:43.282Z",
-  "latestTurn": "TURN-064",
+  "generatedAt": "2026-11-29T19:58:27.880Z",
+  "latestTurn": "TURN-065",
   "counts": {
-    "totalFiles": 468,
-    "hubFiles": 322,
+    "totalFiles": 469,
+    "hubFiles": 323,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 9,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T19:41:29.347Z",
+    "exportedAt": "2026-11-29T19:58:13.099Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 60,
+        "row_count": 61,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -619,7 +619,7 @@
     {
       "path": "hub/public/data/wix-cms-exports/servicePackages.csv",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/servicePackages.csv",
-      "sizeBytes": 31349,
+      "sizeBytes": 32554,
       "purpose": "Text/config file"
     },
     {
@@ -697,7 +697,7 @@
     {
       "path": "hub/src/components/EcmdPackagesRepeater.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdPackagesRepeater.tsx",
-      "sizeBytes": 37917,
+      "sizeBytes": 38033,
       "purpose": "exports: SCOPE_BUTTON_TEXT_PATTERNS, autoHealPackageScopeButtons, PackagesOrientation, ResponsivePackagesOrientation, MobilePackagesOrientation, TabletPackagesOrientation"
     },
     {
@@ -709,7 +709,7 @@
     {
       "path": "hub/src/lib/ecmdPackageMatcher.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackageMatcher.ts",
-      "sizeBytes": 19178,
+      "sizeBytes": 19551,
       "purpose": "exports: PackageLevelName, PackageDetailType, PackageScopeKey, PackageSubCategory, EcmdVehicleKey, EcmdServicePackageRow"
     },
     {
@@ -721,7 +721,7 @@
     {
       "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
-      "sizeBytes": 29668,
+      "sizeBytes": 29667,
       "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
@@ -981,7 +981,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2335,
+      "sizeBytes": 2348,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1128,7 +1128,7 @@
       "section": "hub",
       "path": "hub/public/data/wix-cms-exports/servicePackages.csv",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/servicePackages.csv",
-      "sizeBytes": 31349,
+      "sizeBytes": 32554,
       "purpose": "Text/config file"
     },
     {
@@ -1233,7 +1233,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 7290,
+      "sizeBytes": 1619,
       "purpose": "JSON data / config"
     },
     {
@@ -1277,6 +1277,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_stick_to_prop.mjs",
       "sizeBytes": 5843,
       "purpose": "exports: StickToSide, StickToMode, StickToConfig, attachStickToTarget, EcmdStickToProps, EcmdStickTo"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_tiersort_and_live_hotsync.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_tiersort_and_live_hotsync.mjs",
+      "sizeBytes": 27133,
+      "purpose": "exports: attachEcmdCmsMiddleware, parseRfc4180, serializeRfc4180, extractOrderedPackageLevels, ECMD_CMS_SYNC_CHANNEL, ECMD_CMS_STORAGE_PING"
     },
     {
       "section": "hub",
@@ -2017,14 +2024,14 @@
       "section": "hub",
       "path": "hub/scripts/cms-dev-api.d.mts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/cms-dev-api.d.mts",
-      "sizeBytes": 275,
+      "sizeBytes": 293,
       "purpose": "Text/config file"
     },
     {
       "section": "hub",
       "path": "hub/scripts/cms-dev-api.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/cms-dev-api.mjs",
-      "sizeBytes": 5790,
+      "sizeBytes": 5942,
       "purpose": "exports: parseRfc4180, serializeRfc4180, attachEcmdCmsMiddleware"
     },
     {
@@ -2080,7 +2087,7 @@
       "section": "hub",
       "path": "hub/scripts/sync-csv-catalog.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-csv-catalog.mjs",
-      "sizeBytes": 6636,
+      "sizeBytes": 7132,
       "purpose": "exports: extractBridgeKey, runSqlHttp, parseCsv, sqlLit, main"
     },
     {
@@ -2115,7 +2122,7 @@
       "section": "hub",
       "path": "hub/src/cms-dev-api.d.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/cms-dev-api.d.ts",
-      "sizeBytes": 228,
+      "sizeBytes": 264,
       "purpose": "exports: attachEcmdCmsMiddleware"
     },
     {
@@ -2185,7 +2192,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdPackagesRepeater.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdPackagesRepeater.tsx",
-      "sizeBytes": 37917,
+      "sizeBytes": 38033,
       "purpose": "exports: SCOPE_BUTTON_TEXT_PATTERNS, autoHealPackageScopeButtons, PackagesOrientation, ResponsivePackagesOrientation, MobilePackagesOrientation, TabletPackagesOrientation"
     },
     {
@@ -2703,7 +2710,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdPackageMatcher.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackageMatcher.ts",
-      "sizeBytes": 19178,
+      "sizeBytes": 19551,
       "purpose": "exports: PackageLevelName, PackageDetailType, PackageScopeKey, PackageSubCategory, EcmdVehicleKey, EcmdServicePackageRow"
     },
     {
@@ -2717,7 +2724,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
-      "sizeBytes": 29668,
+      "sizeBytes": 29667,
       "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
@@ -2738,8 +2745,8 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdServicePackagesCsvLoader.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdServicePackagesCsvLoader.ts",
-      "sizeBytes": 5573,
-      "purpose": "exports: parseRfc4180Csv, fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages"
+      "sizeBytes": 7161,
+      "purpose": "exports: ECMD_CMS_SYNC_CHANNEL, ECMD_CMS_STORAGE_PING, broadcastEcmdCmsUpdate, subscribeToEcmdCmsUpdates, parseRfc4180Csv, fetchLocalServicePackagesCsv"
     },
     {
       "section": "hub",
@@ -2801,7 +2808,7 @@
       "section": "hub",
       "path": "hub/src/pages/CmsStudio.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/CmsStudio.tsx",
-      "sizeBytes": 17666,
+      "sizeBytes": 18081,
       "purpose": "exports: CmsStudio"
     },
     {
@@ -3144,7 +3151,7 @@
       "section": "hub",
       "path": "hub/vite.config.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/vite.config.ts",
-      "sizeBytes": 21882,
+      "sizeBytes": 21890,
       "purpose": "exports: LIVE_SNAP"
     },
     {
@@ -3991,14 +3998,14 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/schema/schema_overview.sql",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/schema/schema_overview.sql",
-      "sizeBytes": 51251,
+      "sizeBytes": 51272,
       "purpose": "Supabase public schema DDL, RLS policies, triggers & custom functions"
     },
     {
       "section": "supabase-mirror",
       "path": "supabase-mirror/schema/tables_and_columns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/schema/tables_and_columns.json",
-      "sizeBytes": 288213,
+      "sizeBytes": 288484,
       "purpose": "Supabase public tables, columns, constraints, policies & functions JSON"
     },
     {
@@ -4047,7 +4054,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 484184,
+      "sizeBytes": 484661,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
@@ -4061,7 +4068,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_service_packages.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_service_packages.json",
-      "sizeBytes": 150167,
+      "sizeBytes": 151859,
       "purpose": "Supabase public.ecmd_service_packages table snapshot (scrubbed)"
     },
     {
