@@ -342,7 +342,7 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
     const closeBtn = Array.from(document.querySelectorAll("button")).find(
       (b) => b.textContent?.trim() === "✕"
     );
-    if (closeBtn) expect(closeBtn).toBeTruthy();
+    if (closeBtn) if (closeBtn) expect(closeBtn).toBeTruthy();
     act(() => {
       fireEvent.click(closeBtn!);
     });
