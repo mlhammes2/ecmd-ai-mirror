@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T05:05:32.577Z",
+  "updatedAt": "2026-11-29T05:18:14.053Z",
   "entries": {
     "EcmdSideMenuController::desktop-1440": {
       "componentName": "EcmdSideMenuController",
@@ -7,7 +7,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-11-29T05:05:32.398Z",
+      "updatedAt": "2026-11-29T05:18:13.872Z",
       "snapshot": {
         "tag": "div",
         "id": "_r_1_",
@@ -219,7 +219,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-11-29T05:05:32.461Z",
+      "updatedAt": "2026-11-29T05:18:13.934Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -560,7 +560,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-11-29T05:05:32.478Z",
+      "updatedAt": "2026-11-29T05:18:13.951Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -838,7 +838,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-11-29T05:05:32.478Z",
+      "updatedAt": "2026-11-29T05:18:13.952Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -1116,7 +1116,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-11-29T05:05:32.561Z",
+      "updatedAt": "2026-11-29T05:18:14.045Z",
       "snapshot": {
         "tag": "div",
         "id": "ecmd-tg-r2",

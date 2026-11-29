@@ -1,20 +1,5 @@
 {
-  "updatedAt": "2026-11-29T05:02:56.944Z",
-  "totalCount": 1,
-  "errors": [
-    {
-      "id": "rt::1d80cdd6",
-      "kind": "error",
-      "message": "Uncaught Error: Switched to client rendering because the server rendering errored:\n\ndocument is not defined",
-      "source": "http://localhost:8080/node_modules/.vite/deps/client-Bra8Y0a0.js?v=54464ceb:5468:4",
-      "line": 5468,
-      "column": 4,
-      "stackPreview": "Switched to client rendering because the server rendering errored:\n\nReferenceError: document is not defined\n    at readSupabaseSnapshot (C:\\ECMD\\emerald-coast-detailing-hub\\src\\pages\\SecurityPage.tsx:206:1)\n    at eval (C:\\ECMD\\emerald-coast-detailing-hub\\src\\pages\\SecurityPage.tsx:248:1)\n    at Object.useMemo (C:\\ECMD\\emerald-coast-detailing-hub\\node_modules\\react-dom\\cjs\\react-dom-server.node.development.js:4220:20)",
-      "url": "http://localhost:8080/security",
-      "artboardTag": "desktop-1333",
-      "viewportMode": "desktop",
-      "timestamp": "2026-11-29T05:02:56.943Z",
-      "count": 2
-    }
-  ]
+  "updatedAt": "2026-11-29T05:19:24.084Z",
+  "totalCount": 0,
+  "errors": []
 }
