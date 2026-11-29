@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T05:06:24.067Z",
+  "generatedAt": "2026-11-29T05:12:47.249Z",
   "latestTurn": "TURN-056",
   "counts": {
-    "totalFiles": 440,
-    "hubFiles": 294,
+    "totalFiles": 441,
+    "hubFiles": 295,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 7,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T05:06:08.915Z",
+    "exportedAt": "2026-11-29T05:12:32.813Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 3858,
+      "sizeBytes": 1211,
       "purpose": "JSON data / config"
     },
     {
@@ -2006,6 +2006,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_write_clean_boot_prompt.mjs",
       "sizeBytes": 2643,
       "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_write_clean_packages.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_write_clean_packages.mjs",
+      "sizeBytes": 13813,
+      "purpose": "exports: DetailScope, ServicePackageRow, PackagesPage"
     },
     {
       "section": "hub",
@@ -2760,7 +2767,7 @@
       "section": "hub",
       "path": "hub/src/pages/PackagesPage.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/PackagesPage.tsx",
-      "sizeBytes": 13476,
+      "sizeBytes": 13496,
       "purpose": "exports: DetailScope, ServicePackageRow, PackagesPage"
     },
     {

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { EcmdBrushedSteelButton } from "../components/EcmdBrushedSteelButton";
 import { EcmdVehicleDropdown } from "../components/EcmdVehicleDropdown";
 
@@ -109,10 +109,11 @@ function resolveDisplayImage(rawUrl?: string): string {
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
     return trimmed;
   }
-  const cleanUri = trimmed.replace(/^wix:image://v1//i, "").split("#")[0];
-  const segments = cleanUri.split("/");
-  if (segments.length >= 2 && segments[0] && segments[1]) {
-    return "https://static.wixstatic.com/media/" + segments[0] + "_" + segments[1];
+  const withoutPrefix = trimmed.replace(/^wix:image://v1//i, "");
+  const withoutHash = withoutPrefix.split("#")[0];
+  const parts = withoutHash.split("/");
+  if (parts.length >= 2 && parts[0] && parts[1]) {
+    return "https://static.wixstatic.com/media/" + parts[0] + "_" + parts[1];
   }
   return "";
 }
