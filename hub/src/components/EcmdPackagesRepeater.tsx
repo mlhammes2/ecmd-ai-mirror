@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";
 import { carbonQuery } from "../integrations/supabase/client";
+import { fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages } from "../lib/ecmdServicePackagesCsvLoader";
 import {
   useEcmdBreakpoint,
   resolveBreakpointAction,

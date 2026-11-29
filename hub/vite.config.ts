@@ -1,3 +1,4 @@
+import { attachEcmdCmsMiddleware } from "./scripts/cms-dev-api.mjs";
 ﻿import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import fs from "node:fs";
 import path from "node:path";
@@ -130,6 +131,12 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+    {
+      name: "ecmd-cms-live-editor-api",
+      configureServer(server) {
+        attachEcmdCmsMiddleware(server.middlewares);
+      },
+    },
       {
         name: "ecmd-guard-tsr-hmr",
         apply: "serve",

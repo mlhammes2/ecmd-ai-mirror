@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T18:42:28.735Z",
-  "latestTurn": "TURN-058",
+  "generatedAt": "2026-11-29T19:33:44.156Z",
+  "latestTurn": "TURN-061",
   "counts": {
-    "totalFiles": 476,
-    "hubFiles": 330,
+    "totalFiles": 463,
+    "hubFiles": 317,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 9,
     "supabasePublicTables": 57,
     "supabaseMirroredTables": 25,
-    "secretsRedacted": 91
+    "secretsRedacted": 83
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T18:42:14.883Z",
+    "exportedAt": "2026-11-29T19:33:28.945Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 57,
+        "row_count": 58,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -503,156 +503,6 @@
   ],
   "wixToPlasmicMigrationFiles": [
     {
-      "path": "hub/data/wix-cms-exports/Active+Subscriptions.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Active%2BSubscriptions.csv",
-      "sizeBytes": 54,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/AI+Brain+Master+Index.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/AI%2BBrain%2BMaster%2BIndex.csv",
-      "sizeBytes": 4704,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/AI+Capabilities+&+Rules.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/AI%2BCapabilities%2B%26%2BRules.csv",
-      "sizeBytes": 11066,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/AI+Persona+&+Response+Rules.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/AI%2BPersona%2B%26%2BResponse%2BRules.csv",
-      "sizeBytes": 4951,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Availability+Rules.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Availability%2BRules.csv",
-      "sizeBytes": 1382,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Bookings.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Bookings.csv",
-      "sizeBytes": 250,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Calendar+Time+Slots.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Calendar%2BTime%2BSlots.csv",
-      "sizeBytes": 672,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Contractors.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Contractors.csv",
-      "sizeBytes": 3730,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Customer+Contacts.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BContacts.csv",
-      "sizeBytes": 1218,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Customer+Locations.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BLocations.csv",
-      "sizeBytes": 1254,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Customer+Profiles.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BProfiles.csv",
-      "sizeBytes": 894,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Customer+Vehicles.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BVehicles.csv",
-      "sizeBytes": 2102,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Discounts.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Discounts.csv",
-      "sizeBytes": 218,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/globalSettings.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/globalSettings.csv",
-      "sizeBytes": 226,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Login+Security.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Login%2BSecurity.csv",
-      "sizeBytes": 3171,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/paymentMethods.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/paymentMethods.csv",
-      "sizeBytes": 10547,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Profile Buttons.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Profile%20Buttons.csv",
-      "sizeBytes": 74,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Promo+Codes.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Promo%2BCodes.csv",
-      "sizeBytes": 104,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Scheduled+Jobs.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Scheduled%2BJobs.csv",
-      "sizeBytes": 8458,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/servicePackages.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/servicePackages.csv",
-      "sizeBytes": 31349,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Site+Buttons.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Site%2BButtons.csv",
-      "sizeBytes": 17290,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/SyncErrors.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/SyncErrors.csv",
-      "sizeBytes": 3223,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Temporary+Data.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Temporary%2BData.csv",
-      "sizeBytes": 1807,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/Vehicle+Categories.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Vehicle%2BCategories.csv",
-      "sizeBytes": 2358,
-      "purpose": "Text/config file"
-    },
-    {
-      "path": "hub/data/wix-cms-exports/What_s+Included+(Auto).csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/What_s%2BIncluded%2B(Auto).csv",
-      "sizeBytes": 124415,
-      "purpose": "Text/config file"
-    },
-    {
       "path": "hub/public/data/wix-cms-exports/Active+Subscriptions.csv",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/Active%2BSubscriptions.csv",
       "sizeBytes": 54,
@@ -847,7 +697,7 @@
     {
       "path": "hub/src/components/EcmdPackagesRepeater.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdPackagesRepeater.tsx",
-      "sizeBytes": 37804,
+      "sizeBytes": 37917,
       "purpose": "exports: SCOPE_BUTTON_TEXT_PATTERNS, autoHealPackageScopeButtons, PackagesOrientation, ResponsivePackagesOrientation, MobilePackagesOrientation, TabletPackagesOrientation"
     },
     {
@@ -859,7 +709,7 @@
     {
       "path": "hub/src/lib/ecmdPackageMatcher.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackageMatcher.ts",
-      "sizeBytes": 19047,
+      "sizeBytes": 19178,
       "purpose": "exports: PackageLevelName, PackageDetailType, PackageScopeKey, PackageSubCategory, EcmdVehicleKey, EcmdServicePackageRow"
     },
     {
@@ -871,8 +721,8 @@
     {
       "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
-      "sizeBytes": 27714,
-      "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl, useEcmdPackagesEngineDom"
+      "sizeBytes": 29668,
+      "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
       "path": "hub/src/test/wix-vault.test.ts",
@@ -889,7 +739,7 @@
     {
       "path": "runner/scripts/import-wix-csvs.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/runner/scripts/import-wix-csvs.mjs",
-      "sizeBytes": 30383,
+      "sizeBytes": 30426,
       "purpose": "exports: parseCsv"
     },
     {
@@ -1101,181 +951,6 @@
     },
     {
       "section": "hub",
-      "path": "hub/data/wix-cms-exports/Active+Subscriptions.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Active%2BSubscriptions.csv",
-      "sizeBytes": 54,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/AI+Brain+Master+Index.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/AI%2BBrain%2BMaster%2BIndex.csv",
-      "sizeBytes": 4704,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/AI+Capabilities+&+Rules.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/AI%2BCapabilities%2B%26%2BRules.csv",
-      "sizeBytes": 11066,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/AI+Persona+&+Response+Rules.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/AI%2BPersona%2B%26%2BResponse%2BRules.csv",
-      "sizeBytes": 4951,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Availability+Rules.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Availability%2BRules.csv",
-      "sizeBytes": 1382,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Bookings.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Bookings.csv",
-      "sizeBytes": 250,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Calendar+Time+Slots.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Calendar%2BTime%2BSlots.csv",
-      "sizeBytes": 672,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Contractors.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Contractors.csv",
-      "sizeBytes": 3730,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Customer+Contacts.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BContacts.csv",
-      "sizeBytes": 1218,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Customer+Locations.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BLocations.csv",
-      "sizeBytes": 1254,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Customer+Profiles.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BProfiles.csv",
-      "sizeBytes": 894,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Customer+Vehicles.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Customer%2BVehicles.csv",
-      "sizeBytes": 2102,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Discounts.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Discounts.csv",
-      "sizeBytes": 218,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/globalSettings.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/globalSettings.csv",
-      "sizeBytes": 226,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Login+Security.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Login%2BSecurity.csv",
-      "sizeBytes": 3171,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/paymentMethods.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/paymentMethods.csv",
-      "sizeBytes": 10547,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Profile Buttons.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Profile%20Buttons.csv",
-      "sizeBytes": 74,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Promo+Codes.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Promo%2BCodes.csv",
-      "sizeBytes": 104,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Scheduled+Jobs.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Scheduled%2BJobs.csv",
-      "sizeBytes": 8458,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/servicePackages.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/servicePackages.csv",
-      "sizeBytes": 31349,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Site+Buttons.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Site%2BButtons.csv",
-      "sizeBytes": 17290,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/SyncErrors.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/SyncErrors.csv",
-      "sizeBytes": 3223,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Temporary+Data.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Temporary%2BData.csv",
-      "sizeBytes": 1807,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/Vehicle+Categories.csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/Vehicle%2BCategories.csv",
-      "sizeBytes": 2358,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
-      "path": "hub/data/wix-cms-exports/What_s+Included+(Auto).csv",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/data/wix-cms-exports/What_s%2BIncluded%2B(Auto).csv",
-      "sizeBytes": 124415,
-      "purpose": "Text/config file"
-    },
-    {
-      "section": "hub",
       "path": "hub/docs/ecmd-vehicle-dropdown-mapping.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/docs/ecmd-vehicle-dropdown-mapping.json",
       "sizeBytes": 3351,
@@ -1306,7 +981,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2337,
+      "sizeBytes": 2326,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1551,14 +1226,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 354422,
+      "sizeBytes": 200189,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1828,
+      "sizeBytes": 1155,
       "purpose": "JSON data / config"
     },
     {
@@ -1623,6 +1298,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_bootup_and_inspect.mjs",
       "sizeBytes": 3762,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_build_cms_and_dedupe_csvs.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_build_cms_and_dedupe_csvs.mjs",
+      "sizeBytes": 39352,
+      "purpose": "exports: parseRfc4180, serializeRfc4180, attachEcmdCmsMiddleware"
     },
     {
       "section": "hub",
@@ -1791,6 +1473,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_both_tests_clean.mjs",
       "sizeBytes": 3742,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_cms_ts_and_route.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_cms_ts_and_route.mjs",
+      "sizeBytes": 4971,
+      "purpose": "exports: parseRfc4180, serializeRfc4180, attachEcmdCmsMiddleware"
     },
     {
       "section": "hub",
@@ -1990,9 +1679,30 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_inspect_dynamic_repeater.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_dynamic_repeater.mjs",
+      "sizeBytes": 630,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_inspect_matcher_and_csv_import.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_matcher_and_csv_import.mjs",
+      "sizeBytes": 474,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_inspect_preview_and_ctrl.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_preview_and_ctrl.mjs",
       "sizeBytes": 897,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_inspect_vite_and_routes.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_vite_and_routes.mjs",
+      "sizeBytes": 970,
       "purpose": "Code module"
     },
     {
@@ -2221,6 +1931,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_upgrade_dynamic_csv_repeater.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_dynamic_csv_repeater.mjs",
+      "sizeBytes": 29863,
+      "purpose": "exports: parseRfc4180Csv, fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages, parsePackageLevelOrder"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_wire_canvas_blueprint_sync.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_canvas_blueprint_sync.mjs",
       "sizeBytes": 9641,
@@ -2270,6 +1987,20 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/cms-dev-api.d.mts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/cms-dev-api.d.mts",
+      "sizeBytes": 275,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/cms-dev-api.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/cms-dev-api.mjs",
+      "sizeBytes": 5790,
+      "purpose": "exports: parseRfc4180, serializeRfc4180, attachEcmdCmsMiddleware"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/diagnose-preview.ps1",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/diagnose-preview.ps1",
       "sizeBytes": 3039,
@@ -2314,8 +2045,15 @@
       "section": "hub",
       "path": "hub/scripts/sync-4way.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-4way.mjs",
-      "sizeBytes": 4894,
+      "sizeBytes": 5104,
       "purpose": "exports: escapeSql, runSqlSafe, computeNextTurnCode, main"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/sync-csv-catalog.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-csv-catalog.mjs",
+      "sizeBytes": 6337,
+      "purpose": "exports: parseCsv, sqlLit, runSql, main"
     },
     {
       "section": "hub",
@@ -2344,6 +2082,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/client.tsx",
       "sizeBytes": 4216,
       "purpose": "exports: ECMD_PLASMIC_HOST_ROOT_ID, BENIGN_RESIZE_OBSERVER_ERROR_RE, isBenignResizeObserverError, installBenignResizeObserverErrorGuard, isPlasmicHostPathname, mountPlasmicHostClientOnly"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/cms-dev-api.d.ts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/cms-dev-api.d.ts",
+      "sizeBytes": 228,
+      "purpose": "exports: attachEcmdCmsMiddleware"
     },
     {
       "section": "hub",
@@ -2391,7 +2136,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdDeviceGlobalContext.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDeviceGlobalContext.tsx",
-      "sizeBytes": 8723,
+      "sizeBytes": 8863,
       "purpose": "exports: EcmdDeviceGlobalContext"
     },
     {
@@ -2412,7 +2157,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdPackagesRepeater.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdPackagesRepeater.tsx",
-      "sizeBytes": 37804,
+      "sizeBytes": 37917,
       "purpose": "exports: SCOPE_BUTTON_TEXT_PATTERNS, autoHealPackageScopeButtons, PackagesOrientation, ResponsivePackagesOrientation, MobilePackagesOrientation, TabletPackagesOrientation"
     },
     {
@@ -2930,7 +2675,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdPackageMatcher.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackageMatcher.ts",
-      "sizeBytes": 19047,
+      "sizeBytes": 19178,
       "purpose": "exports: PackageLevelName, PackageDetailType, PackageScopeKey, PackageSubCategory, EcmdVehicleKey, EcmdServicePackageRow"
     },
     {
@@ -2944,8 +2689,8 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
-      "sizeBytes": 27714,
-      "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl, useEcmdPackagesEngineDom"
+      "sizeBytes": 29668,
+      "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
       "section": "hub",
@@ -2960,6 +2705,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdRuntimeBoot.ts",
       "sizeBytes": 1691,
       "purpose": "exports: installPlasmicHostTsrRouterGuard"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/lib/ecmdServicePackagesCsvLoader.ts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdServicePackagesCsvLoader.ts",
+      "sizeBytes": 5573,
+      "purpose": "exports: parseRfc4180Csv, fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages"
     },
     {
       "section": "hub",
@@ -3019,6 +2771,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/src/pages/CmsStudio.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/CmsStudio.tsx",
+      "sizeBytes": 17666,
+      "purpose": "exports: CmsStudio"
+    },
+    {
+      "section": "hub",
       "path": "hub/src/pages/ecmd-brain.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/ecmd-brain.tsx",
       "sizeBytes": 1154,
@@ -3056,7 +2815,7 @@
       "section": "hub",
       "path": "hub/src/pages/SecurityPage.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/SecurityPage.tsx",
-      "sizeBytes": 28115,
+      "sizeBytes": 28325,
       "purpose": "exports: SecurityPage"
     },
     {
@@ -3350,7 +3109,7 @@
       "section": "hub",
       "path": "hub/vite.config.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/vite.config.ts",
-      "sizeBytes": 21666,
+      "sizeBytes": 21882,
       "purpose": "exports: LIVE_SNAP"
     },
     {
@@ -3553,7 +3312,7 @@
       "section": "runner",
       "path": "runner/scripts/import-wix-csvs.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/runner/scripts/import-wix-csvs.mjs",
-      "sizeBytes": 30383,
+      "sizeBytes": 30426,
       "purpose": "exports: parseCsv"
     },
     {
@@ -3588,7 +3347,7 @@
       "section": "runner",
       "path": "runner/scripts/sync-ai-mirror.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/runner/scripts/sync-ai-mirror.mjs",
-      "sizeBytes": 46264,
+      "sizeBytes": 46277,
       "purpose": "exports: scrubSecrets, extractLocalBridgeSecret, isEnvFile, isBinaryBuffer, ensureDir"
     },
     {
@@ -4253,7 +4012,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 482809,
+      "sizeBytes": 483264,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

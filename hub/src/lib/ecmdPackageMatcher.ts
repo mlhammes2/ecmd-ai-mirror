@@ -331,6 +331,7 @@ export function findMatchingServicePackage<T extends Record<string, any>>(
   return matched;
 }
 
+// Dynamic-first: preferredOrder orders known tiers first, while extractOrderedPackageLevels ALWAYS appends any new CSV/DB levels!
 export function parsePackageLevelOrder(levelOrder?: string | null): string[] {
   const parts = String(levelOrder || "")
     .split(",")

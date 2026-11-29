@@ -18,7 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const CSV_DIR = "C:\\ECMD\\wix-cms-exports";
+const CSV_DIR = "C:\\ECMD\\emerald-coast-detailing-hub\\public\\data\\wix-cms-exports";
 const HUB_DIR = "C:\\ECMD\\emerald-coast-detailing-hub";
 const ECMD_SQL_SCRIPT = path.join(HUB_DIR, "scripts", "ecmd-sql.mjs");
 const BRIDGE_URL = "https://lvynkeuceiqxafgpgdvs.supabase.co/functions/v1/ecmd-carbon-bridge";

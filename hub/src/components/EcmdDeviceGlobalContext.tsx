@@ -98,13 +98,16 @@ export function EcmdDeviceGlobalContext({
         <DataProvider
           name="ecmdPackagesState"
           data={{
+            levels: pkgEngine.levels,
             packagesCount: pkgEngine.packagesCount,
             selectedVehicleSize: pkgEngine.selectedVehicleSize,
             subCategory: pkgEngine.subCategory,
             repPackageState: pkgEngine.repPackageState,
           }}
         >
-          {children}
+          <DataProvider name="ecmdPackageLevels" data={pkgEngine.levels}>
+            {children}
+          </DataProvider>
           {modal && (
             <div
               role="dialog"

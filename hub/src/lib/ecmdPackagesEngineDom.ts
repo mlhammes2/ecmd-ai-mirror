@@ -3,9 +3,14 @@ import { carbonQuery } from "../integrations/supabase/client";
 import {
   ADDON_MEMORY_STORAGE_KEY,
   ADDON_MEMORY_TTL_MS,
+  extractOrderedPackageLevels,
   normalizeToPackageSubCategory,
   type EcmdServicePackageRow,
 } from "./ecmdPackageMatcher";
+import {
+  fetchLocalServicePackagesCsv,
+  mergeSupabaseAndCsvPackages,
+} from "./ecmdServicePackagesCsvLoader";
 
 export type WixVehicleSizeId = "Car" | "Truck" | "SmSuv" | "LgSuv";
 export type WixDetailType = "Interior" | "Full" | "Exterior";
@@ -59,7 +64,7 @@ const HOVER_VEH_COLOR = "#C2C2C2";
 const SELECTED_VEH_COLOR = "#54E9EA";
 const LOCKED_TYPE_ERROR_TEXT = "Clear your selected vehicle to browse other vehicle types.";
 const ERROR_DURATION_MS = 3200;
-const LEVEL_ORDER = ["Classic", "Premium", "Luxury"];
+const DEFAULT_LEVEL_PRIORITY = "Classic,Premium,Luxury";
 
 export function resolveWixMediaUrl(raw?: string | null): string {
   if (!raw) return "";
@@ -260,30 +265,60 @@ function syncSteelButtonVisual(
   }
 }
 
-function findRepeatedCardElements(doc: Document): HTMLElement[] {
+function findRepeatedCardElements(doc: Document, desiredCount?: number): HTMLElement[] {
+  const repeatedById = Array.from(doc.querySelectorAll<HTMLElement>('[id="packageRep"]'));
+  if (repeatedById.length >= 1 && !repeatedById[0]!.classList.contains("ecmd-packages-repeater-root")) {
+    const parent = repeatedById[0]!.parentElement;
+    if (parent && typeof desiredCount === "number" && desiredCount > 0) {
+      const existingClones = Array.from(
+        parent.querySelectorAll<HTMLElement>('[data-ecmd-dynamic-clone="true"]')
+      );
+      const nativeCards = repeatedById.filter((el) => el.getAttribute("data-ecmd-dynamic-clone") !== "true");
+      const totalNeededClones = Math.max(0, desiredCount - nativeCards.length);
+      while (existingClones.length > totalNeededClones) {
+        existingClones.pop()?.remove();
+      }
+      const templateCard = nativeCards[nativeCards.length - 1] || nativeCards[0];
+      if (templateCard) {
+        while (existingClones.length < totalNeededClones) {
+          const clone = templateCard.cloneNode(true) as HTMLElement;
+          clone.setAttribute("data-ecmd-dynamic-clone", "true");
+          const afterNode = existingClones[existingClones.length - 1] || templateCard;
+          afterNode.insertAdjacentElement("afterend", clone);
+          existingClones.push(clone);
+        }
+      }
+      const allCards = [...nativeCards, ...existingClones];
+      allCards.forEach((card, idx) => {
+        if (idx >= desiredCount && !isStudioCanvas()) {
+          card.style.display = "none";
+        } else if (card.style.display === "none") {
+          card.style.display = "";
+        }
+      });
+      return allCards.slice(0, desiredCount);
+    }
+    return repeatedById;
+  }
   const explicitRepeater = doc.querySelector<HTMLElement>(
-    '[id="packageRep"], [id="packagesRep"], [id="EcmdPackagesRepeater"], .packageRep, .ecmd-packages-repeater-root'
+    '[id="packagesRep"], [id="EcmdPackagesRepeater"], .ecmd-packages-repeater-root, .packageRep'
   );
   if (explicitRepeater) {
     const taggedCards = Array.from(
       explicitRepeater.querySelectorAll<HTMLElement>(".ecmd-package-card, [id='packageRepCard']")
     );
     if (taggedCards.length > 0) return taggedCards;
-
     const directChildren = Array.from(explicitRepeater.children).filter(
       (c): c is HTMLElement => c instanceof HTMLElement && c.tagName !== "STYLE" && c.tagName !== "SCRIPT"
     );
     if (directChildren.length >= 2) return directChildren;
     const firstChild = directChildren[0];
     if (firstChild) {
-      const nested = Array.from(firstChild.children).filter(
-        (c): c is HTMLElement => c instanceof HTMLElement
-      );
+      const nested = Array.from(firstChild.children).filter((c): c is HTMLElement => c instanceof HTMLElement);
       if (nested.length >= 2) return nested;
       return [firstChild];
     }
   }
-
   return Array.from(doc.querySelectorAll<HTMLElement>(".ecmd-package-card"));
 }
 
@@ -298,11 +333,15 @@ function fetchCatalogOnce() {
       carbonQuery<EcmdServicePackageRow>(
         "SELECT * FROM public.ecmd_service_packages WHERE enabled = true ORDER BY sort_order ASC, id ASC"
       ).catch(() => []),
+      fetchLocalServicePackagesCsv(),
       carbonQuery<WhatsIncludedRow>(
         "SELECT * FROM public.ecmd_whats_included ORDER BY id ASC"
       ).catch(() => []),
-    ]).then(([packages, whatsIncluded]) => ({
-      packages: Array.isArray(packages) ? packages : [],
+    ]).then(([dbPackages, csvPackages, whatsIncluded]) => ({
+      packages: mergeSupabaseAndCsvPackages(
+        Array.isArray(dbPackages) ? dbPackages : [],
+        Array.isArray(csvPackages) ? csvPackages : []
+      ),
       whatsIncluded: Array.isArray(whatsIncluded) ? whatsIncluded : [],
     }));
   }
@@ -371,13 +410,7 @@ export function useEcmdPackagesEngineDom() {
     const autoPkgs = packages.filter(
       (p) => getRowServiceCategory(p).toLowerCase() === "auto"
     );
-    const availableLevels = LEVEL_ORDER.filter((lvl) =>
-      autoPkgs.some((p) => getRowLevel(p).toLowerCase() === lvl.toLowerCase())
-    );
-    const levels =
-      availableLevels.length > 0
-        ? availableLevels
-        : Array.from(new Set(autoPkgs.map(getRowLevel).filter(Boolean)));
+    const levels = extractOrderedPackageLevels(autoPkgs, DEFAULT_LEVEL_PRIORITY);
 
     const paintVehicleButtons = (hoveredId: WixVehicleSizeId | null = null) => {
       VEHICLE_TYPES.forEach((v) => {
@@ -435,9 +468,9 @@ export function useEcmdPackagesEngineDom() {
     };
 
     const paintAllCards = () => {
-      const cardEls = findRepeatedCardElements(doc);
+      const cardEls = findRepeatedCardElements(doc, levels.length);
       cardEls.forEach((cardEl, idx) => {
-        const level = levels[idx % Math.max(1, levels.length)];
+        const level = levels[idx];
         if (!level) return;
         const activeType: WixDetailType = repPackageState[level] || "Full";
         const matchedPkg =
@@ -748,8 +781,12 @@ export function useEcmdPackagesEngineDom() {
   };
 
   const resolvedVeh = VEHICLE_TYPES.find((v) => v.id === selectedVehicleSize) ?? FALLBACK_VEHICLE;
-
+  const dynamicLevels = extractOrderedPackageLevels(
+    packages.filter((p) => getRowServiceCategory(p).toLowerCase() === "auto"),
+    DEFAULT_LEVEL_PRIORITY
+  );
   return {
+    levels: dynamicLevels.length > 0 ? dynamicLevels : ["Classic", "Premium", "Luxury"],
     packagesCount: packages.length,
     whatsIncludedCount: whatsIncluded.length,
     selectedVehicleSize,

@@ -66,6 +66,7 @@ const RUNNER_EXCLUDED_TOP_DIRS = new Set([
   ".ai-mirror",
   "emerald-coast-detailing-hub",
   "wix-cms-exports",
+  "backups",
   "mobile-dist",
   ".wrangler",
   ".cache",

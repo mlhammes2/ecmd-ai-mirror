@@ -438,6 +438,7 @@ export default function SecurityPage() {
             >
               Security
             </a>
+            <a href="/cms" style={{ padding: "5px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600, color: "#5EEAD4", textDecoration: "none", border: "1px solid rgba(20,184,166,0.35)" }}>Catalog & CSV</a>
             <a
               href="/"
               style={{

@@ -6,6 +6,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 const hubDir = "C:\\ECMD\\emerald-coast-detailing-hub";
 const syncMirrorScript = "C:\\ECMD\\scripts\\sync-ai-mirror.mjs";
 const hydrationScript = path.join(hubDir, "scripts", "sync-plasmic-hydration.mjs");
+const csvCatalogScript = path.join(hubDir, "scripts", "sync-csv-catalog.mjs");
 const ecmdSqlScript = path.join(hubDir, "scripts", "ecmd-sql.mjs");
 const telemetryPath = path.join(hubDir, "public", "ai-telemetry.json");
 
@@ -91,7 +92,8 @@ async function main() {
     process.exit(2);
   }
 
-  console.log("[4-Way Sync] Step 2/4: Refreshing Plasmic Hydration & recording turn in Supabase...");
+  console.log("[4-Way Sync] Step 2/4: Syncing CSV catalog -> Supabase, refreshing Plasmic Hydration & recording turn...");
+  spawnSync(process.execPath, [csvCatalogScript], { cwd: hubDir, stdio: "inherit", env: nonInteractiveEnv });
   spawnSync(process.execPath, [hydrationScript], {
     cwd: hubDir,
     stdio: "inherit",
