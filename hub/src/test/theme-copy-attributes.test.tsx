@@ -506,7 +506,7 @@ describe("In-Group Copy Attributes From (Pure Engine + Groups & Images UI + Undo
       `[data-ecmd-copy-image-attrs-trigger="${imgTgt.id}"]`
     ) as HTMLButtonElement;
     expect(imgTrigger).not.toBeNull();
-    expect(imgTrigger.textContent?.trim()).toBe("Copy Attributes From");
+    expect(imgTrigger.textContent?.trim()).toBe("Copy Attributes From ▾");
 
     act(() => {
       fireEvent.click(imgTrigger);
