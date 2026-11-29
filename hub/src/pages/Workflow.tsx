@@ -138,7 +138,23 @@ export default function Workflow() {
               >
                 Live Site (/)
               </Link>
-            </div>
+            
+        {/* Canvas-to-Code Blueprint Sync Tool & Desktop/GitHub Fallback Rule */}
+        <div className="mt-4 rounded-xl border border-cyan-500/30 bg-slate-900/70 px-4 py-3 text-xs text-slate-200 space-y-2">
+          <div>
+            <strong className="text-cyan-400">Canvas-to-Code Blueprint Sync Tool:</strong>{" "} 
+            Edits on the Plasmic canvas auto-capture via <code className="text-white">ecmdCanvasBlueprintCapture.ts</code>{" "} 
+            (<code className="text-cyan-300">Alt+Shift+B</code> or click on canvas) to{" "} 
+            <code className="text-cyan-300">scripts/_latest_canvas_blueprint.json</code> and{" "} 
+            <code className="text-cyan-300">/__ecmd_canvas_blueprint</code> so the AI can read exact DOM attributes, positions, and computed CSS and overwrite registered components/modals.
+          </div>
+          <div>
+            <strong className="text-amber-300">GitHub URL / Desktop Upload Prompt Rule:</strong>{" "} 
+            Whenever file context is missing or a fresh/external check is needed, prompt the user to share the{" "} 
+            <code className="text-white">GitHub URL</code> (e.g. <code className="text-cyan-300">https://github.com/mlhammes2/ecmd-ai-mirror</code>) or upload the file directly into the desktop version of the conversation.
+          </div>
+        </div>
+</div>
           </div>
 
           {/* Live System Health Strip */}

@@ -142,6 +142,32 @@ export default defineConfig({
       {
         name: "ecmd-ws-bridge",
         configureServer(server: any) {
+          server.middlewares.use("/__ecmd_canvas_blueprint", async (req: any, res: any) => {
+            setCorsHeaders(res);
+            if (req.method === "OPTIONS") {
+              res.statusCode = 204;
+              res.end();
+              return;
+            }
+            res.setHeader("Content-Type", "application/json");
+            const pubFile = path.resolve(process.cwd(), "public/canvas-blueprint.json");
+            const scriptFile = path.resolve(process.cwd(), "scripts/_latest_canvas_blueprint.json");
+            if (req.method === "GET") {
+              res.end(fs.existsSync(pubFile) ? fs.readFileSync(pubFile, "utf8") : "{}");
+              return;
+            }
+            try {
+              const raw = await readRequestBody(req);
+              const parsed = JSON.parse(raw || "{}");
+              const pretty = JSON.stringify(parsed, null, 2);
+              fs.writeFileSync(pubFile, pretty, "utf8");
+              fs.writeFileSync(scriptFile, pretty, "utf8");
+              res.end(JSON.stringify({ ok: true, savedAt: new Date().toISOString() }));
+            } catch (e: any) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ ok: false, error: e?.message || String(e) }));
+            }
+          });
           const loadStateFromDisk = (): DiagnosticsRuntimeState => {
             const diskLiveDom = readJsonSafe(LIVE_DOM_FILE, {
               updatedAt: null,

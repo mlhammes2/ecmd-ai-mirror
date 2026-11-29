@@ -1,22 +1,21 @@
-﻿================================================================================
-SKILL: ECMD Carbon 4 - 100% Private Zero-Browser-Agent Plasmic Co-Pilot (v4)
-AI INSTRUCTION FILE PATHS:
-  1. GitHub / Chrome Tab: https://github.com/mlhammes2/ECMD/blob/main/BRAIN_SNAPSHOT.md
-  2. Local Markdown File: C:\ECMD\BRAIN_SNAPSHOT.md
-  3. Local Skill Text File: C:\ECMD\ECMD_CARBON4_SKILL.txt
-  4. Supabase Table: public.ecmd_brain
 ================================================================================
+ECMD CARBON 4 — PERMANENT GEMINI SKILL & BOOT-UP ARCHITECTURE
+================================================================================
+1. 4-WAY AUTOMATIC TURN SYNC (LOCAL + LOCALHOST + SUPABASE + GITHUB MIRROR):
+   - Every PowerShell turn executed via `scripts\run-ps-logged.ps1` automatically runs `scripts\sync-4way.mjs` upon success:
+     (a) Localhost Console (`http://localhost:8080/errors`): Runs `npx tsc --noEmit`, increments `TURN-XXX` in `public/ai-telemetry.json`, and updates `/powershell-results.json`.
+     (b) Live Supabase (`lvynkeuceiqxafgpgdvs`): Refreshes `ecmd_plasmic_hydration` and logs `TURN-XXX` in `public.ecmd_pen_turns`.
+     (c) Public GitHub AI Mirror (`https://github.com/mlhammes2/ecmd-ai-mirror`): Scrubs all secrets and pushes `hub/`, `runner/`, `supabase-mirror/`, and `SITE_MANIFEST.json` to `origin/main`.
+     (d) Google Drive Reference (`G:\My Drive\ECMD AI Reference`): Updates reference manifests on exit.
+   - Always check `https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json` (or the shared `/errors` tab) right after the user runs a `pwsh` command to verify the new `TURN-XXX` and inspect exact live files.
+   - Desktop / Missing Context Fallback: Only if neither Chrome shared tabs nor GitHub raw URLs are reachable in a session, prompt the user once to share `https://github.com/mlhammes2/ecmd-ai-mirror` or upload the file in the desktop app.
 
-PERMANENT PLASMIC DESIGN, NATIVE CAPABILITIES & ADD-ON FEATURES RULES:
-  1. NATIVE CAPABILITIES MANDATE: Always use native Plasmic elements with FULL Design, Settings, Sizing (className), and Page data () capabilities (unless you have an easier solution that does not lack in capabilities or functionality). Every child element must remain independent, movable, restylable, and removable.
-  2. PROACTIVE ADD-ON FEATURE SUGGESTIONS: Whenever creating or upgrading Plasmic elements or code components, proactively suggest and expose extra high-value toggle switches and add-on props in the Settings panel that native Plasmic elements do not normally have (such as Break Out of Clipped Parent, Open Outside Parent Floating Overlay, Live Studio Preview toggles for hidden states, Auto-Close timers, and Smart State/Auth bindings).
+2. ZERO-PROMPT NON-INTERACTIVE POWERSHELL COMMANDS:
+   - Always invoke PowerShell commands non-interactively via:
+     `pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ".\scripts\run-ps-logged.ps1" -Source "<Short Task Title>" -Command "<command>"`
+   - Never output commands that pause mid-run waiting for "Enter" or interactive confirmation; pass `-Force` / `--yes` on file/CLI operations (pass `-SkipSync` ONLY for pure read-only diagnostics).
 
-CODE COMPONENT REGISTRATION CHECKLIST (MANDATORY):
-  1. DESIGN & SIZING: Never put inline width/margin/padding/background on root div in React; let Plasmic className and defaultStyles control sizing. Expose type: 'class' props for inner containers.
-  2. PAGE DATA: Always register a 'states' object in PLASMIC.registerComponent so .<component> works natively in Page data.
-  3. SETTINGS & SLOTS: Expose every child element via native slots with defaultValue templates and explicit HTML element IDs.
-
-POWERSHELL KEYWORDS:
-  - startplasmic : Starts Vite Host (C:\ECMD\emerald-coast-detailing-hub)
-  - gli          : Starts 1-Click Copy Auto-Poller (C:\ECMD\scripts\Start-EcmdCliBridge.ps1)
+3. CANVAS-TO-CODE BLUEPRINT SYNC BRIDGE:
+   - Visual edits made on the Plasmic Studio canvas are captured via `src/lib/ecmdCanvasBlueprintCapture.ts` (`Alt+Shift+B` or canvas click) -> Vite endpoint `/__ecmd_canvas_blueprint` -> `public/canvas-blueprint.json` & `scripts/_latest_canvas_blueprint.json` (also mirrored to `hub/public/canvas-blueprint.json` on GitHub).
+   - Read `canvas-blueprint.json` whenever the user edits a component on canvas and asks to sync styles/attributes back into code.
 ================================================================================

@@ -7,6 +7,7 @@ import {
 } from "../utils/ecmdDeviceEnv";
 import { DEFAULT_THEME_IMAGE_CLASS_TOKENS } from "../lib/ecmdThemeEngine";
 import { useEcmdPackagesEngineDom } from "../lib/ecmdPackagesEngineDom";
+import { captureCanvasBlueprints } from "../lib/ecmdCanvasBlueprintCapture";
 
 const DEFAULT_SSR_DEVICE_PROFILE: EcmdDeviceProfile = {
   ecosystem: "other",
@@ -56,6 +57,36 @@ export function EcmdDeviceGlobalContext({
     setProfile(finalProfile);
     if (typeof document !== "undefined") applyDeviceAttributesToDom(document, finalProfile);
   }, [previewEcosystem]);
+
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    (window as any).__ecmdCaptureBlueprint = captureCanvasBlueprints;
+    // Auto-snapshot desktop frame (width >= 1100) after mount & whenever Auth modal opens
+    const runSnap = () => {
+      if (window.innerWidth >= 1100) {
+        captureCanvasBlueprints(null).catch(() => {});
+      }
+    };
+    const t = window.setTimeout(runSnap, 1800);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === "b") {
+        captureCanvasBlueprints(document.activeElement).catch(() => {});
+      }
+    };
+    const onClick = () => {
+      if (window.innerWidth >= 1100) {
+        window.setTimeout(runSnap, 350);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("click", onClick);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("click", onClick);
+    };
+  }, []);
 
   const modal = pkgEngine.whatsIncludedModal;
   const activeMemKey = modal ? modal.level + "_" + modal.detailType : "";

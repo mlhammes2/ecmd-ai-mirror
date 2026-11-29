@@ -1,40 +1,12 @@
 {
   "projectId": "mrkoQykvpZZfVbEc1yjabw",
   "tokenConfigured": true,
-  "componentsCount": 13,
+  "componentsCount": 9,
   "registeredComponents": [
-    {
-      "symbol": "HqWeeklyStrip",
-      "name": "HqWeeklyStrip",
-      "displayName": "HQ Weekly Strip",
-      "importPath": "./components/booking-hq/HqWeeklyStrip",
-      "slots": []
-    },
-    {
-      "symbol": "HqDailyDispatchBoard",
-      "name": "HqDailyDispatchBoard",
-      "displayName": "HQ Daily Dispatch Board",
-      "importPath": "./components/booking-hq/HqDailyDispatchBoard",
-      "slots": []
-    },
-    {
-      "symbol": "HqInvoiceCard",
-      "name": "HqInvoiceCard",
-      "displayName": "HQ Invoice Card",
-      "importPath": "./components/booking-hq/HqInvoiceCard",
-      "slots": []
-    },
-    {
-      "symbol": "HqMultiStateWorkspace",
-      "name": "HqMultiStateWorkspace",
-      "displayName": "HQ Multi-State Workspace",
-      "importPath": "./components/booking-hq/HqMultiStateWorkspace",
-      "slots": []
-    },
     {
       "symbol": "EcmdAuthModalController",
       "name": "EcmdAuthModalController",
-      "displayName": "Auth Model (ECMD Engine)",
+      "displayName": "Modal: Auth (ECMD Engine)",
       "importPath": "./src/components/EcmdAuthModalController",
       "slots": [
         "trigger",
@@ -47,33 +19,21 @@
     {
       "symbol": "EcmdThemeImage",
       "name": "EcmdBrandIcon",
-      "displayName": "Icon",
+      "displayName": "Image: Brand Icon",
       "importPath": "./src/components/EcmdThemeImage",
       "slots": []
     },
     {
       "symbol": "EcmdThemeImage",
       "name": "EcmdBrandWordMark",
-      "displayName": "WordMark",
+      "displayName": "Image: Brand WordMark",
       "importPath": "./src/components/EcmdThemeImage",
       "slots": []
     },
     {
-      "symbol": "EcmdThemeLogo",
-      "name": "EcmdThemeLogo",
-      "displayName": "Theme Logo (SVG Switcher)",
-      "importPath": "./src/components/EcmdThemeLogo",
-      "slots": [
-        "children",
-        "emeraldDarkSlot",
-        "coastalLightSlot",
-        "midnightSlateSlot"
-      ]
-    },
-    {
       "symbol": "EcmdThemeGroupController",
       "name": "EcmdThemeGroupController",
-      "displayName": "Site Themes",
+      "displayName": "Modal: Site Themes",
       "importPath": "./src/components/EcmdThemeGroupController",
       "slots": [
         "trigger",
@@ -83,7 +43,7 @@
     {
       "symbol": "EcmdSideMenuController",
       "name": "EcmdSideMenuController",
-      "displayName": "Side Menu Modal (☰)",
+      "displayName": "Modal: Side Menu",
       "importPath": "./components/EcmdSideMenuController",
       "slots": [
         "trigger",
@@ -92,33 +52,39 @@
       ]
     },
     {
-      "symbol": "EcmdVehicleSelector",
-      "name": "EcmdVehicleSelector",
-      "displayName": "Vehicle Size Selector (4-Slot)",
-      "importPath": "./components/EcmdVehicleSelector",
+      "symbol": "EcmdBrushedSteelButton",
+      "name": "EcmdBrushedSteelButton",
+      "displayName": "Button: Brushed Steel",
+      "importPath": "./src/components/EcmdBrushedSteelButton",
+      "slots": []
+    },
+    {
+      "symbol": "EcmdVehicleDropdown",
+      "name": "EcmdVehicleDropdown",
+      "displayName": "Dropdown: Vehicle Selector",
+      "importPath": "./src/components/EcmdVehicleDropdown",
       "slots": [
-        "slot1",
-        "slot2",
-        "slot3",
-        "slot4"
+        "triggerSlot",
+        "cardSlot"
       ]
     },
     {
       "symbol": "EcmdPackagesRepeater",
       "name": "EcmdPackagesRepeater",
-      "displayName": "Packages Repeater (#packagesRep)",
-      "importPath": "./components/EcmdPackagesRepeater",
+      "displayName": "Repeater: Service Packages (3x3x4 Matrix)",
+      "importPath": "./src/components/EcmdPackagesRepeater",
       "slots": [
-        "mobileItemTemplate",
         "itemTemplate"
       ]
     },
     {
-      "symbol": "EcmdBrushedSteelButton",
-      "name": "EcmdBrushedSteelButton",
-      "displayName": "Brushed Steel Button",
-      "importPath": "./components/EcmdBrushedSteelButton",
-      "slots": []
+      "symbol": "EcmdStickTo",
+      "name": "EcmdStickTo",
+      "displayName": "Layout: Stick To Target",
+      "importPath": "./src/components/EcmdStickTo",
+      "slots": [
+        "children"
+      ]
     }
   ],
   "imageGroupClassTokens": {
@@ -129,5 +95,5 @@
   },
   "livePages": [],
   "liveComponents": [],
-  "updatedAt": "2026-11-25T19:53:46.924Z"
+  "updatedAt": "2026-11-29T18:37:53.503Z"
 }

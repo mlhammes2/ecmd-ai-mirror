@@ -836,3 +836,36 @@ registerEcmdComponent(EcmdPackagesRepeater, {
   },
 });
 // === ECMD_PACKAGES_REPEATER_END ===
+
+// === ECMD_STICK_TO_START ===
+import { EcmdStickTo } from "./components/EcmdStickTo";
+registerEcmdComponent(EcmdStickTo, {
+  name: "EcmdStickTo",
+  displayName: "Layout: Stick To Target",
+  importPath: "./src/components/EcmdStickTo",
+  props: {
+    enabled: { type: "boolean", defaultValue: true, displayName: "Enable Stick To" },
+    side: {
+      type: "choice",
+      options: [
+        { value: "above", label: "Just Above" },
+        { value: "below", label: "Just Below" },
+      ],
+      defaultValue: "above",
+      displayName: "Position Relative to Target",
+    },
+    targetId: { type: "string", defaultValue: "", displayName: "Target Element ID" },
+    gapPx: { type: "number", defaultValue: 0, displayName: "Gap (px)" },
+    mode: {
+      type: "choice",
+      options: [
+        { value: "fixed-relative", label: "Track Fixed Target" },
+        { value: "flow-flush", label: "Flush in Flow" },
+      ],
+      defaultValue: "fixed-relative",
+      displayName: "Attachment Mode",
+    },
+    children: { type: "slot", displayName: "Content Slot" },
+  },
+});
+// === ECMD_STICK_TO_END ===
