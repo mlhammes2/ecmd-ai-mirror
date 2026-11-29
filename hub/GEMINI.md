@@ -24,9 +24,10 @@
 - `plasmic-init.ts`: ONLY `ALLOWED_PLASMIC_STYLE_KEYS` (no `border*`/`background`/`cursor`/`flexGrow`/`display`/`fontFamily`/`textDecoration`/`whiteSpace`/`flexWrap`/`objectFit`/shorthand `padding`/`margin`).
 - **NEVER pass `type: "string"` to `PLASMIC.registerToken`** (ONLY `color|spacing|opacity|line-height|font-size|font-family`) or call `registerDataToken`; expose `ecmdImgClass_*` via `DataProvider` & `[Copy Class]`. `PlasmicHost.tsx` renders ONLY `<PlasmicCanvasHost />` (`ssr: false`+DEV `<head>` bridge). Tests: `plasmic-init-styles.test.ts`, `plasmic-host-boot.test.tsx`.
 
-## Deterministic PowerShell + GitHub/Supabase Eyes Workflow (Low-Turn Default)
-- **Role Split:** Chrome Side Panel acts as Architect & Eyes (0ms /errors + GitHub AI Mirror `mlhammes2/ecmd-ai-mirror`); PowerShell executes deterministic scripts writing files, running `node scripts/ecmd-sql.mjs` on `lvynkeuceiqxafgpgdvs`, running `npx tsc --noEmit` & `npx vitest run`, and syncing GitHub/mirror without 50-90 turn agentic exploration loops.
-- **Optional `agy` Path:** Use `epen` (`agy.exe` with `-p` as the LAST argument) only when interactive/agentic CLI execution is specifically desired; keep prompts tightly scoped (< 10 turns).
-- **4-Target Sync Rule:** Any workflow/runner/script update syncs `src/lib/ecmdBootPrompt.ts` (`/workflow`), `AGENTS.md`, `GEMINI.md` (< 6 KB), and `public.ecmd_external_ai_cms` in the same turn.
-- **Plain-English Explanations (Smart High-School Level):** Owner is a hands-on small business owner (not a coder) building on a tight budget with big goals. Explain architecture, bugs, SQL, and fixes in clear, everyday plain English—no unnecessary jargon.
-- PowerShell Paste Rule: Every PowerShell script ends with Write-Host "DONE" (and a trailing blank line) so it runs all the way through without asking for an extra Enter.
+## Deterministic PowerShell + GitHub/Drive/Supabase Eyes Workflow (Low-Turn Default)
+- **0ms Eyes & Mirror:** Chrome Side Panel reads `#ecmd-unified-errors-json` & `#ecmd-supabase-live-json` on `/errors` & `/workflow` automatically (0ms), plus `mlhammes2/ecmd-ai-mirror` (`SITE_MANIFEST.md`).
+- **Role Split:** PowerShell runs single-paste scripts updating files, running `node scripts/ecmd-sql.mjs` on `lvynkeuceiqxafgpgdvs`, verifying `npx tsc --noEmit` & `npx vitest run`, and running `node C:\ECMD\scripts\sync-ai-mirror.mjs --push` (syncs GitHub mirror + `G:\My Drive\ECMD AI Reference`).
+- **Optional `agy` Path:** Use `epen` (`agy.exe` with `-p` LAST) only when interactive CLI execution is desired (< 10 turns).
+- **4-Target Sync Rule:** Workflow/script updates sync `src/lib/ecmdBootPrompt.ts`, `AGENTS.md`, `GEMINI.md` (< 6 KB), and `public.ecmd_external_ai_cms` in-turn.
+- **Plain-English Rule:** Owner is a hands-on small business owner (not a coder); explain architecture, bugs, SQL, and fixes in clear, everyday plain English.
+- **PowerShell Paste Rule:** End every PowerShell script with `Write-Host "DONE"` + trailing blank line.

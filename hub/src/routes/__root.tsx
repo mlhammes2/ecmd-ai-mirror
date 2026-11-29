@@ -1,4 +1,5 @@
-import "../lib/ecmdRuntimeBoot";
+import { startPackagesDomEngine } from "../lib/ecmdPackagesEngine";
+﻿import "../lib/ecmdRuntimeBoot";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -241,6 +242,28 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const cleanups: Array<() => void> = [startPackagesDomEngine(document)];
+    const attachFrames = () => {
+      const frames = Array.from(document.querySelectorAll("iframe"));
+      for (const frame of frames) {
+        try {
+          const fDoc = frame.contentDocument;
+          if (fDoc && fDoc.body && !(frame as any).__ecmdPkgEngineAttached) {
+            (frame as any).__ecmdPkgEngineAttached = true;
+            cleanups.push(startPackagesDomEngine(fDoc));
+          }
+        } catch {}
+      }
+    };
+    attachFrames();
+    const timer = window.setInterval(attachFrames, 1200);
+    return () => {
+      window.clearInterval(timer);
+      cleanups.forEach((fn) => fn());
+    };
+  }, []);
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
@@ -274,3 +297,4 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+

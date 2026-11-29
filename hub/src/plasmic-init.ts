@@ -1,21 +1,14 @@
-import "./lib/ecmdRuntimeBoot";
-import { EcmdGroupSelectControl } from "./components/EcmdDynamicGroupManager";
-import { getEcmdGroupChoiceOptions } from "./components/EcmdDynamicGroupManager";
-import { EcmdDeviceGlobalContext } from "./components/EcmdDeviceGlobalContext";
-import { EcmdDynamicGroupManagerControl, getDynamicGroupOptionsForPlasmic } from "./components/EcmdDynamicGroupManager";
+﻿import "./lib/ecmdRuntimeBoot";
 import { initPlasmicLoader } from "@plasmicapp/loader-react";
 import { bindEcmdPlasmicLoader, registerEcmdComponent, reportEcmdRuntimeError } from "./lib/ecmdLiveComponentTelemetry";
+import { EcmdGroupSelectControl, getEcmdGroupChoiceOptions, EcmdDynamicGroupManagerControl, getDynamicGroupOptionsForPlasmic } from "./components/EcmdDynamicGroupManager";
+import { EcmdDeviceGlobalContext } from "./components/EcmdDeviceGlobalContext";
 import { EcmdHoverTooltip } from "./components/EcmdHoverTooltip";
 import { EcmdThemeGroupController } from "./components/EcmdThemeGroupController";
 import { EcmdPaddingBoxControl, EcmdMarginBoxControl, EcmdGapControl, EcmdRadiusBoxControl, EcmdTogglesModalControl } from "./components/EcmdSpacingBoxControl";
 import { EcmdThemeImage } from "./components/EcmdThemeImage";
 import { EcmdAuthModalController, ECMD_AUTH_LOGO_DATA_URI } from "./components/EcmdAuthModalController";
 import { EcmdSideMenuController } from "./components/EcmdSideMenuController";
-import {
-  EcmdPackagesRepeater,
-  ECMD_PKG_HERO_PLACEHOLDER_URI,
-  ECMD_PKG_GUARANTEE_BADGE_URI
-} from "./components/EcmdPackagesRepeater";
 
 export const PLASMIC = initPlasmicLoader({
   projects: [
@@ -42,7 +35,7 @@ function safePlasmicRegister(label: string, fn: () => void): void {
 // @plasmicapp/loader-react does NOT implement registerDataToken, and PLASMIC.registerToken
 // strictly allows ONLY CSS token types: ["color", "spacing", "opacity", "line-height", "font-size", "font-family"].
 // String/class tokens (like Theme Image Group classes) are provided via DataProvider ($ctx.ecmdImgClass)
-// in EcmdDeviceGlobalContext and via [Copy Class] inside [Site Themes] -> Images — never registerToken!
+// in EcmdDeviceGlobalContext and via [Copy Class] inside [Site Themes] -> Images never registerToken!
 
 
 
@@ -50,7 +43,7 @@ function safePlasmicRegister(label: string, fn: () => void): void {
 
 registerEcmdComponent(EcmdAuthModalController, {
   name: "EcmdAuthModalController",
-  displayName: "Auth Model (ECMD Engine)",
+  displayName: "Modal: Auth (ECMD Engine)",
   importPath: "./src/components/EcmdAuthModalController",
   props: {
     open: { type: "boolean", displayName: "Open (Controlled)", description: "Toggle open in Studio to edit the modal interior" },
@@ -87,7 +80,7 @@ registerEcmdComponent(EcmdAuthModalController, {
       type: "choice",
       options: (ps: any) => getEcmdGroupChoiceOptions(ps),
       defaultValue: "ecmd-group-3",
-      displayName: "🎨 Theme Group (Sync with Site Themes)"
+      displayName: "Theme Group (Sync with Site Themes)"
     },
     modalCardClassName: { type: "class", displayName: "Modal Card Style (Color Tokens, Bg, Border, Shadow)" },
     triggerSlotClassName: { type: "class", displayName: "Trigger Wrapper Style (Color Tokens)" },
@@ -121,7 +114,7 @@ registerEcmdComponent(EcmdAuthModalController, {
     },
     closeIcon: {
       type: "slot",
-      defaultValue: [{ type: "text", value: "✕", attrs: { id: "ecmd-auth-close-x" }, styles: {} }]
+      defaultValue: [{ type: "text", value: "", attrs: { id: "ecmd-auth-close-x" }, styles: {} }]
     },
     title: {
       type: "slot",
@@ -180,7 +173,7 @@ registerEcmdComponent(EcmdAuthModalController, {
                       attrs: { id: "ecmd-auth-remember-box" },
                       styles: { width: "16px", height: "16px", borderRadius: "4px", backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" },
                       children: [
-                        { type: "text", value: "✓", attrs: { id: "ecmd-auth-remember-check" }, styles: {} }
+                        { type: "text", value: "", attrs: { id: "ecmd-auth-remember-check" }, styles: {} }
                       ]
                     },
                     { type: "text", value: "Remember me", attrs: { id: "ecmd-auth-remember-text" }, styles: {} }
@@ -191,7 +184,7 @@ registerEcmdComponent(EcmdAuthModalController, {
                   attrs: { id: "ecmd-auth-eye-toggle-btn" },
                   styles: { columnGap: "5px", alignItems: "center", justifyContent: "center", paddingTop: "8px", paddingBottom: "0px", paddingLeft: "8px", paddingRight: "8px" },
                   children: [
-                    { type: "text", value: "👁", attrs: { id: "ecmd-auth-eye-icon" }, styles: {} },
+                    { type: "text", value: "", attrs: { id: "ecmd-auth-eye-icon" }, styles: {} },
                     { type: "text", value: "Show Password", attrs: { id: "ecmd-auth-eye-text" }, styles: {} }
                   ]
                 }
@@ -239,7 +232,7 @@ const makeBrandAssetProps = () => ({
 
 registerEcmdComponent(EcmdThemeImage, {
   name: "EcmdBrandIcon",
-  displayName: "Icon",
+  displayName: "Image: Brand Icon",
   importPath: "./src/components/EcmdThemeImage",
   defaultStyles: { width: "97px", height: "71px" },
   props: makeBrandAssetProps()
@@ -247,7 +240,7 @@ registerEcmdComponent(EcmdThemeImage, {
 
 registerEcmdComponent(EcmdThemeImage, {
   name: "EcmdBrandWordMark",
-  displayName: "WordMark",
+  displayName: "Image: Brand WordMark",
   importPath: "./src/components/EcmdThemeImage",
   defaultStyles: { width: "220px", height: "60px" },
   props: makeBrandAssetProps()
@@ -256,251 +249,251 @@ registerEcmdComponent(EcmdThemeImage, {
 
 registerEcmdComponent(EcmdThemeGroupController, {
   name: "EcmdThemeGroupController",
-  displayName: "Site Themes",
+  displayName: "Modal: Site Themes",
   importPath: "./src/components/EcmdThemeGroupController",
   props: {
     cardThemeGroup: {
       type: "custom",
-      displayName: "🎨 Dropdown Card Theme Group",
+      displayName: "Dropdown Card Theme Group",
       defaultValue: "ecmd-group-3",
       control: EcmdGroupSelectControl as any
     },
     triggerThemeGroup: {
       type: "custom",
-      displayName: "🎨 Trigger Button Theme Group",
+      displayName: "Trigger Button Theme Group",
       defaultValue: "ecmd-group-4",
       control: EcmdGroupSelectControl as any
     },
     presetTheme: {
       type: "choice",
       options: [
-        { value: "coastal-light", label: "☀️ Light theme" },
-        { value: "midnight-slate", label: "🌙 Dark theme" }
+        { value: "coastal-light", label: "Light theme" },
+        { value: "midnight-slate", label: "Dark theme" }
       ],
       defaultValue: "coastal-light",
-      displayName: "🎨 Active Theme (Switch Live Canvas & Edit Palette)"
+      displayName: "Active Theme (Switch Live Canvas & Edit Palette)"
     },
-    toggleFlags: { type: "custom", control: EcmdTogglesModalControl as any, defaultValue: "", displayName: "⚙️ Behavior Toggles" },
-    dynamicGroupsJson: { type: "custom", control: EcmdDynamicGroupManagerControl as any, defaultValue: "", displayName: "📂 Theme Groups" },
+    toggleFlags: { type: "custom", control: EcmdTogglesModalControl as any, defaultValue: "", displayName: "Behavior Toggles" },
+    dynamicGroupsJson: { type: "custom", control: EcmdDynamicGroupManagerControl as any, defaultValue: "", displayName: "Theme Groups" },
     openAttributeProfilesModal: { type: "boolean", defaultValue: false, displayName: "Open Attribute Profiles Popup" },
     activeEditorGroup: { hidden: () => true,
       type: "choice",
       options: (p: any) => {
         const opts = [
-          { value: "Group 1", label: "Group 1 — " + (p.group1Name || "Bars & Surfaces") },
-          { value: "Group 2", label: "Group 2 — " + (p.group2Name || "Header Buttons") },
-          { value: "Group 3", label: "Group 3 — " + (p.group3Name || "Modals") },
-          { value: "Group 4", label: "Group 4 — " + (p.group4Name || "Text buttons") }
+          { value: "Group 1", label: "Group 1 " + (p.group1Name || "Bars & Surfaces") },
+          { value: "Group 2", label: "Group 2 " + (p.group2Name || "Header Buttons") },
+          { value: "Group 3", label: "Group 3 " + (p.group3Name || "Modals") },
+          { value: "Group 4", label: "Group 4 " + (p.group4Name || "Text buttons") }
         ];
-        if (p.enableGroup5 !== false) opts.push({ value: "Group 5", label: "Group 5 — " + (p.group5Name || "text buttons (on dark)") });
-        if (p.enableGroup6) opts.push({ value: "Group 6", label: "Group 6 — " + (p.group6Name || "Side Menu") });
-        if (p.enableGroup7) opts.push({ value: "Group 7", label: "Group 7 — " + (p.group7Name || "Group 7") });
-        if (p.enableGroup8) opts.push({ value: "Group 8", label: "Group 8 — " + (p.group8Name || "Group 8") });
-        if (!p.enableGroup8) opts.push({ value: "Add Group", label: "➕ Add Group" });
+        if (p.enableGroup5 !== false) opts.push({ value: "Group 5", label: "Group 5 " + (p.group5Name || "text buttons (on dark)") });
+        if (p.enableGroup6) opts.push({ value: "Group 6", label: "Group 6 " + (p.group6Name || "Side Menu") });
+        if (p.enableGroup7) opts.push({ value: "Group 7", label: "Group 7 " + (p.group7Name || "Group 7") });
+        if (p.enableGroup8) opts.push({ value: "Group 8", label: "Group 8 " + (p.group8Name || "Group 8") });
+        if (!p.enableGroup8) opts.push({ value: "Add Group", label: "Add Group" });
         opts.push({ value: "Expand All", label: "Expand All Groups" }, { value: "Collapse All", label: "Collapse All" });
         return opts;
       },
       defaultValue: "Group 5",
-      displayName: "📂 Click Group to Edit Colors (Live Group Names)"
+      displayName: "Click Group to Edit Colors (Live Group Names)"
     },
-    enableGroup5: { type: "boolean", defaultValue: true, displayName: "↳ Enabled", hidden: () => true},
-    group5Name: { type: "string", defaultValue: "text buttons (on dark)", displayName: "↳ Name", hidden: () => true},
-    group5Selector: { type: "string", defaultValue: ".text-buttons-dark", displayName: "↳ CSS Selector", hidden: () => true},
-    group5Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group5Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group5Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group5Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group5Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    cl_g5Bg: { type: "color", defaultValue: "transparent", displayName: "↳ Background", hidden: () => true},
-    cl_g5Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    cl_g5Border: { type: "color", defaultValue: "transparent", displayName: "↳ Border", hidden: () => true},
-    cl_g5Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g5SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g5SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g5Bg: { type: "color", defaultValue: "transparent", displayName: "↳ Background", hidden: () => true},
-    ms_g5Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    ms_g5Border: { type: "color", defaultValue: "transparent", displayName: "↳ Border", hidden: () => true},
-    ms_g5Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g5SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g5SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    enableGroup6: { type: "boolean", defaultValue: false, displayName: "↳ Enabled", hidden: () => true},
-    group6Name: { type: "string", defaultValue: "Side Menu", displayName: "↳ Name", hidden: () => true},
-    group6Selector: { type: "string", defaultValue: ".side-menu", displayName: "↳ CSS Selector", hidden: () => true},
-    group6Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group6Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group6Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group6Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group6Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    cl_g6Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ Background", hidden: () => true},
-    cl_g6Text: { type: "color", defaultValue: "#0F172A", displayName: "↳ Text", hidden: () => true},
-    cl_g6Border: { type: "color", defaultValue: "#BAE6FD", displayName: "↳ Border", hidden: () => true},
-    cl_g6Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g6SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g6SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g6Bg: { type: "color", defaultValue: "#0F172A", displayName: "↳ Background", hidden: () => true},
-    ms_g6Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    ms_g6Border: { type: "color", defaultValue: "#334155", displayName: "↳ Border", hidden: () => true},
-    ms_g6Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g6SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g6SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    enableGroup7: { type: "boolean", defaultValue: false, displayName: "↳ Enabled", hidden: () => true},
-    group7Name: { type: "string", defaultValue: "Group 7", displayName: "↳ Name", hidden: () => true},
-    group7Selector: { type: "string", defaultValue: ".ecmd-group-7", displayName: "↳ CSS Selector", hidden: () => true},
-    group7Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group7Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group7Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group7Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group7Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    cl_g7Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ Background", hidden: () => true},
-    cl_g7Text: { type: "color", defaultValue: "#0F172A", displayName: "↳ Text", hidden: () => true},
-    cl_g7Border: { type: "color", defaultValue: "#BAE6FD", displayName: "↳ Border", hidden: () => true},
-    cl_g7Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g7SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g7SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g7Bg: { type: "color", defaultValue: "#1E293B", displayName: "↳ Background", hidden: () => true},
-    ms_g7Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    ms_g7Border: { type: "color", defaultValue: "#475569", displayName: "↳ Border", hidden: () => true},
-    ms_g7Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g7SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g7SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    enableGroup8: { type: "boolean", defaultValue: false, displayName: "↳ Enabled", hidden: () => true},
-    group8Name: { type: "string", defaultValue: "Group 8", displayName: "↳ Name", hidden: () => true},
-    group8Selector: { type: "string", defaultValue: ".ecmd-group-8", displayName: "↳ CSS Selector", hidden: () => true},
-    group8Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group8Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group8Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group8Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group8Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    cl_g8Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ Background", hidden: () => true},
-    cl_g8Text: { type: "color", defaultValue: "#0F172A", displayName: "↳ Text", hidden: () => true},
-    cl_g8Border: { type: "color", defaultValue: "#BAE6FD", displayName: "↳ Border", hidden: () => true},
-    cl_g8Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g8SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g8SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g8Bg: { type: "color", defaultValue: "#1E293B", displayName: "↳ Background", hidden: () => true},
-    ms_g8Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    ms_g8Border: { type: "color", defaultValue: "#475569", displayName: "↳ Border", hidden: () => true},
-    ms_g8Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g8SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g8SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
+    enableGroup5: { type: "boolean", defaultValue: true, displayName: "Enabled", hidden: () => true},
+    group5Name: { type: "string", defaultValue: "text buttons (on dark)", displayName: "Name", hidden: () => true},
+    group5Selector: { type: "string", defaultValue: ".text-buttons-dark", displayName: "CSS Selector", hidden: () => true},
+    group5Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group5Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group5Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group5Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group5Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    cl_g5Bg: { type: "color", defaultValue: "transparent", displayName: "Background", hidden: () => true},
+    cl_g5Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    cl_g5Border: { type: "color", defaultValue: "transparent", displayName: "Border", hidden: () => true},
+    cl_g5Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g5SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g5SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g5Bg: { type: "color", defaultValue: "transparent", displayName: "Background", hidden: () => true},
+    ms_g5Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    ms_g5Border: { type: "color", defaultValue: "transparent", displayName: "Border", hidden: () => true},
+    ms_g5Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g5SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g5SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    enableGroup6: { type: "boolean", defaultValue: false, displayName: "Enabled", hidden: () => true},
+    group6Name: { type: "string", defaultValue: "Side Menu", displayName: "Name", hidden: () => true},
+    group6Selector: { type: "string", defaultValue: ".side-menu", displayName: "CSS Selector", hidden: () => true},
+    group6Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group6Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group6Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group6Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group6Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    cl_g6Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "Background", hidden: () => true},
+    cl_g6Text: { type: "color", defaultValue: "#0F172A", displayName: "Text", hidden: () => true},
+    cl_g6Border: { type: "color", defaultValue: "#BAE6FD", displayName: "Border", hidden: () => true},
+    cl_g6Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g6SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g6SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g6Bg: { type: "color", defaultValue: "#0F172A", displayName: "Background", hidden: () => true},
+    ms_g6Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    ms_g6Border: { type: "color", defaultValue: "#334155", displayName: "Border", hidden: () => true},
+    ms_g6Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g6SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g6SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    enableGroup7: { type: "boolean", defaultValue: false, displayName: "Enabled", hidden: () => true},
+    group7Name: { type: "string", defaultValue: "Group 7", displayName: "Name", hidden: () => true},
+    group7Selector: { type: "string", defaultValue: ".ecmd-group-7", displayName: "CSS Selector", hidden: () => true},
+    group7Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group7Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group7Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group7Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group7Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    cl_g7Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "Background", hidden: () => true},
+    cl_g7Text: { type: "color", defaultValue: "#0F172A", displayName: "Text", hidden: () => true},
+    cl_g7Border: { type: "color", defaultValue: "#BAE6FD", displayName: "Border", hidden: () => true},
+    cl_g7Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g7SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g7SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g7Bg: { type: "color", defaultValue: "#1E293B", displayName: "Background", hidden: () => true},
+    ms_g7Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    ms_g7Border: { type: "color", defaultValue: "#475569", displayName: "Border", hidden: () => true},
+    ms_g7Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g7SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g7SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    enableGroup8: { type: "boolean", defaultValue: false, displayName: "Enabled", hidden: () => true},
+    group8Name: { type: "string", defaultValue: "Group 8", displayName: "Name", hidden: () => true},
+    group8Selector: { type: "string", defaultValue: ".ecmd-group-8", displayName: "CSS Selector", hidden: () => true},
+    group8Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group8Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group8Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group8Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group8Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    cl_g8Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "Background", hidden: () => true},
+    cl_g8Text: { type: "color", defaultValue: "#0F172A", displayName: "Text", hidden: () => true},
+    cl_g8Border: { type: "color", defaultValue: "#BAE6FD", displayName: "Border", hidden: () => true},
+    cl_g8Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g8SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g8SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g8Bg: { type: "color", defaultValue: "#1E293B", displayName: "Background", hidden: () => true},
+    ms_g8Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    ms_g8Border: { type: "color", defaultValue: "#475569", displayName: "Border", hidden: () => true},
+    ms_g8Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g8SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g8SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
     showSwatchPreview: { type: "boolean", defaultValue: false, displayName: "Show Group Color Swatch Cheat-Sheet on Canvas?", hidden: () => true },
-    enableGroup1: { type: "boolean", defaultValue: true, displayName: "↳ Enabled", hidden: () => true},
-    group1Name: { type: "string", defaultValue: "Bars & Surfaces", displayName: "↳ Name", hidden: () => true},
-    group1Selector: { type: "string", defaultValue: ".ecmd-group-1", displayName: "↳ CSS Selector", hidden: () => true},
-    group1Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group1Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group1Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group1Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group1Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    group1Bg: { type: "color", defaultValue: "#0F172A", displayName: "↳ [Default Custom] G1 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
-    group1Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ [Default Custom] G1 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
-    group1Border: { type: "color", defaultValue: "#1E293B", displayName: "↳ [Default Custom] G1 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
-    ed_g1Bg: { type: "color", defaultValue: "#020617", displayName: "↳ [Emerald Dark] G1 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
-    ed_g1Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ [Emerald Dark] G1 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
-    ed_g1Border: { type: "color", defaultValue: "#1E293B", displayName: "↳ [Emerald Dark] G1 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
-    cl_g1Bg: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Background", hidden: () => true},
-    cl_g1Text: { type: "color", defaultValue: "#0F172A", displayName: "↳ Text", hidden: () => true},
-    cl_g1Border: { type: "color", defaultValue: "#E2E8F0", displayName: "↳ Border", hidden: () => true},
-    cl_g1Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g1SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g1SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g1Bg: { type: "color", defaultValue: "#1E293B", displayName: "↳ Background", hidden: () => true},
-    ms_g1Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    ms_g1Border: { type: "color", defaultValue: "#334155", displayName: "↳ Border", hidden: () => true},
-    ms_g1Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g1SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g1SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
+    enableGroup1: { type: "boolean", defaultValue: true, displayName: "Enabled", hidden: () => true},
+    group1Name: { type: "string", defaultValue: "Bars & Surfaces", displayName: "Name", hidden: () => true},
+    group1Selector: { type: "string", defaultValue: ".ecmd-group-1", displayName: "CSS Selector", hidden: () => true},
+    group1Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group1Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group1Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group1Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group1Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    group1Bg: { type: "color", defaultValue: "#0F172A", displayName: "[Default Custom] G1 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
+    group1Text: { type: "color", defaultValue: "#F8FAFC", displayName: "[Default Custom] G1 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
+    group1Border: { type: "color", defaultValue: "#1E293B", displayName: "[Default Custom] G1 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
+    ed_g1Bg: { type: "color", defaultValue: "#020617", displayName: "[Emerald Dark] G1 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
+    ed_g1Text: { type: "color", defaultValue: "#F8FAFC", displayName: "[Emerald Dark] G1 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
+    ed_g1Border: { type: "color", defaultValue: "#1E293B", displayName: "[Emerald Dark] G1 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 1" && p.activeEditorGroup !== "Expand All") },
+    cl_g1Bg: { type: "color", defaultValue: "#F8FAFC", displayName: "Background", hidden: () => true},
+    cl_g1Text: { type: "color", defaultValue: "#0F172A", displayName: "Text", hidden: () => true},
+    cl_g1Border: { type: "color", defaultValue: "#E2E8F0", displayName: "Border", hidden: () => true},
+    cl_g1Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g1SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g1SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g1Bg: { type: "color", defaultValue: "#1E293B", displayName: "Background", hidden: () => true},
+    ms_g1Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    ms_g1Border: { type: "color", defaultValue: "#334155", displayName: "Border", hidden: () => true},
+    ms_g1Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g1SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g1SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
 
-    enableGroup2: { type: "boolean", defaultValue: true, displayName: "↳ Enabled", hidden: () => true},
-    group2Name: { type: "string", defaultValue: "Primary Buttons", displayName: "↳ Name", hidden: () => true},
-    group2Selector: { type: "string", defaultValue: ".ecmd-group-2", displayName: "↳ CSS Selector", hidden: () => true},
-    group2Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group2Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group2Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group2Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group2Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    group2Bg: { type: "color", defaultValue: "#128FB1", displayName: "↳ [Default Custom] G2 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
-    group2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ [Default Custom] G2 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
-    group2Border: { type: "color", defaultValue: "#0E7490", displayName: "↳ [Default Custom] G2 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
-    ed_g2Bg: { type: "color", defaultValue: "#10B981", displayName: "↳ [Emerald Dark] G2 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
-    ed_g2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ [Emerald Dark] G2 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
-    ed_g2Border: { type: "color", defaultValue: "#059669", displayName: "↳ [Emerald Dark] G2 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
-    cl_g2Bg: { type: "color", defaultValue: "#0EA5E9", displayName: "↳ Background", hidden: () => true},
-    cl_g2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ Text", hidden: () => true},
-    cl_g2Border: { type: "color", defaultValue: "#0284C7", displayName: "↳ Border", hidden: () => true},
-    cl_g2Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g2SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g2SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g2Bg: { type: "color", defaultValue: "#14B8A6", displayName: "↳ Background", hidden: () => true},
-    ms_g2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ Text", hidden: () => true},
-    ms_g2Border: { type: "color", defaultValue: "#0D9488", displayName: "↳ Border", hidden: () => true},
-    ms_g2Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g2SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g2SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
+    enableGroup2: { type: "boolean", defaultValue: true, displayName: "Enabled", hidden: () => true},
+    group2Name: { type: "string", defaultValue: "Primary Buttons", displayName: "Name", hidden: () => true},
+    group2Selector: { type: "string", defaultValue: ".ecmd-group-2", displayName: "CSS Selector", hidden: () => true},
+    group2Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group2Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group2Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group2Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group2Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    group2Bg: { type: "color", defaultValue: "#128FB1", displayName: "[Default Custom] G2 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
+    group2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "[Default Custom] G2 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
+    group2Border: { type: "color", defaultValue: "#0E7490", displayName: "[Default Custom] G2 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
+    ed_g2Bg: { type: "color", defaultValue: "#10B981", displayName: "[Emerald Dark] G2 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
+    ed_g2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "[Emerald Dark] G2 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
+    ed_g2Border: { type: "color", defaultValue: "#059669", displayName: "[Emerald Dark] G2 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 2" && p.activeEditorGroup !== "Expand All") },
+    cl_g2Bg: { type: "color", defaultValue: "#0EA5E9", displayName: "Background", hidden: () => true},
+    cl_g2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "Text", hidden: () => true},
+    cl_g2Border: { type: "color", defaultValue: "#0284C7", displayName: "Border", hidden: () => true},
+    cl_g2Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g2SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g2SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g2Bg: { type: "color", defaultValue: "#14B8A6", displayName: "Background", hidden: () => true},
+    ms_g2Text: { type: "color", defaultValue: "#FFFFFF", displayName: "Text", hidden: () => true},
+    ms_g2Border: { type: "color", defaultValue: "#0D9488", displayName: "Border", hidden: () => true},
+    ms_g2Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g2SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g2SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
 
-    enableGroup3: { type: "boolean", defaultValue: true, displayName: "↳ Enabled", hidden: () => true},
-    group3Name: { type: "string", defaultValue: "Modals", displayName: "↳ Name", hidden: () => true},
-    group3Selector: { type: "string", defaultValue: ".modals", displayName: "↳ CSS Selector", hidden: () => true},
-    group3Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group3Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group3Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group3Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group3Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    group3Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ [Default Custom] G3 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    group3Text: { type: "color", defaultValue: "#0F172A", displayName: "↳ [Default Custom] G3 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    group3Border: { type: "color", defaultValue: "#E2E8F0", displayName: "↳ [Default Custom] G3 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ed_g3Bg: { type: "color", defaultValue: "#0F172A", displayName: "↳ [Emerald Dark] G3 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ed_g3Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ [Emerald Dark] G3 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ed_g3Border: { type: "color", defaultValue: "#10B981", displayName: "↳ [Emerald Dark] G3 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    cl_g3Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "↳ Background", hidden: () => true},
-    cl_g3Text: { type: "color", defaultValue: "#0F172A", displayName: "↳ Text", hidden: () => true},
-    cl_g3Border: { type: "color", defaultValue: "#BAE6FD", displayName: "↳ Border", hidden: () => true},
-    cl_g3Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g3SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g3SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g3Bg: { type: "color", defaultValue: "#1E293B", displayName: "↳ Background", hidden: () => true},
-    ms_g3Text: { type: "color", defaultValue: "#F8FAFC", displayName: "↳ Text", hidden: () => true},
-    ms_g3Border: { type: "color", defaultValue: "#475569", displayName: "↳ Border", hidden: () => true},
-    ms_g3Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g3SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g3SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    highlightActiveRow: { type: "boolean", defaultValue: true, displayName: "↳ Auto-Highlight Active Row in Modals?", hidden: (p: any) => p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All" },
-    activeRowSelector: { type: "string", defaultValue: ".modals-active-row, .ecmd-active-row", displayName: "↳ Active Row Highlight CSS Classes", hidden: (p: any) => p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All" },
-    activeRowBg: { type: "color", defaultValue: "rgba(16, 185, 129, 0.16)", displayName: "↳ [Default Custom] Active Row Bg", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    activeRowText: { type: "color", defaultValue: "#10B981", displayName: "↳ [Default Custom] Active Row Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ed_activeRowBg: { type: "color", defaultValue: "rgba(16, 185, 129, 0.22)", displayName: "↳ [Emerald Dark] Active Row Bg", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ed_activeRowText: { type: "color", defaultValue: "#34D399", displayName: "↳ [Emerald Dark] Active Row Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    cl_activeRowBg: { type: "color", defaultValue: "rgba(14, 165, 233, 0.16)", displayName: "↳ [Coastal Light] Active Row Bg", hidden: (p: any) => p.presetTheme !== "coastal-light" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    cl_activeRowText: { type: "color", defaultValue: "#0284C7", displayName: "↳ [Coastal Light] Active Row Text", hidden: (p: any) => p.presetTheme !== "coastal-light" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ms_activeRowBg: { type: "color", defaultValue: "rgba(20, 184, 166, 0.22)", displayName: "↳ [Midnight Slate] Active Row Bg", hidden: (p: any) => p.presetTheme !== "midnight-slate" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
-    ms_activeRowText: { type: "color", defaultValue: "#2DD4BF", displayName: "↳ [Midnight Slate] Active Row Text", hidden: (p: any) => p.presetTheme !== "midnight-slate" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    enableGroup3: { type: "boolean", defaultValue: true, displayName: "Enabled", hidden: () => true},
+    group3Name: { type: "string", defaultValue: "Modals", displayName: "Name", hidden: () => true},
+    group3Selector: { type: "string", defaultValue: ".modals", displayName: "CSS Selector", hidden: () => true},
+    group3Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group3Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group3Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group3Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group3Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    group3Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "[Default Custom] G3 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    group3Text: { type: "color", defaultValue: "#0F172A", displayName: "[Default Custom] G3 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    group3Border: { type: "color", defaultValue: "#E2E8F0", displayName: "[Default Custom] G3 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ed_g3Bg: { type: "color", defaultValue: "#0F172A", displayName: "[Emerald Dark] G3 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ed_g3Text: { type: "color", defaultValue: "#F8FAFC", displayName: "[Emerald Dark] G3 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ed_g3Border: { type: "color", defaultValue: "#10B981", displayName: "[Emerald Dark] G3 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    cl_g3Bg: { type: "color", defaultValue: "#FFFFFF", displayName: "Background", hidden: () => true},
+    cl_g3Text: { type: "color", defaultValue: "#0F172A", displayName: "Text", hidden: () => true},
+    cl_g3Border: { type: "color", defaultValue: "#BAE6FD", displayName: "Border", hidden: () => true},
+    cl_g3Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g3SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g3SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g3Bg: { type: "color", defaultValue: "#1E293B", displayName: "Background", hidden: () => true},
+    ms_g3Text: { type: "color", defaultValue: "#F8FAFC", displayName: "Text", hidden: () => true},
+    ms_g3Border: { type: "color", defaultValue: "#475569", displayName: "Border", hidden: () => true},
+    ms_g3Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g3SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g3SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    highlightActiveRow: { type: "boolean", defaultValue: true, displayName: "Auto-Highlight Active Row in Modals?", hidden: (p: any) => p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All" },
+    activeRowSelector: { type: "string", defaultValue: ".modals-active-row, .ecmd-active-row", displayName: "Active Row Highlight CSS Classes", hidden: (p: any) => p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All" },
+    activeRowBg: { type: "color", defaultValue: "rgba(16, 185, 129, 0.16)", displayName: "[Default Custom] Active Row Bg", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    activeRowText: { type: "color", defaultValue: "#10B981", displayName: "[Default Custom] Active Row Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ed_activeRowBg: { type: "color", defaultValue: "rgba(16, 185, 129, 0.22)", displayName: "[Emerald Dark] Active Row Bg", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ed_activeRowText: { type: "color", defaultValue: "#34D399", displayName: "[Emerald Dark] Active Row Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    cl_activeRowBg: { type: "color", defaultValue: "rgba(14, 165, 233, 0.16)", displayName: "[Coastal Light] Active Row Bg", hidden: (p: any) => p.presetTheme !== "coastal-light" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    cl_activeRowText: { type: "color", defaultValue: "#0284C7", displayName: "[Coastal Light] Active Row Text", hidden: (p: any) => p.presetTheme !== "coastal-light" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ms_activeRowBg: { type: "color", defaultValue: "rgba(20, 184, 166, 0.22)", displayName: "[Midnight Slate] Active Row Bg", hidden: (p: any) => p.presetTheme !== "midnight-slate" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
+    ms_activeRowText: { type: "color", defaultValue: "#2DD4BF", displayName: "[Midnight Slate] Active Row Text", hidden: (p: any) => p.presetTheme !== "midnight-slate" || (p.activeEditorGroup !== "Group 3" && p.activeEditorGroup !== "Expand All") },
 
-    enableGroup4: { type: "boolean", defaultValue: true, displayName: "↳ Enabled", hidden: () => true},
-    group4Name: { type: "string", defaultValue: "Custom Accents", displayName: "↳ Name", hidden: () => true},
-    group4Selector: { type: "string", defaultValue: ".ecmd-group-4", displayName: "↳ CSS Selector", hidden: () => true},
-    group4Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "↳ Corner Radius", hidden: () => true},
-    group4Spacing: { type: "boolean", defaultValue: false, displayName: "↳ 📐 Spacing", hidden: () => true},
-    group4Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "↳ Padding", hidden: () => true},
-    group4Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "↳ Margin", hidden: () => true},
-    group4Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "↳ Gap", hidden: () => true},
-    group4Bg: { type: "color", defaultValue: "#1E293B", displayName: "↳ [Default Custom] G4 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
-    group4Text: { type: "color", defaultValue: "#38BDF8", displayName: "↳ [Default Custom] G4 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
-    group4Border: { type: "color", defaultValue: "#334155", displayName: "↳ [Default Custom] G4 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
-    ed_g4Bg: { type: "color", defaultValue: "#064E3B", displayName: "↳ [Emerald Dark] G4 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
-    ed_g4Text: { type: "color", defaultValue: "#6EE7B7", displayName: "↳ [Emerald Dark] G4 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
-    ed_g4Border: { type: "color", defaultValue: "#059669", displayName: "↳ [Emerald Dark] G4 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
-    cl_g4Bg: { type: "color", defaultValue: "#E0F2FE", displayName: "↳ Background", hidden: () => true},
-    cl_g4Text: { type: "color", defaultValue: "#0369A1", displayName: "↳ Text", hidden: () => true},
-    cl_g4Border: { type: "color", defaultValue: "#7DD3FC", displayName: "↳ Border", hidden: () => true},
-    cl_g4Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    cl_g4SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    cl_g4SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
-    ms_g4Bg: { type: "color", defaultValue: "#312E81", displayName: "↳ Background", hidden: () => true},
-    ms_g4Text: { type: "color", defaultValue: "#C7D2FE", displayName: "↳ Text", hidden: () => true},
-    ms_g4Border: { type: "color", defaultValue: "#475569", displayName: "↳ Border", hidden: () => true},
-    ms_g4Icon: { type: "color", defaultValue: "", displayName: "↳ Icon Color", hidden: () => true},
-    ms_g4SelBg: { type: "color", defaultValue: "", displayName: "↳ Selected Background", hidden: () => true},
-    ms_g4SelText: { type: "color", defaultValue: "", displayName: "↳ Selected Text", hidden: () => true},
+    enableGroup4: { type: "boolean", defaultValue: true, displayName: "Enabled", hidden: () => true},
+    group4Name: { type: "string", defaultValue: "Custom Accents", displayName: "Name", hidden: () => true},
+    group4Selector: { type: "string", defaultValue: ".ecmd-group-4", displayName: "CSS Selector", hidden: () => true},
+    group4Radius: { type: "custom", control: EcmdRadiusBoxControl as any, defaultValue: "", displayName: "Corner Radius", hidden: () => true},
+    group4Spacing: { type: "boolean", defaultValue: false, displayName: "Spacing", hidden: () => true},
+    group4Padding: { type: "custom", control: EcmdPaddingBoxControl as any, defaultValue: "", displayName: "Padding", hidden: () => true},
+    group4Margin: { type: "custom", control: EcmdMarginBoxControl as any, defaultValue: "", displayName: "Margin", hidden: () => true},
+    group4Gap: { type: "custom", control: EcmdGapControl as any, defaultValue: "", displayName: "Gap", hidden: () => true},
+    group4Bg: { type: "color", defaultValue: "#1E293B", displayName: "[Default Custom] G4 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
+    group4Text: { type: "color", defaultValue: "#38BDF8", displayName: "[Default Custom] G4 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
+    group4Border: { type: "color", defaultValue: "#334155", displayName: "[Default Custom] G4 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
+    ed_g4Bg: { type: "color", defaultValue: "#064E3B", displayName: "[Emerald Dark] G4 Background", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
+    ed_g4Text: { type: "color", defaultValue: "#6EE7B7", displayName: "[Emerald Dark] G4 Text", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
+    ed_g4Border: { type: "color", defaultValue: "#059669", displayName: "[Emerald Dark] G4 Border", hidden: (p: any) => true || (p.activeEditorGroup !== "Group 4" && p.activeEditorGroup !== "Expand All") },
+    cl_g4Bg: { type: "color", defaultValue: "#E0F2FE", displayName: "Background", hidden: () => true},
+    cl_g4Text: { type: "color", defaultValue: "#0369A1", displayName: "Text", hidden: () => true},
+    cl_g4Border: { type: "color", defaultValue: "#7DD3FC", displayName: "Border", hidden: () => true},
+    cl_g4Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    cl_g4SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    cl_g4SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
+    ms_g4Bg: { type: "color", defaultValue: "#312E81", displayName: "Background", hidden: () => true},
+    ms_g4Text: { type: "color", defaultValue: "#C7D2FE", displayName: "Text", hidden: () => true},
+    ms_g4Border: { type: "color", defaultValue: "#475569", displayName: "Border", hidden: () => true},
+    ms_g4Icon: { type: "color", defaultValue: "", displayName: "Icon Color", hidden: () => true},
+    ms_g4SelBg: { type: "color", defaultValue: "", displayName: "Selected Background", hidden: () => true},
+    ms_g4SelText: { type: "color", defaultValue: "", displayName: "Selected Text", hidden: () => true},
     buttonLabel: { type: "string", defaultValue: "Site Themes", displayName: "Button Label" },
     showActiveThemeInLabel: { type: "boolean", defaultValue: false, displayName: "Show Active Theme Name on Button?", hidden: () => true },
     syncTriggerDotWithTheme: { type: "boolean", defaultValue: false, displayName: "Sync Button Dot Color With Active Theme?", hidden: () => true },
@@ -529,7 +522,7 @@ registerEcmdComponent(EcmdThemeGroupController, {
           children: [
             { type: "box", attrs: { id: "ecmd-theme-trigger-dot" }, styles: { width: "8px", height: "8px", minWidth: "8px", minHeight: "8px", borderRadius: "50%", backgroundColor: "#10B981" } },
             { type: "text", value: "Site Themes", attrs: { id: "ecmd-theme-trigger-label" }, styles: { color: "#F8FAFC", fontSize: "12px", fontWeight: "600" } },
-            { type: "text", value: "▼", attrs: { id: "ecmd-theme-trigger-arrow" }, styles: { color: "#94A3B8", fontSize: "10px" } }
+            { type: "text", value: "", attrs: { id: "ecmd-theme-trigger-arrow" }, styles: { color: "#94A3B8", fontSize: "10px" } }
           ]
         }
       ]
@@ -555,7 +548,7 @@ registerEcmdComponent(EcmdThemeGroupController, {
                     { type: "text", value: "Default Custom", styles: { color: "#F8FAFC", fontSize: "12px", fontWeight: "600" } }
                   ]
                 },
-                { type: "text", value: "✓", attrs: { id: "ecmd-theme-check-custom" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
+                { type: "text", value: "", attrs: { id: "ecmd-theme-check-custom" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
               ]
             },
             {
@@ -571,7 +564,7 @@ registerEcmdComponent(EcmdThemeGroupController, {
                     { type: "text", value: "Emerald Dark", styles: { color: "#F8FAFC", fontSize: "12px", fontWeight: "500" } }
                   ]
                 },
-                { type: "text", value: "✓", attrs: { id: "ecmd-theme-check-emerald-dark" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
+                { type: "text", value: "", attrs: { id: "ecmd-theme-check-emerald-dark" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
               ]
             },
             {
@@ -587,7 +580,7 @@ registerEcmdComponent(EcmdThemeGroupController, {
                     { type: "text", value: "Coastal Light", styles: { color: "#F8FAFC", fontSize: "12px", fontWeight: "500" } }
                   ]
                 },
-                { type: "text", value: "✓", attrs: { id: "ecmd-theme-check-coastal-light" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
+                { type: "text", value: "", attrs: { id: "ecmd-theme-check-coastal-light" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
               ]
             },
             {
@@ -603,7 +596,7 @@ registerEcmdComponent(EcmdThemeGroupController, {
                     { type: "text", value: "Midnight Slate", styles: { color: "#F8FAFC", fontSize: "12px", fontWeight: "500" } }
                   ]
                 },
-                { type: "text", value: "✓", attrs: { id: "ecmd-theme-check-midnight-slate" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
+                { type: "text", value: "", attrs: { id: "ecmd-theme-check-midnight-slate" }, styles: { color: "#10B981", fontSize: "12px", fontWeight: "700" } }
               ]
             }
           ]
@@ -615,7 +608,7 @@ registerEcmdComponent(EcmdThemeGroupController, {
 
 registerEcmdComponent(EcmdSideMenuController, {
   name: "EcmdSideMenuController",
-  displayName: "Side Menu Modal (☰)",
+  displayName: "Modal: Side Menu",
   importPath: "./components/EcmdSideMenuController",
   props: {
     open: {
@@ -641,7 +634,7 @@ registerEcmdComponent(EcmdSideMenuController, {
     align: {
       type: "choice",
       options: [
-        { value: "right", label: "Right (Top-Right ☰ Trigger)" },
+        { value: "right", label: "Right (Top-Right Trigger)" },
         { value: "left", label: "Left" },
         { value: "center", label: "Center" },
       ],
@@ -675,19 +668,19 @@ registerEcmdComponent(EcmdSideMenuController, {
     },
     cardThemeGroup: {
       type: "custom",
-      displayName: "🎨 Card Theme Group",
+      displayName: "Card Theme Group",
       defaultValue: "ecmd-group-3",
       control: EcmdGroupSelectControl as any,
     },
     itemThemeGroup: {
       type: "custom",
-      displayName: "🎨 Buttons Theme Group",
+      displayName: "Buttons Theme Group",
       defaultValue: "ecmd-group-4",
       control: EcmdGroupSelectControl as any,
     },
     triggerThemeGroup: {
       type: "custom",
-      displayName: "🎨 Trigger Theme Group",
+      displayName: "Trigger Theme Group",
       defaultValue: "none",
       control: EcmdGroupSelectControl as any,
     },
@@ -731,7 +724,7 @@ registerEcmdComponent(EcmdSideMenuController, {
 safePlasmicRegister("registerGlobalContext:EcmdDeviceGlobalContext", () => {
   PLASMIC.registerGlobalContext(EcmdDeviceGlobalContext, {
     name: "EcmdDeviceGlobalContext",
-    displayName: "📱 Device & Wallet Detector (Apple / Google)",
+    displayName: "Device & Wallet Detector (Apple / Google)",
     providesData: true,
     props: {
       previewEcosystem: {
@@ -748,251 +741,81 @@ safePlasmicRegister("registerGlobalContext:EcmdDeviceGlobalContext", () => {
   });
 });
 
+// === ECMD_BRUSHED_STEEL_BUTTON_START ===
+import { EcmdBrushedSteelButton } from "./components/EcmdBrushedSteelButton";
 
-
-registerEcmdComponent(EcmdPackagesRepeater, {
-  name: "EcmdPackagesRepeater",
-  displayName: "Packages Repeater (#packagesRep)",
-  importPath: "./components/EcmdPackagesRepeater",
-  providesData: true,
-  defaultStyles: { width: "100%" },
+registerEcmdComponent(EcmdBrushedSteelButton, {
+  name: "EcmdBrushedSteelButton",
+  displayName: "Button: Brushed Steel",
+  importPath: "./src/components/EcmdBrushedSteelButton",
   props: {
-    levelOrder: {
+    elementId: {
       type: "string",
-      defaultValue: "Classic,Premium,Luxury",
-      displayName: "📦 Package Level Order (Comma-Separated)",
-      description: "Orders the 3 Wix package level cards (e.g. Classic,Premium,Luxury)",
+      defaultValue: "",
+      displayName: "Element ID",
     },
-    themeGroup: { type: "custom", defaultValue: "ecmd-group-3", control: EcmdGroupSelectControl as any, displayName: "🎨 Card Theme Group" },
-    orientation: {
-      type: "choice",
-      options: [
-        { value: "vertical", label: "Vertical Stack" },
-        { value: "horizontal-wrap", label: "Horizontal Wrap (Side-by-Side)" },
-        { value: "horizontal-scroll", label: "Horizontal Scroll Strip" },
-        { value: "grid", label: "Multi-Column Grid" }
-      ],
-      defaultValue: "vertical",
-      displayName: "📐 Layout Orientation"
-    },
-    columns: {
-      type: "number",
-      min: 1,
-      max: 4,
-      defaultValue: 2,
-      displayName: "Grid Columns (1–4)",
-      hidden: (ps: any) => ps.orientation !== "grid"
-    },
-    cardWidth: {
+    label: {
       type: "string",
-      defaultValue: "380px",
-      displayName: "Card Width (Horizontal Modes)",
-      hidden: (ps: any) => ps.orientation !== "horizontal-wrap" && ps.orientation !== "horizontal-scroll"
+      defaultValue: "Exterior",
+      displayName: "Button Label",
     },
-    gap: {
+    width: {
       type: "number",
-      defaultValue: 20,
-      displayName: "Card Gap (px)"
+      defaultValue: 220,
+      displayName: "Width (px)",
     },
-    tabletBreakpointPx: {
+    height: {
       type: "number",
-      defaultValue: 1024,
-      displayName: "📱 Tablet Breakpoint (px)"
+      defaultValue: 35,
+      displayName: "Height (px)",
     },
-    tabletOrientation: {
-      type: "choice",
-      options: [
-        { value: "inherit", label: "Inherit Desktop Orientation" },
-        { value: "vertical", label: "Vertical Stack" },
-        { value: "horizontal-wrap", label: "Horizontal Wrap (Side-by-Side)" },
-        { value: "horizontal-scroll", label: "Horizontal Scroll Strip" },
-        { value: "grid", label: "Multi-Column Grid" }
-      ],
-      defaultValue: "inherit",
-      displayName: "📱 Tablet Orientation"
-    },
-    tabletColumns: {
-      type: "number",
-      min: 1,
-      max: 4,
-      defaultValue: 2,
-      displayName: "📱 Tablet Grid Columns (1–4)",
-      hidden: (ps: any) => ps.tabletOrientation !== "grid"
-    },
-    tabletCardWidth: {
-      type: "string",
-      defaultValue: "340px",
-      displayName: "📱 Tablet Card Width",
-      hidden: (ps: any) => ps.tabletOrientation !== "horizontal-wrap" && ps.tabletOrientation !== "horizontal-scroll"
-    },
-    tabletGap: {
-      type: "number",
-      defaultValue: 16,
-      displayName: "📱 Tablet Card Gap (px)"
-    },
-    mobileBreakpointPx: {
-      type: "number",
-      defaultValue: 768,
-      displayName: "📲 Mobile Breakpoint (px)"
-    },
-    mobileOrientation: {
-      type: "choice",
-      options: [
-        { value: "inherit", label: "Inherit Desktop Orientation" },
-        { value: "vertical", label: "Vertical Stack" },
-        { value: "horizontal-wrap", label: "Horizontal Wrap (Side-by-Side)" },
-        { value: "horizontal-scroll", label: "Horizontal Scroll Strip" },
-        { value: "grid", label: "Multi-Column Grid" }
-      ],
-      defaultValue: "vertical",
-      displayName: "📲 Mobile Orientation"
-    },
-    mobileColumns: {
-      type: "number",
-      min: 1,
-      max: 4,
-      defaultValue: 1,
-      displayName: "📲 Mobile Grid Columns (1–4)",
-      hidden: (ps: any) => ps.mobileOrientation !== "grid"
-    },
-    mobileCardWidth: {
-      type: "string",
-      defaultValue: "100%",
-      displayName: "📲 Mobile Card Width",
-      hidden: (ps: any) => ps.mobileOrientation !== "horizontal-wrap" && ps.mobileOrientation !== "horizontal-scroll"
-    },
-    mobileGap: {
-      type: "number",
-      defaultValue: 14,
-      displayName: "📲 Mobile Card Gap (px)"
-    },
-    useSeparateMobileTemplate: {
+    defaultPressed: {
       type: "boolean",
       defaultValue: false,
-      displayName: "📲 Use Separate Mobile Card Template?"
+      displayName: "Pressed by Default",
     },
-    mobileItemTemplate: {
-      type: "slot",
-      displayName: "📲 Mobile Package Card Template",
-      hidden: (ps: any) => !ps.useSeparateMobileTemplate
+    onPressedChange: {
+      type: "eventHandler",
+      argTypes: [{ name: "pressed", type: "boolean" }],
     },
-    desktopDetailsAction: {
-      type: "choice",
-      options: [
-        { value: "inline", label: "Expand Inline" },
-        { value: "modal", label: "Open Modal" },
-        { value: "drawer", label: "Open Drawer" }
-      ],
-      defaultValue: "inline",
-      displayName: "🖥️ Desktop Details Action"
-    },
-    tabletDetailsAction: {
-      type: "choice",
-      options: [
-        { value: "inherit", label: "Inherit Desktop Action" },
-        { value: "inline", label: "Expand Inline" },
-        { value: "modal", label: "Open Modal" },
-        { value: "drawer", label: "Open Drawer" }
-      ],
-      defaultValue: "inherit",
-      displayName: "📱 Tablet Details Action"
-    },
-    mobileDetailsAction: {
-      type: "choice",
-      options: [
-        { value: "inline", label: "Expand Inline" },
-        { value: "modal", label: "Open Modal" },
-        { value: "drawer", label: "Open Drawer" }
-      ],
-      defaultValue: "drawer",
-      displayName: "📲 Mobile Details Action"
-    },
-    itemTemplate: {
-      type: "slot",
-      displayName: "Package Card Template",
-      defaultValue: [
-        {
-          type: "vbox",
-          attrs: { id: "ecmd-pkg-card-wrapper" },
-          styles: { width: "100%", paddingTop: "20px", paddingRight: "20px", paddingBottom: "20px", paddingLeft: "20px", borderRadius: "12px" },
-          children: [
-            {
-              type: "hbox",
-              attrs: { "data-ecmd-pkg": "trust-bar" },
-              styles: { justifyContent: "space-between", marginBottom: "15px", fontSize: "12px", color: "#64748B" },
-              children: [
-                { type: "text", value: "✓ Online Booking" },
-                { type: "text", value: "✓ No Upfront Payments" },
-                { type: "text", value: "✓ Money Back Guarantee" },
-                { type: "text", value: "✓ Licensed, Insured, and Trained" }
-              ]
-            },
-            {
-              type: "hbox",
-              styles: { justifyContent: "space-between", alignItems: "stretch" },
-              children: [
-                {
-                  type: "vbox",
-                  styles: {},
-                  children: [
-                    { type: "text", value: "Premium Plus - Ceramic Coating", attrs: { "data-ecmd-pkg": "title" }, styles: { fontSize: "24px", fontWeight: "bold", marginBottom: "10px" } },
-                    { type: "text", value: "The ultimate protection and shine.", attrs: { "data-ecmd-pkg": "description" }, styles: { fontSize: "14px", marginBottom: "15px" } },
-                    {
-                      type: "hbox",
-                      styles: {},
-                      children: [
-                        { type: "button", value: "Interior Only", attrs: { "data-ecmd-scope-btn": "interior" } },
-                        { type: "button", value: "Full Detail", attrs: { "data-ecmd-scope-btn": "full", "data-ecmd-selected": "true" } },
-                        { type: "button", value: "Exterior Only", attrs: { "data-ecmd-scope-btn": "exterior" } }
-                      ]
-                    },
-                    {
-                      type: "hbox",
-                      styles: { justifyContent: "space-between", marginBottom: "20px", fontWeight: "bold", rowGap: "5px", columnGap: "5px" },
-                      children: [
-                        { type: "text", value: "Type: Sm. SUV", attrs: { "data-ecmd-pkg": "vehicle-label" } },
-                        { type: "text", value: "Duration: 4Hrs", attrs: { "data-ecmd-pkg": "duration" } },
-                        { type: "text", value: "SALE: $349", attrs: { "data-ecmd-pkg": "sale-price" }, styles: { color: "#10B981" } },
-                        { type: "text", value: "Price: $399", attrs: { "data-ecmd-pkg": "regular-price" }, styles: {} },
-                        { type: "text", value: "Add-Ons (99)", attrs: { "data-ecmd-pkg": "addons" } }
-                      ]
-                    },
-                    {
-                      type: "hbox",
-                      styles: { rowGap: "10px", columnGap: "10px" },
-                      children: [
-                        { type: "button", value: "Add to Cart", attrs: { "data-ecmd-pkg": "add-to-cart-btn" }, styles: { backgroundColor: "#128FB1", color: "white", paddingTop: "10px", paddingBottom: "10px", paddingLeft: "20px", paddingRight: "20px", borderRadius: "8px" } },
-                        { type: "button", value: "What's Included?", attrs: { "data-ecmd-pkg": "whats-included-btn" }, styles: { backgroundColor: "transparent", color: "#128FB1", paddingTop: "10px", paddingBottom: "10px", paddingLeft: "20px", paddingRight: "20px", borderRadius: "8px" } }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  type: "vbox",
-                  styles: {},
-                  children: [
-                    { type: "img", src: ECMD_PKG_HERO_PLACEHOLDER_URI, attrs: { "data-ecmd-pkg": "hero-image" }, styles: { width: "100%", height: "200px", borderRadius: "8px", marginBottom: "10px" } },
-                    { type: "img", src: ECMD_PKG_GUARANTEE_BADGE_URI, attrs: { "data-ecmd-pkg": "guarantee-badge" }, styles: {} },
-                    {
-                      type: "hbox",
-                      attrs: { "data-ecmd-pkg": "reviews-bar" },
-                      styles: { alignItems: "center", rowGap: "5px", columnGap: "5px" },
-                      children: [
-                        { type: "text", value: "Google G ★★★★★", styles: { color: "#F59E0B" } },
-                        { type: "text", value: "4.9", attrs: { "data-ecmd-pkg": "review-score" }, styles: { fontWeight: "bold" } },
-                        { type: "text", value: "out of 9400 Google Reviews", attrs: { "data-ecmd-pkg": "review-count" }, styles: { fontSize: "12px", color: "#64748B" } }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  }
+  },
 });
+// === ECMD_BRUSHED_STEEL_BUTTON_END ===
+
+// === ECMD_VEHICLE_DROPDOWN_START ===
+import { EcmdVehicleDropdown } from "./components/EcmdVehicleDropdown";
+
+registerEcmdComponent(EcmdVehicleDropdown, {
+  name: "EcmdVehicleDropdown",
+  displayName: "Dropdown: Vehicle Selector",
+  importPath: "./src/components/EcmdVehicleDropdown",
+  props: {
+    previewOpen: { type: "boolean", defaultValue: false, displayName: "Preview Open on Canvas" },
+    closeOnOutsideClick: { type: "boolean", defaultValue: true, displayName: "Auto-Close on Outside Click" },
+    cardAlign: { type: "choice", options: ["right", "left"], defaultValue: "right", displayName: "Card Alignment" },
+    cardGap: { type: "string", defaultValue: "8px", displayName: "Card to Trigger Gap (px, rem)" },
+    placeholderLabel: { type: "string", defaultValue: "Select Your Vehicle...", displayName: "Placeholder Label" },
+    selectedLabel: { type: "string", defaultValue: "", displayName: "Selected Vehicle Label" },
+    cardWidth: { type: "string", defaultValue: "max-content", displayName: "Card Width (%, px, max-content)" },
+    cardHeight: { type: "string", defaultValue: "auto", displayName: "Card Height (%, px, auto)" },
+    maxCardHeight: { type: "string", defaultValue: "80vh", displayName: "Max Card Height (px, vh)" },
+    triggerSlot: { type: "slot", displayName: "Trigger Content Slot", defaultValue: [] },
+    cardSlot: { type: "slot", displayName: "Dropdown Card Content Slot", defaultValue: [] },
+    triggerId: { type: "string", defaultValue: "vehicleSelectDropButton", displayName: "Trigger ID" },
+    boxId: { type: "string", defaultValue: "vehicleSelectBox", displayName: "Dropdown Box ID" },
+    onSelectVehicle: { type: "eventHandler", argTypes: [{ name: "item", type: "object" }, { name: "index", type: "number" }] },
+    onAddNewVehicle: { type: "eventHandler", argTypes: [] },
+  },
+});
+// === ECMD_VEHICLE_DROPDOWN_END ===
+
+
+
+
+
+
+
+
 
 
 

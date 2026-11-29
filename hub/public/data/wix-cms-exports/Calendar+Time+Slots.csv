@@ -1,0 +1,4 @@
+﻿"Title","ID","Created Date","Updated Date","Owner","token","label","expectedHour","Weekly Available Text","Weekly Unavailable Text","arrivalHour"
+"Slot 1","17609a6f-d33b-4cb7-8813-7b3f7bf1d86d",2026-07-11T19:22:10Z,2026-10-07T17:41:42Z,"694137b8-3b61-4856-af22-0aaded220973","token_1","9-11am Arrival",11,"AM","AM",9
+"Slot 2","d825e528-8f93-4015-ae02-8b065d0f6573",2026-07-11T19:22:11Z,2026-10-07T17:41:42Z,"694137b8-3b61-4856-af22-0aaded220973","token_2","1-3pm Arrival",15,"PM","PM",13
+"Slot 3","db847bef-c500-43c7-9e79-2a1731e9b5fa",2026-10-07T16:15:16Z,2026-10-07T17:41:42Z,"694137b8-3b61-4856-af22-0aaded220973","token_3","3-5pm Arrival",17,"PM Late","PM Late",15

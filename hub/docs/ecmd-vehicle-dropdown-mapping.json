@@ -1,0 +1,80 @@
+﻿{
+  "project": "Emerald Coast Mobile Detailing (ECMD)",
+  "plasmicPage": "Packages",
+  "csvDataDirectory": "/data/wix-cms-exports/",
+  "csvFiles": {
+    "packages": "servicePackages.csv",
+    "vehicles": "Customer+Vehicles.csv",
+    "vehicleCategories": "Vehicle+Categories.csv",
+    "whatsIncluded": "What_s+Included+(Auto).csv"
+  },
+  "footer": {
+    "layerName": "Footer: Site Footer"
+  },
+  "vehicleDropdown": {
+    "componentName": "EcmdVehicleDropdown",
+    "displayName": "Dropdown: Vehicle Selector",
+    "trigger": {
+      "containerId": "vehicleSelectDropButton",
+      "textId": "vehicleSelectDropText",
+      "chevronId": "vehicleSelectDropChevron",
+      "wixCounterpart": "#vehicleSelectDropButton"
+    },
+    "card": {
+      "containerId": "vehicleSelectBox",
+      "repeaterContainerId": "vehicleSelectRep",
+      "repeatedButtonId": "vehicleSelectButton",
+      "optionTextId": "vehicleSelectOptionText",
+      "optionCheckmarkId": "vehicleSelectOptionCheck",
+      "errorTextId": "vehicleTypeError"
+    }
+  },
+  "vehicleButtonsBar": {
+    "imageButtonsBar": {
+      "containerId": "vehicleImageButtonsBar",
+      "buttons": [
+        { "id": "vehicleImgBtnSedan", "vehicleSizeId": "Car", "subCategory": "Sedan" },
+        { "id": "vehicleImgBtnSuv", "vehicleSizeId": "SmSuv", "subCategory": "Sm. SUV" },
+        { "id": "vehicleImgBtnTruck", "vehicleSizeId": "Truck", "subCategory": "Truck" },
+        { "id": "vehicleImgBtnVan", "vehicleSizeId": "LgSuv", "subCategory": "Lg. SUV" }
+      ]
+    },
+    "colorButtonsBar": {
+      "containerId": "vehicleColorButtonsBar",
+      "buttons": [
+        { "id": "vehicleColorBtnSedan", "vehicleSizeId": "Car", "subCategory": "Sedan" },
+        { "id": "vehicleColorBtnSuv", "vehicleSizeId": "SmSuv", "subCategory": "Sm. SUV" },
+        { "id": "vehicleColorBtnTruck", "vehicleSizeId": "Truck", "subCategory": "Truck" },
+        { "id": "vehicleColorBtnVan", "vehicleSizeId": "LgSuv", "subCategory": "Lg. SUV" }
+      ]
+    }
+  },
+  "packagesRepeater": {
+    "plasmicLayers": {
+      "repeaterWrapper": "Repeater: Packages",
+      "repeatedCard": "Repeater Cards"
+    },
+    "wixRepeaterId": "#packageRep",
+    "cardElements": {
+      "title": { "id": "packageRepTitle", "csv": "packageLevel + subTitle" },
+      "description": { "id": "packageRepDescrition", "csv": "description" },
+      "vehicleSize": { "id": "packageRepVehicle", "csv": "subCategory" },
+      "duration": { "id": "packageRepDuration", "csv": "duration + ' Hrs'" },
+      "addonsCount": { "id": "packageRepAddons", "csv": "savedAddOns.length" },
+      "basePrice": { "id": "packageRepPrice", "csv": "price + addOnsTotal" },
+      "saleBadge": { "id": "packageRepSale", "csv": "saleTitle" },
+      "saleLine": { "id": "packageRepSaleLine", "csv": "Slides over packageRepPrice when salePrice > 0 && salePrice < price" },
+      "salePrice": { "id": "packageRepSalePrice", "csv": "salePrice + addOnsTotal" },
+      "image": { "id": "packageRepImage", "csv": "Image (wix:image -> static.wixstatic.com/media)" },
+      "detailTypeTabs": {
+        "interior": "packageRepInteriorButton",
+        "exterior": "packageRepExteriorButton",
+        "full": "packageRepFullButton"
+      },
+      "actions": {
+        "whatsIncluded": "packageRepWhatsIncluded",
+        "bookCartButton": "packageRepCartButton"
+      }
+    }
+  }
+}

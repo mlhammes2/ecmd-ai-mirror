@@ -1,4 +1,4 @@
-import {
+﻿import {
   buildInitialGroupsFromProps,
   resolveGroupPrimaryClass,
   hydrateLegacyStateOverrides,
@@ -678,7 +678,7 @@ export function makeCssRule(
   const stateOv = extraM3?.stateOverrides;
 
   // ===========================================================================
-  // 2) HOVER (Not Disabled & Not Selected — prevents flashing Hover over Selected!)
+  // 2) HOVER (Not Disabled & Not Selected prevents flashing Hover over Selected!)
   // ===========================================================================
   const hoverSelectors = baseTokens.map(
     (b) => b + ":hover" + NOT_DISABLED_GUARD + NOT_SELECTED_GUARD
@@ -737,7 +737,7 @@ export function makeCssRule(
   });
 
   // ===========================================================================
-  // 6) DISABLED (Always LAST in cascade — wins even if data-ecmd-selected="true"!)
+  // 6) DISABLED (Always LAST in cascade wins even if data-ecmd-selected="true"!)
   // ===========================================================================
   const disabledSelectors = baseTokens.flatMap((b) => [
     b + ":disabled",
@@ -1368,7 +1368,7 @@ Boolean(inCanvas)
                 child.style.removeProperty("background-color");
               }
             }
-            if ((txt === "✓" || txt === "✔") && child.children.length === 0) {
+            if ((txt === "" || txt === "") && child.children.length === 0) {
               child.style.opacity = item.selected ? "1" : "0";
             }
           }
@@ -1527,108 +1527,6 @@ Boolean(inCanvas)
           }}
         >
           {children}
-          <div
-            data-ecmd-theme-toolbar="true"
-            onClick={(e) => e.stopPropagation()}
-            onMouseDown={(e) => e.stopPropagation()}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "5px",
-              marginTop: children ? "7px" : "0px",
-              paddingTop: children ? "7px" : "0px",
-              borderTop: children ? "1px solid rgba(148, 163, 184, 0.25)" : "none"
-            }}
-          >
-            <button
-              type="button"
-              data-ecmd-open-groups-btn="true"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("ecmd-open-groups-modal"));
-                }
-              }}
-              style={{
-                flex: 1,
-                padding: "4px 6px",
-                borderRadius: "6px",
-                border: "1px solid rgba(148, 163, 184, 0.32)",
-                background: "rgba(15, 23, 42, 0.12)",
-                color: "inherit",
-                fontSize: "10.5px",
-                fontWeight: 700,
-                cursor: "pointer",
-                whiteSpace: "nowrap"
-              }}
-            >
-              📂 Groups
-            </button>
-            <button
-              type="button"
-              data-ecmd-open-images-btn="true"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("ecmd-open-images-modal"));
-                }
-              }}
-              style={{
-                flex: 1,
-                padding: "4px 6px",
-                borderRadius: "6px",
-                border: "1px solid rgba(148, 163, 184, 0.32)",
-                background: "rgba(15, 23, 42, 0.12)",
-                color: "inherit",
-                fontSize: "10.5px",
-                fontWeight: 700,
-                cursor: "pointer",
-                whiteSpace: "nowrap"
-              }}
-            >
-              🖼️ Images
-            </button>
-            <button
-              type="button"
-              data-ecmd-open-tokens-btn="true"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("ecmd-open-tokens-modal"));
-                }
-              }}
-              style={{
-                flex: 1,
-                padding: "4px 6px",
-                borderRadius: "6px",
-                border: "1px solid rgba(148, 163, 184, 0.32)",
-                background: "rgba(15, 23, 42, 0.12)",
-                color: "inherit",
-                fontSize: "10.5px",
-                fontWeight: 700,
-                cursor: "pointer",
-                whiteSpace: "nowrap"
-              }}
-            >
-              🔖 Tokens
-            </button>
-            <button
-              type="button"
-              data-ecmd-open-attr-profiles-btn="true"
-              onClick={() => setAttrProfilesOpen((v) => !v)}
-              style={{
-                flex: 1,
-                padding: "4px 6px",
-                borderRadius: "6px",
-                border: attrProfilesOpen ? "1px solid #14B8A6" : "1px solid rgba(148, 163, 184, 0.32)",
-                background: attrProfilesOpen ? "rgba(20, 184, 166, 0.20)" : "rgba(15, 23, 42, 0.12)",
-                color: "inherit",
-                fontSize: "10.5px",
-                fontWeight: 700,
-                cursor: "pointer",
-                whiteSpace: "nowrap"
-              }}
-            >
-              🎛️ Attributes
-            </button>
-          </div>
         </div>
       )}
       <EcmdAttributeProfilesModal
@@ -1648,3 +1546,4 @@ Boolean(inCanvas)
     </div>
   );
 }
+

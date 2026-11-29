@@ -1,4 +1,4 @@
-import { EcmdPlasmicColorRow, EcmdPlasmicShadowRow } from "./EcmdPlasmicColorRow";
+﻿import { EcmdPlasmicColorRow, EcmdPlasmicShadowRow } from "./EcmdPlasmicColorRow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EcmdPaddingBoxControl, EcmdMarginBoxControl, EcmdGapControl, EcmdRadiusBoxControl } from "./EcmdSpacingBoxControl";
@@ -81,7 +81,7 @@ export const GROUP_STATE_TABS: Array<{
   { id: "focus", label: "Focus / Active", shortLabel: "Focus", hint: "Keyboard focus & active press (not disabled)" },
   { id: "selected", label: "Selected", shortLabel: "Selected", hint: "Selected & not disabled (data-ecmd-selected / aria-selected / .is-selected)" },
   { id: "selectedHover", label: "Selected + Hover", shortLabel: "Sel+Hover", hint: "Hovering an already-selected element (not disabled)" },
-  { id: "disabled", label: "Disabled", shortLabel: "Disabled", hint: "Disabled state — always wins even if selected" }
+  { id: "disabled", label: "Disabled", shortLabel: "Disabled", hint: "Disabled state always wins even if selected" }
 ];
 
 export interface GroupStateThemeValues extends ThemeTextShadowConfig {
@@ -115,9 +115,9 @@ export const THEME_GROUP_BREAKPOINT_OPTIONS: Array<{
   label: string;
 }> = [
   { value: "all", label: "All Breakpoints (Default)" },
-  { value: "desktop", label: "🖥️ Desktop (> 1024px)" },
-  { value: "tablet", label: "📱 Tablet (768px–1024px)" },
-  { value: "mobile", label: "📲 Mobile (< 768px)" }
+  { value: "desktop", label: "Desktop (> 1024px)" },
+  { value: "tablet", label: "Tablet (768px1024px)" },
+  { value: "mobile", label: "Mobile (< 768px)" }
 ];
 
 export interface GroupFluidScaleConfig {
@@ -925,7 +925,7 @@ function ColorRow({ label, value, isMixed, onChange }: { label: string; value: s
         <input
           type="text"
           value={isMixed ? "" : (value || "")}
-          placeholder={isMixed ? "Mixed — edit to sync" : "unset"}
+          placeholder={isMixed ? "Mixed edit to sync" : "unset"}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => e.stopPropagation()}
           style={{
@@ -963,8 +963,7 @@ function ColorRow({ label, value, isMixed, onChange }: { label: string; value: s
             padding: 0
           }}
         >
-          ⋮
-        </button>
+          </button>
       </div>
 
       {menuOpen && (
@@ -993,7 +992,7 @@ function ColorRow({ label, value, isMixed, onChange }: { label: string; value: s
             onMouseEnter={(e) => (e.currentTarget.style.background = "#F1F5F9")}
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >
-            <span>💧</span><span>Eyedropper</span>
+            <span></span><span>Eyedropper</span>
           </button>
           <button
             type="button"
@@ -1002,7 +1001,7 @@ function ColorRow({ label, value, isMixed, onChange }: { label: string; value: s
             onMouseEnter={(e) => (e.currentTarget.style.background = "#F1F5F9")}
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >
-            <span>🫥</span><span>Set Transparent</span>
+            <span></span><span>Set Transparent</span>
           </button>
           {value && !isMixed && (
             <button
@@ -1012,7 +1011,7 @@ function ColorRow({ label, value, isMixed, onChange }: { label: string; value: s
               onMouseEnter={(e) => (e.currentTarget.style.background = "#F1F5F9")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
             >
-              <span>📋</span><span>Copy Value</span>
+              <span></span><span>Copy Value</span>
             </button>
           )}
           <button
@@ -1022,7 +1021,7 @@ function ColorRow({ label, value, isMixed, onChange }: { label: string; value: s
             onMouseEnter={(e) => (e.currentTarget.style.background = "#FEF2F2")}
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
           >
-            <span>✕</span><span>Clear (Unset)</span>
+            <span></span><span>Clear (Unset)</span>
           </button>
         </div>
       )}
@@ -1116,8 +1115,8 @@ function saveStudioUI(next: PersistedStudioUI) {
 }
 
 export const STUDIO_THEME_OPTIONS: Array<{ id: string; label: string }> = [
-  { id: "cl", label: "☀️ Light theme" },
-  { id: "ms", label: "🌙 Dark theme" }
+  { id: "cl", label: "Light theme" },
+  { id: "ms", label: "Dark theme" }
 ];
 export function EcmdDynamicGroupManagerControl(props: any) {
   const MIN_W = 346;
@@ -2451,7 +2450,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           opacity: otherCount === 0 ? 0.6 : 1
         }}
       >
-        Copy Attributes From {isOpen ? "▴" : "▾"}
+        Copy Attributes From {isOpen ? "" : ""}
       </button>
     );
   };
@@ -2736,8 +2735,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   padding: "0 2px"
                 }}
               >
-                ×
-              </button>
+                </button>
             </div>
           </div>
         )}
@@ -2772,8 +2770,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             onClick={() => setLiveStatePreviewEnabled((prev) => !prev)}
             title={
               isShowing
-                ? `Live Canvas Preview ON — Showing ${activeStateShortLabel} directly on canvas without hovering. Click to pause and test native interaction.`
-                : `Live Canvas Preview PAUSED — Native :hover/:focus active. Click to show ${activeStateShortLabel} live on canvas.`
+                ? `Live Canvas Preview ON Showing ${activeStateShortLabel} directly on canvas without hovering. Click to pause and test native interaction.`
+                : `Live Canvas Preview PAUSED Native :hover/:focus active. Click to show ${activeStateShortLabel} live on canvas.`
             }
             style={{
               display: "inline-flex",
@@ -2793,8 +2791,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           >
             <span>
               {isShowing
-                ? `👁️ Showing ${activeStateShortLabel} on Canvas`
-                : `👁️‍🗨️ Preview Off (${activeStateShortLabel})`}
+                ? `Showing ${activeStateShortLabel} on Canvas`
+                : `Preview Off (${activeStateShortLabel})`}
             </span>
           </button>
         ) : !liveStatePreviewEnabled ? (
@@ -2822,7 +2820,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               whiteSpace: "nowrap"
             }}
           >
-            <span>👁️‍🗨️ Live Preview Paused</span>
+            <span>Live Preview Paused</span>
           </button>
         ) : null}
       </div>
@@ -3103,7 +3101,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             onClick={handleToggleNone}
             title={
               isNoneActive
-                ? "Border Off (0px none) active — click to return to Unset"
+                ? "Border Off (0px none) active click to return to Unset"
                 : "Turn border completely Off (emits 0px none transparent !important)"
             }
             style={{
@@ -3120,7 +3118,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               lineHeight: 1.2
             }}
           >
-            🚫 None (0px)
+            None (0px)
           </button>
           <div
             style={{
@@ -3135,8 +3133,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             }}
             title={
               hasCustomShorthand
-                ? `Multi-side border width (${rawWidthStr}) — type 0–16 to set uniform px`
-                : "Border Width in px (0–16; entering 0 activates None / 0px)"
+                ? `Multi-side border width (${rawWidthStr}) type 016 to set uniform px`
+                : "Border Width in px (016; entering 0 activates None / 0px)"
             }
           >
             <input
@@ -3147,7 +3145,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               aria-label="Border Width (px)"
               data-ecmd-border-width-input="true"
               value={parsedNumPx !== null ? String(parsedNumPx) : ""}
-              placeholder={opts.borderWidthMixed ? "Mix" : hasCustomShorthand ? "…" : "px"}
+              placeholder={opts.borderWidthMixed ? "Mix" : hasCustomShorthand ? "" : "px"}
               onChange={(e) => handleWidthInputChange(e.target.value)}
               onKeyDown={(e) => e.stopPropagation()}
               style={{
@@ -3211,8 +3209,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               lineHeight: 1.1
             }}
           >
-            ↺
-          </button>
+            </button>
           {opts.borderTokenBinding && (
             <button
               type="button"
@@ -3232,8 +3229,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 lineHeight: 1.1
               }}
             >
-              🔖
-            </button>
+              </button>
           )}
         </div>
         {isLinkedFullBorderTok && linkedBorderTok && opts.borderTokenBinding && (
@@ -3345,8 +3341,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               lineHeight: 1.1
             }}
           >
-            🔖
-          </button>
+            </button>
         </div>
         {linkedRadTok && (
           <div style={{ marginLeft: "18px", display: "flex", alignItems: "center" }}>
@@ -3473,11 +3468,11 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               }}
             >
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                📏 Fluid Auto-Scale (Responsive)
+                Fluid Auto-Scale (Responsive)
               </span>
               <span style={{ fontSize: "10px", color: "#64748B", flexShrink: 0 }}>
-                {isFluidActive ? "clamp() · " : ""}
-                {fluidScaleOpen ? "▾" : "▸"}
+                {isFluidActive ? "clamp() " : ""}
+                {fluidScaleOpen ? "" : ""}
               </span>
             </button>
           </div>
@@ -3782,8 +3777,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               cursor: "pointer"
             }}
           >
-            🎛️
-          </button>
+            </button>
           <select
             value={editPalette}
             data-ecmd-studio-palette-select="true"
@@ -3814,8 +3808,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           onClick={() => { setMultiPickerOpen(false); setPanelOpen(false); }}
           style={{ border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#0F172A", borderRadius: "6px", padding: "3px 8px", fontSize: "11px", fontWeight: 700, cursor: "pointer" }}
         >
-          ✕
-        </button>
+          </button>
       </div>
 
       {/* Theme Groups Inspector Sticky Filter, Sort, Accordion & Selector Bar */}
@@ -3836,7 +3829,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
       >
         <div
           data-ecmd-groups-inspector-header="true"
-          title="Theme Groups Inspector (Groups Inspector) — per-state CSS class/selector styling panel"
+          title="Theme Groups Inspector (Groups Inspector) per-state CSS class/selector styling panel"
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}
         >
           <span style={{ fontSize: "10.5px", fontWeight: 800, letterSpacing: "0.02em", color: "#0F766E" }}>
@@ -3864,7 +3857,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             aria-label="Search groups, classes, or tokens"
             data-ecmd-groups-search-input="true"
             value={groupSearch}
-            placeholder="🔍 Search groups, classes, or tokens..."
+            placeholder="Search groups, classes, or tokens..."
             onChange={(e) => setGroupSearch(e.target.value)}
             onKeyDown={(e) => e.stopPropagation()}
             style={{
@@ -3904,12 +3897,11 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 padding: 0
               }}
             >
-              ✕
-            </button>
+              </button>
           )}
         </div>
 
-        {/* Sort Pills (A → Z Default / Z → A / Custom) + Collapse All / Expand All */}
+        {/* Sort Pills (A Z Default / Z A / Custom) + Collapse All / Expand All */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "4px", flexWrap: "wrap" }}>
           <div
             data-ecmd-groups-sort-bar="true"
@@ -3917,8 +3909,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           >
             {(
               [
-                { id: "az", label: "A → Z", title: "Natural alphabetical order (A to Z)" },
-                { id: "za", label: "Z → A", title: "Reverse natural alphabetical order (Z to A)" },
+                { id: "az", label: "A Z", title: "Natural alphabetical order (A to Z)" },
+                { id: "za", label: "Z A", title: "Reverse natural alphabetical order (Z to A)" },
                 { id: "custom", label: "Custom", title: "Custom / Recent creation order" }
               ] as const
             ).map((opt) => {
@@ -3972,7 +3964,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   whiteSpace: "nowrap"
                 }}
               >
-                ▾ Collapse All
+                Collapse All
               </button>
               <button
                 type="button"
@@ -3991,7 +3983,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   whiteSpace: "nowrap"
                 }}
               >
-                ▸ Expand All
+                Expand All
               </button>
             </div>
           )}
@@ -4013,14 +4005,14 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             outline: "none"
           }}
         >
-          {enabledGroups.length === 0 && <option value="0">— No Groups (Click Add Group) —</option>}
-          {enabledGroups.length < 100 && <option value="__ADD_GROUP__">➕ Add Group...</option>}
-          {enabledGroups.length > 1 && <option value="multi">✨ Edit Multiple...</option>}
-          <option value="__SYNC_GOOGLE_M3__">🔄 Revert Google Default</option>
-          {enabledGroups.length > 0 && <option disabled>──────────────</option>}
+          {enabledGroups.length === 0 && <option value="0">No Groups (Click Add Group) </option>}
+          {enabledGroups.length < 100 && <option value="__ADD_GROUP__">Add Group...</option>}
+          {enabledGroups.length > 1 && <option value="multi">Edit Multiple...</option>}
+          <option value="__SYNC_GOOGLE_M3__">Revert Google Default</option>
+          {enabledGroups.length > 0 && <option disabled></option>}
           {sortedEnabledGroups.map((g) => (
             <option key={g.id} value={String(g.id)}>
-              {g.pinned ? "📌 " : ""}{g.name || ("Group " + g.id)} ({(g.selector || "").split(",")[0]})
+              {g.pinned ? "" : ""}{g.name || ("Group " + g.id)} ({(g.selector || "").split(",")[0]})
             </option>
           ))}
         </select>
@@ -4055,7 +4047,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               >
                 {attrStore.profiles.map((p) => (
                   <option key={p.id} value={p.id}>
-                    🎛️ {p.name}
+                    {p.name}
                   </option>
                 ))}
               </select>
@@ -4080,8 +4072,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   lineHeight: 1
                 }}
               >
-                🗑️
-              </button>
+                </button>
               <button
                 type="button"
                 data-ecmd-new-group-btn="true"
@@ -4126,8 +4117,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 cursor: "pointer"
               }}
             >
-              <span>🎯 Target Groups ({activeMultiIds.length} of {enabledGroups.length} toggled ON)</span>
-              <span>{multiPickerOpen ? "▴" : "▾"}</span>
+              <span>Target Groups ({activeMultiIds.length} of {enabledGroups.length} toggled ON)</span>
+              <span>{multiPickerOpen ? "" : ""}</span>
             </button>
 
             {multiPickerOpen && (
@@ -4153,7 +4144,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                     <button type="button" onClick={() => commitState({ ...state, multiIds: enabledGroups.map((g) => g.id) })} style={{ border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#334155", borderRadius: "5px", padding: "2px 7px", fontSize: "10.5px", fontWeight: 600, cursor: "pointer" }}>All</button>
                     <button type="button" onClick={() => commitState({ ...state, multiIds: [] })} style={{ border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#64748B", borderRadius: "5px", padding: "2px 7px", fontSize: "10.5px", fontWeight: 600, cursor: "pointer" }}>None</button>
                   </div>
-                  <button type="button" onClick={() => setMultiPickerOpen(false)} style={{ border: "none", background: "#8B5CF6", color: "#FFFFFF", borderRadius: "5px", padding: "3px 9px", fontSize: "10.5px", fontWeight: 700, cursor: "pointer" }}>✓ Done</button>
+                  <button type="button" onClick={() => setMultiPickerOpen(false)} style={{ border: "none", background: "#8B5CF6", color: "#FFFFFF", borderRadius: "5px", padding: "3px 9px", fontSize: "10.5px", fontWeight: 700, cursor: "pointer" }}>Done</button>
                 </div>
 
                 <div style={{ maxHeight: Math.max(196, winBox.height - 175) + "px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "4px", paddingRight: "2px" }}>
@@ -4175,7 +4166,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                         }}
                       >
                         <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-                          <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#0F172A", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{g.pinned ? "📌 " : ""}{g.name || ("Group " + g.id)}</span>
+                          <span style={{ fontSize: "11.5px", fontWeight: 600, color: "#0F172A", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{g.pinned ? "" : ""}{g.name || ("Group " + g.id)}</span>
                           <span style={{ fontSize: "10px", color: "#64748B", fontFamily: "ui-monospace, monospace" }}>{g.selector || (".group-" + g.id)}</span>
                         </div>
                         {/* Pill Toggle Switch */}
@@ -4193,7 +4184,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
       </div>
       )}
 
-      {/* Body: Either 🖼️ Images Tab OR 🔖 Tokens Tab OR Batch Shared-Property Editor OR Single Group Editor */}
+      {/* Body: Either Images Tab OR Tokens Tab OR Batch Shared-Property Editor OR Single Group Editor */}
       <div style={{ flex: 1, minHeight: 0, padding: "10px 14px 20px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "10px" }}>
         {activeStudioTab === "images" ? (
           <EcmdThemeImagesTab
@@ -4218,7 +4209,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
         ) : isMultiMode ? (
           activeMultiIds.length === 0 ? (
             <div style={{ padding: "18px 12px", textAlign: "center", color: "#64748B", background: "#F8FAFC", borderRadius: "8px", border: "1px dashed #CBD5E1" }}>
-              Click <b>🎯 Target Groups</b> above and toggle ON at least 2 groups to batch-edit their shared styles!
+              Click <b>Target Groups</b> above and toggle ON at least 2 groups to batch-edit their shared styles!
             </div>
           ) : (
             <div style={{ border: "1px solid rgba(139, 92, 246, 0.35)", borderRadius: "9px", padding: "10px 12px", background: "#FFFFFF", display: "flex", flexDirection: "column", gap: "7px" }}>
@@ -4230,7 +4221,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                     </span>
                   ))}
                 </div>
-                <button type="button" onClick={() => setConfirmDeleteId("multi")} style={{ border: "1px solid rgba(220,38,38,0.25)", background: "rgba(239,68,68,0.10)", color: "#DC2626", borderRadius: "5px", padding: "3px 7px", fontSize: "10.5px", fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>🗑️ Delete ({activeMultiIds.length})</button>
+                <button type="button" onClick={() => setConfirmDeleteId("multi")} style={{ border: "1px solid rgba(220,38,38,0.25)", background: "rgba(239,68,68,0.10)", color: "#DC2626", borderRadius: "5px", padding: "3px 7px", fontSize: "10.5px", fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Delete ({activeMultiIds.length})</button>
               </div>
 
               {/* Apply Attribute Profile... (Non-destructive) + Quick-Delete Profile Icon */}
@@ -4250,7 +4241,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                       }}
                       style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#334155", cursor: "pointer", outline: "none" }}
                     >
-                      <option value="">🎛️ Apply Attribute Profile...</option>
+                      <option value="">Apply Attribute Profile...</option>
                       {attrStore.profiles.map((p) => (
                         <option key={p.id} value={p.id}>{p.name}</option>
                       ))}
@@ -4282,8 +4273,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                         lineHeight: 1
                       }}
                     >
-                      🗑️
-                    </button>
+                      </button>
                   </div>
                 );
               })()}
@@ -4302,7 +4292,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   }}
                   style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#334155", cursor: "pointer", outline: "none" }}
                 >
-                  {mBreakpointTarget.mixed && <option value="__MIXED__">Mixed — select to sync</option>}
+                  {mBreakpointTarget.mixed && <option value="__MIXED__">Mixed select to sync</option>}
                   {THEME_GROUP_BREAKPOINT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>{opt.label}</option>
                   ))}
@@ -4403,7 +4393,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                         onChange={(e) => toggleMultipleGroupsProp("spacing", e.target.checked)}
                         style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
                       />
-                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500 }}>📐 Spacing {mSpc.mixed ? "(Mixed)" : ""}</span>
+                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500 }}>Spacing {mSpc.mixed ? "(Mixed)" : ""}</span>
                     </div>
                     <input type="checkbox" checked={Boolean(anySpacingInMulti)} onChange={(e) => updateMultipleGroups({ spacing: e.target.checked })} style={{ cursor: "pointer" }} />
                   </div>
@@ -4522,12 +4512,12 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                       />
                       <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
                       <select value={mFW.mixed ? "__MIXED__" : String(mFW.val || "")} onChange={(e) => { if (e.target.value !== "__MIXED__") updateMultipleGroups({ fontWeight: e.target.value }); }} style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
-                        {mFW.mixed && <option value="__MIXED__">Mixed — select to sync</option>}
+                        {mFW.mixed && <option value="__MIXED__">Mixed select to sync</option>}
                         <option value="">Unset (Inherit)</option>
-                        <option value="400">400 — Regular</option>
-                        <option value="500">500 — Google Medium</option>
-                        <option value="600">600 — Semi-Bold</option>
-                        <option value="700">700 — Bold</option>
+                        <option value="400">400 Regular</option>
+                        <option value="500">500 Google Medium</option>
+                        <option value="600">600 Semi-Bold</option>
+                        <option value="700">700 Bold</option>
                       </select>
                     </div>
                     <EcmdPlasmicShadowRow
@@ -4767,10 +4757,10 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                       <select value={smFW.mixed ? "__MIXED__" : String(smFW.val || "")} onChange={(e) => { if (e.target.value !== "__MIXED__") updateMultipleGroupsStateScalar(stKey, { fontWeight: e.target.value }); }} style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
                         {smFW.mixed && <option value="__MIXED__">Mixed</option>}
                         <option value="">Inherit Default</option>
-                        <option value="400">400 — Regular</option>
-                        <option value="500">500 — Google Medium</option>
-                        <option value="600">600 — Semi-Bold</option>
-                        <option value="700">700 — Bold</option>
+                        <option value="400">400 Regular</option>
+                        <option value="500">500 Google Medium</option>
+                        <option value="600">600 Semi-Bold</option>
+                        <option value="700">700 Bold</option>
                       </select>
                     </div>
                     <EcmdPlasmicShadowRow
@@ -4933,7 +4923,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: "5px", minWidth: 0, flex: 1 }}>
                         <span style={{ fontSize: "10px", color: "#64748B", width: "10px", flexShrink: 0, textAlign: "center" }}>
-                          {isExpanded ? "▾" : "▸"}
+                          {isExpanded ? "" : ""}
                         </span>
                         <span
                           title="Active theme background / text preview"
@@ -5005,8 +4995,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                             opacity: grp.pinned ? 1 : 0.65
                           }}
                         >
-                          📌
-                        </button>
+                          </button>
                       </div>
                     </div>
 
@@ -5048,7 +5037,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                         </div>
                         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "wrap" }}>
                           <span style={{ fontSize: "10px", color: "#64748B" }}>
-                            #{grp.id} · {grp.breakpointTarget && grp.breakpointTarget !== "all" ? grp.breakpointTarget : "all breakpoints"}
+                            #{grp.id} {grp.breakpointTarget && grp.breakpointTarget !== "all" ? grp.breakpointTarget : "all breakpoints"}
                           </span>
                           <div style={{ display: "inline-flex", alignItems: "center", gap: "4px", flexWrap: "wrap" }}>
                             {renderCopyAttributesTrigger(grp)}
@@ -5173,8 +5162,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                       lineHeight: 1
                     }}
                   >
-                    🗑️
-                  </button>
+                    </button>
                 </div>
               );
             })()}
@@ -5301,7 +5289,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                       onChange={(e) => toggleSingleGroupProp(singleGroup.id, "spacing", e.target.checked)}
                       style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
                     />
-                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500 }}>📐 Spacing</span>
+                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500 }}>Spacing</span>
                   </div>
                   <input type="checkbox" checked={Boolean(singleGroup.spacing)} onChange={(e) => updateSingleGroup(singleGroup.id, { spacing: e.target.checked })} style={{ cursor: "pointer" }} />
                 </div>
@@ -5416,10 +5404,10 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                     <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
                     <select value={singleGroup.fontWeight || ""} onChange={(e) => updateSingleGroup(singleGroup.id, { fontWeight: e.target.value })} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
                       <option value="">Unset (Inherit)</option>
-                      <option value="400">400 — Regular</option>
-                      <option value="500">500 — Google Medium</option>
-                      <option value="600">600 — Semi-Bold</option>
-                      <option value="700">700 — Bold</option>
+                      <option value="400">400 Regular</option>
+                      <option value="500">500 Google Medium</option>
+                      <option value="600">600 Semi-Bold</option>
+                      <option value="700">700 Bold</option>
                     </select>
                   </div>
                   <EcmdPlasmicShadowRow
@@ -5644,10 +5632,10 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                     <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
                     <select value={stOv?.fontWeight || ""} onChange={(e) => updateSingleGroupStateScalar(singleGroup.id, stKey, { fontWeight: e.target.value })} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
                       <option value="">Inherit Default</option>
-                      <option value="400">400 — Regular</option>
-                      <option value="500">500 — Google Medium</option>
-                      <option value="600">600 — Semi-Bold</option>
-                      <option value="700">700 — Bold</option>
+                      <option value="400">400 Regular</option>
+                      <option value="500">500 Google Medium</option>
+                      <option value="600">600 Semi-Bold</option>
+                      <option value="700">700 Bold</option>
                     </select>
                   </div>
                   <EcmdPlasmicShadowRow
@@ -5767,8 +5755,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             <span style={{ fontSize: "12.5px", fontWeight: 700, color: "#0F172A" }}>No Theme Groups Active</span>
             <span style={{ fontSize: "11px", color: "#64748B", lineHeight: 1.4 }}>All groups have been deleted. Create a fresh blank group or restore Google Material 3 defaults:</span>
             <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center" }}>
-              <button type="button" onClick={() => handleDropdownChange("__ADD_GROUP__")} style={{ border: "none", background: "#0B57D0", color: "#FFFFFF", borderRadius: "6px", padding: "6px 12px", fontSize: "11.5px", fontWeight: 700, cursor: "pointer" }}>➕ Add Group</button>
-              <button type="button" onClick={() => handleDropdownChange("__SYNC_GOOGLE_M3__")} style={{ border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#0F172A", borderRadius: "6px", padding: "6px 12px", fontSize: "11.5px", fontWeight: 600, cursor: "pointer" }}>🔄 Revert Google Default</button>
+              <button type="button" onClick={() => handleDropdownChange("__ADD_GROUP__")} style={{ border: "none", background: "#0B57D0", color: "#FFFFFF", borderRadius: "6px", padding: "6px 12px", fontSize: "11.5px", fontWeight: 700, cursor: "pointer" }}>Add Group</button>
+              <button type="button" onClick={() => handleDropdownChange("__SYNC_GOOGLE_M3__")} style={{ border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#0F172A", borderRadius: "6px", padding: "6px 12px", fontSize: "11.5px", fontWeight: 600, cursor: "pointer" }}>Revert Google Default</button>
             </div>
           </div>
         )}
@@ -5798,7 +5786,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 : ("Delete \"" + (state.groups[String(confirmDeleteId)]?.name || ("Group " + confirmDeleteId)) + "\"?")}
             </div>
             <div style={{ fontSize: "11.5px", color: "#475569", lineHeight: 1.45 }}>
-              {confirmDeleteId === "revert" ? "This resets Groups 1–10 back to Google Material 3 Light & Dark colors while keeping your custom Padding, Margin, and Gap intact." : confirmDeleteId === "multi"
+              {confirmDeleteId === "revert" ? "This resets Groups 110 back to Google Material 3 Light & Dark colors while keeping your custom Padding, Margin, and Gap intact." : confirmDeleteId === "multi"
                 ? "This will permanently remove all toggled groups and their custom theme rules. Are you sure?"
                 : ("Elements using " + (state.groups[String(confirmDeleteId)]?.selector || (".gm-group-" + confirmDeleteId)) + " will stop receiving custom theme colors. This cannot be undone.")}
             </div>
@@ -5815,35 +5803,35 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 onClick={executeConfirmedDelete}
                 style={{ border: "none", background: confirmDeleteId === "revert" ? "#0B57D0" : "#DC2626", color: "#FFFFFF", borderRadius: "6px", padding: "5px 12px", fontSize: "11.5px", fontWeight: 700, cursor: "pointer" }}
               >
-                {confirmDeleteId === "revert" ? "🔄 Yes, Revert" : "🗑️ Yes, Delete"}
+                {confirmDeleteId === "revert" ? "Yes, Revert" : "Yes, Delete"}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Left Edge Grab — Horizontal Resize */}
+      {/* Left Edge Grab Horizontal Resize */}
       <div
         title="Drag left edge to resize width"
         onMouseDown={startEdgeResize("left")}
         style={{ position: "absolute", top: "14px", bottom: "24px", left: "-4px", width: "8px", cursor: "ew-resize", zIndex: 22 }}
       />
 
-      {/* Right Edge Grab — Horizontal Resize */}
+      {/* Right Edge Grab Horizontal Resize */}
       <div
         title="Drag right edge to resize width"
         onMouseDown={startEdgeResize("right")}
         style={{ position: "absolute", top: "14px", bottom: "10px", right: "-4px", width: "8px", cursor: "ew-resize", zIndex: 22 }}
       />
 
-      {/* Bottom Edge Grab — Vertical Resize */}
+      {/* Bottom Edge Grab Vertical Resize */}
       <div
         title="Drag bottom edge to resize height"
         onMouseDown={startEdgeResize("bottom")}
         style={{ position: "absolute", bottom: "-4px", left: "24px", right: "10px", height: "8px", cursor: "ns-resize", zIndex: 22 }}
       />
 
-      {/* Bottom-Left Corner Tab — Equally / Proportionally Resizes Popup (Locked to Current Size Minimum!) */}
+      {/* Bottom-Left Corner Tab Equally / Proportionally Resizes Popup (Locked to Current Size Minimum!) */}
       <div
         title="Drag bottom-left corner to resize equally"
         onMouseDown={startProportionalResize("bottom-left")}
@@ -5889,14 +5877,14 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           outline: "none"
         }}
       >
-          {enabledGroups.length === 0 && <option value="0">— No Groups (Click Add Group) —</option>}
-          {enabledGroups.length < 100 && <option value="__ADD_GROUP__">➕ Add Group...</option>}
-          {enabledGroups.length > 1 && <option value="multi">✨ Edit Multiple...</option>}
-          <option value="__SYNC_GOOGLE_M3__">🔄 Revert Google Default</option>
-          {enabledGroups.length > 0 && <option disabled>──────────────</option>}
+          {enabledGroups.length === 0 && <option value="0">No Groups (Click Add Group) </option>}
+          {enabledGroups.length < 100 && <option value="__ADD_GROUP__">Add Group...</option>}
+          {enabledGroups.length > 1 && <option value="multi">Edit Multiple...</option>}
+          <option value="__SYNC_GOOGLE_M3__">Revert Google Default</option>
+          {enabledGroups.length > 0 && <option disabled></option>}
           {sortedEnabledGroups.map((g) => (
             <option key={g.id} value={String(g.id)}>
-              {g.pinned ? "📌 " : ""}{g.name || ("Group " + g.id)} ({(g.selector || "").split(",")[0]})
+              {g.pinned ? "" : ""}{g.name || ("Group " + g.id)} ({(g.selector || "").split(",")[0]})
             </option>
           ))}
       </select>
@@ -5920,8 +5908,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           cursor: "pointer"
         }}
       >
-        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>🎨 Edit {activeTitle}</span>
-        <span style={{ fontSize: "10px", opacity: 0.7, flexShrink: 0 }}>{panelOpen ? "▾" : "▸"}</span>
+        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Edit {activeTitle}</span>
+        <span style={{ fontSize: "10px", opacity: 0.7, flexShrink: 0 }}>{panelOpen ? "" : ""}</span>
       </button>
 
       {panelOpen && (portalTarget ? createPortal(studioModal, portalTarget) : studioModal)}
@@ -5953,7 +5941,7 @@ export function getDynamicGroupOptionsForPlasmic(compProps?: any): Array<{ value
     const primarySel = ((g.selector || (".gm-group-" + g.id)).split(",")[0] || "").trim();
     opts.push({
       value: String(g.id),
-      label: "Group " + g.id + " — " + (g.name || ("Group " + g.id)) + (primarySel ? (" (" + primarySel + ")") : "")
+      label: "Group " + g.id + " " + (g.name || ("Group " + g.id)) + (primarySel ? (" (" + primarySel + ")") : "")
     });
   });
   return opts;

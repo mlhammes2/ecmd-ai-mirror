@@ -1,0 +1,6 @@
+﻿"ID","Created Date","Updated Date","Owner","firstName","lastName","phone","relationship","email","isPrimary","Userid"
+"0e8cdac4-a8ea-4057-ae16-5087c0dfe4cc",2026-08-06T01:58:37Z,2026-08-06T01:58:37Z,"60980a1a-1530-4a6d-bea4-9a972e189dab","Joel","Mills","(801)-856-0422",,"joelpmills@gmail.com",true,"60980a1a-1530-4a6d-bea4-9a972e189dab"
+"27a2b0f8-ac7b-437a-9caf-4b82c86e2a29",2026-11-19T17:50:02Z,2026-11-19T17:50:02Z,"17a5da72-40ae-4d59-ab99-4564bf371208","Gentry","Boswell","(801)-717-6154",,"gentryboswell@gmail.com",true,"17a5da72-40ae-4d59-ab99-4564bf371208"
+"55ac81be-6e11-4830-95f4-895f2b3b4193",2026-09-23T15:54:03Z,2026-10-22T15:41:57Z,"6e0e5d2a-1ae1-4361-ad29-816bb6d3f579","Cash","Stryker","(385)-555-5454",,"mlhammes2@gmail.com",false,"6e0e5d2a-1ae1-4361-ad29-816bb6d3f579"
+"e1cab5a3-a41e-498b-af6a-bcc2858e81e0",2026-07-08T06:08:35Z,2026-10-22T15:41:57Z,"6e0e5d2a-1ae1-4361-ad29-816bb6d3f579","Michael","Hammes","(850)-377-7497",,"mlhammes1@gmail.com",true,"6e0e5d2a-1ae1-4361-ad29-816bb6d3f579"
+"eaac4016-8d32-4607-ac36-ea0f8c02ae88",2026-07-10T06:25:14Z,2026-07-10T06:25:14Z,"694137b8-3b61-4856-af22-0aaded220973","Christina","Hammes","(850)-377-7497",,,false,"694137b8-3b61-4856-af22-0aaded220973"

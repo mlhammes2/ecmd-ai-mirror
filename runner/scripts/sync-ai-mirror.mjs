@@ -1,4 +1,12 @@
 #!/usr/bin/env node
+import { spawnSync as __ecmdDriveSpawnSync } from "node:child_process";
+process.on("exit", (code) => {
+  if (code === 0 && !process.env.ECMD_SKIP_GDRIVE_SYNC) {
+    try {
+      __ecmdDriveSpawnSync(process.execPath, ["C:\\ECMD\\scripts\\sync-google-drive-ref.mjs"], { stdio: "inherit" });
+    } catch {}
+  }
+});
 /**
  * ECMD Automated Supabase + Full-Site Public AI Mirror Engine
  * Mirrors:
