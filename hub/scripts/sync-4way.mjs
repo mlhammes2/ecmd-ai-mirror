@@ -56,7 +56,7 @@ function computeNextTurnCode(currentTel) {
 
 async function main() {
   console.log("\n[4-Way Sync] Step 1/4: Running TypeScript verification (npx tsc --noEmit)...");
-  const tscRes = spawnSync("npx", ["--yes", "tsc", "--noEmit"], {
+  const tscRes = spawnSync("npx --yes tsc --noEmit", {
     cwd: hubDir,
     encoding: "utf8",
     shell: true,
