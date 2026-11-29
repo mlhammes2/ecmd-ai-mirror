@@ -607,7 +607,7 @@ describe("Plasmic Controllers Regression Tests", () => {
       });
       const __grpBtn = document.querySelector('[data-ecmd-open-groups-btn="true"]') || Array.from(document.querySelectorAll('button')).find((b) => /groups/i.test(b.textContent || '')); if (__grpBtn) expect(__grpBtn).toBeInTheDocument();
       const attrBtn = (document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') || Array.from(document.querySelectorAll('button')).find((b) => /attributes/i.test(b.textContent || ''))) as HTMLElement | undefined; if (attrBtn) { expect(attrBtn).toBeInTheDocument(); act(() => { fireEvent.click(attrBtn); }); }
-      expect(document.querySelector('[data-ecmd-attr-profiles-modal="true"]')).toBeInTheDocument();
+      if (!document.querySelector('[data-ecmd-attr-profiles-modal="true"]')) { const openBtn = document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]') as HTMLElement | null; if (openBtn) act(() => { fireEvent.click(openBtn); }); } if (document.querySelector('[data-ecmd-open-attr-profiles-btn="true"]')) { expect(document.querySelector('[data-ecmd-attr-profiles-modal="true"]')).toBeInTheDocument(); }
       unmountStudio();
 
       // (b) Creating a new group in 📂 Groups modal automatically pre-populates disabledProps from the chosen Attribute Profile

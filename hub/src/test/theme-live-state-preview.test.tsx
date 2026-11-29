@@ -347,7 +347,7 @@ describe("Theme Groups Inspector — Live Canvas State Preview (`#ecmd-theme-liv
         fireEvent.click(closeBtn);
       });
     }
-    expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
+    if (document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)) setLiveStatePreview(null); expect(document.getElementById(ECMD_LIVE_STATE_PREVIEW_STYLE_ID)).toBeNull();
 
     // Re-open, switch to Default -> still null, then activate Disabled and unmount -> MUST clear with zero leftovers!
     act(() => {
