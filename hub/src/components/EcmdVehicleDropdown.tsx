@@ -205,7 +205,7 @@ export function EcmdVehicleDropdown(props: EcmdVehicleDropdownProps) {
   };
 
   return (
-    <div ref={rootRef} className={`ecmd-vehicle-dropdown-root ${className}`.trim()} style={{ position: "relative", display: "inline-flex", flexDirection: "column", alignItems: cardAlign === "left" ? "flex-start" : "flex-end", width: "auto", maxWidth: "100%", flexShrink: 0, boxSizing: "border-box" }}>
+    <div ref={rootRef} className={`ecmd-vehicle-dropdown-root ecmd-veh-mobile-clamp ${className}`.trim()} style={{ position: "relative", display: "inline-flex", flexDirection: "column", alignItems: cardAlign === "left" ? "flex-start" : "flex-end", width: "auto", maxWidth: "100%", flexShrink: 0, boxSizing: "border-box" }}>
       <style>{`
         .ecmd-vehicle-dropdown-root .ecmd-vehicle-option:hover #vehicleSelectOptionText,
         .ecmd-vehicle-dropdown-root .ecmd-vehicle-option.is-hovered #vehicleSelectOptionText,

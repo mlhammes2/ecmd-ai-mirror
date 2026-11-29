@@ -169,22 +169,46 @@
   }
 }
 
+
 /* ECMD_PERCENT_WIDTH_SUPPORT */
+:where(.ecmd-steel-button-root.button-mount) {
+  display: inline-flex;
+  width: var(--button-outer-width, 220px);
+}
 .ecmd-steel-button-root.button-mount {
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
+.ecmd-steel-button-root > button,
 .ecmd-steel-button-root .steel-button,
 .ecmd-steel-button-root .ecmd-steel-button {
-  width: var(--button-width, 220px);
+  width: 100% !important;
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
 .ecmd-steel-button-root .steel-face {
+  width: 100%;
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+/* ECMD_VEH_DROPDOWN_MOBILE_CLAMP */
+.ecmd-vehicle-dropdown-root,
+.ecmd-vehicle-dropdown-root #vehicleSelectDropButton,
+#vehicleSelectDropButton {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 767px) {
+  .ecmd-vehicle-dropdown-root,
+  .ecmd-vehicle-dropdown-root #vehicleSelectDropButton,
+  #vehicleSelectDropButton,
+  #vehicleSelectDropButton > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
 }

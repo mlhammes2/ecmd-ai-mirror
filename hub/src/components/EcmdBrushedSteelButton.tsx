@@ -1,4 +1,4 @@
-﻿import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import "../styles/ecmd-brushed-steel-button.css";
 
 export interface EcmdBrushedSteelButtonProps {
@@ -11,8 +11,8 @@ export interface EcmdBrushedSteelButtonProps {
   defaultPressed?: boolean;
   onPressedChange?: (pressed: boolean) => void;
   className?: string;
+  style?: CSSProperties;
 }
-
 
 function resolveCssSize(val: string | number | undefined, fallback: string): string {
   if (typeof val === "number") {
@@ -32,12 +32,13 @@ export function EcmdBrushedSteelButton({
   id,
   elementId,
   label = "Exterior",
-  width = 220,
-  height = 35,
+  width = "220px",
+  height = "35px",
   pressed,
   defaultPressed = false,
   onPressedChange,
   className = "",
+  style,
 }: EcmdBrushedSteelButtonProps) {
   const [internalActive, setInternalActive] = useState(defaultPressed);
   const isControlled = typeof pressed === "boolean";
@@ -51,16 +52,23 @@ export function EcmdBrushedSteelButton({
     onPressedChange?.(next);
   }
 
+  const outerWidth = resolveCssSize(width, "220px");
+  const outerHeight = resolveCssSize(height, "35px");
+  // If user Explicitly set a custom width prop != default 220px, apply it so the prop works standalone too
+  const hasExplicitPropWidth = outerWidth !== "220px";
+
   return (
     <div
       id={elementId || id || undefined}
+      data-ecmd-selected={active ? "true" : "false"}
       className={`ecmd-steel-button-root button-mount ${className}`.trim()}
       style={
         {
-          "--button-width": resolveCssSize(width, "220px"),
-          width: typeof width === "string" && width.trim().endsWith("%") ? width.trim() : undefined,
-          maxWidth: "100%",
-          "--button-height": resolveCssSize(height, "35px"),
+          "--button-outer-width": outerWidth,
+          "--button-width": "100%",
+          "--button-height": outerHeight,
+          ...(hasExplicitPropWidth ? { width: outerWidth } : {}),
+          ...style,
         } as CSSProperties
       }
     >
