@@ -3,7 +3,7 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T05:05:05.990Z",
+  "generatedAt": "2026-11-29T05:06:24.067Z",
   "latestTurn": "TURN-056",
   "counts": {
     "totalFiles": 440,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T05:04:40.689Z",
+    "exportedAt": "2026-11-29T05:06:08.915Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1521,7 +1521,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1401,
+      "sizeBytes": 3858,
       "purpose": "JSON data / config"
     },
     {
@@ -1717,7 +1717,7 @@
       "section": "hub",
       "path": "hub/scripts/_fix_packages_and_ssr.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_packages_and_ssr.mjs",
-      "sizeBytes": 14529,
+      "sizeBytes": 14558,
       "purpose": "exports: DetailScope, ServicePackageRow, PackagesPage"
     },
     {
@@ -2760,7 +2760,7 @@
       "section": "hub",
       "path": "hub/src/pages/PackagesPage.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/PackagesPage.tsx",
-      "sizeBytes": 13169,
+      "sizeBytes": 13476,
       "purpose": "exports: DetailScope, ServicePackageRow, PackagesPage"
     },
     {

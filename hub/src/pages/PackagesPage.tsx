@@ -109,9 +109,10 @@ function resolveDisplayImage(rawUrl?: string): string {
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
     return trimmed;
   }
-  const parts = trimmed.replace(/^wix:image://v1//i, "").split("#")[0].split("/");
-  if (parts.length >= 2 && parts[0] && parts[1]) {
-    return "https://static.wixstatic.com/media/" + parts[0] + "_" + parts[1];
+  const cleanUri = trimmed.replace(/^wix:image://v1//i, "").split("#")[0];
+  const segments = cleanUri.split("/");
+  if (segments.length >= 2 && segments[0] && segments[1]) {
+    return "https://static.wixstatic.com/media/" + segments[0] + "_" + segments[1];
   }
   return "";
 }
@@ -134,16 +135,16 @@ function formatDuration(pkg: ServicePackageRow): string {
 }
 
 function describeScope(pkg: ServicePackageRow, scope: DetailScope): string {
-  if (scope === "exterior" && pkg.exterior_description?.trim()) {
+  if (scope === "exterior" && pkg.exterior_description && pkg.exterior_description.trim()) {
     return pkg.exterior_description.trim();
   }
-  if (scope === "interior" && pkg.interior_description?.trim()) {
+  if (scope === "interior" && pkg.interior_description && pkg.interior_description.trim()) {
     return pkg.interior_description.trim();
   }
-  if (pkg.description?.trim()) {
+  if (pkg.description && pkg.description.trim()) {
     return pkg.description.trim();
   }
-  return pkg.sub_title?.trim() || "Mobile detailing package";
+  return (pkg.sub_title && pkg.sub_title.trim()) || "Mobile detailing package";
 }
 
 export default function PackagesPage() {
@@ -235,6 +236,12 @@ export default function PackagesPage() {
             const saleNum = Number(pkg.sale_price);
             const hasSale = Number.isFinite(saleNum) && saleNum > 0;
             const isSelected = selectedPkgId === pkg.id;
+            const ctaLabel =
+              scope === "interior"
+                ? "Book Interior"
+                : scope === "exterior"
+                  ? "Book Exterior"
+                  : "Book Full Detail";
 
             return (
               <article
@@ -316,8 +323,9 @@ export default function PackagesPage() {
                   </button>
 
                   <EcmdBrushedSteelButton
-                    label={scope === "interior" ? "Book Interior" : scope === "exterior" ? "Book Exterior" : "Book Full Detail"}
-                    onClick={() => setSelectedPkgId(pkg.id)}
+                    label={ctaLabel}
+                    pressed={isSelected}
+                    onPressedChange={() => setSelectedPkgId(pkg.id)}
                   />
                 </div>
               </article>

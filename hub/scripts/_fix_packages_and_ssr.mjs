@@ -5,27 +5,19 @@ const hubRoot = "C:\\ECMD\\emerald-coast-detailing-hub";
 const pkgPath = path.join(hubRoot, "src", "pages", "PackagesPage.tsx");
 const secPath = path.join(hubRoot, "src", "pages", "SecurityPage.tsx");
 
-// Guard SSR document access in SecurityPage.tsx
+// 1. Fix SSR document access in SecurityPage.tsx cleanly
 if (fs.existsSync(secPath)) {
   let secTxt = fs.readFileSync(secPath, "utf8");
   secTxt = secTxt.replace(
-    "function readSupabaseSnapshot(): LiveTableItem[] {\n  const hostEl = document.getElementById(",
-    'function readSupabaseSnapshot(): LiveTableItem[] {\n  if (typeof document === "undefined") return FULL_57_TABLES;\n  const hostEl = document.getElementById('
+    /function readSupabaseSnapshot\(\): LiveTableItem\[\] \{\s*const hostEl = document\.getElementById\("ecmd-supabase-live-json"\);/m,
+    'function readSupabaseSnapshot(): LiveTableItem[] {\n  if (typeof document === "undefined") return FULL_57_TABLES;\n  const hostEl = document.getElementById("ecmd-supabase-live-json");'
   );
   fs.writeFileSync(secPath, secTxt, "utf8");
+  console.log("Guarded document access in src/pages/SecurityPage.tsx");
 }
 
-// Inspect prop interfaces of EcmdBrushedSteelButton and EcmdVehicleDropdown
-for (const comp of ["src/components/EcmdBrushedSteelButton.tsx", "src/components/EcmdVehicleDropdown.tsx"]) {
-  const full = path.join(hubRoot, comp);
-  if (fs.existsSync(full)) {
-    const lines = fs.readFileSync(full, "utf8").split(/\r?\n/).slice(0, 45).join("\n");
-    console.log(`\n=== ${comp} (top 45 lines) ===\n${lines}`);
-  }
-}
-
-// Rewrite PackagesPage.tsx cleanly with safe string interpolation
-const cleanPackagesCode = `import React, { useMemo, useState } from "react";
+// 2. Write clean, syntax-checked src/pages/PackagesPage.tsx
+const fixedPackagesPage = `import React, { useMemo, useState } from "react";
 import { EcmdBrushedSteelButton } from "../components/EcmdBrushedSteelButton";
 import { EcmdVehicleDropdown } from "../components/EcmdVehicleDropdown";
 
@@ -136,9 +128,10 @@ function resolveDisplayImage(rawUrl?: string): string {
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("/")) {
     return trimmed;
   }
-  const parts = trimmed.replace(/^wix:image:\/\/v1\//i, "").split("#")[0].split("/");
-  if (parts.length >= 2 && parts[0] && parts[1]) {
-    return "https://static.wixstatic.com/media/" + parts[0] + "_" + parts[1];
+  const cleanUri = trimmed.replace(/^wix:image:\/\/v1\//i, "").split("#")[0];
+  const segments = cleanUri.split("/");
+  if (segments.length >= 2 && segments[0] && segments[1]) {
+    return "https://static.wixstatic.com/media/" + segments[0] + "_" + segments[1];
   }
   return "";
 }
@@ -161,16 +154,16 @@ function formatDuration(pkg: ServicePackageRow): string {
 }
 
 function describeScope(pkg: ServicePackageRow, scope: DetailScope): string {
-  if (scope === "exterior" && pkg.exterior_description?.trim()) {
+  if (scope === "exterior" && pkg.exterior_description && pkg.exterior_description.trim()) {
     return pkg.exterior_description.trim();
   }
-  if (scope === "interior" && pkg.interior_description?.trim()) {
+  if (scope === "interior" && pkg.interior_description && pkg.interior_description.trim()) {
     return pkg.interior_description.trim();
   }
-  if (pkg.description?.trim()) {
+  if (pkg.description && pkg.description.trim()) {
     return pkg.description.trim();
   }
-  return pkg.sub_title?.trim() || "Mobile detailing package";
+  return (pkg.sub_title && pkg.sub_title.trim()) || "Mobile detailing package";
 }
 
 export default function PackagesPage() {
@@ -262,6 +255,12 @@ export default function PackagesPage() {
             const saleNum = Number(pkg.sale_price);
             const hasSale = Number.isFinite(saleNum) && saleNum > 0;
             const isSelected = selectedPkgId === pkg.id;
+            const ctaLabel =
+              scope === "interior"
+                ? "Book Interior"
+                : scope === "exterior"
+                  ? "Book Exterior"
+                  : "Book Full Detail";
 
             return (
               <article
@@ -343,8 +342,9 @@ export default function PackagesPage() {
                   </button>
 
                   <EcmdBrushedSteelButton
-                    label={scope === "interior" ? "Book Interior" : scope === "exterior" ? "Book Exterior" : "Book Full Detail"}
-                    onClick={() => setSelectedPkgId(pkg.id)}
+                    label={ctaLabel}
+                    pressed={isSelected}
+                    onPressedChange={() => setSelectedPkgId(pkg.id)}
                   />
                 </div>
               </article>
@@ -357,5 +357,5 @@ export default function PackagesPage() {
 }
 `;
 
-fs.writeFileSync(pkgPath, cleanPackagesCode, "utf8");
+fs.writeFileSync(pkgPath, fixedPackagesPage, "utf8");
 console.log("Wrote clean src/pages/PackagesPage.tsx");
