@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-29T20:16:53.390Z",
-  "latestTurn": "TURN-067",
+  "generatedAt": "2026-11-29T21:40:49.638Z",
+  "latestTurn": "TURN-070",
   "counts": {
-    "totalFiles": 471,
-    "hubFiles": 325,
+    "totalFiles": 475,
+    "hubFiles": 329,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 9,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-29T20:16:38.178Z",
+    "exportedAt": "2026-11-29T21:40:35.491Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 63,
+        "row_count": 64,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -691,8 +691,8 @@
     {
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 2998,
-      "purpose": "exports: EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
+      "sizeBytes": 5366,
+      "purpose": "exports: EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
       "path": "hub/src/components/EcmdPackagesRepeater.tsx",
@@ -721,7 +721,7 @@
     {
       "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
-      "sizeBytes": 29667,
+      "sizeBytes": 29697,
       "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
@@ -981,14 +981,14 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2329,
+      "sizeBytes": 2328,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13267,
+      "sizeBytes": 13264,
       "purpose": "JSON data / config"
     },
     {
@@ -1212,7 +1212,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 339764,
+      "sizeBytes": 339883,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1226,14 +1226,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 804572,
+      "sizeBytes": 254323,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1650,
+      "sizeBytes": 3361,
       "purpose": "JSON data / config"
     },
     {
@@ -1280,10 +1280,24 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_add_momentary_button_mode.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_momentary_button_mode.mjs",
+      "sizeBytes": 12925,
+      "purpose": "exports: parseStickShorthand, StickToConfig, EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_add_stick_to_prop.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_stick_to_prop.mjs",
       "sizeBytes": 5843,
       "purpose": "exports: StickToSide, StickToMode, StickToConfig, attachStickToTarget, EcmdStickToProps, EcmdStickTo"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_stickto_right_dock.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_stickto_right_dock.mjs",
+      "sizeBytes": 16970,
+      "purpose": "exports: StickToSide, StickToMode, StickToAlign, StickToConfig, normalizeStickSide, normalizeStickAlign"
     },
     {
       "section": "hub",
@@ -1751,7 +1765,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13267,
+      "sizeBytes": 13264,
       "purpose": "JSON data / config"
     },
     {
@@ -1935,6 +1949,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_single_pass_ps_tab_and_box.mjs",
       "sizeBytes": 6432,
       "purpose": "exports: PsErrorBoxData, PsErrorsOnlyBox"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_stickto_autoprop_and_dropdown_builder.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_stickto_autoprop_and_dropdown_builder.mjs",
+      "sizeBytes": 23875,
+      "purpose": "exports: StickToSide, StickToMode, StickToConfig, normalizeStickSide, normalizeStickMode, parseStickShorthand"
     },
     {
       "section": "hub",
@@ -2178,14 +2199,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 2998,
-      "purpose": "exports: EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
+      "sizeBytes": 5366,
+      "purpose": "exports: EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdDeviceGlobalContext.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDeviceGlobalContext.tsx",
-      "sizeBytes": 9771,
+      "sizeBytes": 10703,
       "purpose": "exports: EcmdDeviceGlobalContext"
     },
     {
@@ -2243,6 +2264,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdStickTo.tsx",
       "sizeBytes": 1834,
       "purpose": "exports: EcmdStickToProps, EcmdStickTo"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdStickToHelperModal.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdStickToHelperModal.tsx",
+      "sizeBytes": 9425,
+      "purpose": "exports: EcmdStickToHelperModal"
     },
     {
       "section": "hub",
@@ -2738,7 +2766,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdPackagesEngineDom.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts",
-      "sizeBytes": 29667,
+      "sizeBytes": 29697,
       "purpose": "exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
     },
     {
@@ -2766,8 +2794,8 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdStickTo.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdStickTo.ts",
-      "sizeBytes": 7181,
-      "purpose": "exports: StickToSide, StickToMode, StickToConfig, attachStickToTarget, syncDeclarativeStickToAttributes"
+      "sizeBytes": 12667,
+      "purpose": "exports: StickToSide, StickToMode, StickToAlign, StickToConfig, normalizeStickSide, normalizeStickAlign"
     },
     {
       "section": "hub",
@@ -2878,7 +2906,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 58573,
+      "sizeBytes": 59277,
       "purpose": "exports: PLASMIC"
     },
     {
@@ -4068,7 +4096,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 485583,
+      "sizeBytes": 486041,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

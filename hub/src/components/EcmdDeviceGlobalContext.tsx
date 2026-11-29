@@ -1,3 +1,4 @@
+import { EcmdStickToHelperModal } from "./EcmdStickToHelperModal";
 import { syncDeclarativeStickToAttributes } from "../lib/ecmdStickTo";
 import React, { useEffect, useState } from "react";
 import { DataProvider } from "@plasmicapp/host";
@@ -28,6 +29,23 @@ function useGlobalDeclarativeStickTo() {
     if (typeof document === "undefined") return;
     const doc = document;
     syncDeclarativeStickToAttributes(doc);
+    const onMomentaryClick = (ev: MouseEvent) => {
+      const target = ev.target as HTMLElement | null;
+      const momEl = target?.closest<HTMLElement>('[data-ecmd-btn-mode="momentary"]');
+      if (!momEl) return;
+      window.requestAnimationFrame(() => {
+        momEl.setAttribute("data-ecmd-selected", "false");
+        momEl.setAttribute("aria-pressed", "false");
+        const innerBtn = momEl.tagName === "BUTTON" ? momEl : momEl.querySelector<HTMLElement>("button");
+        if (innerBtn) {
+          innerBtn.setAttribute("data-ecmd-selected", "false");
+          innerBtn.setAttribute("aria-pressed", "false");
+          innerBtn.blur();
+        }
+        momEl.blur();
+      });
+    };
+    doc.addEventListener("click", onMomentaryClick);
     let internal = false;
     const obs = new MutationObserver(() => {
       if (internal) return;
@@ -51,7 +69,10 @@ function useGlobalDeclarativeStickTo() {
         "data-ecmd-stick-match-width",
       ],
     });
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      doc.removeEventListener("click", onMomentaryClick);
+    };
   }, []);
 }
 
@@ -141,6 +162,7 @@ export function EcmdDeviceGlobalContext({
         >
           <DataProvider name="ecmdPackageLevels" data={pkgEngine.levels}>
             {children}
+            <EcmdStickToHelperModal />
           </DataProvider>
           {modal && (
             <div

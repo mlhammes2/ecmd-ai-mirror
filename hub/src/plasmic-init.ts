@@ -758,6 +758,16 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
       defaultValue: "Exterior",
       displayName: "Button Label",
     },
+    buttonMode: {
+      type: "choice",
+      options: [
+        { value: "auto", label: "Auto (Scope = Toggle, Action = Momentary)" },
+        { value: "momentary", label: "Momentary Action (Click & Release — Never Stay Selected)" },
+        { value: "toggle", label: "Toggle (Stay Selected Until Clicked Again)" },
+      ],
+      defaultValue: "auto",
+      displayName: "Button Behavior Mode",
+    },
     width: {
       type: "string",
       defaultValue: "220px",
@@ -776,6 +786,10 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
     onPressedChange: {
       type: "eventHandler",
       argTypes: [{ name: "pressed", type: "boolean" }],
+    },
+    onAction: {
+      type: "eventHandler",
+      argTypes: [],
     },
   },
 });
@@ -854,7 +868,15 @@ registerEcmdComponent(EcmdStickTo, {
       defaultValue: "above",
       displayName: "Position Relative to Target",
     },
-    targetId: { type: "string", defaultValue: "", displayName: "Target Element ID" },
+    targetId: {
+          type: "choice",
+          options: [
+            { value: "siteFooter", label: "Site Footer (siteFooter)" },
+            { value: "header", label: "Site Header (header)" },
+          ],
+          defaultValue: "siteFooter",
+          displayName: "Target Element (Dropdown)",
+        },
     gapPx: { type: "number", defaultValue: 0, displayName: "Gap (px)" },
     mode: {
       type: "choice",

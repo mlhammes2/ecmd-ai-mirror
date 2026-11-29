@@ -596,10 +596,10 @@ export function useEcmdPackagesEngineDom() {
           syncSteelButtonVisual(el, { active: activeType === "Exterior", fallbackLabel: "Exterior" })
         );
         queryCardNodes(cardEl, ["packageRepWhatsIncluded", "whatsIncludedBtn"]).forEach((el) =>
-          syncSteelButtonVisual(el, { fallbackLabel: "What's Included" })
+          syncSteelButtonVisual(el, { active: false, fallbackLabel: "What's Included" })
         );
         queryCardNodes(cardEl, ["packageRepCartButton", "addToCartBtn"]).forEach((el) =>
-          syncSteelButtonVisual(el, { fallbackLabel: "Add to Cart" })
+          syncSteelButtonVisual(el, { active: false, fallbackLabel: "Add to Cart" })
         );
         });
       });
