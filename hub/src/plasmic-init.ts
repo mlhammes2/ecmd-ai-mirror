@@ -809,6 +809,31 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
   displayName: "Button: Brushed Steel",
   importPath: "./src/components/EcmdBrushedSteelButton",
   props: {
+      contentMode: {
+        type: "choice",
+        displayName: "Content Mode",
+        options: ["Text only", "Icon only", "Icon + Text"],
+        defaultValueHint: "Text only",
+      },
+      mounting: {
+        type: "choice",
+        displayName: "Mounting Profile",
+        options: ["Raised / Extruded", "Flush with seam", "Flush seamless"],
+        defaultValueHint: "Raised / Extruded",
+      },
+      engraveDepth: {
+        type: "number",
+        displayName: "CNC Engrave Depth (px)",
+        min: 0,
+        max: 3,
+        step: 0.1,
+        defaultValueHint: 0,
+      },
+      iconSlot: {
+        type: "slot",
+        displayName: "Custom Icon Slot",
+        hidePlaceholder: true,
+      },
       lockPositionWhenSelected: {
         type: "boolean",
         displayName: "Lock Position When Selected",
