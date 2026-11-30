@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-30T19:15:07.801Z",
-  "totalActive": 4,
+  "updatedAt": "2026-11-30T19:15:32.217Z",
+  "totalActive": 3,
   "totalDismissed": 0,
   "dismissedIds": [],
   "removedEntries": {
     "EcmdSideMenuController::desktop-1440": "2026-11-30T19:05:53.220Z",
     "EcmdThemeGroupController::desktop-1440": "2026-11-30T19:05:53.230Z",
     "EcmdAuthModalController::desktop-1440": "2026-11-30T19:05:53.241Z",
-    "EcmdBrushedSteelButton::desktop-1440": "2026-11-30T19:05:53.270Z",
+    "EcmdBrushedSteelButton::desktop-1440": "2026-11-30T19:15:29.228Z",
     "EcmdVehicleDropdown::desktop-1440": "2026-11-30T19:05:53.280Z",
     "EcmdAuthModalController::desktop-1602": "2026-11-28T21:54:21.142Z",
     "EcmdBrushedSteelButton::desktop-1602": "2026-11-28T21:54:21.161Z",
@@ -4794,21 +4794,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T19:04:33.782Z"
-    },
-    {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "mobile",
-      "componentName": "EcmdBrushedSteelButton",
-      "artboardTag": "mobile-430",
-      "viewportMode": "mobile",
-      "element": "span.steel-face (\"Whats Included?\")",
-      "message": "Horizontal overflow detected (+29px: scrollWidth=113px > clientWidth=84px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-30T19:05:54.558Z"
+      "detectedAt": "2026-11-30T19:15:30.507Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -4822,7 +4808,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-30T19:05:54.453Z"
+      "detectedAt": "2026-11-30T19:15:32.212Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -4836,7 +4822,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T19:08:00.308Z"
+      "detectedAt": "2026-11-30T19:15:30.432Z"
     }
   ],
   "activeDiagnostics": [
@@ -4852,21 +4838,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T19:04:33.782Z"
-    },
-    {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "mobile",
-      "componentName": "EcmdBrushedSteelButton",
-      "artboardTag": "mobile-430",
-      "viewportMode": "mobile",
-      "element": "span.steel-face (\"Whats Included?\")",
-      "message": "Horizontal overflow detected (+29px: scrollWidth=113px > clientWidth=84px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-30T19:05:54.558Z"
+      "detectedAt": "2026-11-30T19:15:30.507Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -4880,7 +4852,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-30T19:05:54.453Z"
+      "detectedAt": "2026-11-30T19:15:32.212Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -4894,7 +4866,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T19:08:00.308Z"
+      "detectedAt": "2026-11-30T19:15:30.432Z"
     }
   ]
 }
