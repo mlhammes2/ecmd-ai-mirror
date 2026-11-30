@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T03:42:17.239Z",
-  "latestTurn": "TURN-083",
+  "generatedAt": "2026-11-30T03:46:51.509Z",
+  "latestTurn": "TURN-084",
   "counts": {
-    "totalFiles": 491,
-    "hubFiles": 345,
+    "totalFiles": 492,
+    "hubFiles": 346,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T03:42:00.615Z",
+    "exportedAt": "2026-11-30T03:46:35.918Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 73,
+        "row_count": 74,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -999,7 +999,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2326,
+      "sizeBytes": 2337,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1230,7 +1230,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 345750,
+      "sizeBytes": 351090,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1244,14 +1244,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1018187,
+      "sizeBytes": 1083071,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 596,
+      "sizeBytes": 1605,
       "purpose": "JSON data / config"
     },
     {
@@ -1637,6 +1637,13 @@
       "path": "hub/scripts/_fix_line114.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_line114.mjs",
       "sizeBytes": 512,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_metal_btn_label.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_metal_btn_label.mjs",
+      "sizeBytes": 1156,
       "purpose": "Code module"
     },
     {
@@ -2301,7 +2308,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedMetalButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedMetalButton.tsx",
-      "sizeBytes": 13043,
+      "sizeBytes": 13067,
       "purpose": "exports: AlloyFinishPreset, EcmdBrushedMetalButtonProps, ALLOY_FINISH_PRESETS, EcmdBrushedMetalButton"
     },
     {
@@ -4226,7 +4233,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 490193,
+      "sizeBytes": 490660,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

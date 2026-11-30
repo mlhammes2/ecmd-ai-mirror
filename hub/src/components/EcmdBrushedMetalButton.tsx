@@ -171,7 +171,7 @@ export function EcmdBrushedMetalButton({
   const resolvedShadowSpread = clampNum(shadowSpread, -8, -50, 100);
   const resolvedShadowColor = (shadowColor && shadowColor.trim()) || "#000000";
   const resolvedGlowColor = (glowColor && glowColor.trim()) || "#a3ad87";
-  const resolvedLabel = (label ?? "Exterior").trim() || "Exterior";
+  const resolvedLabel = typeof label === "string" && label.length > 0 ? label : "Exterior";
   const resolvedTextColor =
     (labelColorOverride && labelColorOverride.trim()) || computeLabelColor(resolvedTint, resolvedHighlight);
 
