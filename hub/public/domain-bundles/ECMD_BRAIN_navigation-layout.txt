@@ -1,0 +1,3418 @@
+ECMD DOMAIN BRAIN BUNDLE: navigation-layout — Header, Side Menu, Dock, Modals & Stick-To Layout
+Updated: 2026-11-30T06:16:59.775Z
+Mapped Supabase Tables: ecmd_site_menu_buttons, ecmd_wix_global_settings
+
+==================== FILE: src/components/dock/HqDockPrimitives.tsx (271L) ====================
+import React, { useState } from "react";
+import { cn } from "../../lib/utils";
+
+// ==========================================
+// 1. HqDockRail
+// ==========================================
+export interface HqDockRailProps {
+  className?: string;
+  style?: React.CSSProperties;
+  topSlot?: React.ReactNode;
+  bottomSlot?: React.ReactNode;
+  width?: string;
+  background?: string;
+  borderColor?: string;
+}
+
+export function HqDockRail({
+  className,
+  style,
+  topSlot,
+  bottomSlot,
+  width = "56px",
+  background = "#0f1115",
+  borderColor = "#1f2937",
+}: HqDockRailProps) {
+  return (
+    <nav
+      className={cn(
+        "flex flex-col justify-between items-center relative select-none box-border z-20 shrink-0",
+        className
+      )}
+      style={{
+        width,
+        minWidth: width,
+        maxWidth: width,
+        backgroundColor: background,
+        borderRight: `1px solid ${borderColor}`,
+        height: "100%",
+        minHeight: "100vh",
+        padding: "12px 0",
+        boxSizing: "border-box",
+        overflow: "visible",
+        ...style,
+      }}
+    >
+      <div
+        className="flex flex-col items-center gap-3 w-full"
+        style={{ overflow: "visible" }}
+      >
+        {topSlot}
+      </div>
+      <div
+        className="flex flex-col items-center gap-3 w-full"
+        style={{ overflow: "visible" }}
+      >
+        {bottomSlot}
+      </div>
+    </nav>
+  );
+}
+
+// ==========================================
+// 2. HqDockIconButton
+// ==========================================
+export interface HqDockIconButtonProps {
+  className?: string;
+  style?: React.CSSProperties;
+  iconSlot?: React.ReactNode;
+  iconUrl?: string;
+  label?: string;
+  isActive?: boolean;
+  size?: string;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+}
+
+export function HqDockIconButton({
+  className,
+  style,
+  iconSlot,
+  iconUrl,
+  label,
+  isActive = false,
+  size = "40px",
+  onClick,
+}: HqDockIconButtonProps) {
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      onClick={onClick}
+      className={cn(
+        "relative flex items-center justify-center transition-all duration-150 outline-none rounded-lg cursor-pointer border shrink-0",
+        isActive
+          ? "bg-blue-600/20 text-blue-400 border-blue-500/40 shadow-sm"
+          : "bg-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 border-transparent",
+        className
+      )}
+      style={{
+        width: size,
+        height: size,
+        minWidth: size,
+        minHeight: size,
+        ...style,
+      }}
+    >
+      {iconSlot ? (
+        iconSlot
+      ) : iconUrl ? (
+        <img
+          src={iconUrl}
+          alt={label || "dock icon"}
+          className="w-5 h-5 object-contain pointer-events-none select-none"
+        />
+      ) : (
+        <span className="text-xs font-semibold uppercase pointer-events-none">
+          {label ? label.charAt(0) : "•"}
+        </span>
+      )}
+    </button>
+  );
+}
+
+// ==========================================
+// 3. HqSlideOutDrawer
+// ==========================================
+export interface HqSlideOutDrawerProps {
+  className?: string;
+  style?: React.CSSProperties;
+  isOpen?: boolean;
+  width?: string;
+  title?: string;
+  headerSlot?: React.ReactNode;
+  children?: React.ReactNode;
+}
+
+export function HqSlideOutDrawer({
+  className,
+  style,
+  isOpen = true,
+  width = "260px",
+  title,
+  headerSlot,
+  children,
+}: HqSlideOutDrawerProps) {
+  return (
+    <aside
+      className={cn(
+        "flex flex-col h-full bg-[#14171f] border-r border-[#1f2937] transition-all duration-250 ease-in-out box-border overflow-hidden shrink-0",
+        className
+      )}
+      style={{
+        width: isOpen ? width : "0px",
+        minWidth: isOpen ? width : "0px",
+        maxWidth: isOpen ? width : "0px",
+        opacity: isOpen ? 1 : 0,
+        pointerEvents: isOpen ? "auto" : "none",
+        transform: isOpen ? "translateX(0)" : "translateX(-12px)",
+        borderRightWidth: isOpen ? "1px" : "0px",
+        transitionProperty: "width, min-width, max-width, transform, opacity, border-color",
+        transitionDuration: "250ms",
+        transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+        ...style,
+      }}
+    >
+      <div
+        className="w-full flex flex-col h-full"
+        style={{ width, minWidth: width }}
+      >
+        {(title || headerSlot) && (
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[#1f2937]/80 min-h-[48px] shrink-0">
+            {title && (
+              <h3 className="text-sm font-semibold text-zinc-200 tracking-wide truncate">
+                {title}
+              </h3>
+            )}
+            {headerSlot && <div className="ml-auto">{headerSlot}</div>}
+          </div>
+        )}
+        <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1">
+          {children}
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// ==========================================
+// 4. HqHoverPopupItem
+// ==========================================
+export interface HqHoverPopupItemProps {
+  className?: string;
+  style?: React.CSSProperties;
+  triggerSlot?: React.ReactNode;
+  popupSlot?: React.ReactNode;
+  popupWidth?: string;
+  popupAlign?: "bottom" | "center" | "top";
+  forceOpenInPreview?: boolean;
+}
+
+export function HqHoverPopupItem({
+  className,
+  style,
+  triggerSlot,
+  popupSlot,
+  popupWidth = "196px",
+  popupAlign = "bottom",
+  forceOpenInPreview = false,
+}: HqHoverPopupItemProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const isVisible = forceOpenInPreview || isHovered;
+
+  const alignStyle: React.CSSProperties =
+    popupAlign === "bottom"
+      ? { bottom: 0 }
+      : popupAlign === "center"
+      ? { top: "50%", transform: "translateY(-50%)" }
+      : { top: 0 };
+
+  return (
+    <div
+      className={cn("relative inline-flex items-center justify-center", className)}
+      style={style}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Trigger Slot */}
+      <div className="relative flex items-center justify-center">
+        {triggerSlot}
+      </div>
+
+      {/* Hover Bridge + Popup Menu Shell */}
+      {isVisible && (
+        <div
+          className="absolute z-50 transition-opacity duration-150 animate-in fade-in"
+          style={{
+            left: "100%",
+            paddingLeft: "10px", // 10px invisible hover bridge
+            ...alignStyle,
+          }}
+        >
+          {/* Invisible 10px hover bridge covering the full vertical gap to prevent pointer exit */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: 0,
+              width: "10px",
+              pointerEvents: "auto",
+            }}
+          />
+
+          {/* Popup vertical stack shell */}
+          <div
+            className="bg-[#14171f] border border-[#2d3748] rounded-lg shadow-2xl p-1.5 flex flex-col gap-1"
+            style={{
+              width: popupWidth,
+              minWidth: popupWidth,
+              boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6)",
+            }}
+          >
+            {popupSlot}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+==================== FILE: src/components/dock/index.ts (2L) ====================
+export * from "./HqDockPrimitives";
+
+
+==================== FILE: src/components/EcmdHoverTooltip.tsx (156L) ====================
+﻿import React, { useEffect, useRef, useState } from "react";
+
+export interface EcmdHoverTooltipProps {
+  className?: string;
+  tagClassName?: string;
+  tagText?: string;
+  subText?: string;
+  placement?: "bottom" | "top" | "left" | "right" | "bottom-right" | "bottom-left";
+  previewOpen?: boolean;
+  showArrow?: boolean;
+  useRichSlot?: boolean;
+  fixedBreakout?: boolean;
+  offsetPx?: number;
+  hoverDelayMs?: number;
+  hideDelayMs?: number;
+  bgColor?: string;
+  textColor?: string;
+  borderColor?: string;
+  children?: React.ReactNode;
+  tooltipContent?: React.ReactNode;
+}
+
+export function EcmdHoverTooltip({
+  className,
+  tagClassName,
+  tagText = "Member Portal & Saved Vehicles",
+  subText = "",
+  placement = "bottom",
+  previewOpen = false,
+  showArrow = true,
+  useRichSlot = false,
+  fixedBreakout = false,
+  offsetPx = 8,
+  hoverDelayMs = 100,
+  hideDelayMs = 120,
+  bgColor = "#0F172A",
+  textColor = "#F8FAFC",
+  borderColor = "#10B981",
+  children,
+  tooltipContent
+}: EcmdHoverTooltipProps) {
+  const [hovered, setHovered] = useState<boolean>(false);
+  const [coords, setCoords] = useState<{ top: number; left: number; width: number; height: number }>({ top: 0, left: 0, width: 0, height: 0 });
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const enterTimer = useRef<number | null>(null);
+  const leaveTimer = useRef<number | null>(null);
+  const isVisible = previewOpen || hovered;
+
+  const handleMouseEnter = () => {
+    if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
+    enterTimer.current = window.setTimeout(() => setHovered(true), hoverDelayMs);
+  };
+
+  const handleMouseLeave = () => {
+    if (enterTimer.current) window.clearTimeout(enterTimer.current);
+    leaveTimer.current = window.setTimeout(() => setHovered(false), hideDelayMs);
+  };
+
+  useEffect(() => {
+    if (!isVisible || !fixedBreakout || !wrapRef.current) return;
+    const updateRect = () => {
+      if (!wrapRef.current) return;
+      const r = wrapRef.current.getBoundingClientRect();
+      setCoords({ top: r.top, left: r.left, width: r.width, height: r.height });
+    };
+    updateRect();
+    window.addEventListener("scroll", updateRect, true);
+    window.addEventListener("resize", updateRect);
+    return () => {
+      window.removeEventListener("scroll", updateRect, true);
+      window.removeEventListener("resize", updateRect);
+    };
+  }, [isVisible, fixedBreakout]);
+
+  const getPositionStyle = (): React.CSSProperties => {
+    if (fixedBreakout) {
+      if (placement === "top") return { position: "fixed", top: (coords.top - offsetPx) + "px", left: (coords.left + coords.width / 2) + "px", transform: "translate(-50%, -100%)" };
+      if (placement === "left") return { position: "fixed", top: (coords.top + coords.height / 2) + "px", left: (coords.left - offsetPx) + "px", transform: "translate(-100%, -50%)" };
+      if (placement === "right") return { position: "fixed", top: (coords.top + coords.height / 2) + "px", left: (coords.left + coords.width + offsetPx) + "px", transform: "translate(0, -50%)" };
+      if (placement === "bottom-right") return { position: "fixed", top: (coords.top + coords.height + offsetPx) + "px", left: (coords.left + coords.width) + "px", transform: "translate(-100%, 0)" };
+      if (placement === "bottom-left") return { position: "fixed", top: (coords.top + coords.height + offsetPx) + "px", left: coords.left + "px" };
+      return { position: "fixed", top: (coords.top + coords.height + offsetPx) + "px", left: (coords.left + coords.width / 2) + "px", transform: "translate(-50%, 0)" };
+    }
+    if (placement === "top") return { position: "absolute", bottom: "calc(100% + " + offsetPx + "px)", left: "50%", transform: "translateX(-50%)" };
+    if (placement === "left") return { position: "absolute", right: "calc(100% + " + offsetPx + "px)", top: "50%", transform: "translateY(-50%)" };
+    if (placement === "right") return { position: "absolute", left: "calc(100% + " + offsetPx + "px)", top: "50%", transform: "translateY(-50%)" };
+    if (placement === "bottom-right") return { position: "absolute", top: "calc(100% + " + offsetPx + "px)", right: 0 };
+    if (placement === "bottom-left") return { position: "absolute", top: "calc(100% + " + offsetPx + "px)", left: 0 };
+    return { position: "absolute", top: "calc(100% + " + offsetPx + "px)", left: "50%", transform: "translateX(-50%)" };
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      className={className}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      style={{ position: "relative", display: "inline-flex", alignItems: "center" }}
+    >
+      {children}
+      {isVisible && (
+        <div
+          className={tagClassName}
+          style={{
+            ...getPositionStyle(),
+            zIndex: 10050,
+            backgroundColor: bgColor,
+            color: textColor,
+            borderWidth: "1px",
+            borderStyle: "solid",
+            borderColor: borderColor,
+            borderRadius: "8px",
+            paddingTop: "6px",
+            paddingBottom: "6px",
+            paddingLeft: "10px",
+            paddingRight: "10px",
+            fontSize: "12px",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+            boxShadow: "0 10px 25px rgba(2,6,23,0.35)",
+            pointerEvents: "auto"
+          }}
+        >
+          {showArrow && (placement === "bottom" || placement === "bottom-right" || placement === "bottom-left") && (
+            <div
+              style={{
+                position: "absolute",
+                top: "-5px",
+                left: placement === "bottom-right" ? "calc(100% - 18px)" : placement === "bottom-left" ? "14px" : "50%",
+                transform: "translateX(-50%) rotate(45deg)",
+                width: "8px",
+                height: "8px",
+                backgroundColor: bgColor,
+                borderTopWidth: "1px",
+                borderTopStyle: "solid",
+                borderTopColor: borderColor,
+                borderLeftWidth: "1px",
+                borderLeftStyle: "solid",
+                borderLeftColor: borderColor
+              }}
+            />
+          )}
+          {useRichSlot ? (
+            tooltipContent
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", rowGap: "2px" }}>
+              <span>{tagText}</span>
+              {subText ? <span style={{ fontSize: "11px", fontWeight: 400, opacity: 0.8 }}>{subText}</span> : null}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+==================== FILE: src/components/EcmdModalShell.tsx (506L) ====================
+import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { DataProvider } from "@plasmicapp/loader-react";
+
+export type ShellPlacementMode = "centered" | "near-trigger";
+export type ShellAnchorSide = "auto" | "below" | "above";
+export type ShellAnchorAlign = "left" | "center" | "right";
+export type ShellGradientMode = "none" | "linear" | "radial";
+
+export interface ShellPositionConfig {
+  placementMode?: ShellPlacementMode;
+  side?: ShellAnchorSide;
+  align?: ShellAnchorAlign;
+  gapPx?: number;
+  offsetX?: number;
+  offsetY?: number;
+  fixedBreakout?: boolean;
+}
+
+export interface ShellCardFrameConfig {
+  maxWidth?: string | number;
+  maxHeight?: string | number;
+  padding?: string | number;
+  borderRadius?: string | number;
+  cardBackground?: string;
+  cardBorderColor?: string;
+  cardShadow?: string;
+  themeGroup?: string;
+}
+
+export interface ShellBackdropDismissConfig {
+  showBackdrop?: boolean;
+  dimBackdrop?: boolean;
+  dimOpacity?: number;
+  blurBackdrop?: boolean;
+  backdropBlurPx?: number;
+  closeOnBackdropClick?: boolean;
+  closeOnEscape?: boolean;
+  showCloseButton?: boolean;
+}
+
+export interface ShellColorGradientConfig {
+  baseHex?: string;
+  opacity?: number;
+  gradientMode?: ShellGradientMode;
+  gradientStart?: string;
+  gradientEnd?: string;
+  gradientAngle?: number;
+  borderStyle?: "none" | "solid" | "dashed" | "dotted";
+  borderWidthPx?: number;
+  shadowPreset?: "none" | "soft" | "medium" | "deep" | "custom";
+  customShadow?: string;
+}
+
+export interface ShellPaddingMapConfig {
+  linkSides?: boolean;
+  top?: string;
+  right?: string;
+  bottom?: string;
+  left?: string;
+  innerGap?: string;
+  overflowY?: "auto" | "scroll" | "hidden";
+}
+
+export interface EcmdModalShellProps {
+  modalId?: string;
+  previewOpen?: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
+  hideTrigger?: boolean;
+  triggerWidth?: string | number;
+  triggerHeight?: string | number;
+  cardWidth?: string | number;
+  cardHeight?: string | number;
+  placementMode?: ShellPlacementMode;
+  positionSettings?: ShellPositionConfig | string;
+  cardFrameSettings?: ShellCardFrameConfig | string;
+  backdropDismissSettings?: ShellBackdropDismissConfig | string;
+  colorGradientSettings?: ShellColorGradientConfig | string;
+  paddingMapSettings?: ShellPaddingMapConfig | string;
+  trigger?: ReactNode;
+  children?: ReactNode;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export function normalizeModalCssSize(
+  val: string | number | undefined,
+  fallback: string
+): string {
+  if (typeof val === "number") {
+    return Number.isFinite(val) && val > 0 ? `${val}px` : fallback;
+  }
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed) return fallback;
+    const low = trimmed.toLowerCase();
+    if (low === "stretch" || low === "fill") return "100%";
+    if (
+      low === "auto" ||
+      low === "max-content" ||
+      low === "min-content" ||
+      low === "fit-content" ||
+      low.startsWith("clamp(") ||
+      low.startsWith("min(") ||
+      low.startsWith("max(") ||
+      low.startsWith("calc(")
+    ) {
+      return trimmed;
+    }
+    if (/^-?\d+(\.\d+)?$/.test(trimmed)) return `${trimmed}px`;
+    if (/^-?\d+(\.\d+)?(px|%|vw|vh|dvh|svh|lvh|rem|em|ch)$/i.test(trimmed)) {
+      return trimmed;
+    }
+    return trimmed;
+  }
+  return fallback;
+}
+
+function parseJsonOrObject<T extends object>(raw: T | string | undefined): Partial<T> {
+  if (!raw) return {};
+  if (typeof raw === "object") return raw as Partial<T>;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? (parsed as Partial<T>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function hexToRgba(hex: string | undefined, alpha: number): string {
+  const clean = (hex || "#0B1520").trim().replace(/^#/, "");
+  const clampedAlpha = Math.max(0, Math.min(1, Number.isFinite(alpha) ? alpha : 1));
+  if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+    const c0 = clean.charAt(0);
+    const c1 = clean.charAt(1);
+    const c2 = clean.charAt(2);
+    const r = parseInt(c0 + c0, 16);
+    const g = parseInt(c1 + c1, 16);
+    const b = parseInt(c2 + c2, 16);
+    return `rgba(${r}, ${g}, ${b}, ${clampedAlpha})`;
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${clampedAlpha})`;
+  }
+  return hex || `rgba(11, 21, 32, ${clampedAlpha})`;
+}
+
+function shadowPresetToCss(preset?: string, customShadow?: string): string | undefined {
+  if (preset === "custom" && customShadow && customShadow.trim()) return customShadow.trim();
+  if (preset === "none") return "none";
+  if (preset === "soft") return "0 10px 25px rgba(0, 0, 0, 0.35)";
+  if (preset === "deep") return "0 30px 75px rgba(0, 0, 0, 0.72)";
+  if (preset === "medium") return "0 24px 60px rgba(0, 0, 0, 0.55)";
+  return undefined;
+}
+
+function isStudioDesignCanvas(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const href = window.location.href || "";
+    if (href.includes("/preview") || href.includes("preview=true")) return false;
+    return (
+      window.location.hostname.includes("plasmic") ||
+      window.location.pathname.includes("plasmic-host") ||
+      window.parent !== window
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function EcmdModalShell({
+  modalId = "ecmdModalShell",
+  previewOpen = false,
+  open,
+  defaultOpen = false,
+  hideTrigger = false,
+  triggerWidth = "auto",
+  triggerHeight = "auto",
+  cardWidth = "min(560px, 92vw)",
+  cardHeight = "auto",
+  placementMode = "centered",
+  positionSettings,
+  cardFrameSettings,
+  backdropDismissSettings,
+  colorGradientSettings,
+  paddingMapSettings,
+  trigger,
+  children,
+  onOpenChange,
+  className = "",
+  style,
+}: EcmdModalShellProps) {
+  const posCfg = useMemo(() => parseJsonOrObject<ShellPositionConfig>(positionSettings), [positionSettings]);
+  const frameCfg = useMemo(() => parseJsonOrObject<ShellCardFrameConfig>(cardFrameSettings), [cardFrameSettings]);
+  const bdCfg = useMemo(() => parseJsonOrObject<ShellBackdropDismissConfig>(backdropDismissSettings), [backdropDismissSettings]);
+  const cgCfg = useMemo(() => parseJsonOrObject<ShellColorGradientConfig>(colorGradientSettings), [colorGradientSettings]);
+  const padCfg = useMemo(() => parseJsonOrObject<ShellPaddingMapConfig>(paddingMapSettings), [paddingMapSettings]);
+
+  const resolvedPlacement: ShellPlacementMode = posCfg.placementMode ?? placementMode;
+  const side: ShellAnchorSide = posCfg.side ?? "auto";
+  const align: ShellAnchorAlign = posCfg.align ?? "center";
+  const gapPx = Number.isFinite(Number(posCfg.gapPx)) ? Number(posCfg.gapPx) : 8;
+  const offsetX = Number.isFinite(Number(posCfg.offsetX)) ? Number(posCfg.offsetX) : 0;
+  const offsetY = Number.isFinite(Number(posCfg.offsetY)) ? Number(posCfg.offsetY) : 0;
+
+  const resolvedCardWidth = normalizeModalCssSize(cardWidth, "min(560px, 92vw)");
+  const resolvedCardHeight = normalizeModalCssSize(cardHeight, "auto");
+  const resolvedMaxWidth = normalizeModalCssSize(frameCfg.maxWidth, "94vw");
+  const resolvedMaxHeight = normalizeModalCssSize(frameCfg.maxHeight, "86dvh");
+  const resolvedRadius = normalizeModalCssSize(frameCfg.borderRadius, "14px");
+
+  const hasCustomPadSides = Boolean(padCfg.top || padCfg.right || padCfg.bottom || padCfg.left);
+  const resolvedPadding = hasCustomPadSides
+    ? `${normalizeModalCssSize(padCfg.top, normalizeModalCssSize(frameCfg.padding, "18px"))} ${normalizeModalCssSize(padCfg.right, normalizeModalCssSize(frameCfg.padding, "18px"))} ${normalizeModalCssSize(padCfg.bottom, normalizeModalCssSize(frameCfg.padding, "18px"))} ${normalizeModalCssSize(padCfg.left, normalizeModalCssSize(frameCfg.padding, "18px"))}`
+    : normalizeModalCssSize(frameCfg.padding, "18px");
+
+  const gradMode: ShellGradientMode = cgCfg.gradientMode ?? "none";
+  const gradStart = cgCfg.gradientStart || "#0F172A";
+  const gradEnd = cgCfg.gradientEnd || "#115E59";
+  const gradAngle = Number.isFinite(Number(cgCfg.gradientAngle)) ? Number(cgCfg.gradientAngle) : 135;
+  const hasOpacityOverride = typeof cgCfg.opacity === "number" && Number.isFinite(cgCfg.opacity);
+  const baseSolidBg = cgCfg.baseHex
+    ? hexToRgba(cgCfg.baseHex, hasOpacityOverride ? (cgCfg.opacity as number) : 1)
+    : frameCfg.cardBackground ?? "rgba(11, 21, 32, 0.94)";
+
+  const computedBackgroundImage =
+    gradMode === "linear"
+      ? `linear-gradient(${gradAngle}deg, ${gradStart}, ${gradEnd})`
+      : gradMode === "radial"
+        ? `radial-gradient(circle at top left, ${gradStart}, ${gradEnd})`
+        : undefined;
+
+  const cardBorderColor = cgCfg.baseHex && !frameCfg.cardBorderColor ? cgCfg.baseHex : (frameCfg.cardBorderColor ?? "rgba(20, 184, 166, 0.35)");
+  const resolvedBorderStyle = cgCfg.borderStyle ?? "solid";
+  const resolvedBorderWidth = typeof cgCfg.borderWidthPx === "number" ? `${Math.max(0, cgCfg.borderWidthPx)}px` : "1px";
+  const cardShadow = shadowPresetToCss(cgCfg.shadowPreset, cgCfg.customShadow) ?? frameCfg.cardShadow ?? "0 24px 60px rgba(0, 0, 0, 0.55)";
+  const themeGroup = frameCfg.themeGroup && frameCfg.themeGroup !== "none" ? frameCfg.themeGroup : "";
+  const resolvedOverflowY = padCfg.overflowY ?? "auto";
+  const resolvedInnerGap = padCfg.innerGap ? normalizeModalCssSize(padCfg.innerGap, "0px") : undefined;
+
+  const resolvedTriggerWidth = normalizeModalCssSize(triggerWidth, "auto");
+  const resolvedTriggerHeight = normalizeModalCssSize(triggerHeight, "auto");
+
+  const showBackdrop = bdCfg.showBackdrop ?? (resolvedPlacement === "centered");
+  const dimBackdrop = bdCfg.dimBackdrop ?? (resolvedPlacement === "centered");
+  const dimOpacity = Number.isFinite(Number(bdCfg.dimOpacity)) ? Number(bdCfg.dimOpacity) : 0.65;
+  const blurBackdrop = bdCfg.blurBackdrop ?? false;
+  const backdropBlurPx = Number.isFinite(Number(bdCfg.backdropBlurPx)) ? Number(bdCfg.backdropBlurPx) : 4;
+  const closeOnBackdropClick = bdCfg.closeOnBackdropClick ?? true;
+  const closeOnEscape = bdCfg.closeOnEscape ?? true;
+  const showCloseButton = bdCfg.showCloseButton ?? true;
+
+  const [internalOpen, setInternalOpen] = useState<boolean>(defaultOpen);
+  const [triggerPayload, setTriggerPayload] = useState<any>(null);
+  const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
+
+  const triggerHostRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const activeAnchorElRef = useRef<HTMLElement | null>(null);
+
+  const isControlled = typeof open === "boolean";
+  const studioPreviewActive = Boolean(previewOpen && isStudioDesignCanvas());
+  const isOpen = studioPreviewActive || (isControlled ? Boolean(open) : internalOpen);
+
+  const setModalOpenState = (nextOpen: boolean) => {
+    if (!isControlled) setInternalOpen(nextOpen);
+    onOpenChange?.(nextOpen);
+  };
+
+  const computeAnchorCoords = (anchorEl: HTMLElement | null) => {
+    if (typeof window === "undefined") return null;
+    const rect = anchorEl?.getBoundingClientRect();
+    if (!rect) return { top: 120 + offsetY, left: Math.max(16, (window.innerWidth - 420) / 2 + offsetX) };
+    const cardRect = cardRef.current?.getBoundingClientRect();
+    const estW = cardRect && cardRect.width > 10 ? cardRect.width : 380;
+    const estH = cardRect && cardRect.height > 10 ? cardRect.height : 320;
+
+    let resolvedSide: "above" | "below" = side === "auto" ? "above" : side;
+    if (side === "auto") {
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      if (spaceBelow < estH + gapPx + 12 && spaceAbove > spaceBelow) {
+        resolvedSide = "above";
+      } else {
+        resolvedSide = "below";
+      }
+    }
+
+    let top = resolvedSide === "above"
+      ? rect.top - estH - gapPx + offsetY
+      : rect.bottom + gapPx + offsetY;
+
+    let left = rect.left + offsetX;
+    if (align === "center") {
+      left = rect.left + rect.width / 2 - estW / 2 + offsetX;
+    } else if (align === "right") {
+      left = rect.right - estW + offsetX;
+    }
+
+    const margin = 12;
+    top = Math.max(margin, Math.min(top, window.innerHeight - estH - margin));
+    left = Math.max(margin, Math.min(left, window.innerWidth - estW - margin));
+    return { top: Math.round(top), left: Math.round(left) };
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onOpenModal = (ev: Event) => {
+      const detail = (ev as CustomEvent)?.detail || {};
+      if (detail.modalId && String(detail.modalId) !== modalId) return;
+      if (detail.anchorEl instanceof HTMLElement) {
+        activeAnchorElRef.current = detail.anchorEl;
+      } else if (triggerHostRef.current) {
+        activeAnchorElRef.current = triggerHostRef.current;
+      }
+      if (detail.payload !== undefined) setTriggerPayload(detail.payload);
+      if (resolvedPlacement === "near-trigger") {
+        setAnchorPos(computeAnchorCoords(activeAnchorElRef.current));
+      }
+      setModalOpenState(true);
+    };
+    const onCloseModal = (ev: Event) => {
+      const detail = (ev as CustomEvent)?.detail || {};
+      if (detail.modalId && String(detail.modalId) !== modalId) return;
+      setModalOpenState(false);
+    };
+    window.addEventListener("ecmd-modal-open", onOpenModal);
+    window.addEventListener("ecmd-modal-close", onCloseModal);
+    return () => {
+      window.removeEventListener("ecmd-modal-open", onOpenModal);
+      window.removeEventListener("ecmd-modal-close", onCloseModal);
+    };
+  }, [modalId, resolvedPlacement, side, align, gapPx, offsetX, offsetY]);
+
+  useEffect(() => {
+    if (!isOpen || resolvedPlacement !== "near-trigger" || typeof window === "undefined") return;
+    const updatePos = () => setAnchorPos(computeAnchorCoords(activeAnchorElRef.current));
+    updatePos();
+    const raf = window.requestAnimationFrame(updatePos);
+    window.addEventListener("scroll", updatePos, { passive: true });
+    window.addEventListener("resize", updatePos);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", updatePos);
+      window.removeEventListener("resize", updatePos);
+    };
+  }, [isOpen, resolvedPlacement, side, align, gapPx, offsetX, offsetY]);
+
+  useEffect(() => {
+    if (!isOpen || !closeOnEscape || typeof window === "undefined") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpenState(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, closeOnEscape]);
+
+  const handleTriggerClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const btnTarget = (e.target as HTMLElement | null)?.closest<HTMLElement>("button, a, [role=\"button\"]") || e.currentTarget;
+    activeAnchorElRef.current = btnTarget;
+    if (resolvedPlacement === "near-trigger") {
+      setAnchorPos(computeAnchorCoords(btnTarget));
+    }
+    setModalOpenState(!isOpen);
+  };
+
+  const backdropStyle: CSSProperties = {
+    position: "fixed",
+    inset: 0,
+    zIndex: 9990,
+    backgroundColor: dimBackdrop ? `rgba(2, 6, 23, ${Math.max(0, Math.min(1, dimOpacity))})` : "transparent",
+    backdropFilter: blurBackdrop ? `blur(${Math.max(0, backdropBlurPx)}px)` : undefined,
+    WebkitBackdropFilter: blurBackdrop ? `blur(${Math.max(0, backdropBlurPx)}px)` : undefined,
+    display: resolvedPlacement === "centered" ? "flex" : "block",
+    alignItems: resolvedPlacement === "centered" ? "center" : undefined,
+    justifyContent: resolvedPlacement === "centered" ? "center" : undefined,
+    padding: resolvedPlacement === "centered" ? "16px" : undefined,
+    pointerEvents: showBackdrop || dimBackdrop ? "auto" : "none",
+  };
+
+  const sharedCardVisual: CSSProperties = {
+    width: resolvedCardWidth,
+    height: resolvedCardHeight,
+    maxWidth: resolvedMaxWidth,
+    maxHeight: resolvedMaxHeight,
+    overflowY: resolvedOverflowY,
+    padding: resolvedPadding,
+    borderRadius: resolvedRadius,
+    backgroundColor: baseSolidBg,
+    ...(computedBackgroundImage ? { backgroundImage: computedBackgroundImage } : {}),
+    borderStyle: resolvedBorderStyle,
+    borderWidth: resolvedBorderWidth,
+    borderColor: cardBorderColor,
+    boxShadow: cardShadow,
+    boxSizing: "border-box",
+    pointerEvents: "auto",
+  };
+
+  const cardFrameStyle: CSSProperties =
+    resolvedPlacement === "near-trigger"
+      ? {
+          ...sharedCardVisual,
+          position: "fixed",
+          top: `${anchorPos?.top ?? 120}px`,
+          left: `${anchorPos?.left ?? 120}px`,
+          zIndex: 9995,
+        }
+      : {
+          ...sharedCardVisual,
+          position: "relative",
+        };
+
+  const shellContextPayload = useMemo(
+    () => ({
+      modalId,
+      isOpen,
+      close: () => setModalOpenState(false),
+      payload: triggerPayload,
+    }),
+    [modalId, isOpen, triggerPayload]
+  );
+
+  return (
+    <DataProvider name="ecmdModalShell" data={shellContextPayload}>
+      <div
+        data-ecmd-modal-id={modalId}
+        className={`ecmd-modal-shell-root ${className}`.trim()}
+        style={{ display: "inline-flex", alignItems: "center", maxWidth: "100%", minWidth: 0, overflow: "hidden", ...style }}
+      >
+        {!hideTrigger && trigger && (
+          <div
+            ref={triggerHostRef}
+            onClick={handleTriggerClick}
+            style={{
+              width: resolvedTriggerWidth,
+              height: resolvedTriggerHeight,
+              display: "inline-flex",
+              alignItems: "center",
+              maxWidth: "100%",
+              minWidth: 0,
+              boxSizing: "border-box",
+              cursor: "pointer",
+            }}
+          >
+            {trigger}
+          </div>
+        )}
+
+        {isOpen && (
+          <div
+            role="dialog"
+            aria-modal={resolvedPlacement === "centered" ? "true" : undefined}
+            data-ecmd-modal-open-id={modalId}
+            style={backdropStyle}
+            onClick={() => {
+              if (closeOnBackdropClick) setModalOpenState(false);
+            }}
+          >
+            <div
+              ref={cardRef}
+              className={`${themeGroup} ecmd-modal-shell-card`.trim()}
+              style={cardFrameStyle}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {showCloseButton && (
+                <button
+                  type="button"
+                  aria-label="Close modal"
+                  onClick={() => setModalOpenState(false)}
+                  style={{
+                    position: "sticky",
+                    top: 0,
+                    float: "right",
+                    marginLeft: "8px",
+                    background: "rgba(15, 23, 42, 0.72)",
+                    color: "#E2E8F0",
+                    border: "1px solid rgba(148, 163, 184, 0.3)",
+                    borderRadius: "8px",
+                    padding: "4px 9px",
+                    fontSize: "12px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    zIndex: 2,
+                  }}
+                >
+                  ✕
+                </button>
+              )}
+              <div style={resolvedInnerGap ? { display: "flex", flexDirection: "column", gap: resolvedInnerGap } : undefined}>
+                {children}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </DataProvider>
+  );
+}
+
+export default EcmdModalShell;
+
+
+==================== FILE: src/components/EcmdModalShellPopupControls.tsx (690L) ====================
+import React, { useEffect, useRef, useState } from "react";
+import { getEcmdGroupChoiceOptions } from "./EcmdDynamicGroupManager";
+import type {
+  ShellAnchorAlign,
+  ShellAnchorSide,
+  ShellBackdropDismissConfig,
+  ShellCardFrameConfig,
+  ShellColorGradientConfig,
+  ShellPaddingMapConfig,
+  ShellPlacementMode,
+  ShellPositionConfig,
+} from "./EcmdModalShell";
+
+interface PopupBoxRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+interface PersistedShellPopupUI {
+  hasMoved: boolean;
+  box: PopupBoxRect;
+}
+
+const STORAGE_PREFIX = "ecmd_shell_groups_popup_v1:";
+const HEX_SWATCH_GRID = [
+  "#0B1520", "#0F172A", "#1E293B", "#334155", "#64748B", "#CBD5E1", "#F8FAFC", "#FFFFFF",
+  "#042F2E", "#115E59", "#0D9488", "#14B8A6", "#5EEAD4", "#99F6E4", "#0EA5E9", "#38BDF8",
+  "#1E1B4B", "#3730A3", "#4F46E5", "#818CF8", "#7C2D12", "#EA580C", "#F59E0B", "#10B981",
+];
+const PADDING_PRESETS = ["0px", "12px", "18px", "24px", "32px"];
+
+function parseVal<T extends object>(raw: any): Partial<T> {
+  if (!raw) return {};
+  if (typeof raw === "object") return raw as Partial<T>;
+  if (typeof raw === "string") {
+    try {
+      const p = JSON.parse(raw);
+      return p && typeof p === "object" ? (p as Partial<T>) : {};
+    } catch {}
+  }
+  return {};
+}
+
+function emitPopupValue(props: any, nextObj: Record<string, any>) {
+  if (typeof props?.updateValue === "function") {
+    props.updateValue(nextObj);
+  }
+  if (typeof props?.onChange === "function" && props.onChange !== props.updateValue) {
+    props.onChange(nextObj);
+  }
+}
+
+function clampPopupBox(box: PopupBoxRect, minW: number, minH: number, docWin: Window): PopupBoxRect {
+  const vw = docWin.innerWidth || 1280;
+  const vh = docWin.innerHeight || 800;
+  const width = Math.max(minW, Math.min(box.width, Math.max(minW, vw - 16)));
+  const height = Math.max(minH, Math.min(box.height, Math.max(minH, vh - 16)));
+  const left = Math.max(4, Math.min(box.left, Math.max(4, vw - 80)));
+  const top = Math.max(4, Math.min(box.top, Math.max(4, vh - 48)));
+  return { top, left, width, height };
+}
+
+function loadPopupUI(storageKey: string, fallback: PopupBoxRect, minW: number, minH: number, docWin: Window): PersistedShellPopupUI {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_PREFIX + storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.box && typeof parsed.box.width === "number" && typeof parsed.box.height === "number") {
+        return {
+          hasMoved: Boolean(parsed.hasMoved),
+          box: clampPopupBox(parsed.box, minW, minH, docWin),
+        };
+      }
+    }
+  } catch {}
+  return { hasMoved: false, box: clampPopupBox(fallback, minW, minH, docWin) };
+}
+
+function savePopupUI(storageKey: string, next: PersistedShellPopupUI): void {
+  try {
+    window.localStorage.setItem(STORAGE_PREFIX + storageKey, JSON.stringify(next));
+  } catch {}
+}
+
+function useGroupsStyleWindow(storageKey: string, open: boolean, fallback: PopupBoxRect, minW = 320, minH = 210) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const popupRef = useRef<HTMLDivElement | null>(null);
+  const initialLoaded = loadPopupUI(
+    storageKey,
+    fallback,
+    minW,
+    minH,
+    typeof window !== "undefined" ? window : ({} as Window)
+  );
+  const [box, setBox] = useState<PopupBoxRect>(initialLoaded.box);
+  const hasMovedRef = useRef<boolean>(initialLoaded.hasMoved);
+
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    const docWin = hostRef.current?.ownerDocument?.defaultView || popupRef.current?.ownerDocument?.defaultView || window;
+    const loaded = loadPopupUI(storageKey, fallback, minW, minH, docWin);
+    hasMovedRef.current = loaded.hasMoved;
+    setBox(loaded.box);
+  }, [open, storageKey, minW, minH]);
+
+  useEffect(() => {
+    if (!open) return;
+    savePopupUI(storageKey, { hasMoved: hasMovedRef.current, box });
+  }, [open, storageKey, box]);
+
+  const startHeaderDrag = (e: React.MouseEvent) => {
+    const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+    if (tag === "select" || tag === "option" || tag === "button" || tag === "input" || tag === "label") return;
+    e.preventDefault();
+    e.stopPropagation();
+    hasMovedRef.current = true;
+    const doc = popupRef.current?.ownerDocument || document;
+    const docWin = doc.defaultView || window;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const orig = { ...box };
+    const onMove = (ev: MouseEvent) => {
+      const nextLeft = Math.max(4, Math.min(orig.left + (ev.clientX - startX), docWin.innerWidth - 80));
+      const nextTop = Math.max(4, Math.min(orig.top + (ev.clientY - startY), docWin.innerHeight - 48));
+      setBox((prev) => ({ ...prev, left: nextLeft, top: nextTop }));
+    };
+    const onUp = () => {
+      doc.removeEventListener("mousemove", onMove, true);
+      doc.removeEventListener("mouseup", onUp, true);
+    };
+    doc.addEventListener("mousemove", onMove, true);
+    doc.addEventListener("mouseup", onUp, true);
+  };
+
+  const startEdgeResize = (edge: "left" | "right" | "bottom" | "top") => (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    hasMovedRef.current = true;
+    const doc = popupRef.current?.ownerDocument || document;
+    const docWin = doc.defaultView || window;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const orig = { ...box };
+    const onMove = (ev: MouseEvent) => {
+      if (edge === "left") {
+        const rightEdge = orig.left + orig.width;
+        const nextW = Math.max(minW, Math.min(rightEdge - 6, orig.width + (startX - ev.clientX)));
+        const nextLeft = Math.max(6, rightEdge - nextW);
+        setBox((prev) => ({ ...prev, left: nextLeft, width: nextW }));
+      } else if (edge === "right") {
+        const maxW = docWin.innerWidth - orig.left - 6;
+        const nextW = Math.max(minW, Math.min(maxW, orig.width + (ev.clientX - startX)));
+        setBox((prev) => ({ ...prev, width: nextW }));
+      } else if (edge === "bottom") {
+        const maxH = docWin.innerHeight - orig.top - 6;
+        const nextH = Math.max(minH, Math.min(maxH, orig.height + (ev.clientY - startY)));
+        setBox((prev) => ({ ...prev, height: nextH }));
+      } else if (edge === "top") {
+        const bottomEdge = orig.top + orig.height;
+        const nextH = Math.max(minH, Math.min(bottomEdge - 6, orig.height + (startY - ev.clientY)));
+        const nextTop = Math.max(6, bottomEdge - nextH);
+        setBox((prev) => ({ ...prev, top: nextTop, height: nextH }));
+      }
+    };
+    const onUp = () => {
+      doc.removeEventListener("mousemove", onMove, true);
+      doc.removeEventListener("mouseup", onUp, true);
+    };
+    doc.addEventListener("mousemove", onMove, true);
+    doc.addEventListener("mouseup", onUp, true);
+  };
+
+  return { hostRef, popupRef, box, startHeaderDrag, startEdgeResize };
+}
+
+function renderGroupsFloatingWindow(opts: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  badge?: string;
+  popupRef: React.RefObject<HTMLDivElement | null>;
+  box: PopupBoxRect;
+  minW: number;
+  minH: number;
+  startHeaderDrag: (e: React.MouseEvent) => void;
+  startEdgeResize: (edge: "left" | "right" | "bottom" | "top") => (e: React.MouseEvent) => void;
+  children: React.ReactNode;
+}) {
+  if (!opts.open) return null;
+  return (
+    <div
+      ref={opts.popupRef}
+      onMouseDown={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+      style={{
+        position: "fixed",
+        top: `${opts.box.top}px`,
+        left: `${opts.box.left}px`,
+        width: `${opts.box.width}px`,
+        height: `${opts.box.height}px`,
+        minWidth: `${opts.minW}px`,
+        minHeight: `${opts.minH}px`,
+        display: "flex",
+        flexDirection: "column",
+        background: "#FFFFFF",
+        color: "#0F172A",
+        borderRadius: "12px",
+        boxShadow: "0 22px 54px rgba(15, 23, 42, 0.34), 0 0 0 1px rgba(148, 163, 184, 0.42)",
+        zIndex: 2147483550,
+        fontFamily: "Inter, system-ui, sans-serif",
+        fontSize: "12px",
+        userSelect: "text",
+      }}
+    >
+      <div
+        title="Drag top edge to resize height"
+        onMouseDown={opts.startEdgeResize("top")}
+        style={{ position: "absolute", top: "-4px", left: "12px", right: "12px", height: "8px", cursor: "ns-resize", zIndex: 20 }}
+      />
+      <div
+        onMouseDown={opts.startHeaderDrag}
+        title="Drag header bar to move window"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "8px",
+          padding: "10px 12px 9px",
+          borderBottom: "1px solid #E2E8F0",
+          background: "#F8FAFC",
+          borderRadius: "12px 12px 0 0",
+          cursor: "grab",
+          userSelect: "none",
+          flexShrink: 0,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }}>
+          <span style={{ fontSize: "11px", fontWeight: 800, color: "#0F766E", letterSpacing: "0.02em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            {opts.title}
+          </span>
+          {opts.badge && (
+            <span style={{ fontSize: "9.5px", fontWeight: 700, color: "#475569", background: "#E2E8F0", padding: "1px 6px", borderRadius: "999px", flexShrink: 0 }}>
+              {opts.badge}
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={opts.onClose}
+          style={{
+            border: "1px solid #CBD5E1",
+            background: "#FFFFFF",
+            color: "#0F172A",
+            borderRadius: "6px",
+            padding: "3px 8px",
+            fontSize: "11px",
+            fontWeight: 700,
+            cursor: "pointer",
+            flexShrink: 0,
+          }}
+        >
+          ✕
+        </button>
+      </div>
+      <div style={{ flex: 1, minHeight: 0, padding: "10px 14px 16px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px", userSelect: "text" }}>
+        {opts.children}
+      </div>
+      <div title="Drag left edge to resize width" onMouseDown={opts.startEdgeResize("left")} style={{ position: "absolute", top: "14px", bottom: "14px", left: "-4px", width: "8px", cursor: "ew-resize", zIndex: 22 }} />
+      <div title="Drag right edge to resize width" onMouseDown={opts.startEdgeResize("right")} style={{ position: "absolute", top: "14px", bottom: "14px", right: "-4px", width: "8px", cursor: "ew-resize", zIndex: 22 }} />
+      <div title="Drag bottom edge to resize height" onMouseDown={opts.startEdgeResize("bottom")} style={{ position: "absolute", bottom: "-4px", left: "14px", right: "14px", height: "8px", cursor: "ns-resize", zIndex: 22 }} />
+    </div>
+  );
+}
+
+const triggerBtnStyle: React.CSSProperties = {
+  width: "100%",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  padding: "5px 9px",
+  borderRadius: "6px",
+  border: "1px solid #CBD5E1",
+  background: "#F8FAFC",
+  color: "#0F172A",
+  fontSize: "11.5px",
+  fontWeight: 600,
+  cursor: "pointer",
+};
+
+const fieldLabelStyle: React.CSSProperties = { display: "grid", gap: 3, fontSize: 11, fontWeight: 600, color: "#334155" };
+const inputStyle: React.CSSProperties = {
+  width: "100%",
+  boxSizing: "border-box",
+  padding: "4px 8px",
+  fontSize: "11.5px",
+  borderRadius: "6px",
+  border: "1px solid #CBD5E1",
+  background: "#F8FAFC",
+  color: "#0F172A",
+  outline: "none",
+};
+
+export function EcmdShellPositionPopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 326;
+  const minH = 225;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("placement", open, { top: 84, left: 460, width: 346, height: 245 }, minW, minH);
+  const parsed = parseVal<ShellPositionConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellPositionConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellPositionConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Placement &amp; Anchor</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "Placement & Anchor",
+        badge: "Shell",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <label style={fieldLabelStyle}>Mode
+              <select value={cur.placementMode ?? "centered"} onChange={(e) => update({ placementMode: e.target.value as ShellPlacementMode })} style={inputStyle}>
+                <option value="centered">Centered Dialog</option>
+                <option value="near-trigger">Open Next to Trigger</option>
+              </select>
+            </label>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Side
+                <select value={cur.side ?? "auto"} onChange={(e) => update({ side: e.target.value as ShellAnchorSide })} style={inputStyle}>
+                  <option value="auto">Auto</option>
+                  <option value="above">Above</option>
+                  <option value="below">Below</option>
+                </select>
+              </label>
+              <label style={fieldLabelStyle}>Align
+                <select value={cur.align ?? "center"} onChange={(e) => update({ align: e.target.value as ShellAnchorAlign })} style={inputStyle}>
+                  <option value="center">Center</option>
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
+              <label style={fieldLabelStyle}>Gap (px)<input type="number" value={cur.gapPx ?? 8} onChange={(e) => update({ gapPx: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Offset X<input type="number" value={cur.offsetX ?? 0} onChange={(e) => update({ offsetX: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Offset Y<input type="number" value={cur.offsetY ?? 0} onChange={(e) => update({ offsetY: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+            </div>
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+export function EcmdShellCardFramePopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 326;
+  const minH = 260;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("cardFrame", open, { top: 110, left: 460, width: 346, height: 295 }, minW, minH);
+  const parsed = parseVal<ShellCardFrameConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellCardFrameConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellCardFrameConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  const groupOptions = getEcmdGroupChoiceOptions(props.contextValues);
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Card Frame &amp; Colors</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "Card Frame & Colors",
+        badge: "Shell",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Max Width<input type="text" value={String(cur.maxWidth ?? "94vw")} onChange={(e) => update({ maxWidth: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Max Height<input type="text" value={String(cur.maxHeight ?? "86dvh")} onChange={(e) => update({ maxHeight: e.target.value })} style={inputStyle} /></label>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Padding<input type="text" value={String(cur.padding ?? "18px")} onChange={(e) => update({ padding: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Corner Radius<input type="text" value={String(cur.borderRadius ?? "14px")} onChange={(e) => update({ borderRadius: e.target.value })} style={inputStyle} /></label>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Background<input type="text" value={String(cur.cardBackground ?? "rgba(11, 21, 32, 0.94)")} onChange={(e) => update({ cardBackground: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Border Color<input type="text" value={String(cur.cardBorderColor ?? "rgba(20, 184, 166, 0.35)")} onChange={(e) => update({ cardBorderColor: e.target.value })} style={inputStyle} /></label>
+            </div>
+            <label style={fieldLabelStyle}>Theme Group
+              <select value={cur.themeGroup ?? "none"} onChange={(e) => update({ themeGroup: e.target.value })} style={inputStyle}>
+                {groupOptions.map((opt: any) => {
+                  const val = typeof opt === "string" ? opt : opt.value;
+                  const lbl = typeof opt === "string" ? opt : opt.label;
+                  return <option key={val} value={val}>{lbl}</option>;
+                })}
+              </select>
+            </label>
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+export function EcmdShellBackdropPopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 326;
+  const minH = 265;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("backdrop", open, { top: 136, left: 460, width: 346, height: 300 }, minW, minH);
+  const parsed = parseVal<ShellBackdropDismissConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellBackdropDismissConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellBackdropDismissConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Backdrop &amp; Close</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "Backdrop & Close",
+        badge: "Shell",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
+              <input type="checkbox" checked={cur.dimBackdrop ?? true} onChange={(e) => update({ dimBackdrop: e.target.checked })} /> Dim Page Behind Modal
+            </label>
+            <label style={fieldLabelStyle}>Dim Opacity (0 to 1)<input type="number" step="0.05" min="0" max="1" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Number(e.target.value) })} style={inputStyle} /></label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
+              <input type="checkbox" checked={cur.blurBackdrop ?? false} onChange={(e) => update({ blurBackdrop: e.target.checked })} /> Blur Page Behind Modal
+            </label>
+            <label style={fieldLabelStyle}>Backdrop Blur (px)<input type="number" min="0" max="40" value={cur.backdropBlurPx ?? 4} onChange={(e) => update({ backdropBlurPx: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
+              <input type="checkbox" checked={cur.closeOnBackdropClick ?? true} onChange={(e) => update({ closeOnBackdropClick: e.target.checked })} /> Close on Backdrop Click
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
+              <input type="checkbox" checked={cur.closeOnEscape ?? true} onChange={(e) => update({ closeOnEscape: e.target.checked })} /> Close on Escape
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
+              <input type="checkbox" checked={cur.showCloseButton ?? true} onChange={(e) => update({ showCloseButton: e.target.checked })} /> Show Corner ✕ Button
+            </label>
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+export function EcmdShellColorGradientPopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 336;
+  const minH = 340;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("colorGradient", open, { top: 84, left: 820, width: 360, height: 420 }, minW, minH);
+  const parsed = parseVal<ShellColorGradientConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellColorGradientConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellColorGradientConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  const baseHex = cur.baseHex || "#0B1520";
+  const pickerHex = /^#[0-9a-fA-F]{6}$/.test(baseHex) ? baseHex : "#0B1520";
+  const opacityVal = typeof cur.opacity === "number" ? cur.opacity : 1;
+  const gradMode = cur.gradientMode || "none";
+  const gradStart = cur.gradientStart || "#0F172A";
+  const gradEnd = cur.gradientEnd || "#115E59";
+  const gradAngle = typeof cur.gradientAngle === "number" ? cur.gradientAngle : 135;
+  const previewBg =
+    gradMode === "linear"
+      ? `linear-gradient(${gradAngle}deg, ${gradStart}, ${gradEnd})`
+      : gradMode === "radial"
+        ? `radial-gradient(circle at top left, ${gradStart}, ${gradEnd})`
+        : baseHex;
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Color, Gradient &amp; Border</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "Color, Gradient & Border",
+        badge: "Hex + Grad",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <div style={{ height: 34, borderRadius: 8, border: "1px solid #CBD5E1", background: previewBg, opacity: opacityVal, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 10px", fontSize: 10.5, fontWeight: 700, color: "#F8FAFC", textShadow: "0 1px 2px rgba(0,0,0,0.8)" }}>
+              <span>Live Swatch Preview</span>
+              <span>{gradMode === "none" ? `${baseHex} · ${Math.round(opacityVal * 100)}%` : `${gradMode.toUpperCase()} ${gradAngle}°`}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <input type="color" value={pickerHex} onChange={(e) => update({ baseHex: e.target.value.toUpperCase() })} style={{ width: 34, height: 28, padding: 0, border: "1px solid #CBD5E1", borderRadius: 6, cursor: "pointer" }} />
+              <label style={{ ...fieldLabelStyle, flex: 1 }}>Hex Color
+                <input type="text" value={baseHex} onChange={(e) => update({ baseHex: e.target.value })} style={inputStyle} />
+              </label>
+            </div>
+            <label style={fieldLabelStyle}>Opacity ({Math.round(opacityVal * 100)}%)
+              <input type="range" min={0} max={1} step={0.05} value={opacityVal} onChange={(e) => update({ opacity: Number(e.target.value) })} style={{ width: "100%", accentColor: "#0D9488", cursor: "pointer" }} />
+            </label>
+            <div style={fieldLabelStyle}>Hex Grid Presets
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", gap: 4 }}>
+                {HEX_SWATCH_GRID.map((hex) => (
+                  <button key={hex} type="button" title={hex} onClick={() => update({ baseHex: hex, gradientMode: "none" })} style={{ height: 20, borderRadius: 4, border: baseHex.toUpperCase() === hex ? "2px solid #0D9488" : "1px solid #CBD5E1", background: hex, cursor: "pointer" }} />
+                ))}
+              </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Gradient Mode
+                <select value={gradMode} onChange={(e) => update({ gradientMode: e.target.value as any })} style={inputStyle}>
+                  <option value="none">Solid Color</option>
+                  <option value="linear">Linear Gradient</option>
+                  <option value="radial">Radial Gradient</option>
+                </select>
+              </label>
+              <label style={fieldLabelStyle}>Angle (deg)<input type="number" value={gradAngle} onChange={(e) => update({ gradientAngle: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+            </div>
+            {gradMode !== "none" && (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <label style={fieldLabelStyle}>Gradient Start<input type="text" value={gradStart} onChange={(e) => update({ gradientStart: e.target.value })} style={inputStyle} /></label>
+                <label style={fieldLabelStyle}>Gradient End<input type="text" value={gradEnd} onChange={(e) => update({ gradientEnd: e.target.value })} style={inputStyle} /></label>
+              </div>
+            )}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Border Style
+                <select value={cur.borderStyle ?? "solid"} onChange={(e) => update({ borderStyle: e.target.value as any })} style={inputStyle}>
+                  <option value="solid">Solid</option>
+                  <option value="dashed">Dashed</option>
+                  <option value="dotted">Dotted</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+              <label style={fieldLabelStyle}>Border Width (px)<input type="number" min={0} max={20} value={cur.borderWidthPx ?? 1} onChange={(e) => update({ borderWidthPx: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+            </div>
+            <label style={fieldLabelStyle}>Shadow Preset
+              <select value={cur.shadowPreset ?? "medium"} onChange={(e) => update({ shadowPreset: e.target.value as any })} style={inputStyle}>
+                <option value="medium">Medium (Default)</option>
+                <option value="soft">Soft</option>
+                <option value="deep">Deep</option>
+                <option value="none">None</option>
+                <option value="custom">Custom CSS</option>
+              </select>
+            </label>
+            {cur.shadowPreset === "custom" && (
+              <label style={fieldLabelStyle}>Custom Box Shadow<input type="text" value={cur.customShadow ?? ""} placeholder="0 20px 50px rgba(0,0,0,0.6)" onChange={(e) => update({ customShadow: e.target.value })} style={inputStyle} /></label>
+            )}
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+export function EcmdShellPaddingMapPopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 336;
+  const minH = 310;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("paddingMap", open, { top: 120, left: 820, width: 360, height: 360 }, minW, minH);
+  const parsed = parseVal<ShellPaddingMapConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellPaddingMapConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const linkSides = cur.linkSides ?? true;
+  const update = (patch: Partial<ShellPaddingMapConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  const setSide = (sideName: "top" | "right" | "bottom" | "left", val: string) => {
+    if (linkSides) {
+      update({ top: val, right: val, bottom: val, left: val });
+    } else {
+      update({ [sideName]: val });
+    }
+  };
+  const tVal = cur.top ?? "18px";
+  const rVal = cur.right ?? "18px";
+  const bVal = cur.bottom ?? "18px";
+  const lVal = cur.left ?? "18px";
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Padding Map &amp; Spacing</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "4-Side Padding Map",
+        badge: "Box Map",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
+                <input type="checkbox" checked={linkSides} onChange={(e) => update({ linkSides: e.target.checked })} /> Link All 4 Sides Together
+              </label>
+              <span style={{ fontSize: 10, color: "#64748B" }}>px, %, rem, vh</span>
+            </div>
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+              {PADDING_PRESETS.map((p) => (
+                <button key={p} type="button" onClick={() => update({ top: p, right: p, bottom: p, left: p })} style={{ border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#0F766E", borderRadius: 5, padding: "2px 7px", fontSize: 10.5, fontWeight: 700, cursor: "pointer" }}>
+                  {p}
+                </button>
+              ))}
+            </div>
+            <div style={{ border: "1px dashed #94A3B8", borderRadius: 10, padding: 10, background: "#F8FAFC", display: "grid", gap: 8 }}>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <label style={{ ...fieldLabelStyle, width: 96, textAlign: "center" }}>Top
+                  <input type="text" value={tVal} onChange={(e) => setSide("top", e.target.value)} style={inputStyle} />
+                </label>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 6, alignItems: "center" }}>
+                <label style={fieldLabelStyle}>Left<input type="text" value={lVal} onChange={(e) => setSide("left", e.target.value)} style={inputStyle} /></label>
+                <div style={{ padding: "8px 10px", borderRadius: 7, background: "#E2E8F0", color: "#0F172A", fontSize: 10, fontWeight: 700, textAlign: "center" }}>Card</div>
+                <label style={fieldLabelStyle}>Right<input type="text" value={rVal} onChange={(e) => setSide("right", e.target.value)} style={inputStyle} /></label>
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <label style={{ ...fieldLabelStyle, width: 96, textAlign: "center" }}>Bottom
+                  <input type="text" value={bVal} onChange={(e) => setSide("bottom", e.target.value)} style={inputStyle} />
+                </label>
+              </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Item Gap<input type="text" value={cur.innerGap ?? ""} placeholder="e.g. 12px" onChange={(e) => update({ innerGap: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Vertical Scroll
+                <select value={cur.overflowY ?? "auto"} onChange={(e) => update({ overflowY: e.target.value as any })} style={inputStyle}>
+                  <option value="auto">Auto</option>
+                  <option value="scroll">Always Scroll</option>
+                  <option value="hidden">Clip / Hidden</option>
+                </select>
+              </label>
+            </div>
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+
+==================== FILE: src/components/EcmdSideMenuController.tsx (798L) ====================
+import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { usePlasmicCanvasContext } from "@plasmicapp/host";
+import { carbonQuery } from "../integrations/supabase/client";
+import {
+  Sparkles,
+  Car,
+  User,
+  MapPin,
+  Calendar,
+  CheckCircle2,
+  Repeat,
+  Bot,
+  Headphones,
+  Briefcase,
+  Shield,
+  CreditCard,
+  Gift,
+  Wrench,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  Menu,
+} from "lucide-react";
+
+export interface SiteMenuButtonItem {
+  id?: number;
+  button_id: string;
+  slug: string;
+  label: string;
+  category: string;
+  category_order: number;
+  sort_order: number;
+  icon_name?: string | null;
+  css_classes?: string | null;
+  action_key?: string | null;
+  target_url?: string | null;
+  enabled?: boolean;
+  notes?: string | null;
+}
+
+export const DEFAULT_WIX_SITE_MENU_BUTTONS: SiteMenuButtonItem[] = [
+  // 1. Services
+  {
+    button_id: "btn-automotive-detailing",
+    slug: "automotive-detailing",
+    label: "Automotive Detailing",
+    category: "Services",
+    category_order: 1,
+    sort_order: 1,
+    icon_name: "Sparkles",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "detailingPackages",
+    target_url: "/#services",
+    enabled: true,
+    notes: "Wix sort 01, targetState: page02"
+  },
+  // 2. Garage & Profile
+  {
+    button_id: "btn-my-garage",
+    slug: "my-garage",
+    label: "My Garage",
+    category: "Garage & Profile",
+    category_order: 2,
+    sort_order: 1,
+    icon_name: "Car",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "garageProfileState",
+    target_url: "/garage",
+    enabled: true,
+    notes: "Wix sort 03, targetState: garageProfileState"
+  },
+  {
+    button_id: "btn-my-profile",
+    slug: "my-profile",
+    label: "My Profile",
+    category: "Garage & Profile",
+    category_order: 2,
+    sort_order: 2,
+    icon_name: "User",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "profileProfileState",
+    target_url: "/profile",
+    enabled: true,
+    notes: "Wix sort 04, targetState: profileProfileState"
+  },
+  {
+    button_id: "btn-contacts-locations",
+    slug: "contacts-locations",
+    label: "Contacts & Locations",
+    category: "Garage & Profile",
+    category_order: 2,
+    sort_order: 3,
+    icon_name: "MapPin",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "contactLocationsLightboxState",
+    target_url: "/locations",
+    enabled: true,
+    notes: "Wix sort 05, targetState: contactLocationsLightboxState"
+  },
+  // 3. Bookings & Activity
+  {
+    button_id: "btn-upcoming-details",
+    slug: "upcoming-details",
+    label: "Up-Coming Details",
+    category: "Bookings & Activity",
+    category_order: 3,
+    sort_order: 1,
+    icon_name: "Calendar",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "upcomingProfileState",
+    target_url: "/upcoming",
+    enabled: true,
+    notes: "Wix sort 07, targetState: upcomingProfileState"
+  },
+  {
+    button_id: "btn-completed-details",
+    slug: "completed-details",
+    label: "Completed Details",
+    category: "Bookings & Activity",
+    category_order: 3,
+    sort_order: 2,
+    icon_name: "CheckCircle2",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "completedProfileState",
+    target_url: "/history",
+    enabled: true,
+    notes: "Wix sort 08, targetState: completedProfileState"
+  },
+  {
+    button_id: "btn-subscriptions",
+    slug: "subscriptions",
+    label: "Subscriptions",
+    category: "Bookings & Activity",
+    category_order: 3,
+    sort_order: 3,
+    icon_name: "Repeat",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "subscriptionsProfileState",
+    target_url: "/subscriptions",
+    enabled: true,
+    notes: "Wix sort 09, targetState: subscriptionsProfileState"
+  },
+  // 4. Support & Intelligence
+  {
+    button_id: "btn-gemini-ai-assistant",
+    slug: "gemini-ai-assistant",
+    label: "Gemini A.I Assistant",
+    category: "Support & Intelligence",
+    category_order: 4,
+    sort_order: 1,
+    icon_name: "Bot",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "geminiAssistant",
+    target_url: "/workflow",
+    enabled: true,
+    notes: "Wix sort 11, targetState: /gemini"
+  },
+  {
+    button_id: "btn-customer-service",
+    slug: "customer-service",
+    label: "Customer Service",
+    category: "Support & Intelligence",
+    category_order: 4,
+    sort_order: 2,
+    icon_name: "Headphones",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "customerServiceProfileState",
+    target_url: "/support",
+    enabled: true,
+    notes: "Wix sort 12, targetState: customerServiceProfileState"
+  },
+  {
+    button_id: "btn-career-opportunities",
+    slug: "career-opportunities",
+    label: "Career Opportunities",
+    category: "Support & Intelligence",
+    category_order: 4,
+    sort_order: 3,
+    icon_name: "Briefcase",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "careerProfileState",
+    target_url: "/careers",
+    enabled: true,
+    notes: "Wix sort 13, targetState: careerProfileState"
+  },
+  // 5. Billing & Security
+  {
+    button_id: "btn-login-security",
+    slug: "login-security",
+    label: "Login & Security",
+    category: "Billing & Security",
+    category_order: 5,
+    sort_order: 1,
+    icon_name: "Shield",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "loginSecurityProfileState",
+    target_url: "/security",
+    enabled: true,
+    notes: "Wix sort 15, targetState: loginSecurityProfileState"
+  },
+  {
+    button_id: "btn-payment-methods",
+    slug: "payment-methods",
+    label: "Payment Methods",
+    category: "Billing & Security",
+    category_order: 5,
+    sort_order: 2,
+    icon_name: "CreditCard",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "paymentMethodsProfileState",
+    target_url: "/payment",
+    enabled: true,
+    notes: "Wix sort 16, targetState: paymentMethodsProfileState"
+  },
+  {
+    button_id: "btn-gift-cards",
+    slug: "gift-cards",
+    label: "Gift Cards",
+    category: "Billing & Security",
+    category_order: 5,
+    sort_order: 3,
+    icon_name: "Gift",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "giftCardsState",
+    target_url: "/gift-cards",
+    enabled: true,
+    notes: "Wix sort 17"
+  },
+  // 6. Staff & Operations
+  {
+    button_id: "btn-detailer-portal",
+    slug: "detailer-portal",
+    label: "Detailer Portal",
+    category: "Staff & Operations",
+    category_order: 6,
+    sort_order: 1,
+    icon_name: "Wrench",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "detailerJobState",
+    target_url: "/detailer",
+    enabled: true,
+    notes: "Wix sort 19, sort2: 04"
+  },
+  {
+    button_id: "btn-booking-hq",
+    slug: "booking-hq",
+    label: "Booking HQ",
+    category: "Staff & Operations",
+    category_order: 6,
+    sort_order: 2,
+    icon_name: "LayoutDashboard",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "bCalendar",
+    target_url: "/booking-hq",
+    enabled: true,
+    notes: "Wix sort 20, sort2: 04"
+  },
+  // 7. Account Session
+  {
+    button_id: "btn-login",
+    slug: "login",
+    label: "Login",
+    category: "Account Session",
+    category_order: 7,
+    sort_order: 1,
+    icon_name: "LogIn",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "loginPromptsState",
+    target_url: "/login",
+    enabled: true,
+    notes: "Wix sort 21, targetState: loginPromptsState"
+  },
+  {
+    button_id: "btn-log-out",
+    slug: "log-out",
+    label: "Log-Out",
+    category: "Account Session",
+    category_order: 7,
+    sort_order: 2,
+    icon_name: "LogOut",
+    css_classes: "ecmd-group-4 text-buttons gm-menu-item side-menu-btn",
+    action_key: "logout",
+    target_url: "/logout",
+    enabled: true,
+    notes: "Wix sort 22, targetState: logout"
+  }
+];
+
+export interface EcmdSideMenuControllerProps {
+  className?: string;
+  triggerClassName?: string;
+  dropdownCardClassName?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  enableLiveDropdown?: boolean;
+  fixedBreakout?: boolean;
+  align?: "left" | "right" | "center";
+  offsetY?: number;
+  cardWidth?: string;
+  maskClosable?: boolean;
+  closeOnSelect?: boolean;
+  hideTrigger?: boolean;
+  cardThemeGroup?: string;
+  itemThemeGroup?: string;
+  triggerThemeGroup?: string;
+  syncFromSupabase?: boolean;
+  activeButtonId?: string;
+  onButtonClick?: (buttonId: string, item: SiteMenuButtonItem) => void;
+  onOpenChange?: (open: boolean) => void;
+  trigger?: React.ReactNode;
+  headerSlot?: React.ReactNode;
+  footerSlot?: React.ReactNode;
+  showHeaderSlot?: boolean;
+  showFooterSlot?: boolean;
+}
+
+function renderMenuIcon(iconName?: string | null) {
+  const size = 16;
+  switch (iconName) {
+    case "Sparkles":
+      return <Sparkles size={size} />;
+    case "Car":
+      return <Car size={size} />;
+    case "User":
+      return <User size={size} />;
+    case "MapPin":
+      return <MapPin size={size} />;
+    case "Calendar":
+      return <Calendar size={size} />;
+    case "CheckCircle2":
+      return <CheckCircle2 size={size} />;
+    case "Repeat":
+      return <Repeat size={size} />;
+    case "Bot":
+      return <Bot size={size} />;
+    case "Headphones":
+      return <Headphones size={size} />;
+    case "Briefcase":
+      return <Briefcase size={size} />;
+    case "Shield":
+      return <Shield size={size} />;
+    case "CreditCard":
+      return <CreditCard size={size} />;
+    case "Gift":
+      return <Gift size={size} />;
+    case "Wrench":
+      return <Wrench size={size} />;
+    case "LayoutDashboard":
+      return <LayoutDashboard size={size} />;
+    case "LogIn":
+      return <LogIn size={size} />;
+    case "LogOut":
+      return <LogOut size={size} />;
+    default:
+      return <Sparkles size={size} />;
+  }
+}
+
+export function EcmdSideMenuController({
+  className,
+  triggerClassName,
+  dropdownCardClassName,
+  open: controlledOpen,
+  defaultOpen = false,
+  enableLiveDropdown = true,
+  fixedBreakout = true,
+  align = "right",
+  offsetY = 10,
+  cardWidth = "240px",
+  maskClosable = true,
+  closeOnSelect = true,
+  hideTrigger = false,
+  cardThemeGroup = "ecmd-group-3",
+  itemThemeGroup = "ecmd-group-4",
+  triggerThemeGroup = "none",
+  syncFromSupabase = true,
+  activeButtonId,
+  onButtonClick,
+  onOpenChange,
+  trigger,
+  headerSlot,
+  footerSlot,
+  showHeaderSlot = false,
+  showFooterSlot = false,
+}: EcmdSideMenuControllerProps) {
+  const inCanvas = usePlasmicCanvasContext();
+  const isDesignCanvas = Boolean(inCanvas && !inCanvas.interactive);
+  const uid = useId();
+
+  const [isOpenState, setIsOpenState] = useState<boolean>(Boolean(defaultOpen || controlledOpen));
+  const showMenu = isDesignCanvas
+    ? (controlledOpen !== undefined ? controlledOpen : Boolean(defaultOpen || isOpenState))
+    : isOpenState;
+
+  const [buttons, setButtons] = useState<SiteMenuButtonItem[]>(DEFAULT_WIX_SITE_MENU_BUTTONS);
+
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const trigRef = useRef<HTMLDivElement | null>(null);
+  const dropRef = useRef<HTMLDivElement | null>(null);
+
+  // Mutual popover coordination: close when other popovers (e.g. theme-group, auth-modal) open
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleOtherPopover = (e: Event) => {
+      const ce = e as CustomEvent;
+      if (ce.detail?.source && ce.detail.source !== "side-menu") {
+        setIsOpenState(false);
+        onOpenChange?.(false);
+      }
+    };
+    window.addEventListener("ecmd-popover-opened", handleOtherPopover);
+    return () => window.removeEventListener("ecmd-popover-opened", handleOtherPopover);
+  }, [onOpenChange]);
+
+  // Reliable native capture-phase click handler on trigRef (handles nested Header Button, SVGs, Links)
+  useEffect(() => {
+    const trigEl = trigRef.current;
+    if (!trigEl) return;
+
+    const handleCaptureClick = (e: MouseEvent) => {
+      if (!enableLiveDropdown || isDesignCanvas) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setIsOpenState((prev) => {
+        const next = !prev;
+        onOpenChange?.(next);
+        if (next && typeof window !== "undefined") {
+          window.dispatchEvent(new CustomEvent("ecmd-popover-opened", { detail: { source: "side-menu" } }));
+        }
+        return next;
+      });
+    };
+
+    trigEl.addEventListener("click", handleCaptureClick, true);
+    return () => {
+      trigEl.removeEventListener("click", handleCaptureClick, true);
+    };
+  }, [enableLiveDropdown, isDesignCanvas, onOpenChange]);
+
+  const [fixedCoords, setFixedCoords] = useState<{ top: number; left?: number; right?: number }>({
+    top: 48,
+    right: 16,
+  });
+
+  // Runtime live sync from Supabase public.ecmd_site_menu_buttons if enabled
+  useEffect(() => {
+    if (!syncFromSupabase || isDesignCanvas || typeof window === "undefined") return;
+
+    let isMounted = true;
+    carbonQuery<SiteMenuButtonItem>(
+      "SELECT id, button_id, slug, label, category, category_order, sort_order, icon_name, css_classes, action_key, target_url, enabled, notes FROM public.ecmd_site_menu_buttons WHERE enabled = true ORDER BY category_order, sort_order"
+    )
+      .then((rows) => {
+        if (isMounted && rows && rows.length > 0) {
+          setButtons(rows);
+        }
+      })
+      .catch((err) => {
+        console.warn("[EcmdSideMenuController] Supabase live sync fallback to default buttons:", err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [syncFromSupabase, isDesignCanvas]);
+
+  // Compute fixed positioning
+  const recomputePosition = useCallback(() => {
+    if (!fixedBreakout) return;
+    const anchor = trigRef.current || wrapRef.current;
+    if (!anchor) return;
+    const docWin = anchor.ownerDocument?.defaultView || window;
+    const rect = anchor.getBoundingClientRect();
+    const gap = Number.isFinite(Number(offsetY)) ? Number(offsetY) : 10;
+    const top = Math.max(4, rect.bottom + gap);
+
+    if (align === "right") {
+      setFixedCoords({ top, right: Math.max(8, docWin.innerWidth - rect.right) });
+    } else if (align === "center") {
+      const numW = parseFloat(cardWidth) || 240;
+      setFixedCoords({ top, left: Math.max(8, rect.left + rect.width / 2 - numW / 2) });
+    } else {
+      setFixedCoords({ top, left: Math.max(8, rect.left) });
+    }
+  }, [fixedBreakout, offsetY, align, cardWidth]);
+
+  useLayoutEffect(() => {
+    if (!showMenu || !fixedBreakout) return;
+    recomputePosition();
+    const anchor = trigRef.current || wrapRef.current;
+    const win = anchor?.ownerDocument?.defaultView || window;
+    win.addEventListener("resize", recomputePosition);
+    win.addEventListener("scroll", recomputePosition, true);
+    const timer = win.setInterval(recomputePosition, 200);
+    return () => {
+      win.removeEventListener("resize", recomputePosition);
+      win.removeEventListener("scroll", recomputePosition, true);
+      win.clearInterval(timer);
+    };
+  }, [showMenu, fixedBreakout, recomputePosition]);
+
+  // Handle outside click & escape
+  useEffect(() => {
+    if (!showMenu || isDesignCanvas || typeof document === "undefined") return;
+    const doc = wrapRef.current?.ownerDocument || document;
+    const onDocClick = (e: MouseEvent) => {
+      if (!maskClosable) return;
+      const target = e.target as Node;
+      if (wrapRef.current?.contains(target) || dropRef.current?.contains(target)) return;
+      setIsOpenState(false);
+      onOpenChange?.(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpenState(false);
+        onOpenChange?.(false);
+      }
+    };
+    doc.addEventListener("mousedown", onDocClick, true);
+    doc.addEventListener("keydown", onKey, true);
+    return () => {
+      doc.removeEventListener("mousedown", onDocClick, true);
+      doc.removeEventListener("keydown", onKey, true);
+    };
+  }, [maskClosable, showMenu, isDesignCanvas, onOpenChange]);
+
+  // Group buttons by Wix category
+  const groupedCategories = useMemo(() => {
+    const map = new Map<string, { category: string; category_order: number; items: SiteMenuButtonItem[] }>();
+
+    buttons.forEach((item) => {
+      const catKey = item.category || "General";
+      if (!map.has(catKey)) {
+        map.set(catKey, {
+          category: catKey,
+          category_order: item.category_order || 99,
+          items: [],
+        });
+      }
+      map.get(catKey)!.items.push(item);
+    });
+
+    const groups = Array.from(map.values()).sort((a, b) => a.category_order - b.category_order);
+    groups.forEach((g) => {
+      g.items.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+    });
+
+    return groups;
+  }, [buttons]);
+
+  // Alignment style for non-fixed position
+  const absAlignStyle: React.CSSProperties =
+    align === "right"
+      ? { right: 0 }
+      : align === "center"
+      ? { left: "50%", transform: "translateX(-50%)" }
+      : { left: 0 };
+
+  const cardPositionStyle: React.CSSProperties = fixedBreakout
+    ? {
+        position: "fixed",
+        top: fixedCoords.top + "px",
+        ...(fixedCoords.left !== undefined ? { left: fixedCoords.left + "px" } : {}),
+        ...(fixedCoords.right !== undefined ? { right: fixedCoords.right + "px" } : {}),
+        width: cardWidth || "240px",
+        zIndex: 2147483000,
+      }
+    : {
+        position: "absolute",
+        top: "calc(100% + " + (Number(offsetY) || 10) + "px)",
+        ...absAlignStyle,
+        width: cardWidth || "240px",
+        zIndex: 9999,
+      };
+
+  const trigCls = [
+    triggerThemeGroup && triggerThemeGroup !== "none" ? triggerThemeGroup : "",
+    triggerClassName || "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const cardCls = [
+    cardThemeGroup && cardThemeGroup !== "none" ? cardThemeGroup : "ecmd-group-3",
+    "modals",
+    "side-menu",
+    "side-menu-card",
+    dropdownCardClassName || "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const itemClsBase = [
+    itemThemeGroup && itemThemeGroup !== "none" ? itemThemeGroup : "ecmd-group-4",
+    "text-buttons",
+    "gm-menu-item",
+    "side-menu-btn",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const handleItemClick = (e: React.MouseEvent, item: SiteMenuButtonItem) => {
+    e.stopPropagation();
+    onButtonClick?.(item.button_id, item);
+
+    if (closeOnSelect && !isDesignCanvas) {
+      setIsOpenState(false);
+      onOpenChange?.(false);
+    }
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      id={uid}
+      className={className}
+      style={{ position: "relative", display: "inline-flex", alignItems: "center", overflow: "visible" }}
+    >
+      {/* Scoped CSS Styles */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .side-menu-card {
+              box-sizing: border-box;
+              border-radius: 12px;
+              padding: 6px;
+              box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+              border-width: 1px;
+              border-style: solid;
+              max-height: 85vh;
+              overflow-y: auto;
+              scrollbar-width: thin;
+            }
+            .ecmd-side-menu-divider {
+              height: 1px;
+              margin: 6px 8px;
+              border: none;
+              background: currentColor;
+              opacity: 0.12;
+            }
+            .side-menu-btn {
+              display: flex;
+              align-items: center;
+              width: 100%;
+              gap: 10px;
+              padding: 8px 12px;
+              border-radius: 8px;
+              border: none;
+              background: transparent;
+              font-family: inherit;
+              font-size: 13px;
+              font-weight: 500;
+              text-align: left;
+              cursor: pointer;
+              transition: background 0.15s ease, color 0.15s ease;
+              user-select: none;
+              color: inherit;
+              box-sizing: border-box;
+            }
+            .side-menu-btn:hover {
+              background: rgba(125, 125, 125, 0.12);
+            }
+            .side-menu-btn.is-selected {
+              background: rgba(20, 184, 166, 0.18) !important;
+              color: #14B8A6 !important;
+              font-weight: 600;
+            }
+            .side-menu-btn-icon {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              width: 18px;
+              height: 18px;
+              flex-shrink: 0;
+              color: inherit;
+            }
+            .side-menu-btn-label {
+              flex: 1;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              line-height: 1.3;
+            }
+            .side-menu-hamburger-btn {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              width: 36px;
+              height: 36px;
+              border-radius: 8px;
+              border: 1px solid rgba(125, 125, 125, 0.2);
+              background: transparent;
+              cursor: pointer;
+              color: inherit;
+              transition: background 0.15s ease, border-color 0.15s ease;
+            }
+            .side-menu-hamburger-btn:hover {
+              background: rgba(125, 125, 125, 0.1);
+            }
+            #ecmd-side-menu-trigger, #ecmd-side-menu-trigger * {
+              cursor: pointer !important;
+            }
+          `,
+        }}
+      />
+
+      {/* Trigger Button Slot */}
+      {!hideTrigger && (
+        <div
+          ref={trigRef}
+          id="ecmd-side-menu-trigger"
+          data-ecmd-side-menu-trigger="true"
+          className={trigCls}
+          onClick={(e) => {
+            if (e.defaultPrevented || !enableLiveDropdown || isDesignCanvas) return;
+            setIsOpenState((prev) => {
+              const next = !prev;
+              onOpenChange?.(next);
+              if (next && typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("ecmd-popover-opened", { detail: { source: "side-menu" } }));
+              }
+              return next;
+            });
+          }}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            cursor: enableLiveDropdown ? "pointer" : "default",
+            userSelect: "none",
+          }}
+        >
+          {trigger || (
+            <button
+              type="button"
+              className="side-menu-hamburger-btn"
+              aria-label="Open Site Menu"
+              aria-expanded={showMenu}
+            >
+              <Menu size={20} />
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Popover / Modal Card */}
+      {showMenu && (
+        <div
+          ref={dropRef}
+          id="ecmd-side-menu-card"
+          className={cardCls}
+          style={cardPositionStyle}
+          role="menu"
+        >
+          {/* Optional Header Slot */}
+          {showHeaderSlot && headerSlot && <div id="ecmd-side-menu-header">{headerSlot}</div>}
+
+          {/* Repeater List */}
+          <div id="ecmd-side-menu-list">
+            {groupedCategories.map((group, groupIdx) => (
+              <React.Fragment key={group.category}>
+                {/* Google-style horizontal divider between category groups */}
+                {groupIdx > 0 && <div className="ecmd-side-menu-divider" role="separator" />}
+
+                {group.items.map((item) => {
+                  const isSelected = activeButtonId === item.button_id;
+                  return (
+                    <button
+                      key={item.button_id}
+                      id={`ecmd-menu-btn-${item.slug}`}
+                      type="button"
+                      role="menuitem"
+                      className={`${itemClsBase} ${isSelected ? "is-selected" : ""}`}
+                      data-ecmd-button-id={item.button_id}
+                      data-ecmd-category={item.category}
+                      data-ecmd-action-key={item.action_key || ""}
+                      onClick={(e) => handleItemClick(e, item)}
+                    >
+                      <span className="side-menu-btn-icon theme-icon">
+                        {renderMenuIcon(item.icon_name)}
+                      </span>
+                      <span className="side-menu-btn-label">{item.label}</span>
+                    </button>
+                  );
+                })}
+              </React.Fragment>
+            ))}
+          </div>
+
+          {/* Optional Footer Slot */}
+          {showFooterSlot && footerSlot && <div id="ecmd-side-menu-footer">{footerSlot}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default EcmdSideMenuController;
+
+
+==================== FILE: src/components/EcmdStickTo.tsx (67L) ====================
+import React, { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import {
+  attachStickToTarget,
+  type StickToConfig,
+  type StickToSide,
+  type StickToMode,
+} from "../lib/ecmdStickTo";
+
+export type { StickToConfig, StickToSide, StickToMode };
+
+export interface EcmdStickToProps {
+  stickTo?: StickToConfig;
+  enabled?: boolean;
+  side?: StickToSide;
+  targetId?: string;
+  gapPx?: number;
+  mode?: StickToMode;
+  matchTargetWidth?: boolean;
+  children?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export function EcmdStickTo({
+  stickTo,
+  enabled = true,
+  side = "above",
+  targetId = "siteFooter",
+  gapPx = 0,
+  mode = "fixed-relative",
+  matchTargetWidth = false,
+  children,
+  className = "",
+  style,
+}: EcmdStickToProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const resolvedEnabled = stickTo?.enabled ?? enabled;
+  const resolvedSide = stickTo?.side ?? side;
+  const resolvedTargetId = stickTo?.targetId ?? targetId;
+  const resolvedGapPx = stickTo?.gapPx ?? gapPx;
+  const resolvedMode = stickTo?.mode ?? mode;
+  const resolvedMatchWidth = stickTo?.matchTargetWidth ?? matchTargetWidth;
+
+  useEffect(() => {
+    return attachStickToTarget(rootRef.current, {
+      enabled: resolvedEnabled,
+      side: resolvedSide,
+      targetId: resolvedTargetId,
+      gapPx: resolvedGapPx,
+      mode: resolvedMode,
+      matchTargetWidth: resolvedMatchWidth,
+    });
+  }, [resolvedEnabled, resolvedSide, resolvedTargetId, resolvedGapPx, resolvedMode, resolvedMatchWidth]);
+
+  return (
+    <div
+      ref={rootRef}
+      data-ecmd-stick-side={resolvedSide}
+      data-ecmd-stick-target={resolvedTargetId}
+      className={`ecmd-stick-to-root ${className}`.trim()}
+      style={{ boxSizing: "border-box", maxWidth: "100%", ...style }}
+    >
+      {children}
+    </div>
+  );
+}
+
+
+==================== FILE: src/components/EcmdStickToHelperModal.tsx (206L) ====================
+import React, { useEffect, useState } from "react";
+import type { StickToAlign, StickToMode, StickToSide } from "../lib/ecmdStickTo";
+
+export function EcmdStickToHelperModal() {
+  const [open, setOpen] = useState(false);
+  const [targetPreset, setTargetPreset] = useState<"siteFooter" | "header" | "custom">("siteFooter");
+  const [customTarget, setCustomTarget] = useState("vehicleSelectionBox");
+  const [side, setSide] = useState<StickToSide>("above");
+  const [align, setAlign] = useState<StickToAlign>("right");
+  const [gap, setGap] = useState<number>(0);
+  const [mode, setMode] = useState<StickToMode>("fixed-relative");
+  const [copiedKey, setCopiedKey] = useState<string>("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        setOpen((prev) => !prev);
+      }
+    };
+    const onOpenEvt = () => setOpen(true);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("ecmd-open-stick-helper", onOpenEvt);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("ecmd-open-stick-helper", onOpenEvt);
+    };
+  }, []);
+
+  if (!open) return null;
+
+  const resolvedTarget = targetPreset === "custom" ? (customTarget.trim() || "siteFooter") : targetPreset;
+  const singleAttrShorthand =
+    side === "above" && gap === 0 && resolvedTarget === "siteFooter" && align === "keep"
+      ? "siteFooter"
+      : align === "keep" ? `${side}:${resolvedTarget}:${gap}` : `${side}:${resolvedTarget}:${align}:${gap}`;
+
+  const copyText = async (label: string, val: string) => {
+    try {
+      await navigator.clipboard.writeText(val);
+      setCopiedKey(label);
+      window.setTimeout(() => setCopiedKey(""), 1600);
+    } catch {}
+  };
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      onClick={() => setOpen(false)}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 99999,
+        backgroundColor: "rgba(2, 6, 23, 0.72)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 16,
+        fontFamily: "Inter, system-ui, sans-serif",
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: "min(460px, 100%)",
+          background: "#0B1520",
+          color: "#F8FAFC",
+          border: "1px solid #14B8A6",
+          borderRadius: 14,
+          padding: 20,
+          boxShadow: "0 24px 60px rgba(0,0,0,0.65)",
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+          <div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", color: "#5EEAD4" }}>
+              HTML ATTRIBUTE BUILDER (ALT + SHIFT + S)
+            </div>
+            <h3 style={{ margin: "3px 0 0", fontSize: 17, fontWeight: 800 }}>
+              Stick-To Dropdown Picker
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            style={{ background: "transparent", border: "1px solid #334155", color: "#CBD5E1", borderRadius: 7, padding: "4px 9px", cursor: "pointer", fontWeight: 700 }}
+          >
+            ✕
+          </button>
+        </div>
+
+        <div style={{ display: "grid", gap: 10, fontSize: 12 }}>
+          <label style={{ display: "grid", gap: 4 }}>
+            <span style={{ color: "#94A3B8", fontWeight: 600 }}>1. Stick Target Element</span>
+            <select
+              value={targetPreset}
+              onChange={(e) => {
+                const v = e.target.value as "siteFooter" | "header" | "custom";
+                setTargetPreset(v);
+                if (v === "header") setSide("below");
+                if (v === "siteFooter") setSide("above");
+              }}
+              style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "8px 10px", fontSize: 13 }}
+            >
+              <option value="siteFooter">Site Footer (siteFooter)</option>
+              <option value="header">Site Header (header)</option>
+              <option value="custom">Custom Element ID...</option>
+            </select>
+          </label>
+
+          {targetPreset === "custom" && (
+            <input
+              type="text"
+              value={customTarget}
+              onChange={(e) => setCustomTarget(e.target.value)}
+              placeholder="Enter target HTML id (without #)"
+              style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "8px 10px", fontSize: 13 }}
+            />
+          )}
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 110px", gap: 10 }}>
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ color: "#94A3B8", fontWeight: 600 }}>2. Side (Dropdown)</span>
+              <select
+                value={side}
+                onChange={(e) => setSide(e.target.value as StickToSide)}
+                style={{ background: "#060D14", color: "#5EEAD4", fontWeight: 700, border: "1px solid #334155", borderRadius: 8, padding: "8px 10px", fontSize: 13 }}
+              >
+                <option value="above">Just Above ("above")</option>
+                <option value="below">Just Below ("below")</option>
+              </select>
+            </label>
+
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ color: "#94A3B8", fontWeight: 600 }}>3. Gap (px)</span>
+              <input
+                type="number"
+                value={gap}
+                onChange={(e) => setGap(Number(e.target.value) || 0)}
+                style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "8px 10px", fontSize: 13 }}
+              />
+            </label>
+          </div>
+
+          <label style={{ display: "grid", gap: 4 }}>
+            <span style={{ color: "#94A3B8", fontWeight: 600 }}>4. Horizontal Dock (No 100% Wrapper Needed!)</span>
+            <select
+              value={align}
+              onChange={(e) => setAlign(e.target.value as StickToAlign)}
+              style={{ background: "#060D14", color: "#5EEAD4", fontWeight: 700, border: "1px solid #334155", borderRadius: 8, padding: "8px 10px", fontSize: 13, marginBottom: 6 }}
+            >
+              <option value="right">Dock Far Right ("right")</option>
+              <option value="center">Center ("center")</option>
+              <option value="left">Dock Far Left ("left")</option>
+              <option value="keep">Keep Plasmic Parent Alignment ("keep")</option>
+            </select>
+          </label>
+          <label style={{ display: "grid", gap: 4 }}>
+            <span style={{ color: "#94A3B8", fontWeight: 600 }}>5. Attachment Mode</span>
+            <select
+              value={mode}
+              onChange={(e) => setMode(e.target.value as StickToMode)}
+              style={{ background: "#060D14", color: "#F8FAFC", border: "1px solid #334155", borderRadius: 8, padding: "8px 10px", fontSize: 13 }}
+            >
+              <option value="fixed-relative">Track Fixed/Sticky Target (fixed-relative)</option>
+              <option value="sticky-relative">Sticky in Scroll Flow (sticky-relative)</option>
+              <option value="flow-flush">Flush Margin Only (flow-flush)</option>
+            </select>
+          </label>
+        </div>
+
+        <div style={{ marginTop: 14, padding: 12, borderRadius: 10, background: "#060D14", border: "1px solid #1E293B" }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "#14B8A6", marginBottom: 6 }}>
+            SINGLE-ATTRIBUTE SHORTHAND (Auto-creates side + gap in DOM!)
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 }}>
+            <code style={{ fontSize: 12, color: "#E2E8F0" }}>Name: <strong>data-ecmd-stick-to</strong></code>
+            <button
+              type="button"
+              onClick={() => copyText("name", "data-ecmd-stick-to")}
+              style={{ background: "#1E293B", color: "#5EEAD4", border: "1px solid #334155", borderRadius: 6, padding: "4px 10px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}
+            >
+              {copiedKey === "name" ? "✓ Copied!" : "Copy Name"}
+            </button>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+            <code style={{ fontSize: 12, color: "#5EEAD4" }}>Value: <strong>{singleAttrShorthand}</strong></code>
+            <button
+              type="button"
+              onClick={() => copyText("val", singleAttrShorthand)}
+              style={{ background: "#0D9488", color: "#FFFFFF", border: "none", borderRadius: 6, padding: "4px 10px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}
+            >
+              {copiedKey === "val" ? "✓ Copied!" : "Copy Value"}
+            </button>
+          </div>
+          <div style={{ fontSize: 11, color: "#64748B", marginTop: 8 }}>
+            Only 1 HTML attribute needed — <code>data-ecmd-stick-side="{side}"</code> &amp; <code>data-ecmd-stick-gap="{gap}"</code> are auto-injected!
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+==================== FILE: src/components/layout/AppHeader.tsx (291L) ====================
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { NAV_LINKS } from "./nav-links";
+import {
+  getDiagnosticBreakpoint,
+  getDiagnosticSeverityTier,
+  type CanvasDiagnostic,
+} from "../../lib/ecmdLiveComponentTelemetry";
+import {
+  CLIENT_DISMISS_STORAGE_KEY,
+  applyClientDismissFilter,
+  readClientDismissState,
+} from "../../lib/ecmdDiagnosticsStore";
+import { copyPowerShellErrorsText } from "../PsOnlyOutputPanel";
+
+interface DiagnosticsCounts {
+  totalActive: number;
+  criticalCount: number;
+  desktopCount: number;
+  deferredCount: number;
+  runtimeCount: number;
+  compilerCount: number;
+}
+
+function summarizeDiagnostics(
+  activeList: Array<Partial<CanvasDiagnostic>> | undefined,
+  fallbackTotal = 0,
+  runtimeCount = 0,
+  compilerCount = 0
+): DiagnosticsCounts {
+  if (!Array.isArray(activeList)) {
+    return {
+      totalActive: fallbackTotal + runtimeCount + compilerCount,
+      criticalCount: compilerCount + runtimeCount,
+      desktopCount: fallbackTotal,
+      deferredCount: 0,
+      runtimeCount,
+      compilerCount,
+    };
+  }
+  let criticalCount = compilerCount + runtimeCount;
+  let desktopCount = 0;
+  let deferredCount = 0;
+  for (const item of activeList) {
+    const bp = getDiagnosticBreakpoint(item);
+    const tier = getDiagnosticSeverityTier(item);
+    if (tier === "critical") criticalCount++;
+    if (bp === "desktop") desktopCount++;
+    if (bp !== "desktop" && tier === "layout") deferredCount++;
+  }
+  return {
+    totalActive: activeList.length + runtimeCount + compilerCount,
+    criticalCount,
+    desktopCount,
+    deferredCount,
+    runtimeCount,
+    compilerCount,
+  };
+}
+
+export function AppHeader() {
+  const [copiedPs, setCopiedPs] = useState(false);
+  const [diagCounts, setDiagCounts] = useState<DiagnosticsCounts>({
+    totalActive: 0,
+    criticalCount: 0,
+    desktopCount: 0,
+    deferredCount: 0,
+    runtimeCount: 0,
+    compilerCount: 0,
+  });
+
+  const diagMutationVersionRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || typeof window === "undefined") return;
+    let active = true;
+    let latestCanvasList: Array<Partial<CanvasDiagnostic>> = [];
+    let latestRuntimeCount = 0;
+    let latestCompilerCount = 0;
+
+    const syncCounts = () => {
+      if (!active) return;
+      setDiagCounts(
+        summarizeDiagnostics(latestCanvasList, 0, latestRuntimeCount, latestCompilerCount)
+      );
+    };
+
+    const pollDiagnostics = async () => {
+      const versionAtStart = diagMutationVersionRef.current;
+      try {
+        const fetchInit: RequestInit = { cache: "no-store" };
+        if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+          fetchInit.signal = AbortSignal.timeout(8000);
+        }
+        const ts = Date.now();
+        const [diagRes, rtRes, telRes] = await Promise.all([
+          fetch("/plasmic-diagnostics.json?t=" + ts, fetchInit).catch(() => null),
+          fetch("/runtime-errors.json?t=" + ts, fetchInit).catch(() => null),
+          fetch("/ai-telemetry.json?t=" + ts, fetchInit).catch(() => null),
+        ]);
+
+        let finalDiagRes = diagRes;
+        if (!finalDiagRes || !finalDiagRes.ok) {
+          finalDiagRes = await fetch("/__ecmd-live-dom?t=" + ts, fetchInit).catch(() => null);
+        }
+
+        if (finalDiagRes && finalDiagRes.ok && diagMutationVersionRef.current === versionAtStart) {
+          const json = await finalDiagRes.json();
+          const diag =
+            json?.diagnostics && typeof json.diagnostics.totalActive === "number"
+              ? json.diagnostics
+              : json;
+          if (diag && Array.isArray(diag.activeDiagnostics)) {
+            const filtered = applyClientDismissFilter(diag, readClientDismissState());
+            latestCanvasList = filtered.activeDiagnostics || [];
+          }
+        }
+
+        if (rtRes && rtRes.ok) {
+          const rtJson = await rtRes.json();
+          latestRuntimeCount = Array.isArray(rtJson?.errors)
+            ? rtJson.errors.length
+            : Number(rtJson?.totalCount || 0);
+        }
+
+        if (telRes && telRes.ok) {
+          const telJson = await telRes.json();
+          latestCompilerCount = telJson?.tscClean === false ? 1 : 0;
+        }
+
+        syncCounts();
+      } catch {
+        // Silent in dev if diagnostics endpoint is transiently unavailable
+      }
+    };
+
+    pollDiagnostics();
+    const interval = setInterval(pollDiagnostics, 3000);
+    const onDiagUpdated = (e: Event) => {
+      diagMutationVersionRef.current++;
+      const detail = (e as CustomEvent)?.detail;
+      if (Array.isArray(detail?.activeDiagnostics)) {
+        latestCanvasList = detail.activeDiagnostics;
+        syncCounts();
+      } else {
+        pollDiagnostics();
+      }
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CLIENT_DISMISS_STORAGE_KEY) {
+        diagMutationVersionRef.current++;
+        pollDiagnostics();
+      }
+    };
+    const onRuntimeUpdated = (e: Event) => {
+      const detail = (e as CustomEvent)?.detail;
+      if (typeof detail?.totalCount === "number") {
+        latestRuntimeCount = detail.totalCount;
+        syncCounts();
+      } else {
+        pollDiagnostics();
+      }
+    };
+    window.addEventListener("ecmd:diagnostics-updated", onDiagUpdated);
+    window.addEventListener("ecmd:runtime-errors-updated", onRuntimeUpdated);
+    window.addEventListener("storage", onStorage);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+      window.removeEventListener("ecmd:diagnostics-updated", onDiagUpdated);
+      window.removeEventListener("ecmd:runtime-errors-updated", onRuntimeUpdated);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  const hasUrgent = diagCounts.criticalCount > 0 || diagCounts.desktopCount > 0;
+  const hasOnlyDeferred = !hasUrgent && diagCounts.deferredCount > 0;
+
+  const pillClass = hasUrgent
+    ? diagCounts.criticalCount > 0
+      ? "border-rose-400/55 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25 shadow-[0_0_12px_rgba(244,63,94,0.28)]"
+      : "border-amber-400/50 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+    : hasOnlyDeferred
+    ? "border-sky-400/45 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25"
+    : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20";
+
+  const pillIcon = hasUrgent ? "🚨" : hasOnlyDeferred ? "📐" : "✓";
+  const pillText = hasUrgent
+    ? diagCounts.desktopCount > 0
+      ? `${diagCounts.criticalCount} Critical / ${diagCounts.desktopCount} Desktop`
+      : `${diagCounts.criticalCount} Critical`
+    : hasOnlyDeferred
+    ? `${diagCounts.deferredCount} Mobile/Tablet Queued`
+    : "0 Errors";
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-emerald-500/20 bg-[#040B14]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex items-center gap-6">
+          <Link to="/workflow" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500 font-display text-sm font-black text-[#040B14] shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+              E
+            </span>
+            <div className="flex flex-col">
+              <span className="font-display text-sm font-bold tracking-wider text-white">ECMD</span>
+              <span className="text-[9px] font-mono uppercase tracking-widest text-emerald-400">Carbon 4</span>
+            </div>
+          </Link>
+          <nav className="flex items-center gap-1 overflow-x-auto text-xs">
+            {NAV_LINKS.map((link) => {
+              const isErrorsTab = link.to === "/errors";
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  activeOptions={{ exact: true }}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 font-medium text-slate-400 transition-all hover:bg-emerald-950/40 hover:text-emerald-300"
+                  activeProps={{ className: "border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 font-semibold shadow-sm shadow-emerald-950/50" }}
+                >
+                  <span>{link.label}</span>
+                  {isErrorsTab && import.meta.env.DEV && (
+                    <span
+                      data-testid="ecmd-nav-errors-count-badge"
+                      className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] font-bold ${
+                        hasUrgent
+                          ? "bg-rose-500/25 text-rose-200 border border-rose-400/50"
+                          : hasOnlyDeferred
+                          ? "bg-sky-500/20 text-sky-200 border border-sky-400/40"
+                          : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                      }`}
+                    >
+                      {diagCounts.totalActive}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+        <div className="flex items-center gap-2.5">
+          {import.meta.env.DEV && (
+            <button
+              id="ecmd-top-bar-copy-ps-btn"
+              data-testid="ecmd-top-bar-copy-ps-btn"
+              type="button"
+              onClick={async () => {
+                try {
+                  await copyPowerShellErrorsText();
+                  setCopiedPs(true);
+                  window.setTimeout(() => setCopiedPs(false), 1800);
+                } catch {
+                  // Ignore clipboard unavailability
+                }
+              }}
+              className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-all ${
+                copiedPs
+                  ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
+                  : "border-sky-400/45 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25"
+              }`}
+              title="Copy latest PowerShell terminal output from /powershell-results.json"
+            >
+              <span>{copiedPs ? "✓" : "📋"}</span>
+              <span>{copiedPs ? "Copied PS Errors" : "Copy PS Errors"}</span>
+            </button>
+          )}
+          {import.meta.env.DEV && (
+            <Link
+              to="/errors"
+              data-testid="ecmd-nav-canvas-diagnostics-pill"
+              data-ecmd-diag-state={hasUrgent ? "urgent" : hasOnlyDeferred ? "deferred" : "clean"}
+              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold transition-all ${pillClass}`}
+              title="Open Unified Errors & Issues Center (/errors)"
+            >
+              <span>{pillIcon}</span>
+              <span>{pillText}</span>
+            </Link>
+          )}
+          <Link
+            to="/"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-3 py-1.5 text-xs font-semibold text-emerald-400 transition-all hover:border-emerald-500/60 hover:bg-emerald-900/50 hover:text-emerald-300 shadow-sm"
+          >
+            <span>Live Site (/)</span>
+            <span className="text-[10px]">↗</span>
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+
+==================== FILE: src/components/layout/nav-links.ts (7L) ====================
+export const NAV_LINKS = [
+  { to: "/workflow", label: "Workflow & Boot-Up" },
+  { to: "/errors", label: "Errors & Issues" },
+  { to: "/security", label: "Security" },
+  { to: "/cms", label: "Catalog & CSV" },
+] as const;
+
+
+==================== FILE: src/components/layout/PageShell.tsx (26L) ====================
+import type { ReactNode } from "react";
+
+type PageShellProps = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  children?: ReactNode;
+};
+
+export function PageShell({ eyebrow, title, description, children }: PageShellProps) {
+  return (
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-16 sm:px-6 sm:py-24">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
+      <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">{title}</h1>
+      <p className="mt-4 max-w-xl text-muted-foreground">{description}</p>
+      <div className="mt-12">
+        {children ?? (
+          <div className="grid min-h-64 place-items-center rounded-2xl border border-dashed border-border bg-surface text-sm text-muted-foreground">
+            Ready to build.
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+
+
+==================== FILE: src/lib/ecmdStickTo.ts (321L) ====================
+export type StickToSide = "above" | "below";
+export type StickToMode = "fixed-relative" | "sticky-relative" | "flow-flush";
+export type StickToAlign = "keep" | "left" | "center" | "right";
+
+export interface StickToConfig {
+  enabled?: boolean | undefined;
+  side?: StickToSide | undefined;
+  align?: StickToAlign | undefined;
+  targetId?: string | undefined;
+  gapPx?: number | undefined;
+  edgeOffsetPx?: number | undefined;
+  mode?: StickToMode | undefined;
+  matchTargetWidth?: boolean | undefined;
+}
+
+export function normalizeStickSide(raw?: string | null): StickToSide {
+  const s = String(raw || "").trim().toLowerCase();
+  if (s === "below" || s === "bellow" || s === "bottom" || s === "under" || s === "after" || s === "down") {
+    return "below";
+  }
+  return "above";
+}
+
+export function normalizeStickAlign(raw?: string | null): StickToAlign {
+  const a = String(raw || "").trim().toLowerCase();
+  if (a === "right" || a === "end" || a === "flex-end") return "right";
+  if (a === "left" || a === "start" || a === "flex-start") return "left";
+  if (a === "center" || a === "middle") return "center";
+  return "keep";
+}
+
+export function normalizeStickMode(raw?: string | null): StickToMode {
+  const m = String(raw || "").trim().toLowerCase();
+  if (m === "sticky" || m === "sticky-relative") return "sticky-relative";
+  if (m === "flow" || m === "flush" || m === "flow-flush") return "flow-flush";
+  return "fixed-relative";
+}
+
+/**
+ * Parses shorthand in data-ecmd-stick-to:
+ *   - "siteFooter"                 -> { targetId: "siteFooter" }
+ *   - "siteFooter:right"           -> { targetId: "siteFooter", shorthandAlign: "right" }
+ *   - "above:siteFooter:right:0"   -> { side: "above", targetId: "siteFooter", shorthandAlign: "right", shorthandGap: 0 }
+ *   - "below:header:8"             -> { side: "below", targetId: "header", shorthandGap: 8 }
+ */
+export function parseStickShorthand(raw: string): {
+  targetId: string;
+  shorthandSide?: StickToSide | undefined;
+  shorthandAlign?: StickToAlign | undefined;
+  shorthandGap?: number | undefined;
+} {
+  const tokens = raw.split(":").map((p) => p.trim()).filter(Boolean);
+  if (tokens.length === 0) return { targetId: "siteFooter" };
+  let targetId = "";
+  let shorthandSide: StickToSide | undefined;
+  let shorthandAlign: StickToAlign | undefined;
+  let shorthandGap: number | undefined;
+
+  for (const tok of tokens) {
+    const low = tok.toLowerCase();
+    if (/^(above|abvoe|top|up|over|before|below|bellow|bottom|under|after|down)$/.test(low)) {
+      shorthandSide = normalizeStickSide(low);
+    } else if (/^(left|start|center|middle|right|end)$/.test(low)) {
+      shorthandAlign = normalizeStickAlign(low);
+    } else if (/^-?\d+(\.\d+)?$/.test(low)) {
+      shorthandGap = Number(low);
+    } else if (low === "true") {
+      if (!targetId) targetId = "siteFooter";
+    } else if (!targetId) {
+      targetId = tok;
+    }
+  }
+  if (!targetId) targetId = shorthandSide === "below" ? "header" : "siteFooter";
+  return { targetId, shorthandSide, shorthandAlign, shorthandGap };
+}
+
+function resolveTargetElement(anchoredEl: HTMLElement, rawId?: string): HTMLElement | null {
+  const doc = anchoredEl.ownerDocument || (typeof document !== "undefined" ? document : null);
+  if (!doc) return null;
+  const cleanId = (rawId || "").trim().replace(/^[#.]/, "");
+  const artboardScope =
+    anchoredEl.closest<HTMLElement>("[data-plasmic-page], .__wab_root") || doc.body;
+
+  if (cleanId) {
+    const scoped = artboardScope.querySelector<HTMLElement>(`[id="${cleanId}"], .${cleanId}`);
+    if (scoped && scoped !== anchoredEl) return scoped;
+    const byId = doc.getElementById(cleanId);
+    if (byId && byId !== anchoredEl) return byId;
+  }
+  if (!cleanId || /^(sitefooter|footer)$/i.test(cleanId)) {
+    const fallbackFooter = artboardScope.querySelector<HTMLElement>(
+      '[id="siteFooter"], [id="Footer"], footer, [data-plasmic-name*="Footer" i]'
+    );
+    if (fallbackFooter && fallbackFooter !== anchoredEl) return fallbackFooter;
+  }
+  if (/^(siteheader|header)$/i.test(cleanId)) {
+    const fallbackHeader = artboardScope.querySelector<HTMLElement>(
+      '[id="siteHeader"], [id="Header"], header, [data-plasmic-name*="Header" i]'
+    );
+    if (fallbackHeader && fallbackHeader !== anchoredEl) return fallbackHeader;
+  }
+  return null;
+}
+
+export function attachStickToTarget(
+  anchoredEl: HTMLElement | null,
+  config: StickToConfig
+): () => void {
+  if (!anchoredEl || !config.enabled || typeof window === "undefined") {
+    return () => {};
+  }
+
+  const win = anchoredEl.ownerDocument?.defaultView || window;
+  const side: StickToSide = normalizeStickSide(config.side);
+  const align: StickToAlign = normalizeStickAlign(config.align);
+  const gapPx = Number.isFinite(Number(config.gapPx)) ? Number(config.gapPx) : 0;
+  const edgeOffsetPx = Number.isFinite(Number(config.edgeOffsetPx)) ? Number(config.edgeOffsetPx) : 0;
+  const mode: StickToMode = normalizeStickMode(config.mode);
+  const matchTargetWidth = Boolean(config.matchTargetWidth);
+  const targetEl = resolveTargetElement(anchoredEl, config.targetId);
+
+  if (!targetEl) return () => {};
+
+  const prevInline = {
+    position: anchoredEl.style.position,
+    top: anchoredEl.style.top,
+    bottom: anchoredEl.style.bottom,
+    left: anchoredEl.style.left,
+    right: anchoredEl.style.right,
+    width: anchoredEl.style.width,
+    transform: anchoredEl.style.transform,
+    zIndex: anchoredEl.style.zIndex,
+    alignSelf: anchoredEl.style.alignSelf,
+    marginLeft: anchoredEl.style.marginLeft,
+    marginRight: anchoredEl.style.marginRight,
+    marginTop: anchoredEl.style.marginTop,
+    marginBottom: anchoredEl.style.marginBottom,
+  };
+
+  const applyFlowHorizontalAlign = () => {
+    if (align === "right") {
+      anchoredEl.style.alignSelf = "flex-end";
+      anchoredEl.style.marginLeft = "auto";
+      anchoredEl.style.marginRight = `${edgeOffsetPx}px`;
+    } else if (align === "left") {
+      anchoredEl.style.alignSelf = "flex-start";
+      anchoredEl.style.marginLeft = `${edgeOffsetPx}px`;
+      anchoredEl.style.marginRight = "auto";
+    } else if (align === "center") {
+      anchoredEl.style.alignSelf = "center";
+      anchoredEl.style.marginLeft = "auto";
+      anchoredEl.style.marginRight = "auto";
+    }
+  };
+
+  const syncPosition = () => {
+    const targetRect = targetEl.getBoundingClientRect();
+    const targetStyle = win.getComputedStyle(targetEl);
+    const isTargetFixed = targetStyle.position === "fixed";
+    const targetHeight = Math.max(0, Math.round(targetRect.height));
+
+    if (mode === "flow-flush") {
+      applyFlowHorizontalAlign();
+      if (side === "above") {
+        anchoredEl.style.marginBottom = `${gapPx}px`;
+        anchoredEl.style.marginTop = "auto";
+      } else {
+        anchoredEl.style.marginTop = `${gapPx}px`;
+      }
+      return;
+    }
+
+    if (mode === "fixed-relative" && isTargetFixed) {
+      anchoredEl.style.position = "fixed";
+      anchoredEl.style.zIndex = prevInline.zIndex || "45";
+      if (matchTargetWidth) {
+        anchoredEl.style.left = `${Math.round(targetRect.left)}px`;
+        anchoredEl.style.right = "auto";
+        anchoredEl.style.width = `${Math.round(targetRect.width)}px`;
+        anchoredEl.style.transform = "";
+      } else if (align === "right") {
+        const rightDist = Math.max(0, Math.round(win.innerWidth - targetRect.right + edgeOffsetPx));
+        anchoredEl.style.right = `${rightDist}px`;
+        anchoredEl.style.left = "auto";
+        anchoredEl.style.transform = "";
+      } else if (align === "left") {
+        anchoredEl.style.left = `${Math.round(targetRect.left + edgeOffsetPx)}px`;
+        anchoredEl.style.right = "auto";
+        anchoredEl.style.transform = "";
+      } else {
+        const centerX = Math.round(targetRect.left + targetRect.width / 2);
+        anchoredEl.style.left = `${centerX}px`;
+        anchoredEl.style.right = "auto";
+        anchoredEl.style.transform = "translateX(-50%)";
+      }
+      if (side === "above") {
+        const bottomOffset = Math.max(0, Math.round(win.innerHeight - targetRect.top + gapPx));
+        anchoredEl.style.bottom = `${bottomOffset}px`;
+        anchoredEl.style.top = "auto";
+      } else {
+        const topOffset = Math.round(targetRect.bottom + gapPx);
+        anchoredEl.style.top = `${topOffset}px`;
+        anchoredEl.style.bottom = "auto";
+      }
+      return;
+    }
+
+    // Sticky-relative: docks ONLY this child right/left/center inside its flex/grid parent without affecting siblings!
+    anchoredEl.style.position = "sticky";
+    anchoredEl.style.zIndex = prevInline.zIndex || "40";
+    applyFlowHorizontalAlign();
+    if (side === "above") {
+      anchoredEl.style.bottom = `${Math.max(0, targetHeight + gapPx)}px`;
+      anchoredEl.style.top = "auto";
+    } else {
+      anchoredEl.style.top = `${Math.max(0, targetHeight + gapPx)}px`;
+      anchoredEl.style.bottom = "auto";
+    }
+  };
+
+  syncPosition();
+
+  const observer =
+    typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => syncPosition())
+      : null;
+  observer?.observe(targetEl);
+  observer?.observe(anchoredEl);
+  win.addEventListener("resize", syncPosition);
+  win.addEventListener("scroll", syncPosition, { passive: true });
+
+  return () => {
+    observer?.disconnect();
+    win.removeEventListener("resize", syncPosition);
+    win.removeEventListener("scroll", syncPosition);
+    anchoredEl.style.position = prevInline.position;
+    anchoredEl.style.top = prevInline.top;
+    anchoredEl.style.bottom = prevInline.bottom;
+    anchoredEl.style.left = prevInline.left;
+    anchoredEl.style.right = prevInline.right;
+    anchoredEl.style.width = prevInline.width;
+    anchoredEl.style.transform = prevInline.transform;
+    anchoredEl.style.zIndex = prevInline.zIndex;
+    anchoredEl.style.alignSelf = prevInline.alignSelf;
+    anchoredEl.style.marginLeft = prevInline.marginLeft;
+    anchoredEl.style.marginRight = prevInline.marginRight;
+    anchoredEl.style.marginTop = prevInline.marginTop;
+    anchoredEl.style.marginBottom = prevInline.marginBottom;
+  };
+}
+
+const declarativeStickRegistry = new WeakMap<HTMLElement, { sig: string; cleanup: () => void }>();
+
+export function syncDeclarativeStickToAttributes(doc: Document): void {
+  const nodes = doc.querySelectorAll<HTMLElement>(
+    "[data-ecmd-stick-to], [data-ecmd-stick-target]"
+  );
+  nodes.forEach((el) => {
+    if (el.classList.contains("ecmd-stick-to-root")) return;
+    const rawTarget = (
+      el.getAttribute("data-ecmd-stick-to") ||
+      el.getAttribute("data-ecmd-stick-target") ||
+      ""
+    ).trim();
+    if (!rawTarget || rawTarget === "false" || rawTarget === "off") {
+      const prev = declarativeStickRegistry.get(el);
+      if (prev) {
+        prev.cleanup();
+        declarativeStickRegistry.delete(el);
+      }
+      return;
+    }
+
+    const parsed = parseStickShorthand(rawTarget);
+    const explicitSide = el.getAttribute("data-ecmd-stick-side");
+    const explicitAlign = el.getAttribute("data-ecmd-stick-align");
+    const explicitGap = el.getAttribute("data-ecmd-stick-gap");
+    const explicitMode = el.getAttribute("data-ecmd-stick-mode");
+
+    const side: StickToSide = explicitSide
+      ? normalizeStickSide(explicitSide)
+      : (parsed.shorthandSide ?? (/header/i.test(parsed.targetId) ? "below" : "above"));
+    const align: StickToAlign = explicitAlign
+      ? normalizeStickAlign(explicitAlign)
+      : (parsed.shorthandAlign ?? "keep");
+    const gapPx = explicitGap !== null && explicitGap.trim() !== ""
+      ? (Number(explicitGap) || 0)
+      : (parsed.shorthandGap ?? 0);
+    const mode: StickToMode = normalizeStickMode(explicitMode);
+    const matchWidth = el.getAttribute("data-ecmd-stick-match-width") === "true";
+
+    if (el.getAttribute("data-ecmd-stick-side") !== side) {
+      el.setAttribute("data-ecmd-stick-side", side);
+    }
+    if (align !== "keep" && el.getAttribute("data-ecmd-stick-align") !== align) {
+      el.setAttribute("data-ecmd-stick-align", align);
+    }
+    if (el.getAttribute("data-ecmd-stick-gap") !== String(gapPx)) {
+      el.setAttribute("data-ecmd-stick-gap", String(gapPx));
+    }
+    if (!explicitMode) {
+      el.setAttribute("data-ecmd-stick-mode", mode);
+    }
+
+    const sig = `${parsed.targetId}|${side}|${align}|${gapPx}|${mode}|${matchWidth}`;
+    const existing = declarativeStickRegistry.get(el);
+    if (existing && existing.sig === sig) return;
+    existing?.cleanup();
+    const cleanup = attachStickToTarget(el, {
+      enabled: true,
+      side,
+      align,
+      targetId: parsed.targetId,
+      gapPx,
+      mode,
+      matchTargetWidth: matchWidth,
+    });
+    declarativeStickRegistry.set(el, { sig, cleanup });
+  });
+}
+
+
+==================== FILE: src/styles/ecmd-100dvh-layout.css (48L) ====================
+/* ECMD 100dvh Dynamic Viewport Root & Above-Footer Layout Helpers */
+:root {
+  --ecmd-header-height: 72px;
+  --ecmd-footer-height: 84px;
+}
+
+/* Master page root: fills at least 100dvh without locking height or clipping scroll */
+.ecmd-page-root,
+[data-ecmd-page-root="true"] {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+/* Sticky header support */
+[data-ecmd-sticky-header="true"],
+.ecmd-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Container sitting directly above a normal-flow footer */
+[data-ecmd-above-footer="true"],
+.ecmd-above-footer {
+  margin-top: auto;
+}
+
+/* Optional fixed bottom footer + container stacked directly above it */
+[data-ecmd-fixed-footer="true"],
+.ecmd-fixed-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+}
+
+[data-ecmd-fixed-above-footer="true"],
+.ecmd-fixed-above-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--ecmd-footer-height, 84px);
+  z-index: 95;
+}
+

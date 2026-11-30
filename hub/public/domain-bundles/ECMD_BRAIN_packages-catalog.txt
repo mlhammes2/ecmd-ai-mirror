@@ -1,0 +1,3612 @@
+ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
+Updated: 2026-11-30T06:16:59.731Z
+Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
+
+==================== FILE: src/components/EcmdPackagesRepeater.tsx (1050L) ====================
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
+import { DataProvider } from "@plasmicapp/loader-react";
+import { carbonQuery } from "../integrations/supabase/client";
+import { fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages, subscribeToEcmdCmsUpdates } from "../lib/ecmdServicePackagesCsvLoader";
+import {
+  useEcmdBreakpoint,
+  resolveBreakpointAction,
+  executeBreakpointAction,
+} from "../lib/useEcmdBreakpoint";
+import { ensureEcmdRootSizingStyles } from "../lib/ecmdRootSizing";
+import {
+  buildPackageCardContext,
+  detailTypeToScope,
+  extractOrderedPackageLevels,
+  findMatchingServicePackage,
+  loadSavedAddOnsMap,
+  mapVehicleKeyToSubCategory,
+  scopeToDetailType,
+  type EcmdAddOnsMemoryMap,
+  type EcmdPackageCardContext,
+  type EcmdServicePackageRow,
+  type PackageScopeKey,
+} from "../lib/ecmdPackageMatcher";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+function SafePlasmicDataProvider({
+  name,
+  data,
+  children,
+}: {
+  name: string;
+  data: any;
+  children?: React.ReactNode;
+}) {
+  if (typeof DataProvider === "function") {
+    return (
+      <DataProvider name={name} data={data}>
+        {children}
+      </DataProvider>
+    );
+  }
+  return <>{children}</>;
+}
+
+export const SCOPE_BUTTON_TEXT_PATTERNS: Array<{
+  pattern: RegExp;
+  scope: PackageScopeKey;
+}> = [
+  { pattern: /^interior(?:\s+only)?$/i, scope: "interior" },
+  { pattern: /^full(?:\s+detail)?$/i, scope: "full" },
+  { pattern: /^exterior(?:\s+only)?$/i, scope: "exterior" },
+];
+
+const WHATS_INCLUDED_TEXT_PATTERN = /^what['’]?s\s+included\??$/i;
+const ADD_TO_CART_TEXT_PATTERN = /^add\s+to\s+cart$/i;
+
+function isInsideBottomCtaRow(btn: HTMLButtonElement): boolean {
+  const scopes: Array<HTMLElement | null> = [
+    btn.parentElement,
+    btn.parentElement?.parentElement ?? null,
+  ];
+  for (const container of scopes) {
+    if (!container || container.classList.contains("ecmd-package-card")) continue;
+    const siblingButtons = Array.from(container.querySelectorAll("button"));
+    if (siblingButtons.length === 0 || siblingButtons.length > 4) continue;
+    const hasCtaSibling = siblingButtons.some((sib) => {
+      if (sib === btn) return false;
+      const pkgAttr = (sib.getAttribute("data-ecmd-pkg") || "").trim();
+      const actionAttr = (sib.getAttribute("data-ecmd-action") || "").trim();
+      if (
+        pkgAttr === "add-to-cart-btn" ||
+        pkgAttr === "whats-included-btn" ||
+        actionAttr === "add-to-cart" ||
+        actionAttr === "open-whats-included"
+      ) {
+        return true;
+      }
+      const txt = (sib.textContent || "").replace(/\s+/g, " ").trim();
+      return ADD_TO_CART_TEXT_PATTERN.test(txt) || WHATS_INCLUDED_TEXT_PATTERN.test(txt);
+    });
+    if (hasCtaSibling) return true;
+  }
+  return false;
+}
+
+export function autoHealPackageScopeButtons(root: HTMLElement | null): number {
+  if (!root) return 0;
+  let healed = 0;
+  const buttons = root.querySelectorAll("button");
+
+  buttons.forEach((btn) => {
+    const existingScope = (btn.getAttribute("data-ecmd-scope-btn") || "").trim();
+    const existingAction = (btn.getAttribute("data-ecmd-action") || "").trim();
+    const existingPkg = (btn.getAttribute("data-ecmd-pkg") || "").trim();
+    const normalizedText = (btn.textContent || "").replace(/\s+/g, " ").trim();
+
+    // Ensure explicit CTA pkg hooks also carry data-ecmd-action so sibling-hook linting stays clean
+    if (existingPkg === "add-to-cart-btn" && !existingAction) {
+      btn.setAttribute("data-ecmd-action", "add-to-cart");
+      healed++;
+    } else if (existingPkg === "whats-included-btn" && !existingAction) {
+      btn.setAttribute("data-ecmd-action", "open-whats-included");
+      healed++;
+    }
+
+    if (existingScope || existingAction) {
+      const steelRoot = btn.closest(".ecmd-steel-button-root");
+      if (steelRoot && existingScope && !steelRoot.getAttribute("data-ecmd-scope-btn")) {
+        steelRoot.setAttribute("data-ecmd-scope-btn", existingScope);
+      }
+      return;
+    }
+
+    if (!normalizedText) return;
+
+    // 1. Match What's Included CTA
+    if (WHATS_INCLUDED_TEXT_PATTERN.test(normalizedText)) {
+      btn.setAttribute("data-ecmd-action", "open-whats-included");
+      btn.setAttribute("data-ecmd-pkg", "whats-included-btn");
+      healed++;
+      return;
+    }
+
+    // 2. Match Add to Cart CTA
+    if (ADD_TO_CART_TEXT_PATTERN.test(normalizedText)) {
+      btn.setAttribute("data-ecmd-action", "add-to-cart");
+      btn.setAttribute("data-ecmd-pkg", "add-to-cart-btn");
+      healed++;
+      return;
+    }
+
+    // 3. Skip buttons inside the bottom CTA row from receiving false scope hooks
+    //    (e.g. a newly dropped BrushedSteelButton with default label "Exterior" next to "Add to Cart")
+    if (isInsideBottomCtaRow(btn)) {
+      return;
+    }
+
+    // 4. Match Scope Toggle buttons: Interior / Interior Only, Full / Full Detail, Exterior / Exterior Only
+    for (const rule of SCOPE_BUTTON_TEXT_PATTERNS) {
+      if (rule.pattern.test(normalizedText)) {
+        btn.setAttribute("data-ecmd-scope-btn", rule.scope);
+        const steelRoot = btn.closest(".ecmd-steel-button-root");
+        if (steelRoot && !steelRoot.getAttribute("data-ecmd-scope-btn")) {
+          steelRoot.setAttribute("data-ecmd-scope-btn", rule.scope);
+        }
+        healed++;
+        break;
+      }
+    }
+  });
+
+  return healed;
+}
+
+function isStaticFieldLabel(text: string): boolean {
+  const trimmed = text.trim();
+  return /^(?:type|vehicle|duration|sale|price|regular\s*price|addons|add-ons)\s*:$/i.test(trimmed);
+}
+
+function setLeafTextPreservingPrefix(el: HTMLElement, newValue: string): void {
+  if (el.children.length > 0) return;
+  const current = (el.textContent || "").trim();
+  if (isStaticFieldLabel(current)) return;
+
+  const colonIdx = current.indexOf(":");
+  if (colonIdx > 0 && colonIdx < 20) {
+    const prefix = current.slice(0, colonIdx + 1).trim();
+    const rest = current.slice(colonIdx + 1).trim();
+    if (rest.length > 0) {
+      el.textContent = `${prefix} ${newValue}`;
+      return;
+    }
+  }
+  el.textContent = newValue;
+}
+
+function paintCardDomInPlace(cardEl: HTMLElement, ctx: EcmdPackageCardContext): void {
+  // 1. Title
+  cardEl
+    .querySelectorAll('[data-ecmd-pkg="title"], #packageTitle, #packageRepTitle')
+    .forEach((node) => {
+      if (node instanceof HTMLElement && node.children.length === 0) {
+        node.textContent = ctx.title;
+      }
+    });
+
+  // 2. Description
+  cardEl
+    .querySelectorAll('[data-ecmd-pkg="description"], #packageDescription, #packageRepDescrition')
+    .forEach((node) => {
+      if (node instanceof HTMLElement && node.children.length === 0) {
+        node.textContent = ctx.description;
+      }
+    });
+
+  // 3. Vehicle Label / SubCategory
+  cardEl
+    .querySelectorAll('[data-ecmd-pkg="vehicle-label"], #packageVehicle, #packageRepVehicle')
+    .forEach((node) => {
+      if (node instanceof HTMLElement) {
+        setLeafTextPreservingPrefix(node, ctx.subCategory);
+      }
+    });
+
+  // 4. Duration
+  cardEl
+    .querySelectorAll('[data-ecmd-pkg="duration"], #packageDuration, #packageRepDuration')
+    .forEach((node) => {
+      if (node instanceof HTMLElement) {
+        setLeafTextPreservingPrefix(node, ctx.durationText);
+      }
+    });
+
+  // 5. Regular / Base Price (or primary price)
+  cardEl
+    .querySelectorAll(
+      '[data-ecmd-pkg="price"], [data-ecmd-pkg="regular-price"], #packagePrice, #packageRepPrice'
+    )
+    .forEach((node) => {
+      if (node instanceof HTMLElement) {
+        setLeafTextPreservingPrefix(node, ctx.basePriceFormatted);
+      }
+    });
+
+  // 6. Sale Price
+  cardEl
+    .querySelectorAll('[data-ecmd-pkg="sale-price"], #packageSalePrice, #packageRepSalePrice')
+    .forEach((node) => {
+      if (!(node instanceof HTMLElement)) return;
+      if (ctx.hasSale) {
+        if (node.style.display === "none") node.style.display = "";
+        setLeafTextPreservingPrefix(node, ctx.salePriceFormatted);
+      } else {
+        node.style.display = "none";
+      }
+    });
+
+  // 7. Add-Ons badge
+  cardEl
+    .querySelectorAll('[data-ecmd-pkg="addons"], #packageRepAddons')
+    .forEach((node) => {
+      if (node instanceof HTMLElement && node.children.length === 0) {
+        node.textContent = `Add-Ons (${ctx.addOnsCount})`;
+      }
+    });
+
+  // 8. Sync active scope selection glow onto every [data-ecmd-scope-btn] & .ecmd-steel-button-root
+  const scopeEls = cardEl.querySelectorAll("[data-ecmd-scope-btn]");
+  scopeEls.forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    const scope = (node.getAttribute("data-ecmd-scope-btn") || "").trim().toLowerCase();
+    const isActive = scope === ctx.activeScope;
+    const selectedStr = isActive ? "true" : "false";
+
+    node.setAttribute("data-ecmd-selected", selectedStr);
+    if (node.tagName.toLowerCase() === "button") {
+      node.setAttribute("aria-pressed", selectedStr);
+    }
+
+    const steelRoot = node.classList.contains("ecmd-steel-button-root")
+      ? node
+      : (node.closest(".ecmd-steel-button-root") as HTMLElement | null);
+    if (steelRoot) {
+      steelRoot.setAttribute("data-ecmd-selected", selectedStr);
+      const innerBtn = steelRoot.querySelector("button.ecmd-steel-button, button.steel-button");
+      if (innerBtn instanceof HTMLElement) {
+        innerBtn.setAttribute("data-ecmd-selected", selectedStr);
+        innerBtn.setAttribute("aria-pressed", selectedStr);
+      }
+    }
+  });
+}
+
+export type PackagesOrientation = "vertical" | "horizontal-wrap" | "horizontal-scroll" | "grid";
+export type ResponsivePackagesOrientation = "inherit" | PackagesOrientation;
+export type MobilePackagesOrientation = ResponsivePackagesOrientation;
+export type TabletPackagesOrientation = ResponsivePackagesOrientation;
+export type PackageDetailsAction = "inline" | "modal" | "drawer";
+export type TabletPackageDetailsAction = "inherit" | PackageDetailsAction;
+
+export const ECMD_PKG_HERO_PLACEHOLDER_URI =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#062825"/>
+      <stop offset="55%" stop-color="#0A3A4A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="14" fill="url(#bg)"/>
+  <circle cx="540" cy="70" r="110" fill="#14B8A6" fill-opacity="0.12"/>
+  <circle cx="110" cy="310" r="95" fill="#0EA5E9" fill-opacity="0.12"/>
+  <rect x="44" y="218" width="552" height="3" rx="1.5" fill="url(#shine)"/>
+  <path d="M168 196 L212 142 C222 130 238 124 256 124 L378 124 C400 124 418 134 434 150 L476 170 C492 178 500 188 500 202 L500 212 L152 212 L152 204 C152 199 158 196 168 196 Z" fill="#E2E8F0" fill-opacity="0.14" stroke="#38BDF8" stroke-width="2.5"/>
+  <circle cx="222" cy="212" r="22" fill="#0F172A" stroke="#14B8A6" stroke-width="4"/>
+  <circle cx="430" cy="212" r="22" fill="#0F172A" stroke="#14B8A6" stroke-width="4"/>
+  <path d="M474 96 L480 112 L496 118 L480 124 L474 140 L468 124 L452 118 L468 112 Z" fill="#5EEAD4"/>
+  <text x="320" y="274" text-anchor="middle" fill="#F8FAFC" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="1.2">EMERALD COAST MOBILE DETAILING</text>
+  <text x="320" y="302" text-anchor="middle" fill="#94A3B8" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2">CERAMIC PROTECTION • PRECISION FINISH</text>
+</svg>`
+  );
+
+export const ECMD_PKG_GUARANTEE_BADGE_URI =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" width="220" height="44">
+  <rect x="1" y="1" width="218" height="42" rx="21" fill="#062825" stroke="#14B8A6" stroke-width="1.5"/>
+  <circle cx="24" cy="22" r="11" fill="#10B981"/>
+  <path d="M19 22 L22.5 25.5 L29.5 18.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="26" fill="#E2E8F0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700">100% Satisfaction Guarantee</text>
+</svg>`
+  );
+
+export interface EcmdPackagesRepeaterProps {
+  id?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  levelOrder?: string;
+  themeGroup?: string;
+  orientation?: PackagesOrientation;
+  columns?: number;
+  cardWidth?: string;
+  gap?: number;
+  tabletBreakpointPx?: number;
+  tabletOrientation?: TabletPackagesOrientation;
+  tabletColumns?: number;
+  tabletCardWidth?: string;
+  tabletGap?: number;
+  mobileBreakpointPx?: number;
+  mobileOrientation?: MobilePackagesOrientation;
+  mobileColumns?: number;
+  mobileCardWidth?: string;
+  mobileGap?: number;
+  useSeparateMobileTemplate?: boolean;
+  mobileItemTemplate?: React.ReactNode;
+  desktopDetailsAction?: PackageDetailsAction;
+  tabletDetailsAction?: TabletPackageDetailsAction;
+  mobileDetailsAction?: PackageDetailsAction;
+  itemTemplate?: React.ReactNode;
+  cardTemplate?: React.ReactNode;
+  setControlContextData?: (data: any) => void;
+}
+
+function isBrokenPlaceholderSrc(src?: string | null): boolean {
+  const s = (src || "").trim();
+  if (!s) return true;
+  if (/fakeimg\.pl/i.test(s)) return true;
+  return false;
+}
+
+function mapDetailsActionToCommand(action: PackageDetailsAction): string {
+  if (action === "modal") return "open-modal";
+  if (action === "drawer") return "open-drawer";
+  return "expand-inline";
+}
+
+function isServicePackagesMatrixRow(row: any): boolean {
+  return Boolean(row && (row.package_level || row.packageLevel));
+}
+
+export function EcmdPackagesRepeater({
+  id = "packagesRep",
+  className = "",
+  style,
+  levelOrder = "Classic,Premium,Luxury",
+  themeGroup = "ecmd-group-3",
+  orientation = "vertical",
+  columns = 2,
+  cardWidth = "380px",
+  gap = 20,
+  tabletBreakpointPx = 1024,
+  tabletOrientation = "inherit",
+  tabletColumns,
+  tabletCardWidth,
+  tabletGap,
+  mobileBreakpointPx = 768,
+  mobileOrientation = "vertical",
+  mobileColumns = 1,
+  mobileCardWidth = "100%",
+  mobileGap = 14,
+  useSeparateMobileTemplate = false,
+  mobileItemTemplate,
+  desktopDetailsAction = "inline",
+  tabletDetailsAction = "inherit",
+  mobileDetailsAction = "drawer",
+  itemTemplate,
+  cardTemplate,
+  setControlContextData,
+}: EcmdPackagesRepeaterProps) {
+  const [servicePackages, setServicePackages] = useState<EcmdServicePackageRow[]>([]);
+  const [legacyPackages, setLegacyPackages] = useState<any[]>([]);
+  const [scopeByCardKey, setScopeByCardKey] = useState<Record<string, PackageScopeKey>>({});
+  const [addOnsMap, setAddOnsMap] = useState<EcmdAddOnsMemoryMap>({});
+  const [activeVehicle, setActiveVehicle] = useState("sm-suv");
+  const [activeVehicleLabel, setActiveVehicleLabel] = useState("Sm. SUV");
+  const [inlineExpandedPkgId, setInlineExpandedPkgId] = useState<number | string | null>(null);
+  const [overlayDetails, setOverlayDetails] = useState<{
+    mode: "modal" | "drawer";
+    ctx: EcmdPackageCardContext;
+  } | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const { isMobile, isTablet, viewportMode } = useEcmdBreakpoint(
+    mobileBreakpointPx,
+    tabletBreakpointPx
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchPackages = async () => {
+      try {
+        const matrixRows = await carbonQuery<EcmdServicePackageRow>(
+          "SELECT * FROM public.ecmd_service_packages WHERE enabled = true ORDER BY sort_order ASC, id ASC"
+        );
+        if (cancelled) return;
+
+        if (Array.isArray(matrixRows) && matrixRows.length > 0) {
+          if (matrixRows.some(isServicePackagesMatrixRow)) {
+            setServicePackages(matrixRows);
+            setLegacyPackages([]);
+            return;
+          }
+          // Mock or legacy shape returned from first query
+          setLegacyPackages(
+            matrixRows.map((p: any) => ({ ...p, activeScope: p.default_scope || "full" }))
+          );
+          setServicePackages([]);
+          return;
+        }
+      } catch (err) {
+        console.warn("ecmd_service_packages query failed, falling back to ecmd_packages:", err);
+      }
+
+      try {
+        const fallbackRows = await carbonQuery(
+          "SELECT * FROM public.ecmd_packages WHERE enabled = true ORDER BY sort_order ASC"
+        );
+        if (cancelled) return;
+        if (Array.isArray(fallbackRows) && fallbackRows.length > 0) {
+          setLegacyPackages(
+            fallbackRows.map((p: any) => ({ ...p, activeScope: p.default_scope || "full" }))
+          );
+          setServicePackages([]);
+        }
+      } catch (err) {
+        console.error("Failed to fetch packages", err);
+      }
+    };
+
+    fetchPackages();
+    const unsubCms = subscribeToEcmdCmsUpdates(() => fetchPackages());
+    setAddOnsMap(loadSavedAddOnsMap());
+
+    let savedVehicle: string | null = null;
+    try {
+      savedVehicle = window.localStorage.getItem("ecmd_selected_vehicle");
+    } catch {
+      // Cross-origin iframe storage restriction
+    }
+    if (savedVehicle) {
+      setActiveVehicle(savedVehicle);
+      setActiveVehicleLabel(mapVehicleKeyToSubCategory(savedVehicle));
+    }
+
+    const handleVehicleChange = (e: any) => {
+      const nextKey = e?.detail?.vehicleKey || "sm-suv";
+      const nextLabel = e?.detail?.label || mapVehicleKeyToSubCategory(nextKey);
+      setActiveVehicle(nextKey);
+      setActiveVehicleLabel(nextLabel);
+    };
+
+    const handleAddOnsUpdated = () => {
+      setAddOnsMap(loadSavedAddOnsMap());
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("ecmd-vehicle-change", handleVehicleChange);
+      window.addEventListener("ecmd-addons-change", handleAddOnsUpdated);
+      window.addEventListener("ecmd-addons-updated", handleAddOnsUpdated);
+      window.addEventListener("storage", handleAddOnsUpdated);
+    }
+    return () => {
+      cancelled = true;
+      unsubCms();
+      if (typeof window !== "undefined") {
+        window.removeEventListener("ecmd-vehicle-change", handleVehicleChange);
+        window.removeEventListener("ecmd-addons-change", handleAddOnsUpdated);
+        window.removeEventListener("ecmd-addons-updated", handleAddOnsUpdated);
+        window.removeEventListener("storage", handleAddOnsUpdated);
+      }
+    };
+  }, []);
+
+  const orderedLevels = useMemo(
+    () => extractOrderedPackageLevels(servicePackages, levelOrder),
+    [servicePackages, levelOrder]
+  );
+
+  // Build resolved card models (either 3-level matrix cards or legacy fallback cards)
+  const resolvedCards = useMemo(() => {
+    if (orderedLevels.length > 0) {
+      return orderedLevels.map((level) => {
+        const cardKey = `level:${level}`;
+        const activeScope: PackageScopeKey = scopeByCardKey[cardKey] || "full";
+        const detailType = scopeToDetailType(activeScope);
+        const matchedRow = findMatchingServicePackage(
+          servicePackages,
+          { package_level: level, detail_type: detailType },
+          activeVehicle
+        );
+        const ctx = buildPackageCardContext({
+          level,
+          activeScope,
+          vehicleKey: activeVehicle,
+          vehicleLabel: activeVehicleLabel,
+          matchedRow,
+          addOnsMap,
+        });
+        return {
+          cardKey,
+          ctx,
+          legacyPkg: null as any,
+        };
+      });
+    }
+
+    return legacyPackages.map((pkg, index) => {
+      const cardKey = `legacy:${pkg.id ?? index}`;
+      const activeScope: PackageScopeKey =
+        scopeByCardKey[cardKey] || detailTypeToScope(pkg.activeScope || pkg.default_scope);
+      const level = pkg.package_level || pkg.title || `Package ${index + 1}`;
+      const ctx = buildPackageCardContext({
+        level,
+        activeScope,
+        vehicleKey: activeVehicle,
+        vehicleLabel: activeVehicleLabel,
+        matchedRow: pkg,
+        addOnsMap,
+      });
+      return {
+        cardKey,
+        ctx,
+        legacyPkg: { ...pkg, activeScope },
+      };
+    });
+  }, [orderedLevels, servicePackages, legacyPackages, scopeByCardKey, activeVehicle, activeVehicleLabel, addOnsMap]);
+
+  // Inject zero-specificity :where(...) root sizing defaults + auto-heal missing scope/CTA hooks
+  // + live-paint each card's Wix-parity DOM nodes & brushed steel button selection states
+  // across all breakpoints (desktop/tablet/mobile) BEFORE telemetry snapshots run.
+  useIsomorphicLayoutEffect(() => {
+    const root = containerRef.current;
+    ensureEcmdRootSizingStyles(root?.ownerDocument);
+    if (!root) return;
+
+    const syncAllCards = () => {
+      autoHealPackageScopeButtons(root);
+      const cardEls = root.querySelectorAll<HTMLElement>(".ecmd-package-card[data-ecmd-card-key]");
+      cardEls.forEach((cardEl) => {
+        const key = cardEl.getAttribute("data-ecmd-card-key");
+        const found = resolvedCards.find((c) => c.cardKey === key);
+        if (found) {
+          paintCardDomInPlace(cardEl, found.ctx);
+        }
+      });
+    };
+
+    syncAllCards();
+
+    if (typeof MutationObserver === "undefined") return;
+    let isInternalSync = false;
+    const observer = new MutationObserver(() => {
+      if (isInternalSync) return;
+      isInternalSync = true;
+      try {
+        syncAllCards();
+      } finally {
+        isInternalSync = false;
+      }
+    });
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-ecmd-scope-btn", "data-ecmd-action"],
+    });
+    return () => observer.disconnect();
+  }, [
+    resolvedCards,
+    itemTemplate,
+    mobileItemTemplate,
+    isMobile,
+    isTablet,
+    viewportMode,
+    useSeparateMobileTemplate,
+  ]);
+
+  // Ensure any missing/broken [data-ecmd-pkg="hero-image"] or [data-ecmd-pkg="guarantee-badge"] renders clean inline SVG banner instead of a broken placeholder
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    autoHealPackageScopeButtons(root);
+
+    const cleanups: Array<() => void> = [];
+    const heroImgs = root.querySelectorAll('img[data-ecmd-pkg="hero-image"]');
+    heroImgs.forEach((node) => {
+      const img = node as HTMLImageElement;
+      if (isBrokenPlaceholderSrc(img.getAttribute("src"))) {
+        img.src = ECMD_PKG_HERO_PLACEHOLDER_URI;
+      }
+      const onErr = () => {
+        if (img.src !== ECMD_PKG_HERO_PLACEHOLDER_URI) {
+          img.src = ECMD_PKG_HERO_PLACEHOLDER_URI;
+        }
+      };
+      img.addEventListener("error", onErr);
+      cleanups.push(() => img.removeEventListener("error", onErr));
+    });
+
+    const badgeImgs = root.querySelectorAll('img[data-ecmd-pkg="guarantee-badge"]');
+    badgeImgs.forEach((node) => {
+      const img = node as HTMLImageElement;
+      if (isBrokenPlaceholderSrc(img.getAttribute("src"))) {
+        img.src = ECMD_PKG_GUARANTEE_BADGE_URI;
+      }
+      const onErr = () => {
+        if (img.src !== ECMD_PKG_GUARANTEE_BADGE_URI) {
+          img.src = ECMD_PKG_GUARANTEE_BADGE_URI;
+        }
+      };
+      img.addEventListener("error", onErr);
+      cleanups.push(() => img.removeEventListener("error", onErr));
+    });
+
+    return () => cleanups.forEach((fn) => fn());
+  }, [resolvedCards, itemTemplate, mobileItemTemplate, isMobile, useSeparateMobileTemplate]);
+
+  const handleScopeChange = (cardKey: string, rawScope: string) => {
+    const normalized = detailTypeToScope(rawScope);
+    setScopeByCardKey((prev) => ({
+      ...prev,
+      [cardKey]: normalized,
+    }));
+  };
+
+  const useTabletLayoutOverride =
+    isTablet && Boolean(tabletOrientation && tabletOrientation !== "inherit");
+  const effectiveOrientation: PackagesOrientation =
+    isMobile && mobileOrientation && mobileOrientation !== "inherit"
+      ? mobileOrientation
+      : useTabletLayoutOverride
+      ? (tabletOrientation as PackagesOrientation)
+      : orientation;
+  const rawCols = isMobile
+    ? mobileColumns
+    : isTablet
+    ? (tabletColumns ?? (useTabletLayoutOverride ? 2 : columns))
+    : columns;
+  const clampedCols = Math.max(
+    1,
+    Math.min(4, Math.round(Number(rawCols) || (isMobile ? 1 : 2)))
+  );
+  const rawGap = isMobile
+    ? mobileGap
+    : isTablet
+    ? (tabletGap ?? (useTabletLayoutOverride ? 16 : gap))
+    : gap;
+  const gapPx = `${
+    Number.isFinite(Number(rawGap)) ? Number(rawGap) : isMobile ? 14 : isTablet ? 16 : 20
+  }px`;
+  const rawCardWidth = isMobile
+    ? mobileCardWidth
+    : isTablet
+    ? (tabletCardWidth ?? (useTabletLayoutOverride ? "340px" : cardWidth))
+    : cardWidth;
+  const resolvedCardWidth = (
+    rawCardWidth || (isMobile ? "100%" : isTablet ? "340px" : "380px")
+  ).trim();
+  const isHorizontal =
+    effectiveOrientation === "horizontal-wrap" || effectiveOrientation === "horizontal-scroll";
+
+  const primaryTemplate = itemTemplate ?? cardTemplate;
+  const activeTemplate =
+    isMobile && useSeparateMobileTemplate && mobileItemTemplate
+      ? mobileItemTemplate
+      : primaryTemplate;
+  const hasCustomTemplate = Boolean(activeTemplate);
+
+  const effectiveDetailsAction: PackageDetailsAction = isMobile
+    ? mobileDetailsAction
+    : isTablet && tabletDetailsAction && tabletDetailsAction !== "inherit"
+    ? tabletDetailsAction
+    : desktopDetailsAction;
+
+  // Zero-Inline-Width Root Law: NEVER hardcode inline width: "100%" on the root box.
+  // Default width (100%) lives in zero-specificity :where(.ecmd-packages-repeater-root) CSS
+  // so Plasmic Studio Design -> Width (e.g. 980px), Max Width, Margin, and Align always win.
+  const containerStyle: React.CSSProperties =
+    effectiveOrientation === "grid"
+      ? {
+          display: "grid",
+          gridTemplateColumns: `repeat(${clampedCols}, minmax(0, 1fr))`,
+          alignItems: "stretch",
+          gap: gapPx,
+        }
+      : effectiveOrientation === "horizontal-wrap"
+      ? {
+          display: "flex",
+          flexDirection: "row",
+          flexWrap: "wrap",
+          alignItems: "stretch",
+          gap: gapPx,
+        }
+      : effectiveOrientation === "horizontal-scroll"
+      ? {
+          display: "flex",
+          flexDirection: "row",
+          flexWrap: "nowrap",
+          overflowX: "auto",
+          alignItems: "stretch",
+          gap: gapPx,
+        }
+      : {
+          display: "flex",
+          flexDirection: "column",
+          gap: gapPx,
+        };
+
+  const cardStyle: React.CSSProperties = isHorizontal
+    ? {
+        display: "flex",
+        flexDirection: "column",
+        width: resolvedCardWidth,
+        minWidth: resolvedCardWidth,
+        maxWidth: "100%",
+        flexShrink: 0,
+        boxSizing: "border-box",
+      }
+    : {
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        maxWidth: "100%",
+        minWidth: 0,
+        boxSizing: "border-box",
+      };
+
+  const renderPackageCard = (
+    card: { cardKey: string; ctx: EcmdPackageCardContext; legacyPkg: any },
+    index: number
+  ) => {
+    const { cardKey, ctx, legacyPkg } = card;
+    const pkgKey = ctx.id ?? index;
+    const isInlineOpen = inlineExpandedPkgId === cardKey;
+
+    // Transparent Per-Card Slot Wrapper: when a Package Card Template slot is provided,
+    // keep the outer per-card wrapper free of themeGroup surface classes (e.g. ecmd-group-3 white box)
+    // and stamp data-ecmd-slot-wrapper="transparent" so zero-specificity :where(...) rules keep
+    // background: transparent, border: none, box-shadow: none, padding: 0 behind rounded user cards.
+    const wrapperThemeClass =
+      !hasCustomTemplate && themeGroup && themeGroup !== "none" ? themeGroup : "";
+
+    const serializedContext = {
+      pkg: legacyPkg
+        ? legacyPkg
+        : {
+            ...(ctx.rawPackage || {}),
+            id: ctx.id,
+            title: ctx.title,
+            package_level: ctx.level,
+            detail_type: ctx.detailType,
+            sub_category: ctx.subCategory,
+            activeScope: ctx.activeScope,
+          },
+      ecmdPkg: ctx,
+      activeVehicle,
+      activeVehicleLabel,
+      subCategory: ctx.subCategory,
+      basePrice: ctx.basePrice,
+      salePrice: ctx.salePrice,
+      duration: ctx.duration,
+      hasSale: ctx.hasSale,
+      viewportMode,
+    };
+
+    return (
+      <div
+        key={cardKey}
+        className={`${wrapperThemeClass} ecmd-package-card`.trim()}
+        data-ecmd-card-key={cardKey}
+        data-ecmd-package-level={ctx.level}
+        data-ecmd-active-scope={ctx.activeScope}
+        data-ecmd-slot-wrapper={hasCustomTemplate ? "transparent" : "default"}
+        style={cardStyle}
+        onClick={(e) => {
+          const target = e.target as HTMLElement;
+          const scopeBtn = target.closest("[data-ecmd-scope-btn]");
+          if (scopeBtn) {
+            const scope = scopeBtn.getAttribute("data-ecmd-scope-btn");
+            if (scope) handleScopeChange(cardKey, scope);
+            return;
+          }
+
+          const addToCartTrigger = target.closest(
+            '[data-ecmd-action="add-to-cart"], [data-ecmd-pkg="add-to-cart-btn"]'
+          );
+          if (addToCartTrigger && typeof window !== "undefined") {
+            const rawBase =
+              Number(ctx.rawPackage?.price ?? Math.max(0, ctx.basePrice - ctx.addOnsTotal)) || 0;
+            const rawSale =
+              Number(
+                ctx.rawPackage?.sale_price ??
+                  ctx.rawPackage?.salePrice ??
+                  (ctx.hasSale ? Math.max(0, ctx.salePrice - ctx.addOnsTotal) : 0)
+              ) || 0;
+            const resolvedPackagePrice =
+              rawSale > 0 && rawSale < rawBase ? rawSale : rawBase;
+            const totalPrice = resolvedPackagePrice + ctx.addOnsTotal;
+            window.dispatchEvent(
+              new CustomEvent("ecmd-add-to-cart", {
+                detail: {
+                  pkg: serializedContext.pkg,
+                  ecmdPkg: ctx,
+                  pkgId: pkgKey,
+                  title: ctx.title,
+                  level: ctx.level,
+                  detailType: ctx.detailType,
+                  activeScope: ctx.activeScope,
+                  subCategory: ctx.subCategory,
+                  vehicleKey: activeVehicle,
+                  activeVehicle,
+                  activeVehicleLabel,
+                  basePrice: rawBase,
+                  salePrice: rawSale,
+                  resolvedPackagePrice,
+                  addOns: ctx.savedAddOns,
+                  addOnsCount: ctx.addOnsCount,
+                  addOnsTotal: ctx.addOnsTotal,
+                  totalPrice,
+                  totalPriceFormatted: ctx.priceFormatted,
+                  source: "EcmdPackagesRepeater",
+                },
+              })
+            );
+          }
+
+          const explicitAction = resolveBreakpointAction(target, viewportMode);
+          const detailsTrigger = target.closest(
+            '[data-ecmd-pkg="whats-included-btn"], [data-ecmd-action="open-whats-included"]'
+          );
+          const isWhatsIncludedAction =
+            explicitAction === "open-whats-included" || Boolean(detailsTrigger);
+
+          let handledByWhatsIncludedModal = false;
+          if (isWhatsIncludedAction && typeof window !== "undefined") {
+            const rawBase =
+              Number(ctx.rawPackage?.price ?? Math.max(0, ctx.basePrice - ctx.addOnsTotal)) || 0;
+            const rawSale =
+              Number(
+                ctx.rawPackage?.sale_price ??
+                  ctx.rawPackage?.salePrice ??
+                  (ctx.hasSale ? Math.max(0, ctx.salePrice - ctx.addOnsTotal) : 0)
+              ) || 0;
+            const calculatedBasePrice = rawSale > 0 && rawSale < rawBase ? rawSale : rawBase;
+            const wiEvent = new CustomEvent("ecmd-open-whats-included", {
+              cancelable: true,
+              detail: {
+                pkg: serializedContext.pkg,
+                ecmdPkg: ctx,
+                pkgId: pkgKey,
+                calculatedPrice: calculatedBasePrice,
+                totalPrice: ctx.effectivePrice,
+                level: ctx.level,
+                detailType: ctx.detailType,
+                subCategory: ctx.subCategory,
+                activeVehicle,
+                activeVehicleLabel,
+              },
+            });
+            window.dispatchEvent(wiEvent);
+            handledByWhatsIncludedModal = wiEvent.defaultPrevented;
+          }
+
+          const resolvedAction =
+            explicitAction && explicitAction !== "open-whats-included"
+              ? explicitAction
+              : isWhatsIncludedAction
+              ? mapDetailsActionToCommand(effectiveDetailsAction)
+              : null;
+
+          if (resolvedAction && !handledByWhatsIncludedModal) {
+            executeBreakpointAction(resolvedAction, {
+              element: (detailsTrigger as HTMLElement | null) || target,
+              viewportMode,
+              isMobile,
+              payload: {
+                pkg: serializedContext.pkg,
+                ecmdPkg: ctx,
+                pkgId: pkgKey,
+                activeVehicle,
+                activeVehicleLabel,
+                basePrice: ctx.basePrice,
+                salePrice: ctx.salePrice,
+                duration: ctx.duration,
+              },
+              onExpandInline: () =>
+                setInlineExpandedPkgId((prev) => (prev === cardKey ? null : cardKey)),
+              onOpenModal: () => setOverlayDetails({ mode: "modal", ctx }),
+              onOpenDrawer: () => setOverlayDetails({ mode: "drawer", ctx }),
+            });
+          }
+        }}
+      >
+        <div style={{ display: "none" }} data-ecmd-pkg="active-context">
+          {JSON.stringify(serializedContext)}
+        </div>
+        <SafePlasmicDataProvider name="ecmdPkg" data={ctx}>
+          {setControlContextData ? (
+            <React.Fragment>{activeTemplate}</React.Fragment>
+          ) : (
+            activeTemplate
+          )}
+        </SafePlasmicDataProvider>
+        {isInlineOpen && (
+          <div
+            data-ecmd-pkg="inline-details-panel"
+            style={{
+              marginTop: "12px",
+              padding: "12px 14px",
+              borderRadius: "8px",
+              border: "1px solid rgba(20, 184, 166, 0.35)",
+              backgroundColor: "rgba(15, 23, 42, 0.72)",
+              color: "#E2E8F0",
+              fontSize: "13px",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <strong>
+                {ctx.title} ({ctx.subCategory}) — What&apos;s Included
+              </strong>
+              <button
+                type="button"
+                onClick={(ev) => {
+                  ev.stopPropagation();
+                  setInlineExpandedPkgId(null);
+                }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#94A3B8",
+                  cursor: "pointer",
+                  fontWeight: 700,
+                }}
+              >
+                ✕
+              </button>
+            </div>
+            <p style={{ marginTop: "6px", marginBottom: 0, opacity: 0.9 }}>{ctx.description}</p>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <div
+      id={id}
+      ref={containerRef}
+      data-ecmd-orientation={effectiveOrientation}
+      data-ecmd-viewport={viewportMode}
+      className={`ecmd-packages-repeater-root ecmd-packages-repeater-container ${className}`.trim()}
+      style={style ? { ...containerStyle, ...style } : containerStyle}
+    >
+      {resolvedCards.length > 0 ? (
+        resolvedCards.map((card, index) => renderPackageCard(card, index))
+      ) : (
+        <div>Loading Packages...</div>
+      )}
+
+      {overlayDetails && (
+        <div
+          data-ecmd-pkg={`details-${overlayDetails.mode}-overlay`}
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setOverlayDetails(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            backgroundColor: "rgba(2, 6, 23, 0.72)",
+            display: "flex",
+            alignItems: overlayDetails.mode === "drawer" ? "flex-end" : "center",
+            justifyContent: "center",
+            padding: overlayDetails.mode === "drawer" ? "0px" : "16px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: overlayDetails.mode === "drawer" ? "100%" : "min(520px, 100%)",
+              maxHeight: "82vh",
+              overflowY: "auto",
+              backgroundColor: "#0F172A",
+              color: "#F8FAFC",
+              border: "1px solid rgba(20, 184, 166, 0.4)",
+              borderRadius: overlayDetails.mode === "drawer" ? "16px 16px 0 0" : "14px",
+              padding: "20px",
+              boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>
+                {overlayDetails.ctx.title} ({overlayDetails.ctx.subCategory})
+              </h3>
+              <button
+                type="button"
+                aria-label="Close package details"
+                onClick={() => setOverlayDetails(null)}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#94A3B8",
+                  cursor: "pointer",
+                  fontSize: "16px",
+                  fontWeight: 700,
+                }}
+              >
+                ✕
+              </button>
+            </div>
+            <p style={{ marginTop: "10px", fontSize: "14px", lineHeight: 1.5, color: "#CBD5E1" }}>
+              {overlayDetails.ctx.description}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+==================== FILE: src/components/EcmdSupabaseVisualPanel.tsx (242L) ====================
+import React, { useCallback, useEffect, useState } from "react";
+import { SUPABASE_URL, carbonQuery } from "../integrations/supabase/client";
+
+export interface SupabaseTableStat {
+  table_name: string;
+  live_rows: number;
+  rls_enabled: boolean;
+}
+
+export interface SupabaseTurnRow {
+  ref_code?: string;
+  status?: string;
+  tsc_clean?: boolean;
+  short_title?: string;
+  created_at?: string;
+}
+
+export interface SupabaseVisualSnapshot {
+  projectRef: string;
+  supabaseUrl: string;
+  source: "live-carbon-bridge" | "local-mirror-fallback" | "initializing";
+  updatedAt: string;
+  counts: {
+    totalPublicTables: number;
+    servicePackages: number;
+    whatsIncluded: number;
+    siteMenuButtons: number;
+    wixLegacyVaultFiles: number;
+    externalAiCmsRows: number;
+  };
+  latestTurns: SupabaseTurnRow[];
+  tables: SupabaseTableStat[];
+}
+
+const INITIAL_SNAPSHOT: SupabaseVisualSnapshot = {
+  projectRef: "lvynkeuceiqxafgpgdvs",
+  supabaseUrl: SUPABASE_URL,
+  source: "initializing",
+  updatedAt: "",
+  counts: {
+    totalPublicTables: 0,
+    servicePackages: 0,
+    whatsIncluded: 0,
+    siteMenuButtons: 0,
+    wixLegacyVaultFiles: 0,
+    externalAiCmsRows: 0,
+  },
+  latestTurns: [],
+  tables: [],
+};
+
+function isVitestEnv(): boolean {
+  return (
+    typeof import.meta !== "undefined" &&
+    Boolean((import.meta as any).env?.VITEST || (globalThis as any).__vitest_worker__)
+  );
+}
+
+export function EcmdSupabaseVisualPanel() {
+  const [snap, setSnap] = useState<SupabaseVisualSnapshot>(INITIAL_SNAPSHOT);
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const refreshSupabase = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [tableRows, countRows, turnRows] = await Promise.all([
+        carbonQuery<SupabaseTableStat>(
+          "SELECT s.relname AS table_name, COALESCE(s.n_live_tup, 0)::int AS live_rows, c.relrowsecurity AS rls_enabled FROM pg_stat_user_tables s JOIN pg_class c ON c.oid = s.relid WHERE s.schemaname = 'public' ORDER BY s.relname;"
+        ),
+        carbonQuery<{ service_packages?: number; whats_included?: number; menu_buttons?: number; wix_vault_files?: number; external_ai_cms_rows?: number }>(
+          "SELECT (SELECT count(*)::int FROM public.ecmd_service_packages) AS service_packages, (SELECT count(*)::int FROM public.ecmd_whats_included) AS whats_included, (SELECT count(*)::int FROM public.ecmd_site_menu_buttons) AS menu_buttons, (SELECT count(*)::int FROM public.ecmd_wix_legacy_vault) AS wix_vault_files, (SELECT count(*)::int FROM public.ecmd_external_ai_cms) AS external_ai_cms_rows;"
+        ),
+        carbonQuery<SupabaseTurnRow>(
+          "SELECT ref_code, status, tsc_clean, short_title, created_at FROM public.ecmd_pen_turns ORDER BY created_at DESC LIMIT 3;"
+        ),
+      ]);
+
+      if (tableRows.length > 0 || countRows.length > 0) {
+        const c = countRows[0] || {};
+        setSnap({
+          projectRef: "lvynkeuceiqxafgpgdvs",
+          supabaseUrl: SUPABASE_URL,
+          source: "live-carbon-bridge",
+          updatedAt: new Date().toISOString(),
+          counts: {
+            totalPublicTables: tableRows.length,
+            servicePackages: Number(c.service_packages ?? 0),
+            whatsIncluded: Number(c.whats_included ?? 0),
+            siteMenuButtons: Number(c.menu_buttons ?? 0),
+            wixLegacyVaultFiles: Number(c.wix_vault_files ?? 0),
+            externalAiCmsRows: Number(c.external_ai_cms_rows ?? 0),
+          },
+          latestTurns: turnRows,
+          tables: tableRows,
+        });
+        setLoading(false);
+        return;
+      }
+    } catch {
+      // Fall back to local synced snapshot if offline
+    }
+
+    try {
+      const res = await fetch("/supabase-live-snapshot.json?_=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const fallback = await res.json();
+        const fallbackTables: SupabaseTableStat[] = Array.isArray(fallback?.tablesPreview)
+          ? fallback.tablesPreview.map((t: any) => ({
+              table_name: String(t?.table_name || t?.name || "unknown"),
+              live_rows: Number(t?.live_rows ?? t?.row_count ?? 0),
+              rls_enabled: Boolean(t?.rls_enabled ?? true),
+            }))
+          : [];
+        setSnap((prev) => ({
+          ...prev,
+          source: "local-mirror-fallback",
+          updatedAt: String(fallback?.syncedAt || new Date().toISOString()),
+          counts: {
+            totalPublicTables: Number(fallback?.counts?.totalPublicTables || fallback?.tablesCount || fallbackTables.length || 57),
+            servicePackages: Number(fallback?.counts?.servicePackages ?? prev.counts.servicePackages),
+            whatsIncluded: Number(fallback?.counts?.whatsIncluded ?? prev.counts.whatsIncluded),
+            siteMenuButtons: Number(fallback?.counts?.siteMenuButtons ?? prev.counts.siteMenuButtons),
+            wixLegacyVaultFiles: Number(fallback?.counts?.wixLegacyVaultFiles ?? prev.counts.wixLegacyVaultFiles),
+            externalAiCmsRows: Number(fallback?.counts?.externalAiCmsRows ?? prev.counts.externalAiCmsRows),
+          },
+          tables: fallbackTables,
+        }));
+      }
+    } catch {
+      // Keep current state
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isVitestEnv()) return;
+    void refreshSupabase();
+    const id = window.setInterval(() => {
+      void refreshSupabase();
+    }, 20000);
+    return () => window.clearInterval(id);
+  }, [refreshSupabase]);
+
+  const jsonText = JSON.stringify(snap, null, 2);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(jsonText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  }
+
+  return (
+    <section
+      id="ecmd-supabase-visual-panel"
+      aria-label="0ms Live Supabase Visual Telemetry"
+      className="mx-auto my-6 w-full max-w-7xl px-4 sm:px-6"
+    >
+      <div className="rounded-2xl border border-emerald-500/35 bg-[#04111D]/95 p-5 shadow-xl sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-7 w-7 place-items-center rounded-lg border border-emerald-400/45 bg-emerald-500/15 font-mono text-xs font-bold text-emerald-300">
+              DB
+            </span>
+            <div>
+              <h2 className="text-base font-bold text-white">
+                0ms Live Supabase Visual Grounding (lvynkeuceiqxafgpgdvs)
+              </h2>
+              <p className="text-xs text-slate-400">
+                Chrome Gemini Sidebar reads{" "}
+                <code className="text-emerald-300">#ecmd-supabase-live-json</code>{" "}
+                automatically with zero prompt needed
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
+              {snap.source === "live-carbon-bridge"
+                ? `✓ Live DB (${snap.counts.totalPublicTables} tables)`
+                : snap.source === "local-mirror-fallback"
+                ? `Mirror Snapshot (${snap.counts.totalPublicTables} tables)`
+                : "Ready"}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                void refreshSupabase();
+              }}
+              disabled={loading}
+              className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700 disabled:opacity-50"
+            >
+              {loading ? "Syncing DB..." : "Refresh DB"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                void handleCopy();
+              }}
+              className="rounded-lg border border-emerald-400/55 bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/30"
+            >
+              {copied ? "✓ Copied Supabase JSON" : "Copy Supabase JSON"}
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+          <div className="rounded-xl border border-slate-800 bg-[#030914] p-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Public Tables</div>
+            <div className="mt-1 font-mono text-lg font-bold text-emerald-300">{snap.counts.totalPublicTables}</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#030914] p-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Service Packages</div>
+            <div className="mt-1 font-mono text-lg font-bold text-white">{snap.counts.servicePackages}</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#030914] p-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Whats Included</div>
+            <div className="mt-1 font-mono text-lg font-bold text-white">{snap.counts.whatsIncluded}</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#030914] p-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Wix Legacy Vault</div>
+            <div className="mt-1 font-mono text-lg font-bold text-sky-300">{snap.counts.wixLegacyVaultFiles}</div>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#030914] p-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">AI CMS Rows</div>
+            <div className="mt-1 font-mono text-lg font-bold text-amber-300">{snap.counts.externalAiCmsRows}</div>
+          </div>
+        </div>
+
+        <pre
+          id="ecmd-supabase-live-json"
+          className="mt-4 max-h-64 overflow-auto rounded-xl border border-slate-800 bg-[#020612] p-3.5 font-mono text-xs leading-relaxed text-emerald-200"
+        >
+          {jsonText}
+        </pre>
+      </div>
+    </section>
+  );
+}
+
+
+==================== FILE: src/components/EcmdVehicleDropdown.tsx (254L) ====================
+﻿import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+export type SizeInput = string | number;
+
+export interface VehicleOptionItem {
+  id?: string;
+  label: string;
+  actionType?: "NONE" | "VEHICLE" | "ADD_NEW";
+}
+
+export interface EcmdVehicleDropdownProps {
+  triggerId?: string;
+  boxId?: string;
+  repeaterId?: string;
+  buttonId?: string;
+  placeholderLabel?: string;
+  selectedLabel?: string;
+  cardWidth?: SizeInput;
+  cardHeight?: SizeInput;
+  maxCardHeight?: SizeInput;
+  cardGap?: SizeInput;
+  cardAlign?: "right" | "left";
+  previewOpen?: boolean;
+  closeOnOutsideClick?: boolean;
+  vehicles?: VehicleOptionItem[];
+  triggerSlot?: ReactNode;
+  cardSlot?: ReactNode;
+  onSelectVehicle?: (item: VehicleOptionItem, index: number) => void;
+  onAddNewVehicle?: () => void;
+  className?: string;
+}
+
+function normalizeCssSize(val: SizeInput | undefined, fallback: string): string {
+  if (typeof val === "number") {
+    if (Number.isNaN(val) || val < 0) return fallback;
+    return `${val}px`;
+  }
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed || trimmed.toLowerCase() === "unset") return fallback;
+    if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
+      const num = Number(trimmed);
+      return num < 0 ? fallback : `${num}px`;
+    }
+    return trimmed;
+  }
+  return fallback;
+}
+
+const DEFAULT_OPTIONS: VehicleOptionItem[] = [
+  { id: "veh_opt_none", label: "Browse Without a Vehicle", actionType: "NONE" },
+  { id: "veh_opt_sample_1", label: "2024 Ford F-150 (Truck)", actionType: "VEHICLE" },
+  { id: "veh_opt_sample_2", label: "2023 Tesla Model Y (SUV)", actionType: "VEHICLE" },
+  { id: "veh_opt_add", label: "+ Add New Vehicle", actionType: "ADD_NEW" },
+];
+
+export function EcmdVehicleDropdown(props: EcmdVehicleDropdownProps) {
+  const {
+    triggerId = "vehicleSelectDropButton",
+    boxId = "vehicleSelectBox",
+    repeaterId = "vehicleSelectRep",
+    buttonId = "vehicleSelectButton",
+    placeholderLabel = "Select Your Vehicle...",
+    selectedLabel = "",
+    cardWidth = "max-content",
+    cardHeight = "auto",
+    maxCardHeight = "80vh",
+    cardGap = "8px",
+    cardAlign = "right",
+    previewOpen = false,
+    closeOnOutsideClick = true,
+    vehicles,
+    triggerSlot,
+    cardSlot,
+    onSelectVehicle,
+    onAddNewVehicle,
+    className = "",
+  } = props;
+
+  const [userOpen, setUserOpen] = useState(false);
+  const [placement, setPlacement] = useState<"bottom" | "top">("bottom");
+  const [activeValue, setActiveValue] = useState<string>(selectedLabel);
+  const [hoveredOptionKey, setHoveredOptionKey] = useState<string | null>(null);
+  const [isRepHovered, setIsRepHovered] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
+  const isOpen = Boolean(previewOpen) || userOpen;
+  const items: VehicleOptionItem[] = Array.isArray(vehicles) && vehicles.length > 0 ? vehicles : DEFAULT_OPTIONS;
+
+  useEffect(() => {
+    if (typeof selectedLabel === "string") setActiveValue(selectedLabel);
+  }, [selectedLabel]);
+
+  function computePlacement() {
+    const el = triggerRef.current;
+    if (!el) return;
+    const win = el.ownerDocument?.defaultView || window;
+    const rect = el.getBoundingClientRect();
+    const spaceBelow = win.innerHeight - rect.bottom;
+    const spaceAbove = rect.top;
+    setPlacement(spaceBelow < 272 && spaceAbove > spaceBelow ? "top" : "bottom");
+  }
+
+  function handleToggle() {
+    if (!userOpen) {
+      computePlacement();
+      setUserOpen(true);
+    } else {
+      setUserOpen(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+    computePlacement();
+    const doc = rootRef.current?.ownerDocument || document;
+    const win = doc.defaultView || window;
+    const onPointerDown = (e: Event) => {
+      if (!closeOnOutsideClick || previewOpen) return;
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (rootRef.current && rootRef.current.contains(target)) return;
+      if (cardRef.current && cardRef.current.contains(target)) return;
+      setUserOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && closeOnOutsideClick && !previewOpen) setUserOpen(false);
+    };
+    const onMove = () => computePlacement();
+    doc.addEventListener("pointerdown", onPointerDown, true);
+    doc.addEventListener("keydown", onKeyDown, true);
+    win.addEventListener("resize", onMove);
+    win.addEventListener("scroll", onMove, true);
+    return () => {
+      doc.removeEventListener("pointerdown", onPointerDown, true);
+      doc.removeEventListener("keydown", onKeyDown, true);
+      win.removeEventListener("resize", onMove);
+      win.removeEventListener("scroll", onMove, true);
+    };
+  }, [isOpen, closeOnOutsideClick, previewOpen, cardHeight, maxCardHeight]);
+
+  useEffect(() => {
+    const cardEl = cardRef.current;
+    if (!cardEl || !isOpen) return;
+    const rowSel = '[id^="vehicleSelectButton"], [data-option-row="true"], .ecmd-vehicle-option';
+    const textSel = '#vehicleSelectOptionText, [id^="vehicleSelectOptionText"]';
+    const checkSel = '#vehicleSelectOptionCheck, [id^="vehicleSelectOptionCheck"]';
+    const syncHoverTargets = (hoveredRow: Element | null) => {
+      const allRows = Array.from(cardEl.querySelectorAll(rowSel));
+      allRows.forEach((row) => {
+        const active = hoveredRow !== null && row === hoveredRow;
+        row.classList.toggle("is-hovered", active);
+        row.setAttribute("data-hovered", active ? "true" : "false");
+        const textEl = row.querySelector(textSel);
+        const checkEl = row.querySelector(checkSel);
+        [textEl, checkEl].forEach((child) => {
+          if (!child) return;
+          child.classList.toggle("is-hovered", active);
+          child.setAttribute("data-hovered", active ? "true" : "false");
+        });
+      });
+    };
+    const onOver = (e: Event) => {
+      const t = e.target as Element | null;
+      if (!t) return;
+      const row = t.closest(rowSel);
+      if (row && cardEl.contains(row)) syncHoverTargets(row);
+    };
+    const onLeaveCard = () => syncHoverTargets(null);
+    cardEl.addEventListener("pointerover", onOver, true);
+    cardEl.addEventListener("pointerleave", onLeaveCard);
+    return () => {
+      cardEl.removeEventListener("pointerover", onOver, true);
+      cardEl.removeEventListener("pointerleave", onLeaveCard);
+    };
+  }, [isOpen, cardSlot]);
+
+  function handleItemClick(item: VehicleOptionItem, idx: number) {
+    if (item.actionType === "ADD_NEW") { setUserOpen(false); onAddNewVehicle?.(); return; }
+    setActiveValue(item.actionType === "NONE" ? "" : item.label);
+    setUserOpen(false);
+    onSelectVehicle?.(item, idx);
+  }
+
+  const displayLabel = activeValue || placeholderLabel;
+  const resCardW = normalizeCssSize(cardWidth, "max-content");
+  const resCardH = normalizeCssSize(cardHeight, "auto");
+  const resMaxH = normalizeCssSize(maxCardHeight, "80vh");
+  const resCardGap = normalizeCssSize(cardGap, "8px");
+
+  const menuStyle: CSSProperties = {
+    position: "absolute",
+    ...(cardAlign === "left" ? { left: 0, right: "auto" } : { right: 0, left: "auto" }),
+    width: resCardW,
+    minWidth: "100%",
+    maxWidth: "92vw",
+    height: resCardH,
+    maxHeight: resMaxH,
+    overflowY: "auto",
+    zIndex: 60,
+    boxSizing: "border-box",
+    ...(placement === "top" ? { bottom: `calc(100% + ${resCardGap})` } : { top: `calc(100% + ${resCardGap})` }),
+  };
+
+  return (
+    <div ref={rootRef} className={`ecmd-vehicle-dropdown-root ecmd-veh-mobile-clamp ${className}`.trim()} style={{ position: "relative", display: "inline-flex", flexDirection: "column", alignItems: cardAlign === "left" ? "flex-start" : "flex-end", width: "auto", maxWidth: "100%", flexShrink: 0, boxSizing: "border-box" }}>
+      <style>{`
+        .ecmd-vehicle-dropdown-root .ecmd-vehicle-option:hover #vehicleSelectOptionText,
+        .ecmd-vehicle-dropdown-root .ecmd-vehicle-option.is-hovered #vehicleSelectOptionText,
+        .ecmd-vehicle-dropdown-root [data-hovered="true"] [id^="vehicleSelectOptionText"] {
+          transition: color 0.15s ease, opacity 0.15s ease;
+        }
+        .ecmd-vehicle-dropdown-root .ecmd-vehicle-option:hover #vehicleSelectOptionCheck,
+        .ecmd-vehicle-dropdown-root .ecmd-vehicle-option.is-hovered #vehicleSelectOptionCheck,
+        .ecmd-vehicle-dropdown-root [data-hovered="true"] [id^="vehicleSelectOptionCheck"] {
+          opacity: 1;
+          transition: color 0.15s ease, opacity 0.15s ease;
+        }
+      `}</style>
+      <div ref={triggerRef} id={triggerId || undefined} role="button" tabIndex={0} aria-expanded={isOpen} onClick={handleToggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleToggle(); } }} style={{ display: "inline-flex", width: "auto", maxWidth: "100%", cursor: "pointer", boxSizing: "border-box" }}>
+        {triggerSlot || (
+          <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "8px 14px", borderRadius: "8px", border: "1px solid #475569", backgroundColor: "#111827", color: "#f9fafb", boxSizing: "border-box" }}>
+            <span id="vehicleSelectDropText">{displayLabel}</span>
+            <span id="vehicleSelectDropChevron" aria-hidden="true">{isOpen ? "^" : "v"}</span>
+          </div>
+        )}
+      </div>
+      {isOpen && (
+        <div ref={cardRef} id={boxId || undefined} role="listbox" className="ecmd-vehicle-card modals" style={menuStyle}>
+          {cardSlot || (
+            <div id={repeaterId || undefined} data-hovered={isRepHovered ? "true" : "false"} onMouseEnter={() => setIsRepHovered(true)} onMouseLeave={() => { setIsRepHovered(false); setHoveredOptionKey(null); }} style={{ display: "flex", flexDirection: "column", gap: "4px", padding: "6px" }}>
+              {items.map((item, idx) => {
+                const rowKey = item.id || `${item.label}-${idx}`;
+                const isHovered = hoveredOptionKey === rowKey;
+                const isSelected = item.actionType !== "ADD_NEW" && ((item.actionType === "NONE" && !activeValue) || (Boolean(activeValue) && activeValue === item.label));
+                return (
+                  <button key={rowKey} id={idx === 0 ? buttonId || undefined : undefined} data-option-row="true" data-hovered={isHovered ? "true" : "false"} onMouseEnter={() => setHoveredOptionKey(rowKey)} onMouseLeave={() => setHoveredOptionKey((prev) => (prev === rowKey ? null : prev))} type="button" aria-selected={isSelected} data-selected={isSelected ? "true" : "false"} onClick={() => handleItemClick(item, idx)} className={`ecmd-vehicle-option ${isHovered ? "is-hovered" : ""} ${isSelected ? "is-selected" : ""}`.trim()} style={{ width: "100%", textAlign: "left", padding: "8px 10px", cursor: "pointer", background: "transparent", border: "none", color: "inherit", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span id={idx === 0 ? "vehicleSelectOptionText" : undefined} data-hovered={isHovered ? "true" : "false"} className={isHovered ? "is-hovered" : undefined}>{item.label}</span>
+                    <span id={idx === 0 ? "vehicleSelectOptionCheck" : undefined} data-hovered={isHovered ? "true" : "false"} className={isHovered ? "is-hovered" : undefined} style={{ opacity: isSelected || isHovered ? 1 : 0 }}>✓</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default EcmdVehicleDropdown;
+
+
+==================== FILE: src/components/EcmdWorkflowTwoWindowCard.tsx (101L) ====================
+import { EcmdArchitectureIndexPanel } from "./EcmdArchitectureIndexPanel";
+import React, { useState } from "react";
+
+export const TWO_WINDOW_BOOTUP_PROTOCOL = `=== ECMD 2-WINDOW LOW-TURN AI PROTOCOL ===
+1. WINDOW 1 — READ-ONLY SCOUT (agy / Low-Cost Fast Model):
+   - Use ONLY for keyword search, file discovery, and dumping file/Supabase mirror contents into /powershell-results.json via scripts/ps-scout.ps1 (takes <0.3s, does NOT trigger 4-Way Sync or bump TURN-XXX).
+   - Keyword search:
+     pwsh -File .\\scripts\\ps-scout.ps1 -Search "keyword"
+   - Dump specific Hub files for Chrome Gemini to read on http://localhost:8080/errors:
+     pwsh -File .\\scripts\\ps-scout.ps1 -Files "src/components/MyFile.tsx","src/plasmic-init.ts"
+   - Dump Supabase table schema + snapshot from C:\\ECMD\\.ai-mirror\\supabase-mirror:
+     pwsh -File .\\scripts\\ps-scout.ps1 -SupabaseTable "ecmd_whats_included"
+
+2. CHROME GEMINI SIDEBAR (High-Reasoning Builder):
+   - Reads http://localhost:8080/errors in 0ms:
+     * PowerShell Errors & Terminal Output (/powershell-results.json) -> Scout file dumps & last run logs
+     * #ecmd-unified-errors-json -> TSC, Desktop/Tablet/Mobile Canvas, and Runtime JS errors
+     * #ecmd-supabase-live-json -> Live 57-table inventory, row counts, RLS flags & latest TURN status (use ps-scout.ps1 -SupabaseTable for full SQL/row snapshots)
+   - Writes complete TypeScript/Node patches wrapped in scripts/run-ps-logged.ps1.
+
+3. WINDOW 2 — HUB EXECUTION & 4-WAY SYNC (C:\\ECMD\\emerald-coast-detailing-hub>):
+   - Paste Gemini's run-ps-logged.ps1 block here.
+   - Automatically runs npx tsc --noEmit verification first; when tscClean is true, executes full 4-Way Sync across Local C:\\ Drive + Supabase + GitHub (ecmd-ai-mirror) + Google Drive!`;
+
+export function EcmdWorkflowTwoWindowCard() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(TWO_WINDOW_BOOTUP_PROTOCOL);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <section
+      id="ecmd-two-window-scout-protocol"
+      data-ecmd-bootup-protocol="two-window-scout-v1"
+      style={{
+        margin: "18px auto",
+        maxWidth: "1180px",
+        padding: "16px 20px",
+        borderRadius: "12px",
+        border: "1px solid rgba(20, 184, 166, 0.38)",
+        background: "rgba(15, 23, 42, 0.88)",
+        color: "#F8FAFC",
+        fontFamily: "Inter, system-ui, sans-serif",
+        boxShadow: "0 14px 34px rgba(2, 6, 23, 0.45)",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "10px" }}>
+      <EcmdArchitectureIndexPanel />
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+          <span style={{ fontSize: "10.5px", fontWeight: 800, padding: "2px 8px", borderRadius: "999px", background: "rgba(20, 184, 166, 0.18)", color: "#5EEAD4", letterSpacing: "0.04em" }}>
+            SAVED BOOT-UP WORKFLOW
+          </span>
+          <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#F8FAFC" }}>
+            2-Window Low-Turn Architecture (agy Read-Only Scout + Gemini Builder + 4-Way Sync)
+          </h3>
+        </div>
+        <button
+          type="button"
+          onClick={handleCopy}
+          style={{
+            padding: "6px 12px",
+            borderRadius: "7px",
+            border: "1px solid rgba(94, 234, 212, 0.45)",
+            background: copied ? "rgba(16, 185, 129, 0.25)" : "rgba(20, 184, 166, 0.16)",
+            color: "#5EEAD4",
+            fontSize: "12px",
+            fontWeight: 700,
+            cursor: "pointer",
+          }}
+        >
+          {copied ? "✓ Copied Boot-Up Protocol" : "📋 Copy 2-Window Boot-Up Rules"}
+        </button>
+      </div>
+
+      <pre
+        id="ecmd-two-window-bootup-json"
+        style={{
+          margin: 0,
+          padding: "12px 14px",
+          borderRadius: "8px",
+          background: "#020617",
+          border: "1px solid #1E293B",
+          color: "#CBD5E1",
+          fontSize: "11.5px",
+          lineHeight: 1.55,
+          fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+          whiteSpace: "pre-wrap",
+          overflowX: "auto",
+        }}
+      >
+        {TWO_WINDOW_BOOTUP_PROTOCOL}
+      </pre>
+    </section>
+  );
+}
+
+export default EcmdWorkflowTwoWindowCard;
+
+
+==================== FILE: src/lib/ecmdPackageMatcher.ts (571L) ====================
+/**
+ * ECMD Package Matcher — Wix `public/packageMatcher.js` + `packagesEngine.js` parity engine.
+ * Normalizes vehicle keys/labels to the 4 CMS subCategories ("Sedan" | "Truck" | "Sm. SUV" | "Lg. SUV"),
+ * matches the exact row in `public.ecmd_service_packages` (36-combination 3x3x4 matrix),
+ * and builds the `$ctx.ecmdPkg` DataProvider context for Plasmic Studio bindings.
+ */
+
+export type PackageLevelName = "Classic" | "Premium" | "Luxury" | (string & {});
+export type PackageDetailType = "Full" | "Interior" | "Exterior";
+export type PackageScopeKey = "full" | "interior" | "exterior";
+export type PackageSubCategory = "Sedan" | "Truck" | "Sm. SUV" | "Lg. SUV";
+export type EcmdVehicleKey = "coupe" | "truck" | "sm-suv" | "lg-suv";
+
+export interface EcmdServicePackageRow {
+  id?: number | string;
+  wix_id?: string | null;
+  _id?: string | null;
+  title?: string | null;
+  sub_title?: string | null;
+  subTitle?: string | null;
+  package_level?: string | null;
+  packageLevel?: string | null;
+  detail_type?: string | null;
+  detailType?: string | null;
+  sub_category?: string | null;
+  subCategory?: string | null;
+  service_category?: string | null;
+  serviceCategory?: string | null;
+  price?: number | string | null;
+  sale_price?: number | string | null;
+  salePrice?: number | string | null;
+  discount_percent?: number | string | null;
+  discountPercent?: number | string | null;
+  sale_title?: string | null;
+  saleTitle?: string | null;
+  mobile_fee?: number | string | null;
+  mobileFee?: number | string | null;
+  duration?: number | string | null;
+  description?: string | null;
+  desc?: string | null;
+  interior_description?: string | null;
+  interiorDescription?: string | null;
+  exterior_description?: string | null;
+  exteriorDescription?: string | null;
+  main_display_image?: string | null;
+  image?: string | null;
+  hero_image_url?: string | null;
+  bi_weekly_percent?: number | string | null;
+  biWeeklyPercent?: number | string | null;
+  monthly_percent?: number | string | null;
+  monthlyPercent?: number | string | null;
+  quarterly_percent?: number | string | null;
+  quarterlyPercent?: number | string | null;
+  tier_sort?: number | string | null;
+  tierSort?: number | string | null;
+  sort_order?: number | string | null;
+  sort?: number | string | null;
+  enabled?: boolean | null;
+  updated_at?: string | null;
+  // Legacy ecmd_packages fields (graceful fallback)
+  slug?: string | null;
+  default_scope?: string | null;
+  pricing_matrix?: {
+    basePrice?: number;
+    salePrice?: number;
+    duration?: number | string;
+    multipliers?: Record<string, number>;
+  } | null;
+  addons_count?: number | null;
+  review_count?: string | number | null;
+  review_score?: string | number | null;
+  badge_image_url?: string | null;
+}
+
+export interface EcmdSavedAddOnItem {
+  id?: number | string;
+  _id?: string;
+  wix_id?: string;
+  title?: string;
+  price?: number;
+}
+
+export type EcmdAddOnsMemoryMap = Record<string, EcmdSavedAddOnItem[]>;
+
+export interface EcmdPackageCardContext {
+  id: number | string;
+  wixId: string;
+  title: string;
+  level: string;
+  packageLevel: string;
+  detailType: PackageDetailType;
+  activeScope: PackageScopeKey;
+  subCategory: PackageSubCategory;
+  vehicleKey: string;
+  vehicleLabel: string;
+  price: number;
+  basePrice: number;
+  salePrice: number;
+  effectivePrice: number;
+  addOnsTotal: number;
+  addOnsCount: number;
+  savedAddOns: EcmdSavedAddOnItem[];
+  hasSale: boolean;
+  saleTitle: string;
+  discountPercent: number;
+  mobileFee: number;
+  priceFormatted: string;
+  basePriceFormatted: string;
+  salePriceFormatted: string;
+  duration: number;
+  durationText: string;
+  description: string;
+  interiorDescription: string;
+  exteriorDescription: string;
+  mainDisplayImage: string;
+  biWeeklyPercent: number;
+  monthlyPercent: number;
+  quarterlyPercent: number;
+  biWeeklyPrice: number;
+  monthlyPrice: number;
+  quarterlyPrice: number;
+  biWeeklyPriceFormatted: string;
+  monthlyPriceFormatted: string;
+  quarterlyPriceFormatted: string;
+  rawPackage: EcmdServicePackageRow | null;
+}
+
+export const DEFAULT_PACKAGE_LEVEL_ORDER = ["Classic", "Premium", "Luxury"] as const;
+
+export const ADDON_MEMORY_STORAGE_KEY = "ecmd_addOnMemory";
+export const ADDON_MEMORY_TTL_MS = 86_400_000; // 24 hours (matches Wix packagesEngine.js)
+
+/**
+ * Normalizes any vehicleType string (from customerVehicles, vehicleCategories, or UI buttons)
+ * into the exact subCategory stored in `public.ecmd_service_packages`:
+ * "Sedan" | "Truck" | "Sm. SUV" | "Lg. SUV"
+ */
+export function normalizeToPackageSubCategory(rawVehicleType?: string | null): string | null {
+  const t = String(rawVehicleType || "")
+    .trim()
+    .toLowerCase();
+  if (!t) return null;
+
+  if (
+    t === "lg. suv" ||
+    t === "lg suv" ||
+    t === "lgsuv" ||
+    t === "lg-suv" ||
+    t.includes("3rd") ||
+    t.includes("3 row") ||
+    t.includes("three row") ||
+    t.includes("large") ||
+    t.includes("lg") ||
+    t.includes("xl") ||
+    t.includes("minivan") ||
+    t.includes("van") ||
+    t.includes("full size suv")
+  ) {
+    return "Lg. SUV";
+  }
+
+  if (
+    t === "sm. suv" ||
+    t === "sm suv" ||
+    t === "smsuv" ||
+    t === "sm-suv" ||
+    t.includes("small") ||
+    t.includes("sm") ||
+    t.includes("2 row") ||
+    t.includes("midsize suv") ||
+    t.includes("compact suv") ||
+    t.includes("crossover") ||
+    t.includes("suv")
+  ) {
+    return "Sm. SUV";
+  }
+
+  if (t.includes("truck") || t.includes("pickup")) {
+    return "Truck";
+  }
+
+  if (
+    t.includes("sedan") ||
+    t.includes("car") ||
+    t.includes("coupe") ||
+    t.includes("compact")
+  ) {
+    return "Sedan";
+  }
+
+  return String(rawVehicleType).trim();
+}
+
+/**
+ * Maps an ECMD UI vehicleKey ("coupe", "car", "truck", "sm-suv", "lg-suv", etc.)
+ * into one of the 4 canonical `ecmd_service_packages.sub_category` values.
+ */
+export function mapVehicleKeyToSubCategory(vehicleKey?: string | null): PackageSubCategory {
+  const normalized = normalizeToPackageSubCategory(vehicleKey);
+  if (normalized === "Truck") return "Truck";
+  if (normalized === "Sm. SUV") return "Sm. SUV";
+  if (normalized === "Lg. SUV") return "Lg. SUV";
+  return "Sedan";
+}
+
+/**
+ * Maps any Wix subCategory or vehicleType ("Sedan" | "Truck" | "Sm. SUV" | "Lg. SUV",
+ * "Car", "coupe", "Pickup", etc.) into one of the 4 canonical ECMD UI vehicle keys:
+ * "coupe" | "truck" | "sm-suv" | "lg-suv".
+ * Returns null when the input is blank/missing.
+ */
+export function mapSubCategoryToVehicleKey(rawVehicleType?: string | null): EcmdVehicleKey | null {
+  const raw = String(rawVehicleType || "").trim();
+  if (!raw) return null;
+  const normalized = normalizeToPackageSubCategory(raw);
+  if (normalized === "Truck") return "truck";
+  if (normalized === "Sm. SUV") return "sm-suv";
+  if (normalized === "Lg. SUV") return "lg-suv";
+  return "coupe";
+}
+
+/**
+ * Human-readable UI label for each canonical EcmdVehicleKey.
+ */
+export function getVehicleKeyDisplayLabel(vehicleKey?: string | null): string {
+  const key = mapSubCategoryToVehicleKey(vehicleKey) || "coupe";
+  if (key === "truck") return "Truck";
+  if (key === "sm-suv") return "Sm. SUV";
+  if (key === "lg-suv") return "Lg. SUV/Van";
+  return "Car";
+}
+
+export function scopeToDetailType(scope?: string | null): PackageDetailType {
+  const s = String(scope || "")
+    .trim()
+    .toLowerCase();
+  if (s === "interior" || s.includes("interior")) return "Interior";
+  if (s === "exterior" || s.includes("exterior")) return "Exterior";
+  return "Full";
+}
+
+export function detailTypeToScope(detailType?: string | null): PackageScopeKey {
+  const d = String(detailType || "")
+    .trim()
+    .toLowerCase();
+  if (d === "interior" || d.includes("interior")) return "interior";
+  if (d === "exterior" || d.includes("exterior")) return "exterior";
+  return "full";
+}
+
+/**
+ * Extracts packageLevel ("Classic" | "Premium" | "Luxury") and
+ * detailType ("Full" | "Interior" | "Exterior") from a package, draft, or job object.
+ */
+export function extractLevelAndType(item: Record<string, any> = {}): {
+  level: string;
+  type: PackageDetailType;
+} {
+  const titleLower = String(item["packageTitle"] || item["title"] || "").toLowerCase();
+
+  let level = String(item["level"] || item["packageLevel"] || item["package_level"] || "").trim();
+  if (!level || level === "N/A") {
+    if (titleLower.includes("luxury")) level = "Luxury";
+    else if (titleLower.includes("premium")) level = "Premium";
+    else level = "Classic";
+  }
+
+  let rawType = String(
+    item["type"] ||
+      item["detailType"] ||
+      item["detail_type"] ||
+      item["activeScope"] ||
+      item["default_scope"] ||
+      ""
+  ).trim();
+  if (!rawType || rawType === "N/A") {
+    if (titleLower.includes("interior")) rawType = "Interior";
+    else if (titleLower.includes("exterior")) rawType = "Exterior";
+    else rawType = "Full";
+  }
+
+  return { level, type: scopeToDetailType(rawType) };
+}
+
+/**
+ * Finds the exact `ecmd_service_packages` CMS row matching:
+ * - package_level / packageLevel (Classic / Premium / Luxury)
+ * - detail_type / detailType (Full / Interior / Exterior)
+ * - sub_category / subCategory (Sedan / Truck / Sm. SUV / Lg. SUV)
+ */
+export function findMatchingServicePackage<T extends Record<string, any>>(
+  packages: T[] = [],
+  itemOrPkg: Record<string, any> = {},
+  rawVehicleType: string | null = ""
+): T | null {
+  if (!Array.isArray(packages) || packages.length === 0) return null;
+
+  const targetSubCat = normalizeToPackageSubCategory(
+    rawVehicleType ||
+      itemOrPkg["subCategory"] ||
+      itemOrPkg["sub_category"] ||
+      itemOrPkg["vehicleType"] ||
+      itemOrPkg["vehicleSize"] ||
+      ""
+  );
+  const { level, type } = extractLevelAndType(itemOrPkg);
+
+  const getRowLevel = (p: T) =>
+    String(p["package_level"] ?? p["packageLevel"] ?? "").trim().toLowerCase();
+  const getRowType = (p: T) =>
+    scopeToDetailType(String(p["detail_type"] ?? p["detailType"] ?? "")).toLowerCase();
+  const getRowSubCat = (p: T) =>
+    normalizeToPackageSubCategory(String(p["sub_category"] ?? p["subCategory"] ?? ""));
+
+  let matched: T | null = null;
+  if (targetSubCat) {
+    matched =
+      packages.find(
+        (p) =>
+          getRowLevel(p) === level.toLowerCase() &&
+          getRowType(p) === type.toLowerCase() &&
+          getRowSubCat(p) === targetSubCat
+      ) || null;
+  }
+
+  if (!matched) {
+    matched =
+      packages.find(
+        (p) => getRowLevel(p) === level.toLowerCase() && getRowType(p) === type.toLowerCase()
+      ) || null;
+  }
+
+  return matched;
+}
+
+// Dynamic-first: preferredOrder orders known tiers first, while extractOrderedPackageLevels ALWAYS appends any new CSV/DB levels!
+export function parsePackageLevelOrder(levelOrder?: string | null): string[] {
+  const parts = String(levelOrder || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts.length > 0 ? parts : [...DEFAULT_PACKAGE_LEVEL_ORDER];
+}
+
+/**
+ * Groups `ecmd_service_packages` rows into ordered unique package levels
+ * (default: ["Classic", "Premium", "Luxury"]) using `levelOrder` then `sort_order`.
+ */
+export function extractOrderedPackageLevels(
+  packages: EcmdServicePackageRow[],
+  levelOrder = "Classic,Premium,Luxury"
+): string[] {
+  if (!Array.isArray(packages) || packages.length === 0) return [];
+  const preferredOrder = parsePackageLevelOrder(levelOrder);
+  const preferredMap = new Map<string, number>();
+  preferredOrder.forEach((lvl, idx) => preferredMap.set(lvl.toLowerCase(), idx + 1));
+  const seen = new Map<string, { label: string; minTierSort: number; minRowSort: number }>();
+  for (const row of packages) {
+    const rawLevel = String(row.package_level ?? row.packageLevel ?? "").trim();
+    if (!rawLevel) continue;
+    const key = rawLevel.toLowerCase();
+    const rawTier = row.tier_sort ?? row.tierSort;
+    const parsedTier = rawTier !== null && rawTier !== undefined && String(rawTier).trim() !== "" ? Number(rawTier) : NaN;
+    const rowSort = Number(row.sort_order ?? row.sort ?? 999);
+    const effectiveTier = Number.isFinite(parsedTier)
+      ? parsedTier
+      : (preferredMap.get(key) ?? 999);
+    const existing = seen.get(key);
+    if (!existing) {
+      seen.set(key, {
+        label: rawLevel,
+        minTierSort: effectiveTier,
+        minRowSort: Number.isFinite(rowSort) ? rowSort : 999,
+      });
+    } else {
+      if (effectiveTier < existing.minTierSort) existing.minTierSort = effectiveTier;
+      if (Number.isFinite(rowSort) && rowSort < existing.minRowSort) existing.minRowSort = rowSort;
+    }
+  }
+  return Array.from(seen.values())
+    .sort((a, b) => {
+      if (a.minTierSort !== b.minTierSort) return a.minTierSort - b.minTierSort;
+      if (a.minRowSort !== b.minRowSort) return a.minRowSort - b.minRowSort;
+      return a.label.localeCompare(b.label);
+    })
+    .map((val) => val.label);
+}
+
+export function getAddOnMemoryKey(level: string, detailType: string): string {
+  return `${level}_${scopeToDetailType(detailType)}`;
+}
+
+export function loadSavedAddOnsMap(): EcmdAddOnsMemoryMap {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(ADDON_MEMORY_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return {};
+    const ts = Number(parsed.timestamp || 0);
+    if (ts > 0 && Date.now() - ts >= ADDON_MEMORY_TTL_MS) {
+      window.localStorage.removeItem(ADDON_MEMORY_STORAGE_KEY);
+      return {};
+    }
+    const map = parsed.map && typeof parsed.map === "object" ? parsed.map : parsed;
+    const clean: EcmdAddOnsMemoryMap = {};
+    for (const [k, v] of Object.entries(map)) {
+      if (Array.isArray(v)) clean[k] = v as EcmdSavedAddOnItem[];
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+export function saveAddOnsMemoryMap(map: EcmdAddOnsMemoryMap): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      ADDON_MEMORY_STORAGE_KEY,
+      JSON.stringify({
+        timestamp: Date.now(),
+        map,
+      })
+    );
+  } catch {
+    // Cross-origin iframe or storage quota restriction
+  }
+}
+
+export function formatPackagePrice(amount: number): string {
+  const safe = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  const rounded = Math.round(safe * 100) / 100;
+  if (Number.isInteger(rounded)) {
+    return `$${rounded}`;
+  }
+  return `$${rounded.toFixed(2)}`;
+}
+
+export function formatPackageDuration(duration: number | string | null | undefined): string {
+  if (typeof duration === "string" && /[a-z]/i.test(duration.trim())) {
+    return duration.trim();
+  }
+  const num = Number(duration);
+  if (!Number.isFinite(num) || num <= 0) return "-- Hrs";
+  return `${num} ${num === 1 ? "Hr" : "Hrs"}`;
+}
+
+/**
+ * Builds the unified `$ctx.ecmdPkg` DataProvider payload for a package level card
+ * (works with both `ecmd_service_packages` 36-row matrix rows and legacy `ecmd_packages` rows).
+ */
+export function buildPackageCardContext(params: {
+  level: string;
+  activeScope: PackageScopeKey;
+  vehicleKey: string;
+  vehicleLabel: string;
+  matchedRow: EcmdServicePackageRow | null;
+  addOnsMap?: EcmdAddOnsMemoryMap;
+}): EcmdPackageCardContext {
+  const { level, activeScope, vehicleKey, vehicleLabel, matchedRow, addOnsMap = {} } = params;
+  const detailType = scopeToDetailType(activeScope);
+  const subCategory = mapVehicleKeyToSubCategory(vehicleKey);
+
+  const memKey = getAddOnMemoryKey(level, detailType);
+  const savedAddOns = Array.isArray(addOnsMap[memKey]) ? addOnsMap[memKey] : [];
+  const addOnsTotal = savedAddOns.reduce((sum, a) => sum + (Number(a?.price) || 0), 0);
+
+  let basePrice = 0;
+  let salePrice = 0;
+  let durationNum = 2;
+
+  if (matchedRow?.pricing_matrix && matchedRow.price == null) {
+    // Graceful legacy `ecmd_packages` fallback
+    const matrix = matchedRow.pricing_matrix;
+    const multipliers = matrix.multipliers || {
+      coupe: 1,
+      truck: 1.2,
+      "sm-suv": 1.25,
+      "lg-suv": 1.4,
+    };
+    const multiplier = multipliers[vehicleKey] || 1;
+    basePrice = (Number(matrix.basePrice) || 0) * multiplier;
+    salePrice = (Number(matrix.salePrice) || 0) * multiplier;
+    durationNum = Number(matrix.duration) || 2;
+  } else if (matchedRow) {
+    basePrice = Number(matchedRow.price ?? 0) || 0;
+    salePrice = Number(matchedRow.sale_price ?? matchedRow.salePrice ?? 0) || 0;
+    durationNum = Number(matchedRow.duration ?? 2) || 2;
+  }
+
+  const hasSale = salePrice > 0 && salePrice < basePrice;
+  const displayBase = basePrice + addOnsTotal;
+  const displaySale = hasSale ? salePrice + addOnsTotal : 0;
+  const effectivePrice = hasSale ? displaySale : displayBase;
+
+  const discountPercent =
+    Number(matchedRow?.discount_percent ?? matchedRow?.discountPercent ?? 0) ||
+    (hasSale && basePrice > 0 ? Math.round(((basePrice - salePrice) / basePrice) * 100) : 0);
+
+  const biWeeklyPercent =
+    Number(matchedRow?.bi_weekly_percent ?? matchedRow?.biWeeklyPercent ?? 20) || 20;
+  const monthlyPercent =
+    Number(matchedRow?.monthly_percent ?? matchedRow?.monthlyPercent ?? 15) || 15;
+  const quarterlyPercent =
+    Number(matchedRow?.quarterly_percent ?? matchedRow?.quarterlyPercent ?? 10) || 10;
+
+  const biWeeklyPrice = effectivePrice * (1 - biWeeklyPercent / 100);
+  const monthlyPrice = effectivePrice * (1 - monthlyPercent / 100);
+  const quarterlyPrice = effectivePrice * (1 - quarterlyPercent / 100);
+
+  const defaultTitle =
+    detailType === "Full" ? `Full ${level} Detail` : `${level} ${detailType} Detail`;
+  const title = String(matchedRow?.title || "").trim() || defaultTitle;
+  const description =
+    String(matchedRow?.description ?? matchedRow?.desc ?? "").trim() ||
+    `Complete ${detailType.toLowerCase()} ${level} detail tailored for ${subCategory}.`;
+  const interiorDescription =
+    String(matchedRow?.interior_description ?? matchedRow?.interiorDescription ?? "").trim() ||
+    description;
+  const exteriorDescription =
+    String(matchedRow?.exterior_description ?? matchedRow?.exteriorDescription ?? "").trim() ||
+    description;
+  const mainDisplayImage = String(
+    matchedRow?.main_display_image ?? matchedRow?.image ?? matchedRow?.hero_image_url ?? ""
+  ).trim();
+
+  return {
+    id: matchedRow?.id ?? matchedRow?.wix_id ?? `pkg-${level.toLowerCase()}`,
+    wixId: String(matchedRow?.wix_id ?? matchedRow?._id ?? ""),
+    title,
+    level,
+    packageLevel: level,
+    detailType,
+    activeScope,
+    subCategory,
+    vehicleKey,
+    vehicleLabel: vehicleLabel || subCategory,
+    price: effectivePrice,
+    basePrice: displayBase,
+    salePrice: displaySale,
+    effectivePrice,
+    addOnsTotal,
+    addOnsCount: savedAddOns.length,
+    savedAddOns,
+    hasSale,
+    saleTitle: String(matchedRow?.sale_title ?? matchedRow?.saleTitle ?? ""),
+    discountPercent,
+    mobileFee: Number(matchedRow?.mobile_fee ?? matchedRow?.mobileFee ?? 0) || 0,
+    priceFormatted: formatPackagePrice(effectivePrice),
+    basePriceFormatted: formatPackagePrice(displayBase),
+    salePriceFormatted: hasSale ? formatPackagePrice(displaySale) : "",
+    duration: durationNum,
+    durationText: formatPackageDuration(durationNum),
+    description,
+    interiorDescription,
+    exteriorDescription,
+    mainDisplayImage,
+    biWeeklyPercent,
+    monthlyPercent,
+    quarterlyPercent,
+    biWeeklyPrice,
+    monthlyPrice,
+    quarterlyPrice,
+    biWeeklyPriceFormatted: formatPackagePrice(biWeeklyPrice),
+    monthlyPriceFormatted: formatPackagePrice(monthlyPrice),
+    quarterlyPriceFormatted: formatPackagePrice(quarterlyPrice),
+    rawPackage: matchedRow,
+  };
+}
+
+
+==================== FILE: src/lib/ecmdPackagesEngine.ts (31L) ====================
+import { autoHealPackageScopeButtons } from "../components/EcmdPackagesRepeater";
+
+/**
+ * Lightweight DOM observer that keeps Plasmic package scope/CTA hooks synchronized
+ * across document and same-origin artboard iframes. Returns a cleanup disposer.
+ */
+export function startPackagesDomEngine(doc?: Document | null): () => void {
+  if (!doc || typeof doc.querySelectorAll !== "function") {
+    return () => {};
+  }
+  const heal = () => {
+    try {
+      const cards = doc.querySelectorAll(".ecmd-package-card, .ecmd-packages-repeater-root");
+      cards.forEach((el) => {
+        if (el instanceof HTMLElement) {
+          autoHealPackageScopeButtons(el);
+        }
+      });
+    } catch {
+      // Ignore transient DOM mutation states
+    }
+  };
+  heal();
+  if (typeof MutationObserver === "undefined" || !doc.body) {
+    return () => {};
+  }
+  const obs = new MutationObserver(() => heal());
+  obs.observe(doc.body, { childList: true, subtree: true });
+  return () => obs.disconnect();
+}
+
+
+==================== FILE: src/lib/ecmdPackagesEngineDom.ts (804L) ====================
+import { useEffect, useState } from "react";
+import { carbonQuery } from "../integrations/supabase/client";
+import {
+  ADDON_MEMORY_STORAGE_KEY,
+  ADDON_MEMORY_TTL_MS,
+  extractOrderedPackageLevels,
+  normalizeToPackageSubCategory,
+  type EcmdServicePackageRow,
+} from "./ecmdPackageMatcher";
+import {
+  fetchLocalServicePackagesCsv,
+  mergeSupabaseAndCsvPackages,
+  subscribeToEcmdCmsUpdates,
+} from "./ecmdServicePackagesCsvLoader";
+
+export type WixVehicleSizeId = "Car" | "Truck" | "SmSuv" | "LgSuv";
+export type WixDetailType = "Interior" | "Full" | "Exterior";
+
+interface VehicleTypeDef {
+  id: WixVehicleSizeId;
+  subCategory: "Sedan" | "Truck" | "Sm. SUV" | "Lg. SUV";
+  vehicleKey: string;
+  boxId: string;
+  triggerId: string;
+  overlayId: string;
+}
+
+export interface WhatsIncludedRow {
+  id?: number | string;
+  wix_id?: string;
+  title?: string;
+  category?: string;
+  detail_type?: string;
+  detailType?: string;
+  package_level?: string;
+  packageLevel?: string;
+  price?: number | string;
+  is_add_on?: boolean;
+  isAddOn?: boolean;
+  classic_included?: boolean;
+  premium_included?: boolean;
+  luxury_included?: boolean;
+  description?: string;
+  sort_order?: number;
+}
+
+const FALLBACK_VEHICLE: VehicleTypeDef = {
+  id: "Car",
+  subCategory: "Sedan",
+  vehicleKey: "coupe",
+  boxId: "vehicleButtonCar",
+  triggerId: "vehicleButtonImageCar",
+  overlayId: "sedanButton",
+};
+
+const VEHICLE_TYPES: VehicleTypeDef[] = [
+  FALLBACK_VEHICLE,
+  { id: "Truck", subCategory: "Truck", vehicleKey: "truck", boxId: "vehicleButtonTruck", triggerId: "vehicleButtonImageTruck", overlayId: "truckButton" },
+  { id: "SmSuv", subCategory: "Sm. SUV", vehicleKey: "sm-suv", boxId: "vehicleButtonSmSuv", triggerId: "vehicleButtonImageSmSuv", overlayId: "smSUVButton" },
+  { id: "LgSuv", subCategory: "Lg. SUV", vehicleKey: "lg-suv", boxId: "vehicleButtonLgSuv", triggerId: "vehicleButtonImageLgSuv", overlayId: "lgSUVButton" },
+];
+
+const DEFAULT_VEH_COLOR = "#000000";
+const HOVER_VEH_COLOR = "#C2C2C2";
+const SELECTED_VEH_COLOR = "#54E9EA";
+const LOCKED_TYPE_ERROR_TEXT = "Clear your selected vehicle to browse other vehicle types.";
+const ERROR_DURATION_MS = 3200;
+const DEFAULT_LEVEL_PRIORITY = "Classic,Premium,Luxury";
+
+export function resolveWixMediaUrl(raw?: string | null): string {
+  if (!raw) return "";
+  const s = String(raw).trim().replace(/\\/g, "");
+  if (!s) return "";
+  if (s.startsWith("http://") || s.startsWith("https://") || s.startsWith("/") || s.startsWith("data:")) {
+    return s;
+  }
+  if (s.toLowerCase().startsWith("wix:image://v1/")) {
+    const rest = s.slice("wix:image://v1/".length).split("#")[0] || "";
+    const mediaId = rest.split("/")[0] || "";
+    if (mediaId) return "https://static.wixstatic.com/media/" + mediaId;
+  }
+  return "";
+}
+
+function getRowLevel(r: EcmdServicePackageRow): string {
+  return String(r.package_level ?? r.packageLevel ?? "").trim();
+}
+function getRowDetailType(r: EcmdServicePackageRow): string {
+  return String(r.detail_type ?? r.detailType ?? "").trim();
+}
+function getRowSubCategory(r: EcmdServicePackageRow): string {
+  return String(r.sub_category ?? r.subCategory ?? "").trim();
+}
+function getRowServiceCategory(r: EcmdServicePackageRow): string {
+  return String(r.service_category ?? r.serviceCategory ?? "Auto").trim() || "Auto";
+}
+function getRowSubTitle(r: EcmdServicePackageRow): string {
+  return String(r.sub_title ?? r.subTitle ?? "").trim();
+}
+function getRowSalePrice(r: EcmdServicePackageRow): number {
+  return Number(r.sale_price ?? r.salePrice ?? 0) || 0;
+}
+function getRowSaleTitle(r: EcmdServicePackageRow): string {
+  return String(r.sale_title ?? r.saleTitle ?? "").trim();
+}
+function getRowMobileFee(r: EcmdServicePackageRow): number {
+  return Number(r.mobile_fee ?? r.mobileFee ?? 0) || 0;
+}
+function getRowImage(r: EcmdServicePackageRow): string {
+  return resolveWixMediaUrl(r.main_display_image ?? r.image ?? r.hero_image_url ?? "");
+}
+
+function isStudioCanvas(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const href = window.location.href || "";
+    if (href.includes("/preview") || href.includes("preview=true")) return false;
+    return (
+      window.location.hostname.includes("plasmic") ||
+      window.location.pathname.includes("plasmic-host") ||
+      window.parent !== window
+    );
+  } catch {
+    return false;
+  }
+}
+
+function loadAddOnsMemory(): Record<string, Array<{ id: string; title: string; price: number }>> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(ADDON_MEMORY_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      if (parsed.timestamp && Date.now() - Number(parsed.timestamp) > ADDON_MEMORY_TTL_MS) {
+        window.localStorage.removeItem(ADDON_MEMORY_STORAGE_KEY);
+        return {};
+      }
+      return parsed.map && typeof parsed.map === "object" ? parsed.map : {};
+    }
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+function saveAddOnsMemory(map: Record<string, Array<{ id: string; title: string; price: number }>>): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      ADDON_MEMORY_STORAGE_KEY,
+      JSON.stringify({ timestamp: Date.now(), map })
+    );
+  } catch {
+    // ignore
+  }
+}
+
+function queryCardNodes(cardEl: HTMLElement, idsAndSelectors: string[]): HTMLElement[] {
+  const sel = idsAndSelectors
+    .flatMap((token) =>
+      token.startsWith("[") || token.startsWith(".")
+        ? [token]
+        : [`[id="${token}"]`, `.${token}`]
+    )
+    .join(", ");
+  return Array.from(cardEl.querySelectorAll<HTMLElement>(sel));
+}
+
+function setLeafText(el: HTMLElement, text: string): void {
+  if (el.children.length === 0) {
+    if (el.textContent !== text) el.textContent = text;
+    return;
+  }
+  let cur: HTMLElement = el;
+  while (cur.children.length === 1 && cur.firstElementChild instanceof HTMLElement) {
+    cur = cur.firstElementChild;
+  }
+  if (cur.children.length === 0 && cur.textContent !== text) {
+    cur.textContent = text;
+  }
+}
+
+function hydrateHeroImageNode(node: HTMLElement, imgUrl: string, altText: string): void {
+  if (!imgUrl) return;
+  // Plasmic Preview wraps images in <picture class="__wab_picture"><source srcset=.../><img .../></picture>
+  // Sibling <source> elements ALWAYS override img.src in browsers unless removed!
+  const pictures = node.tagName === "PICTURE"
+    ? [node]
+    : Array.from(node.querySelectorAll("picture"));
+  const parentPic = node.closest("picture");
+  if (parentPic && !pictures.includes(parentPic)) pictures.push(parentPic);
+  pictures.forEach((pic) => {
+    pic.querySelectorAll("source").forEach((srcNode) => srcNode.remove());
+  });
+
+  const applyToImg = (img: HTMLImageElement) => {
+    img.referrerPolicy = "no-referrer";
+    img.loading = "eager";
+    img.decoding = "async";
+    if (img.hasAttribute("srcset")) img.removeAttribute("srcset");
+    if (img.hasAttribute("sizes")) img.removeAttribute("sizes");
+    if (img.getAttribute("src") !== imgUrl) {
+      img.setAttribute("src", imgUrl);
+      img.src = imgUrl;
+    }
+    if (altText && !img.alt) img.alt = altText;
+    img.style.opacity = "1";
+    img.style.visibility = "visible";
+    if (!img.style.objectFit) img.style.objectFit = "cover";
+  };
+
+  if (node instanceof HTMLImageElement) {
+    applyToImg(node);
+    return;
+  }
+
+  // Ensure wrapper container is visible in Preview mode
+  if (node.style.display === "none") node.style.display = "";
+  node.style.visibility = "visible";
+  node.style.opacity = "1";
+
+  const innerImgs = Array.from(node.querySelectorAll("img"));
+  if (innerImgs.length > 0) {
+    innerImgs.forEach(applyToImg);
+  } else {
+    // Fallback if Plasmic rendered a pure div placeholder with no <img> child in Preview
+    node.style.backgroundImage = `url("${imgUrl}")`;
+    node.style.backgroundSize = "cover";
+    node.style.backgroundPosition = "center";
+  }
+}
+
+function syncSteelButtonVisual(
+  el: HTMLElement,
+  opts: { active?: boolean; fallbackLabel?: string }
+): void {
+  const steelRoot = el.classList.contains("ecmd-steel-button-root")
+    ? el
+    : el.closest<HTMLElement>(".ecmd-steel-button-root") || el;
+  const innerBtn =
+    steelRoot.querySelector<HTMLButtonElement>("button") ||
+    (el instanceof HTMLButtonElement ? el : null);
+
+  if (typeof opts.active === "boolean") {
+    const val = opts.active ? "true" : "false";
+    steelRoot.setAttribute("data-ecmd-selected", val);
+    if (innerBtn) {
+      innerBtn.setAttribute("data-ecmd-selected", val);
+      innerBtn.setAttribute("aria-pressed", val);
+      innerBtn.classList.toggle("active", opts.active);
+      innerBtn.classList.toggle("is-pressed", opts.active);
+    }
+  }
+
+  if (opts.fallbackLabel) {
+    const labelTarget =
+      steelRoot.querySelector<HTMLElement>(".steel-face, .button-text, .steel-button-label, span") ||
+      innerBtn;
+    if (labelTarget && labelTarget.children.length === 0) {
+      const cur = (labelTarget.textContent || "").trim();
+      if (cur === "Exterior" && opts.fallbackLabel !== "Exterior") {
+        labelTarget.textContent = opts.fallbackLabel;
+      }
+    }
+  }
+}
+
+function findRepeatedCardGroups(doc: Document, desiredCount?: number): HTMLElement[][] {
+  // Exclude any outer wrapper [id="packageRep"] that itself contains inner [id="packageRep"] cards!
+  const allPkgRepNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="packageRep"]')).filter(
+    (el) => !el.classList.contains("ecmd-packages-repeater-root") && !el.querySelector('[id="packageRep"]')
+  );
+  if (allPkgRepNodes.length >= 1) {
+    const byParent = new Map<HTMLElement, HTMLElement[]>();
+    for (const card of allPkgRepNodes) {
+      const parent = card.parentElement;
+      if (!parent) continue;
+      const list = byParent.get(parent) || [];
+      list.push(card);
+      byParent.set(parent, list);
+    }
+    const groups: HTMLElement[][] = [];
+    for (const [parent, cardsInGroup] of byParent.entries()) {
+      if (typeof desiredCount === "number" && desiredCount > 0) {
+        const existingClones = cardsInGroup.filter((el) => el.getAttribute("data-ecmd-dynamic-clone") === "true");
+        const nativeCards = cardsInGroup.filter((el) => el.getAttribute("data-ecmd-dynamic-clone") !== "true");
+        const neededClones = Math.max(0, desiredCount - nativeCards.length);
+        while (existingClones.length > neededClones) {
+          existingClones.pop()?.remove();
+        }
+        const templateCard = nativeCards[nativeCards.length - 1] || nativeCards[0];
+        if (templateCard) {
+          while (existingClones.length < neededClones) {
+            const clone = templateCard.cloneNode(true) as HTMLElement;
+            clone.setAttribute("data-ecmd-dynamic-clone", "true");
+            const afterNode = existingClones[existingClones.length - 1] || templateCard;
+            afterNode.insertAdjacentElement("afterend", clone);
+            existingClones.push(clone);
+          }
+        }
+        const combined = [...nativeCards, ...existingClones];
+        combined.forEach((c, idx) => {
+          if (idx >= desiredCount) c.style.display = "none";
+          else if (c.style.display === "none") c.style.display = "";
+        });
+        groups.push(combined.slice(0, desiredCount));
+      } else {
+        void parent;
+        groups.push(cardsInGroup);
+      }
+    }
+    if (groups.length > 0) return groups;
+  }
+  const fallbackCards = Array.from(doc.querySelectorAll<HTMLElement>(".ecmd-package-card"));
+  return fallbackCards.length > 0 ? [fallbackCards] : [];
+}
+
+let cachedCatalogPromise: Promise<{
+  packages: EcmdServicePackageRow[];
+  whatsIncluded: WhatsIncludedRow[];
+}> | null = null;
+
+function fetchCatalogOnce(forceRefresh = false) {
+  if (forceRefresh) cachedCatalogPromise = null;
+  if (!cachedCatalogPromise) {
+    cachedCatalogPromise = Promise.all([
+      carbonQuery<EcmdServicePackageRow>(
+        "SELECT * FROM public.ecmd_service_packages WHERE enabled = true ORDER BY sort_order ASC, id ASC"
+      ).catch(() => []),
+      fetchLocalServicePackagesCsv(),
+      carbonQuery<WhatsIncludedRow>(
+        "SELECT * FROM public.ecmd_whats_included ORDER BY id ASC"
+      ).catch(() => []),
+    ]).then(([dbPackages, csvPackages, whatsIncluded]) => ({
+      packages: mergeSupabaseAndCsvPackages(
+        Array.isArray(dbPackages) ? dbPackages : [],
+        Array.isArray(csvPackages) ? csvPackages : []
+      ),
+      whatsIncluded: Array.isArray(whatsIncluded) ? whatsIncluded : [],
+    }));
+  }
+  return cachedCatalogPromise;
+}
+
+export function useEcmdPackagesEngineDom() {
+  const [packages, setPackages] = useState<EcmdServicePackageRow[]>([]);
+  const [whatsIncluded, setWhatsIncluded] = useState<WhatsIncludedRow[]>([]);
+  const [selectedVehicleSize, setSelectedVehicleSize] = useState<WixVehicleSizeId>("Car");
+  const [lockedVehicleObj, setLockedVehicleObj] = useState<any | null>(null);
+  const [repPackageState, setRepPackageState] = useState<Record<string, WixDetailType>>({
+    Classic: "Full",
+    Premium: "Full",
+    Luxury: "Full",
+  });
+  const [addOnsMap, setAddOnsMap] = useState<
+    Record<string, Array<{ id: string; title: string; price: number }>>
+  >(() => loadAddOnsMemory());
+  const [whatsIncludedModal, setWhatsIncludedModal] = useState<{
+    pkg: EcmdServicePackageRow;
+    level: string;
+    detailType: WixDetailType;
+    subCategory: string;
+  } | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const load = (force = false) => {
+      fetchCatalogOnce(force).then(({ packages: pkgs, whatsIncluded: wi }) => {
+        if (!alive) return;
+        setPackages(pkgs);
+        if (wi.length > 0) setWhatsIncluded(wi);
+      });
+    };
+    load(false);
+    const unsub = subscribeToEcmdCmsUpdates(() => load(true));
+    return () => {
+      alive = false;
+      unsub();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onVehicleChange = (ev: Event) => {
+      const detail = (ev as CustomEvent)?.detail || {};
+      if (detail.actionType === "NONE" || detail.cleared) {
+        setLockedVehicleObj(null);
+        return;
+      }
+      const rawType = String(detail.subCategory || detail.label || detail.vehicleKey || "");
+      const normSub = normalizeToPackageSubCategory(rawType) || "Sedan";
+      const matched = VEHICLE_TYPES.find(
+        (v) => v.subCategory.toLowerCase() === normSub.toLowerCase()
+      );
+      if (matched) setSelectedVehicleSize(matched.id);
+      if (detail.vehicleObj) setLockedVehicleObj(detail.vehicleObj);
+    };
+    window.addEventListener("ecmd-vehicle-change", onVehicleChange);
+    return () => window.removeEventListener("ecmd-vehicle-change", onVehicleChange);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined" || packages.length === 0) return;
+    const doc = document;
+    let errorTimer: number | null = null;
+
+    const activeVeh: VehicleTypeDef =
+      VEHICLE_TYPES.find((v) => v.id === selectedVehicleSize) ?? FALLBACK_VEHICLE;
+    const autoPkgs = packages.filter(
+      (p) => getRowServiceCategory(p).toLowerCase() === "auto"
+    );
+    const levels = extractOrderedPackageLevels(autoPkgs, DEFAULT_LEVEL_PRIORITY);
+
+    const paintVehicleButtons = (hoveredId: WixVehicleSizeId | null = null) => {
+      VEHICLE_TYPES.forEach((v) => {
+        const bars = doc.querySelectorAll<HTMLElement>(`[id="${v.boxId}"], .${v.boxId}`);
+        const isSelected = selectedVehicleSize === v.id;
+        const isHovered = hoveredId === v.id && !isSelected && !lockedVehicleObj;
+        const bg = isSelected
+          ? SELECTED_VEH_COLOR
+          : isHovered
+            ? HOVER_VEH_COLOR
+            : DEFAULT_VEH_COLOR;
+        bars.forEach((bar) => {
+          bar.style.backgroundColor = bg;
+          bar.style.transition = "background-color 150ms ease";
+          bar.setAttribute("data-ecmd-selected", isSelected ? "true" : "false");
+        });
+        const triggers = doc.querySelectorAll<HTMLElement>(
+          `[id="${v.triggerId}"], .${v.triggerId}, [id="${v.overlayId}"], .${v.overlayId}`
+        );
+        triggers.forEach((t) => {
+          t.style.cursor = "pointer";
+          t.setAttribute("data-ecmd-selected", isSelected ? "true" : "false");
+        });
+      });
+    };
+
+    const triggerLockedFeedback = () => {
+      const errNodes = doc.querySelectorAll<HTMLElement>(
+        '[id="vehicleTypeError"], .vehicleTypeError'
+      );
+      errNodes.forEach((n) => {
+        setLeafText(n, LOCKED_TYPE_ERROR_TEXT);
+        n.style.display = "";
+        n.style.opacity = "1";
+      });
+      const dropBtns = doc.querySelectorAll<HTMLElement>(
+        '[id="vehicleSelectDropButton"], .vehicleSelectDropButton'
+      );
+      dropBtns.forEach((btn) => {
+        btn.animate?.(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.06)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 520, iterations: 4, easing: "ease-in-out" }
+        );
+      });
+      if (errorTimer) window.clearTimeout(errorTimer);
+      errorTimer = window.setTimeout(() => {
+        errNodes.forEach((n) => {
+          n.style.display = "none";
+        });
+      }, ERROR_DURATION_MS);
+    };
+
+    const paintAllCards = () => {
+      const cardGroups = findRepeatedCardGroups(doc, levels.length);
+      cardGroups.forEach((cardEls) => {
+        cardEls.forEach((cardEl, idx) => {
+        const level = levels[idx];
+        if (!level) return;
+        const activeType: WixDetailType = repPackageState[level] || "Full";
+        const matchedPkg =
+          autoPkgs.find(
+            (p) =>
+              getRowLevel(p).toLowerCase() === level.toLowerCase() &&
+              getRowDetailType(p).toLowerCase() === activeType.toLowerCase() &&
+              getRowSubCategory(p).toLowerCase() === activeVeh.subCategory.toLowerCase()
+          ) ||
+          autoPkgs.find(
+            (p) =>
+              getRowLevel(p).toLowerCase() === level.toLowerCase() &&
+              getRowDetailType(p).toLowerCase() === activeType.toLowerCase()
+          );
+        if (!matchedPkg) return;
+
+        cardEl.setAttribute("data-ecmd-package-level", level);
+        cardEl.setAttribute("data-ecmd-detail-type", activeType);
+        cardEl.setAttribute("data-ecmd-sub-category", activeVeh.subCategory);
+
+        const memKey = `${level}_${activeType}`;
+        const savedAddOns = addOnsMap[memKey] || [];
+        const addOnsTotal = savedAddOns.reduce((s, a) => s + (Number(a.price) || 0), 0);
+
+        const subTitle = getRowSubTitle(matchedPkg);
+        const displayTitle = `${level}${subTitle ? ` - ${subTitle}` : ""}`;
+        queryCardNodes(cardEl, ["packageRepTitle", "packageTitle", '[data-ecmd-pkg="title"]']).forEach(
+          (el) => setLeafText(el, displayTitle)
+        );
+
+        const desc = String(matchedPkg.description ?? matchedPkg.desc ?? "").trim();
+        queryCardNodes(cardEl, [
+          "packageRepDescrition",
+          "packageRepDescription",
+          "packageDescription",
+          '[data-ecmd-pkg="description"]',
+        ]).forEach((el) => setLeafText(el, desc));
+
+        queryCardNodes(cardEl, [
+          "packageRepVehicle",
+          "packageVehicle",
+          '[data-ecmd-pkg="vehicle-label"]',
+        ]).forEach((el) => setLeafText(el, getRowSubCategory(matchedPkg) || activeVeh.subCategory));
+
+        const dur = matchedPkg.duration ?? "--";
+        queryCardNodes(cardEl, [
+          "packageRepDuration",
+          "packageDuration",
+          '[data-ecmd-pkg="duration"]',
+        ]).forEach((el) => setLeafText(el, `${dur} Hrs`));
+
+        const basePrice = Number(matchedPkg.price ?? 0) || 0;
+        const salePrice = getRowSalePrice(matchedPkg);
+        const hasSale = salePrice > 0 && salePrice < basePrice;
+
+        queryCardNodes(cardEl, [
+          "packageRepPrice",
+          "packagePrice",
+          '[data-ecmd-pkg="price"]',
+          '[data-ecmd-pkg="regular-price"]',
+        ]).forEach((el) => setLeafText(el, `$${(basePrice + addOnsTotal).toFixed(2)}`));
+
+        queryCardNodes(cardEl, ["packageRepSale", "packageRepSaleLine"]).forEach((el) => {
+          el.style.display = hasSale ? "" : "none";
+        });
+
+        queryCardNodes(cardEl, [
+          "packageRepSalePrice",
+          "packageSalePrice",
+          '[data-ecmd-pkg="sale-price"]',
+        ]).forEach((el) => {
+          if (hasSale) {
+            el.style.display = "";
+            setLeafText(el, `$${(salePrice + addOnsTotal).toFixed(2)}`);
+          } else {
+            el.style.display = "none";
+          }
+        });
+
+        queryCardNodes(cardEl, [
+          "packageRepAddons",
+          "packageAddons",
+          '[data-ecmd-pkg="addons"]',
+        ]).forEach((el) => {
+          if (savedAddOns.length > 0) {
+            el.style.display = "";
+            setLeafText(el, `Add-Ons (${savedAddOns.length})`);
+          } else if (isStudioCanvas()) {
+            el.style.display = "";
+            setLeafText(el, "Add-Ons (0)");
+          } else {
+            el.style.display = "none";
+          }
+        });
+
+        const imgUrl = getRowImage(matchedPkg);
+        if (imgUrl) {
+          const heroTargets = queryCardNodes(cardEl, [
+            "packageRepImage",
+            "packageImage",
+            '[data-ecmd-pkg="hero-image"]',
+          ]);
+          if (heroTargets.length > 0) {
+            heroTargets.forEach((node) => hydrateHeroImageNode(node, imgUrl, displayTitle));
+          } else {
+            // Fallback: if the card has a hero <img> without an explicit ID yet, hydrate the main card photo
+            const candidateImgs = Array.from(cardEl.querySelectorAll("img")).filter(
+              (img) => (img.width === 0 || img.width >= 120) && !img.src.includes("google")
+            );
+            const firstCandidate = candidateImgs[0];
+            if (firstCandidate) hydrateHeroImageNode(firstCandidate, imgUrl, displayTitle);
+          }
+        }
+
+        queryCardNodes(cardEl, ["packageRepInteriorButton", "scopeInteriorBtn"]).forEach((el) =>
+          syncSteelButtonVisual(el, { active: activeType === "Interior", fallbackLabel: "Interior" })
+        );
+        queryCardNodes(cardEl, ["packageRepFullButton", "scopeFullBtn"]).forEach((el) =>
+          syncSteelButtonVisual(el, { active: activeType === "Full", fallbackLabel: "Full" })
+        );
+        queryCardNodes(cardEl, ["packageRepExteriorButton", "scopeExteriorBtn"]).forEach((el) =>
+          syncSteelButtonVisual(el, { active: activeType === "Exterior", fallbackLabel: "Exterior" })
+        );
+        queryCardNodes(cardEl, ["packageRepWhatsIncluded", "whatsIncludedBtn"]).forEach((el) =>
+          syncSteelButtonVisual(el, { active: false, fallbackLabel: "What's Included" })
+        );
+        queryCardNodes(cardEl, ["packageRepCartButton", "addToCartBtn"]).forEach((el) =>
+          syncSteelButtonVisual(el, { active: false, fallbackLabel: "Add to Cart" })
+        );
+        });
+      });
+    };
+
+    paintVehicleButtons(null);
+    paintAllCards();
+
+    const setAllLevelsTab = (nextType: WixDetailType) => {
+      setRepPackageState((prev) => {
+        const next = { ...prev };
+        levels.forEach((lvl) => {
+          next[lvl] = nextType;
+        });
+        return next;
+      });
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      for (const v of VEHICLE_TYPES) {
+        const hitVeh = target.closest(
+          `[id="${v.boxId}"], .${v.boxId}, [id="${v.triggerId}"], .${v.triggerId}, [id="${v.overlayId}"], .${v.overlayId}`
+        );
+        if (hitVeh) {
+          if (lockedVehicleObj) {
+            if (selectedVehicleSize !== v.id) triggerLockedFeedback();
+            return;
+          }
+          setSelectedVehicleSize(v.id);
+          try {
+            window.localStorage.setItem("ecmd_selected_vehicle", v.vehicleKey);
+          } catch {
+            // ignore
+          }
+          window.dispatchEvent(
+            new CustomEvent("ecmd-vehicle-change", {
+              detail: { vehicleKey: v.vehicleKey, label: v.subCategory, subCategory: v.subCategory },
+            })
+          );
+          return;
+        }
+      }
+
+      const cardEl = target.closest<HTMLElement>("[data-ecmd-package-level]");
+      if (!cardEl) return;
+      const level = cardEl.getAttribute("data-ecmd-package-level") || "Classic";
+      const activeType = (cardEl.getAttribute("data-ecmd-detail-type") || "Full") as WixDetailType;
+
+      if (target.closest('[id="packageRepInteriorButton"], .packageRepInteriorButton, [id="scopeInteriorBtn"]')) {
+        setAllLevelsTab("Interior");
+        return;
+      }
+      if (target.closest('[id="packageRepFullButton"], .packageRepFullButton, [id="scopeFullBtn"]')) {
+        setAllLevelsTab("Full");
+        return;
+      }
+      if (target.closest('[id="packageRepExteriorButton"], .packageRepExteriorButton, [id="scopeExteriorBtn"]')) {
+        setAllLevelsTab("Exterior");
+        return;
+      }
+
+      const matchedPkg = autoPkgs.find(
+        (p) =>
+          getRowLevel(p).toLowerCase() === level.toLowerCase() &&
+          getRowDetailType(p).toLowerCase() === activeType.toLowerCase() &&
+          getRowSubCategory(p).toLowerCase() === activeVeh.subCategory.toLowerCase()
+      );
+      if (!matchedPkg) return;
+
+      if (target.closest('[id="packageRepWhatsIncluded"], .packageRepWhatsIncluded, [id="whatsIncludedBtn"]')) {
+        setWhatsIncludedModal({
+          pkg: matchedPkg,
+          level,
+          detailType: activeType,
+          subCategory: activeVeh.subCategory,
+        });
+        return;
+      }
+
+      if (target.closest('[id="packageRepCartButton"], .packageRepCartButton, [id="addToCartBtn"]')) {
+        const memKey = `${level}_${activeType}`;
+        const savedAddOns = addOnsMap[memKey] || [];
+        const basePrice = Number(matchedPkg.price ?? 0) || 0;
+        const salePrice = getRowSalePrice(matchedPkg);
+        const envelope = {
+          level,
+          type: activeType,
+          title: activeType === "Full" ? `Full ${level} Detail` : `${level} ${activeType} Detail`,
+          vehicleSize: activeVeh.subCategory,
+          selectedVehicleId: lockedVehicleObj?._id ?? null,
+          basePrice,
+          salePrice,
+          saleTitle: getRowSaleTitle(matchedPkg),
+          mobileFee: getRowMobileFee(matchedPkg),
+          addOns: savedAddOns,
+          image: getRowImage(matchedPkg),
+          duration: String(matchedPkg.duration ?? 0),
+        };
+        try {
+          window.localStorage.setItem("ecmd_draft_envelope", JSON.stringify(envelope));
+        } catch {
+          // ignore
+        }
+        window.dispatchEvent(new CustomEvent("ecmd-add-to-cart", { detail: envelope }));
+      }
+    };
+
+    const onPointerOver = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      for (const v of VEHICLE_TYPES) {
+        if (
+          target.closest(
+            `[id="${v.boxId}"], .${v.boxId}, [id="${v.triggerId}"], .${v.triggerId}, [id="${v.overlayId}"], .${v.overlayId}`
+          )
+        ) {
+          paintVehicleButtons(v.id);
+          return;
+        }
+      }
+    };
+
+    const onPointerOut = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      for (const v of VEHICLE_TYPES) {
+        if (
+          target.closest(
+            `[id="${v.boxId}"], .${v.boxId}, [id="${v.triggerId}"], .${v.triggerId}, [id="${v.overlayId}"], .${v.overlayId}`
+          )
+        ) {
+          paintVehicleButtons(null);
+          return;
+        }
+      }
+    };
+
+    let internalMutating = false;
+    const observer = new MutationObserver(() => {
+      if (internalMutating) return;
+      internalMutating = true;
+      try {
+        paintVehicleButtons(null);
+        paintAllCards();
+      } finally {
+        internalMutating = false;
+      }
+    });
+
+    observer.observe(doc.body, { childList: true, subtree: true });
+    doc.addEventListener("click", onClick);
+    doc.addEventListener("pointerover", onPointerOver);
+    doc.addEventListener("pointerout", onPointerOut);
+
+    return () => {
+      if (errorTimer) window.clearTimeout(errorTimer);
+      observer.disconnect();
+      doc.removeEventListener("click", onClick);
+      doc.removeEventListener("pointerover", onPointerOver);
+      doc.removeEventListener("pointerout", onPointerOut);
+    };
+  }, [packages, selectedVehicleSize, repPackageState, addOnsMap, lockedVehicleObj]);
+
+  const toggleAddOn = (
+    level: string,
+    detailType: WixDetailType,
+    item: { id: string; title: string; price: number }
+  ) => {
+    const key = `${level}_${detailType}`;
+    setAddOnsMap((prev) => {
+      const cur = prev[key] || [];
+      const exists = cur.some((x) => x.id === item.id);
+      const nextList = exists ? cur.filter((x) => x.id !== item.id) : [...cur, item];
+      const nextMap = { ...prev, [key]: nextList };
+      saveAddOnsMemory(nextMap);
+      return nextMap;
+    });
+  };
+
+  const resolvedVeh = VEHICLE_TYPES.find((v) => v.id === selectedVehicleSize) ?? FALLBACK_VEHICLE;
+  const dynamicLevels = extractOrderedPackageLevels(
+    packages.filter((p) => getRowServiceCategory(p).toLowerCase() === "auto"),
+    DEFAULT_LEVEL_PRIORITY
+  );
+  return {
+    levels: dynamicLevels.length > 0 ? dynamicLevels : ["Classic", "Premium", "Luxury"],
+    packagesCount: packages.length,
+    whatsIncludedCount: whatsIncluded.length,
+    selectedVehicleSize,
+    subCategory: resolvedVeh.subCategory,
+    repPackageState,
+    whatsIncluded,
+    whatsIncludedModal,
+    closeWhatsIncludedModal: () => setWhatsIncludedModal(null),
+    addOnsMap,
+    toggleAddOn,
+  };
+}
+
+
+==================== FILE: src/lib/ecmdServicePackagesCsvLoader.ts (182L) ====================
+import type { EcmdServicePackageRow } from "./ecmdPackageMatcher";
+
+export const ECMD_CMS_SYNC_CHANNEL = "ecmd-cms-live-sync";
+export const ECMD_CMS_STORAGE_PING = "ecmd_cms_last_sync_ts";
+
+export function broadcastEcmdCmsUpdate(file = "servicePackages.csv"): void {
+  if (typeof window === "undefined") return;
+  const payload = { file, ts: Date.now() };
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      const bc = new BroadcastChannel(ECMD_CMS_SYNC_CHANNEL);
+      bc.postMessage(payload);
+      bc.close();
+    }
+  } catch {}
+  try {
+    window.localStorage.setItem(ECMD_CMS_STORAGE_PING, JSON.stringify(payload));
+  } catch {}
+  window.dispatchEvent(new CustomEvent("ecmd-cms-updated", { detail: payload }));
+}
+
+export function subscribeToEcmdCmsUpdates(onUpdate: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  let bc: BroadcastChannel | null = null;
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      bc = new BroadcastChannel(ECMD_CMS_SYNC_CHANNEL);
+      bc.onmessage = () => onUpdate();
+    }
+  } catch {}
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === ECMD_CMS_STORAGE_PING) onUpdate();
+  };
+  const onDomEvent = () => onUpdate();
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("ecmd-cms-updated", onDomEvent);
+  // Also hook Vite dev WebSocket custom event so cross-origin Studio iframes hot-reload without F5!
+  const hot = (import.meta as any).hot;
+  if (hot && typeof hot.on === "function") {
+    hot.on("ecmd:cms-updated", onDomEvent);
+  }
+  return () => {
+    try { bc?.close(); } catch {}
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("ecmd-cms-updated", onDomEvent);
+    if (hot && typeof hot.off === "function") {
+      hot.off("ecmd:cms-updated", onDomEvent);
+    }
+  };
+}
+
+export function parseRfc4180Csv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  const clean = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i]!;
+    if (inQuotes) {
+      if (ch === '"') {
+        if (clean[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; }
+      } else { field += ch; }
+    } else if (ch === '"') { inQuotes = true; }
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\r") { if (clean[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+    else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else { field += ch; }
+  }
+  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+  return rows.filter((r) => !(r.length === 1 && r[0] === ""));
+}
+
+export async function fetchLocalServicePackagesCsv(): Promise<EcmdServicePackageRow[]> {
+  if (typeof window === "undefined" || typeof fetch !== "function") return [];
+  try {
+    const res = await fetch(`/data/wix-cms-exports/servicePackages.csv?_=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return [];
+    const text = await res.text();
+    if (!text || text.trim().startsWith("<")) return [];
+    const parsed = parseRfc4180Csv(text);
+    if (parsed.length < 2) return [];
+    const headers = parsed[0]!.map((h) => h.trim());
+    const idxOf = (name: string) => headers.findIndex((h) => h.toLowerCase() === name.toLowerCase());
+
+    const iId = idxOf("ID");
+    const iTitle = idxOf("title");
+    const iSubTitle = idxOf("subTitle");
+    const iLevel = idxOf("packageLevel");
+    const iTierSort = idxOf("tierSort");
+    const iDetailType = idxOf("detailType");
+    const iSubCat = idxOf("subCategory");
+    const iCat = idxOf("Category");
+    const iPrice = idxOf("price");
+    const iSalePrice = idxOf("salePrice");
+    const iSaleTitle = idxOf("saleTitle");
+    const iDesc = idxOf("description");
+    const iDur = idxOf("duration");
+    const iDisc = idxOf("discountPercent");
+    const iMobFee = idxOf("mobileFee");
+    const iBiW = idxOf("biWeeklyPercent");
+    const iMon = idxOf("monthlyPercent");
+    const iQtr = idxOf("quarterlyPercent");
+    const iSort = idxOf("sort");
+    const iImg = idxOf("Image");
+    const iEnabled = idxOf("enabled");
+
+    const out: EcmdServicePackageRow[] = [];
+    for (let r = 1; r < parsed.length; r++) {
+      const row = parsed[r]!;
+      const get = (idx: number) => (idx >= 0 && idx < row.length ? row[idx] ?? "" : "");
+      const rawEnabled = get(iEnabled).trim().toLowerCase();
+      if (rawEnabled === "false" || rawEnabled === "0" || rawEnabled === "no") continue;
+      const level = get(iLevel).trim();
+      if (!level) continue;
+      const sortNum = parseInt(get(iSort).trim(), 10);
+      const tierNum = parseInt(get(iTierSort).trim(), 10);
+      const lvlKey = level.toLowerCase();
+      const defaultTier = lvlKey === "classic" ? 1 : lvlKey === "premium" ? 2 : lvlKey === "luxury" ? 3 : 4;
+      out.push({
+        wix_id: get(iId).trim() || `csv-pkg-${r}`,
+        title: get(iTitle).trim() || `${level} Detail`,
+        sub_title: get(iSubTitle).trim(),
+        package_level: level,
+        tier_sort: Number.isFinite(tierNum) ? tierNum : defaultTier,
+        detail_type: get(iDetailType).trim() || "Full",
+        sub_category: get(iSubCat).trim() || "Sedan",
+        service_category: get(iCat).trim() || "Auto",
+        price: Number(get(iPrice)) || 0,
+        sale_price: Number(get(iSalePrice)) || 0,
+        sale_title: get(iSaleTitle),
+        description: get(iDesc),
+        duration: Number(get(iDur)) || 2,
+        discount_percent: Number(get(iDisc)) || 0,
+        mobile_fee: Number(get(iMobFee)) || 0,
+        bi_weekly_percent: Number(get(iBiW)) || 15,
+        monthly_percent: Number(get(iMon)) || 10,
+        quarterly_percent: Number(get(iQtr)) || 5,
+        sort_order: Number.isFinite(sortNum) ? sortNum : 100 + r,
+        main_display_image: get(iImg).trim(),
+        enabled: true,
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * When local CSV rows are available, treat CSV as the authoritative active row set
+ * (so deleted rows in /cms disappear immediately and edited tierSort/prices win immediately),
+ * while enriching any DB-only fields when IDs match.
+ */
+export function mergeSupabaseAndCsvPackages(
+  dbRows: EcmdServicePackageRow[],
+  csvRows: EcmdServicePackageRow[]
+): EcmdServicePackageRow[] {
+  if (csvRows.length === 0) return dbRows;
+  const dbMap = new Map<string, EcmdServicePackageRow>();
+  dbRows.forEach((r) => {
+    const wid = String(r.wix_id ?? r._id ?? "").trim();
+    if (wid) dbMap.set(wid, r);
+  });
+  return csvRows
+    .map((r) => {
+      const wid = String(r.wix_id ?? "").trim();
+      const dbMatch = wid ? dbMap.get(wid) : undefined;
+      return dbMatch ? { ...dbMatch, ...r } : r;
+    })
+    .sort((a, b) => {
+      const ta = Number(a.tier_sort ?? a.tierSort ?? 999);
+      const tb = Number(b.tier_sort ?? b.tierSort ?? 999);
+      if (ta !== tb) return ta - tb;
+      const sa = Number(a.sort_order ?? a.sort ?? 999);
+      const sb = Number(b.sort_order ?? b.sort ?? 999);
+      return sa - sb;
+    });
+}
+
+
+==================== FILE: src/test/packages-matrix-engine.test.tsx (134L) ====================
+import React from "react"; import { render, screen, fireEvent, waitFor, cleanup } from "@testing-library/react"; import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"; import { useSelector } from "@plasmicapp/loader-react"; import { normalizeToPackageSubCategory, mapVehicleKeyToSubCategory, findMatchingServicePackage, extractOrderedPackageLevels, buildPackageCardContext, ADDON_MEMORY_STORAGE_KEY, type EcmdServicePackageRow } from "../lib/ecmdPackageMatcher"; import { EcmdPackagesRepeater, autoHealPackageScopeButtons } from "../components/EcmdPackagesRepeater";  
+import { runCanvasDiagnostics } from "../lib/ecmdLiveComponentTelemetry";
+
+const MOCK_MATRIX_ROWS: EcmdServicePackageRow[] = [
+  // Classic
+  { id: 1, wix_id: "c-f-sedan", title: "Full Classic Detail", package_level: "Classic", detail_type: "Full", sub_category: "Sedan", price: 179, sale_price: 0, duration: 3, description: "Classic Full Sedan desc", sort_order: 11, enabled: true },
+  { id: 2, wix_id: "c-i-sedan", title: "Classic Interior Detail", package_level: "Classic", detail_type: "Interior", sub_category: "Sedan", price: 149, sale_price: 0, duration: 2, description: "Classic Interior Sedan desc", sort_order: 12, enabled: true },
+  { id: 3, wix_id: "c-e-sedan", title: "Classic Exterior Detail", package_level: "Classic", detail_type: "Exterior", sub_category: "Sedan", price: 119, sale_price: 0, duration: 2, description: "Classic Exterior Sedan desc", sort_order: 13, enabled: true },
+  { id: 4, wix_id: "c-f-smsuv", title: "Full Classic Detail", package_level: "Classic", detail_type: "Full", sub_category: "Sm. SUV", price: 179, sale_price: 0, duration: 3, description: "Classic Full Sm. SUV desc", sort_order: 11, enabled: true },
+  { id: 5, wix_id: "c-i-smsuv", title: "Classic Interior Detail", package_level: "Classic", detail_type: "Interior", sub_category: "Sm. SUV", price: 149, sale_price: 0, duration: 2, description: "Classic Interior Sm. SUV desc", sort_order: 12, enabled: true },
+  { id: 6, wix_id: "c-e-smsuv", title: "Classic Exterior Detail", package_level: "Classic", detail_type: "Exterior", sub_category: "Sm. SUV", price: 119, sale_price: 0, duration: 2, description: "Classic Exterior Sm. SUV desc", sort_order: 13, enabled: true },
+  // Premium (has active sale on Full)
+  { id: 7, wix_id: "p-f-smsuv", title: "Full Premium Detail", package_level: "Premium", detail_type: "Full", sub_category: "Sm. SUV", price: 299, sale_price: 149, discount_percent: 50, sale_title: "Limited-Time Promo", duration: 4, description: "Premium Full Sm. SUV desc", sort_order: 21, enabled: true },
+  { id: 8, wix_id: "p-i-smsuv", title: "Premium Interior Detail", package_level: "Premium", detail_type: "Interior", sub_category: "Sm. SUV", price: 179, sale_price: 0, duration: 3, description: "Premium Interior Sm. SUV desc", sort_order: 22, enabled: true },
+  { id: 9, wix_id: "p-e-smsuv", title: "Premium Exterior Detail", package_level: "Premium", detail_type: "Exterior", sub_category: "Sm. SUV", price: 179, sale_price: 0, duration: 3, description: "Premium Exterior Sm. SUV desc", sort_order: 23, enabled: true },
+  { id: 10, wix_id: "p-f-lgsuv", title: "Full Premium Detail", package_level: "Premium", detail_type: "Full", sub_category: "Lg. SUV", price: 349, sale_price: 149, discount_percent: 57, sale_title: "Limited-Time Promo", duration: 4, description: "Premium Full Lg. SUV desc", sort_order: 21, enabled: true },
+  // Luxury
+  { id: 11, wix_id: "l-f-smsuv", title: "Full Luxury Detail", package_level: "Luxury", detail_type: "Full", sub_category: "Sm. SUV", price: 399, sale_price: 0, duration: 5, description: "Luxury Full Sm. SUV desc", sort_order: 31, enabled: true },
+  { id: 12, wix_id: "l-i-smsuv", title: "Luxury Interior Detail", package_level: "Luxury", detail_type: "Interior", sub_category: "Sm. SUV", price: 279, sale_price: 0, duration: 3, description: "Luxury Interior Sm. SUV desc", sort_order: 32, enabled: true },
+  { id: 13, wix_id: "l-e-smsuv", title: "Luxury Exterior Detail", package_level: "Luxury", detail_type: "Exterior", sub_category: "Sm. SUV", price: 279, sale_price: 0, duration: 3, description: "Luxury Exterior Sm. SUV desc", sort_order: 33, enabled: true },
+  { id: 14, wix_id: "l-f-lgsuv", title: "Full Luxury Detail", package_level: "Luxury", detail_type: "Full", sub_category: "Lg. SUV", price: 449, sale_price: 0, duration: 5, description: "Luxury Full Lg. SUV desc", sort_order: 31, enabled: true },
+];
+
+vi.mock("../integrations/supabase/client", () => ({
+  carbonQuery: vi.fn(async () => MOCK_MATRIX_ROWS),
+}));
+
+describe("ecmdPackageMatcher (Wix packageMatcher parity)", () => {
+  it("normalizes vehicle keys and labels to Sedan, Truck, Sm. SUV, and Lg. SUV", () => {
+    expect(normalizeToPackageSubCategory("coupe")).toBe("Sedan");
+    expect(normalizeToPackageSubCategory("Car")).toBe("Sedan");
+    expect(normalizeToPackageSubCategory("Compact Sedan")).toBe("Sedan");
+    expect(normalizeToPackageSubCategory("truck")).toBe("Truck");
+    expect(normalizeToPackageSubCategory("Pickup Truck")).toBe("Truck");
+    expect(normalizeToPackageSubCategory("sm-suv")).toBe("Sm. SUV");
+    expect(normalizeToPackageSubCategory("2 Row Crossover")).toBe("Sm. SUV");
+    expect(normalizeToPackageSubCategory("lg-suv")).toBe("Lg. SUV");
+    expect(normalizeToPackageSubCategory("3rd Row Minivan")).toBe("Lg. SUV");
+
+    expect(mapVehicleKeyToSubCategory("coupe")).toBe("Sedan");
+    expect(mapVehicleKeyToSubCategory("car")).toBe("Sedan");
+    expect(mapVehicleKeyToSubCategory("truck")).toBe("Truck");
+    expect(mapVehicleKeyToSubCategory("sm-suv")).toBe("Sm. SUV");
+    expect(mapVehicleKeyToSubCategory("lg-suv")).toBe("Lg. SUV");
+  });
+
+  it("matches exact packageLevel + detailType + subCategory rows and orders Classic, Premium, Luxury", () => {
+    const levels = extractOrderedPackageLevels(MOCK_MATRIX_ROWS, "Classic,Premium,Luxury");
+    expect(levels).toEqual(["Classic", "Premium", "Luxury"]);
+
+    const customOrder = extractOrderedPackageLevels(MOCK_MATRIX_ROWS, "Luxury,Classic,Premium");
+    expect(customOrder).toEqual(["Luxury", "Classic", "Premium"]);
+
+    const matched = findMatchingServicePackage(
+      MOCK_MATRIX_ROWS,
+      { package_level: "Premium", detail_type: "Full" },
+      "lg-suv"
+    );
+    expect(matched?.wix_id).toBe("p-f-lgsuv");
+    expect(matched?.price).toBe(349);
+    expect(matched?.sale_price).toBe(149);
+
+    const ctx = buildPackageCardContext({
+      level: "Premium",
+      activeScope: "full",
+      vehicleKey: "lg-suv",
+      vehicleLabel: "Lg. SUV",
+      matchedRow: matched,
+      addOnsMap: {
+        Premium_Full: [{ id: "a1", title: "Pet Hair", price: 40 }],
+      },
+    });
+    expect(ctx.hasSale).toBe(true);
+    expect(ctx.basePriceFormatted).toBe("$389");
+    expect(ctx.salePriceFormatted).toBe("$189");
+    expect(ctx.priceFormatted).toBe("$189");
+    expect(ctx.addOnsCount).toBe(1);
+    expect(ctx.durationText).toBe("4 Hrs");
+  });
+});
+
+describe("EcmdBrushedSteelButton buttonRole & autoHealPackageScopeButtons", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  
+  it("auto-heals short and long scope labels + What's Included + Add to Cart while skipping false scope hooks in bottom CTA rows", () => {
+    const host = document.createElement("div");
+    host.innerHTML = `
+      <div class="ecmd-package-card">
+        <div class="scope-row">
+          <button>Interior</button>
+          <button>Full Detail</button>
+          <button>Exterior</button>
+        </div>
+        <div class="cta-row">
+          <button>Add to Cart</button>
+          <button>What's Included</button>
+          <button>Exterior</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(host);
+
+    const healed = autoHealPackageScopeButtons(host);
+    expect(healed).toBe(5);
+
+    const scopeBtns = Array.from(host.querySelectorAll(".scope-row button"));
+    expect(scopeBtns[0]?.getAttribute("data-ecmd-scope-btn")).toBe("interior");
+    expect(scopeBtns[1]?.getAttribute("data-ecmd-scope-btn")).toBe("full");
+    expect(scopeBtns[2]?.getAttribute("data-ecmd-scope-btn")).toBe("exterior");
+
+    const ctaBtns = Array.from(host.querySelectorAll(".cta-row button"));
+    expect(ctaBtns[0]?.getAttribute("data-ecmd-action")).toBe("add-to-cart");
+    expect(ctaBtns[0]?.getAttribute("data-ecmd-pkg")).toBe("add-to-cart-btn");
+    expect(ctaBtns[1]?.getAttribute("data-ecmd-action")).toBe("open-whats-included");
+    expect(ctaBtns[1]?.getAttribute("data-ecmd-pkg")).toBe("whats-included-btn");
+    // Mislabeled default "Exterior" inside bottom CTA row must NOT get a false scope hook
+    expect(ctaBtns[2]?.getAttribute("data-ecmd-scope-btn")).toBeNull();
+
+    const diags = runCanvasDiagnostics(host, {
+      componentName: "EcmdPackagesRepeater",
+      artboardTag: "mobile-430",
+      viewportMode: "mobile",
+      viewportWidthPx: 430,
+    });
+    expect(diags.filter((d) => d.code === "MISSING_SIBLING_HOOK" && d.message.includes("data-ecmd-scope-btn"))).toHaveLength(0);
+
+    host.remove();
+  });
+});
+
+
+
+==================== FILE: src/test/packages-repeater.test.tsx (220L) ====================
+import React from "react"; import { render, screen, fireEvent, waitFor } from "@testing-library/react"; import { describe, it, expect, vi, beforeEach } from "vitest";  
+import { EcmdPackagesRepeater, ECMD_PKG_HERO_PLACEHOLDER_URI } from "../components/EcmdPackagesRepeater";
+import { runCanvasDiagnostics } from "../lib/ecmdLiveComponentTelemetry";
+import { carbonQuery } from "../integrations/supabase/client";
+
+// Mock Supabase
+vi.mock("../integrations/supabase/client", () => ({
+  carbonQuery: vi.fn(async () => {
+    return [
+      {
+        id: 1,
+        slug: "premium-plus-ceramic",
+        title: "Premium Plus - Ceramic Coating",
+        default_scope: "full",
+        pricing_matrix: {
+          basePrice: 399,
+          salePrice: 349,
+          duration: 4,
+          multipliers: { coupe: 1, truck: 1.2, "sm-suv": 1.25, "lg-suv": 1.4 }
+        }
+      }
+    ];
+  }),
+}));
+
+describe("Packages Repeater and Vehicle Selector", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.clearAllMocks();
+  });
+
+  
+  it("EcmdPackagesRepeater fetches packages and updates pricing when vehicle changes", async () => {
+    const TestTemplate = () => (
+      <div data-testid="test-template">Template Content</div>
+    );
+
+    render(<EcmdPackagesRepeater itemTemplate={<TestTemplate />} />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("test-template")).toBeInTheDocument();
+    });
+
+    // We can simulate an event and check if active vehicle state updates. 
+    // Since we output the context to a data attribute for testing, we can check it.
+    const contextNode = screen.getByText(/activeVehicle/);
+    expect(contextNode.textContent).toContain('"activeVehicle":"sm-suv"');
+
+    // Simulate vehicle change event
+    fireEvent(window, new CustomEvent("ecmd-vehicle-change", {
+      detail: { vehicleKey: "lg-suv", label: "Lg. SUV/Van" }
+    }));
+
+    await waitFor(() => {
+      const updatedContext = screen.getByText(/activeVehicle/);
+      expect(updatedContext.textContent).toContain('"activeVehicle":"lg-suv"');
+      // 399 * 1.4 = 558.5999999999999 due to JS float math
+      expect(updatedContext.textContent).toContain('"basePrice":558.5999999999999');
+    });
+  });
+  
+  it("EcmdPackagesRepeater handles scope change via event delegation", async () => {
+    const TestTemplate = () => (
+      <div>
+        <button data-ecmd-scope-btn="interior">Interior Only</button>
+      </div>
+    );
+
+    render(<EcmdPackagesRepeater itemTemplate={<TestTemplate />} />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Interior Only")).toBeInTheDocument();
+    });
+
+    const btn = screen.getByText("Interior Only");
+    fireEvent.click(btn);
+
+    await waitFor(() => {
+      const updatedContext = screen.getByText(/activeScope/);
+      expect(updatedContext.textContent).toContain('"activeScope":"interior"');
+    });
+  });
+
+  it("applies className directly on the flex/grid container and supports vertical, horizontal-wrap, horizontal-scroll, and grid orientations", async () => {
+    const TestCard = () => <div data-testid="card-slot">Card</div>;
+
+    // 1. Default vertical orientation
+    const { container, rerender } = render(
+      <EcmdPackagesRepeater
+        className="plasmic-custom-layout"
+        orientation="vertical"
+        gap={24}
+        itemTemplate={<TestCard />}
+      />
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("card-slot")).toBeInTheDocument();
+    });
+
+    const wrapper = container.firstElementChild as HTMLElement;
+    expect(wrapper.className).toContain("ecmd-packages-repeater-container");
+    expect(wrapper.className).toContain("plasmic-custom-layout");
+    expect(wrapper.style.display).toBe("flex");
+    expect(wrapper.style.flexDirection).toBe("column");
+    expect(wrapper.style.gap).toBe("24px");
+    // Cards are direct children of the flex/grid container (no intermediate div)
+    const firstCard = wrapper.firstElementChild as HTMLElement;
+    expect(firstCard.className).toContain("ecmd-package-card");
+    expect(firstCard.className).not.toContain("plasmic-custom-layout");
+
+    // 2. horizontal-wrap orientation with cardWidth
+    rerender(
+      <EcmdPackagesRepeater
+        className="plasmic-custom-layout"
+        orientation="horizontal-wrap"
+        cardWidth="360px"
+        gap={16}
+        itemTemplate={<TestCard />}
+      />
+    );
+    expect(wrapper.style.display).toBe("flex");
+    expect(wrapper.style.flexDirection).toBe("row");
+    expect(wrapper.style.flexWrap).toBe("wrap");
+    expect(wrapper.style.gap).toBe("16px");
+    expect(firstCard.style.width).toBe("360px");
+    expect(firstCard.style.minWidth).toBe("360px");
+    expect(firstCard.style.flexShrink).toBe("0");
+
+    // 3. horizontal-scroll orientation with overflowX auto + cardWidth
+    rerender(
+      <EcmdPackagesRepeater
+        className="plasmic-custom-layout"
+        orientation="horizontal-scroll"
+        cardWidth="400px"
+        gap={20}
+        itemTemplate={<TestCard />}
+      />
+    );
+    expect(wrapper.style.display).toBe("flex");
+    expect(wrapper.style.flexDirection).toBe("row");
+    expect(wrapper.style.flexWrap).toBe("nowrap");
+    expect(wrapper.style.overflowX).toBe("auto");
+    expect(firstCard.style.width).toBe("400px");
+    expect(firstCard.style.minWidth).toBe("400px");
+    expect(firstCard.style.flexShrink).toBe("0");
+
+    // 4. grid orientation with columns (1-4)
+    rerender(
+      <EcmdPackagesRepeater
+        className="plasmic-custom-layout"
+        orientation="grid"
+        columns={3}
+        gap={18}
+        itemTemplate={<TestCard />}
+      />
+    );
+    expect(wrapper.style.display).toBe("grid");
+    expect(wrapper.style.gridTemplateColumns).toBe("repeat(3, minmax(0, 1fr))");
+    expect(wrapper.style.gap).toBe("18px");
+  });
+
+  it("replaces broken or missing [data-ecmd-pkg='hero-image'] with inline SVG data-URI banner", async () => {
+    const TestHeroCard = () => (
+      <div>
+        <img data-ecmd-pkg="hero-image" src="https://fakeimg.pl/400x300/121212/ffffff?text=Ceramic" alt="Package Hero" />
+      </div>
+    );
+
+    render(<EcmdPackagesRepeater itemTemplate={<TestHeroCard />} />);
+
+    await waitFor(() => {
+      const heroImg = document.querySelector('img[data-ecmd-pkg="hero-image"]') as HTMLImageElement | null;
+      expect(heroImg).toBeInTheDocument();
+      expect(heroImg?.getAttribute("src")).toBe(ECMD_PKG_HERO_PLACEHOLDER_URI);
+      expect(heroImg?.getAttribute("src")).toContain("data:image/svg+xml;utf8,");
+    });
+  });
+
+  it("auto-stamps data-ecmd-scope-btn='exterior' onto an 'Exterior Only' button when a mobile breakpoint variant omits the attribute", async () => {
+    Object.defineProperty(window, "innerWidth", { writable: true, configurable: true, value: 413 });
+    Object.defineProperty(document.documentElement, "clientWidth", { writable: true, configurable: true, value: 413 });
+
+    const MobileVariantCard = () => (
+      <div className="scope-row">
+        <button data-ecmd-scope-btn="interior">Interior Only</button>
+        <button data-ecmd-scope-btn="full">Full Detail</button>
+        {/* Breakpoint variant omits data-ecmd-scope-btn on Exterior Only */}
+        <button>Exterior Only</button>
+      </div>
+    );
+
+    const { container } = render(
+      <EcmdPackagesRepeater itemTemplate={<MobileVariantCard />} />
+    );
+
+    await waitFor(() => {
+      const extBtn = screen.getByText("Exterior Only");
+      expect(extBtn.getAttribute("data-ecmd-scope-btn")).toBe("exterior");
+    });
+
+    // Clicking the auto-healed Exterior Only button switches activeScope to "exterior"
+    fireEvent.click(screen.getByText("Exterior Only"));
+    await waitFor(() => {
+      const updatedContext = screen.getByText(/activeScope/);
+      expect(updatedContext.textContent).toContain('"activeScope":"exterior"');
+    });
+
+    // Sibling-hook diagnostics report 0 MISSING_SIBLING_HOOK faults after auto-healing
+    const root = container.firstElementChild as HTMLElement;
+    const diags = runCanvasDiagnostics(root, {
+      componentName: "EcmdPackagesRepeater",
+      artboardTag: "mobile-413",
+      viewportMode: "mobile",
+      viewportWidthPx: 413,
+    });
+    expect(diags.filter((d) => d.code === "MISSING_SIBLING_HOOK")).toHaveLength(0);
+  });
+
+  });

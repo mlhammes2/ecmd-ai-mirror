@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T06:07:19.332Z",
-  "latestTurn": "TURN-097",
+  "generatedAt": "2026-11-30T06:17:28.663Z",
+  "latestTurn": "TURN-098",
   "counts": {
-    "totalFiles": 511,
-    "hubFiles": 365,
+    "totalFiles": 522,
+    "hubFiles": 376,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
     "supabasePublicTables": 57,
     "supabaseMirroredTables": 25,
-    "secretsRedacted": 83
+    "secretsRedacted": 84
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T06:07:05.401Z",
+    "exportedAt": "2026-11-30T06:17:15.505Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 83,
+        "row_count": 84,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -671,6 +671,12 @@
       "purpose": "Text/config file"
     },
     {
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt",
+      "sizeBytes": 9909,
+      "purpose": "Text/config file"
+    },
+    {
       "path": "hub/scripts/_dump_public_packagesEngine_js.js",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_public_packagesEngine_js.js",
       "sizeBytes": 3618,
@@ -999,7 +1005,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2342,
+      "sizeBytes": 2339,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1193,6 +1199,76 @@
     },
     {
       "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
+      "sizeBytes": 146081,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_auth-crm.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_auth-crm.txt",
+      "sizeBytes": 30074,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt",
+      "sizeBytes": 9909,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_checkout-payments.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_checkout-payments.txt",
+      "sizeBytes": 11008,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
+      "sizeBytes": 480529,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
+      "sizeBytes": 132402,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
+      "sizeBytes": 140684,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_payroll-contractors.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_payroll-contractors.txt",
+      "sizeBytes": 29709,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt",
+      "sizeBytes": 486115,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
+      "sizeBytes": 1066978,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
       "path": "hub/public/Ecmd Icon Cord Black.svg",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/Ecmd%20Icon%20Cord%20Black.svg",
       "sizeBytes": 40836,
@@ -1258,7 +1334,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1832,
+      "sizeBytes": 1884,
       "purpose": "JSON data / config"
     },
     {
@@ -2194,6 +2270,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_upgrade_zero_wait_bundles.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_zero_wait_bundles.mjs",
+      "sizeBytes": 21337,
+      "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard, EcmdArchitectureIndexPanel"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_wire_canvas_blueprint_sync.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_canvas_blueprint_sync.mjs",
       "sizeBytes": 9641,
@@ -2336,7 +2419,7 @@
       "section": "hub",
       "path": "hub/scripts/sync-drive-bundles.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-drive-bundles.mjs",
-      "sizeBytes": 3282,
+      "sizeBytes": 3911,
       "purpose": "Code module"
     },
     {
@@ -2399,7 +2482,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdArchitectureIndexPanel.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdArchitectureIndexPanel.tsx",
-      "sizeBytes": 11153,
+      "sizeBytes": 14707,
       "purpose": "exports: EcmdArchitectureIndexPanel"
     },
     {
@@ -2595,7 +2678,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdWorkflowTwoWindowCard.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdWorkflowTwoWindowCard.tsx",
-      "sizeBytes": 4420,
+      "sizeBytes": 4708,
       "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard"
     },
     {
@@ -2994,7 +3077,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdBootPrompt.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdBootPrompt.ts",
-      "sizeBytes": 10530,
+      "sizeBytes": 10704,
       "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT, ECMD_CARBON4_SKILL_ADDENDUM, ECMD_STRICT_4WAY_SKILL, ECMD_ARCH_INDEX_BOOT_NOTE"
     },
     {
@@ -4366,7 +4449,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 494920,
+      "sizeBytes": 495388,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
