@@ -106,6 +106,7 @@ const BUILTIN_ICON_PATHS: Record<string, ReactNode> = {
 };
 
 export interface EcmdBrushedSteelButtonProps {
+  transparentSurface?: boolean | undefined;
   lockPositionWhenSelected?: boolean | undefined;
   id?: string | undefined;
   elementId?: string | undefined;
@@ -408,7 +409,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
 
   const resolvedMounting: MetalButtonMountingMode =
     finCfg.mounting ?? props.mounting ?? grpAny["mounting"] ?? "Raised / Extruded";
-  const isSeamless = resolvedMounting === "Flush seamless";
+  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? grpAny["transparentSurface"] ?? false);
+  const isSeamless = resolvedMounting === "Flush seamless" || resolvedTransparent;
   const isRaised = resolvedMounting === "Raised / Extruded";
   const resolvedMatchSides = Boolean(finCfg.matchSides ?? props.matchSides ?? grpAny["matchSides"] ?? false);
 
@@ -600,7 +602,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
 
   const hasCustomTint = resolvedTint.toUpperCase() !== "#A8ADB2";
   const hasCustomRadialOverlay =
-    !isLinearGrain && (hasCustomTint || resolvedHighlight !== 65 || resolvedAngle !== 110 || resolvedGrain !== 18);
+    !resolvedTransparent && !isLinearGrain && (hasCustomTint || resolvedHighlight !== 65 || resolvedAngle !== 110 || resolvedGrain !== 18);
 
   const resolvedEdgeGlowEnabled = (behCfg.edgeGlow ?? props.edgeGlow ?? grpAny["edgeGlow"]) !== false;
   const resolvedGlowShadowColor = String(behCfg.glowShadowColor ?? props.glowShadowColor ?? grpCfg?.glowShadowColor ?? "#54E9EA").trim() || "#54E9EA";
@@ -659,7 +661,21 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
         `[data-ecmd-steel-btn="${btnUid}"]::before { box-shadow: 0 0 3px 1px ${c1}, 0 3px 10px 2px ${c2}, 0 7px 24px 5px ${c3}, 0 12px 46px 9px ${c4} !important; }`
       );
     }
-    if (isLinearGrain) {
+    if (resolvedTransparent) {
+      rules.push(`
+[data-ecmd-steel-btn="${btnUid}"],
+[data-ecmd-steel-btn="${btnUid}"] .steel-face {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-ecmd-steel-btn="${btnUid}"] .steel-face::before,
+[data-ecmd-steel-btn="${btnUid}"] .steel-face::after {
+  opacity: 0 !important;
+  background: none !important;
+}
+`);
+    } else if (isLinearGrain) {
       rules.push(`
 [data-ecmd-steel-btn="${btnUid}"] .steel-face {
   background-color: ${resolvedTint} !important;
@@ -698,6 +714,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     btnUid,
     resolvedEdgeGlowEnabled,
     resolvedGlowShadowColor,
+    resolvedTransparent,
     isLinearGrain,
     resolvedTint,
     resolvedAngle,
@@ -893,6 +910,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
       data-ecmd-finish={activeFinish}
       data-ecmd-grain={resolvedGrainStyle}
       data-ecmd-mounting={resolvedMounting}
+      data-ecmd-transparent={resolvedTransparent ? "true" : "false"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       {...((props.stickTo || props["data-ecmd-stick-to"]) ? { "data-ecmd-stick-to": String(props.stickTo || props["data-ecmd-stick-to"]).trim() } : {})}

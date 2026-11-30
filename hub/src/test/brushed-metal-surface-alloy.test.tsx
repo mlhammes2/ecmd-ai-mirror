@@ -67,4 +67,32 @@ describe("BrushedMetalSurface Alloy Upgrade, Metal Surfaces Group & Stick-To", (
 
     publishActiveMetalButtonGroups("cl", []);
   });
+
+  it("supports transparentSurface toggle directly and via Metal Surfaces group", () => {
+    const direct = render(
+      <EcmdBrushedMetalSurface transparentSurface={true}>
+        <span>Clear Tray</span>
+      </EcmdBrushedMetalSurface>
+    );
+    const directRoot = direct.container.querySelector(".ecmd-brushed-metal-surface") as HTMLElement;
+    expect(directRoot.getAttribute("data-ecmd-transparent")).toBe("true");
+    expect(direct.container.innerHTML).toContain("background-color: transparent");
+
+    publishActiveMetalButtonGroups("cl", [
+      {
+        id: 9,
+        selector: ".clear-metal-group",
+        breakpointTarget: "all",
+        config: { enabled: true, transparentSurface: true },
+      },
+    ]);
+    const grouped = render(
+      <EcmdBrushedMetalSurface customClass="clear-metal-group">
+        <span>Group Clear Tray</span>
+      </EcmdBrushedMetalSurface>
+    );
+    const grpRoot = grouped.container.querySelector(".ecmd-brushed-metal-surface") as HTMLElement;
+    expect(grpRoot.getAttribute("data-ecmd-transparent")).toBe("true");
+    publishActiveMetalButtonGroups("cl", []);
+  });
 });

@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T22:27:57.824Z",
+  "generatedAt": "2026-11-30T22:39:40.902Z",
   "latestTurn": "TURN-114",
   "counts": {
-    "totalFiles": 543,
-    "hubFiles": 397,
+    "totalFiles": 544,
+    "hubFiles": 398,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T22:27:44.690Z",
+    "exportedAt": "2026-11-30T22:39:26.147Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -715,7 +715,7 @@
     {
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 50006,
+      "sizeBytes": 50746,
       "purpose": "exports: EcmdButtonMode, ParsedAlloySvg, parseSanitizedSvg, EcmdBrushedSteelButtonProps"
     },
     {
@@ -1019,7 +1019,7 @@
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13225,
+      "sizeBytes": 6956,
       "purpose": "JSON data / config"
     },
     {
@@ -1229,7 +1229,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 481345,
+      "sizeBytes": 484029,
       "purpose": "Text/config file"
     },
     {
@@ -1257,14 +1257,14 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt",
-      "sizeBytes": 486115,
+      "sizeBytes": 486116,
       "purpose": "Text/config file"
     },
     {
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1130427,
+      "sizeBytes": 1147333,
       "purpose": "Text/config file"
     },
     {
@@ -1313,7 +1313,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 372182,
+      "sizeBytes": 349399,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1327,14 +1327,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1069987,
+      "sizeBytes": 1481040,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 265,
+      "sizeBytes": 5339,
       "purpose": "JSON data / config"
     },
     {
@@ -1455,6 +1455,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_tiersort_and_live_hotsync.mjs",
       "sizeBytes": 27133,
       "purpose": "exports: attachEcmdCmsMiddleware, parseRfc4180, serializeRfc4180, extractOrderedPackageLevels, ECMD_CMS_SYNC_CHANNEL, ECMD_CMS_STORAGE_PING"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_transparent_surface_toggle.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_transparent_surface_toggle.mjs",
+      "sizeBytes": 12113,
+      "purpose": "exports: MetalButtonFinishPopupConfig, MetalButtonPaletteSlice, MetalButtonGroupConfig, ResolvedMetalGroupProps"
     },
     {
       "section": "hub",
@@ -2055,7 +2062,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13225,
+      "sizeBytes": 6956,
       "purpose": "JSON data / config"
     },
     {
@@ -2643,14 +2650,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedMetalSurface.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedMetalSurface.tsx",
-      "sizeBytes": 33061,
+      "sizeBytes": 33528,
       "purpose": "exports: MetalFinishPreset, EcmdBrushedMetalSurfaceProps, METAL_FINISH_PRESETS, EcmdBrushedMetalSurface"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 50006,
+      "sizeBytes": 50746,
       "purpose": "exports: EcmdButtonMode, ParsedAlloySvg, parseSanitizedSvg, EcmdBrushedSteelButtonProps"
     },
     {
@@ -2678,14 +2685,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdMetalButtonPopupControls.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonPopupControls.tsx",
-      "sizeBytes": 60076,
+      "sizeBytes": 60585,
       "purpose": "exports: ButtonClickSelectionMode, MetalButtonFinishPreset, MetalButtonGrainStyle, MetalButtonMountingMode, MetalButtonContentMode, MetalButtonHoverDirection"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdMetalButtonThemeGroupSection.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonThemeGroupSection.tsx",
-      "sizeBytes": 58292,
+      "sizeBytes": 59299,
       "purpose": "exports: METAL_BUTTON_PROFILE_ID, METAL_THEME_SYNC_EVENT, MetalButtonPaletteSlice, MetalButtonGroupConfig, ActiveMetalThemeGroupEntry, ActiveMetalThemeRegistry"
     },
     {
@@ -3392,7 +3399,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 68918,
+      "sizeBytes": 69277,
       "purpose": "exports: PLASMIC"
     },
     {
@@ -3525,7 +3532,7 @@
       "section": "hub",
       "path": "hub/src/test/brushed-metal-surface-alloy.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/brushed-metal-surface-alloy.test.tsx",
-      "sizeBytes": 2941,
+      "sizeBytes": 4057,
       "purpose": "Vitest automated test suite"
     },
     {

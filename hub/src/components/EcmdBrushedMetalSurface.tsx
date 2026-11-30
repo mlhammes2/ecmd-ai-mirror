@@ -26,6 +26,7 @@ export interface EcmdBrushedMetalSurfaceProps {
   stickTo?: string | undefined;
   "data-ecmd-stick-to"?: string | undefined;
   allowOverflow?: boolean | undefined;
+  transparentSurface?: boolean | undefined;
   lockPositionWhenSelected?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   mounting?: MetalButtonMountingMode | undefined;
@@ -273,7 +274,8 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
 
   const resolvedMounting: MetalButtonMountingMode =
     finCfg.mounting ?? props.mounting ?? grpCfg?.mounting ?? "Raised / Extruded";
-  const isSeamless = resolvedMounting === "Flush seamless";
+  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? grpCfg?.transparentSurface ?? false);
+  const isSeamless = resolvedMounting === "Flush seamless" || resolvedTransparent;
   const isRaised = resolvedMounting === "Raised / Extruded";
   const resolvedMatchSides = Boolean(finCfg.matchSides ?? props.matchSides ?? grpCfg?.matchSides ?? false);
 
@@ -445,8 +447,8 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
   position: relative;
   isolation: isolate;
   overflow: ${allowOverflow ? "visible" : "hidden"};
-  background-color: var(--metal-tint);
-  background-image: ${bgImageCss};
+  background-color: ${resolvedTransparent ? "transparent" : "var(--metal-tint)"};
+  background-image: ${resolvedTransparent ? "none" : bgImageCss};
   border: ${borderCss};
   box-shadow: ${boxShadowCss};
   transition: transform ${resolvedHoverSpeed}ms cubic-bezier(.22,1,.36,1), box-shadow ${resolvedHoverSpeed}ms cubic-bezier(.22,1,.36,1);
@@ -461,15 +463,15 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
   border-radius: inherit;
 }
 [data-ecmd-metal-id="${uid}"]::before {
-  background: ${sheenBgCss};
-  opacity: var(--highlight-intensity);
+  background: ${resolvedTransparent ? "none" : sheenBgCss};
+  opacity: ${resolvedTransparent ? 0 : "var(--highlight-intensity)"};
 }
 [data-ecmd-metal-id="${uid}"]::after {
-  background-image: ${grainUri};
+  background-image: ${resolvedTransparent ? "none" : grainUri};
   background-repeat: repeat;
   background-size: ${grainSize};
   mix-blend-mode: multiply;
-  opacity: var(--grain-opacity);
+  opacity: ${resolvedTransparent ? 0 : "var(--grain-opacity)"};
 }
 `;
   }, [
@@ -549,6 +551,7 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
       data-ecmd-finish={activePresetKey}
       data-ecmd-grain={resolvedGrainStyle}
       data-ecmd-mounting={resolvedMounting}
+      data-ecmd-transparent={resolvedTransparent ? "true" : "false"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={combinedClassName}

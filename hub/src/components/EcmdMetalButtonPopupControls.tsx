@@ -46,6 +46,7 @@ export interface MetalButtonLabelPopupConfig {
 }
 
 export interface MetalButtonFinishPopupConfig {
+  transparentSurface?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   finish?: MetalButtonFinishPreset | undefined;
   tint?: string | undefined;
@@ -1109,6 +1110,14 @@ export function EcmdMetalButtonFinishPopupControl(props: any) {
           <>
             <div style={sectionCardStyle}>
               <span style={sectionTitleStyle}>Surface Mounting Profile</span>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, fontWeight: 700, color: "#0F766E", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(cur.transparentSurface)}
+                  onChange={(e) => update({ transparentSurface: e.target.checked })}
+                />
+                Transparent Surface (Hide Metal Fill, Grain &amp; Rim)
+              </label>
               <label style={fieldLabelStyle}>
                 Button Profile / Mounting Mode
                 <select

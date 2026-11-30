@@ -815,6 +815,11 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
         options: ["Text only", "Icon only", "Icon + Text"],
         defaultValueHint: "Text only",
       },
+      transparentSurface: {
+        type: "boolean",
+        defaultValue: false,
+        displayName: "Transparent Surface",
+      },
       mounting: {
         type: "choice",
         displayName: "Mounting Profile",
@@ -1045,6 +1050,12 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
       type: "string",
       displayName: "data-ecmd-stick-to (Raw Attribute)",
       hidden: (ps: any) => Boolean(ps?.stickTo),
+    },
+    transparentSurface: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Transparent Surface",
+      description: "Makes the metal surface fill, grain, rim, and shadow completely transparent.",
     },
     grainStyle: {
       type: "choice",

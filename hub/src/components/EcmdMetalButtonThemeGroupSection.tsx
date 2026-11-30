@@ -14,6 +14,7 @@ export const METAL_BUTTON_PROFILE_ID = "metal-button";
 export const METAL_THEME_SYNC_EVENT = "ecmd-metal-theme-groups-sync";
 
 export interface MetalButtonPaletteSlice {
+  transparentSurface?: boolean | undefined;
   finish?: MetalButtonFinishPreset | undefined;
   tint?: string | undefined;
   highlight?: number | undefined;
@@ -43,6 +44,7 @@ export interface MetalButtonPaletteSlice {
 }
 
 export interface MetalButtonGroupConfig {
+  transparentSurface?: boolean | undefined;
   enabled?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   mounting?: MetalButtonMountingMode | undefined;
@@ -144,6 +146,7 @@ function matchesBreakpoint(bp: "all" | "desktop" | "tablet" | "mobile" | undefin
 }
 
 export interface ResolvedMetalGroupProps {
+  transparentSurface?: boolean | undefined;
   contentMode?: MetalButtonContentMode | undefined;
   icon?: string | undefined;
   iconSvg?: string | undefined;
@@ -244,11 +247,13 @@ export function resolveMatchedMetalGroupForElement(
       pal[k] !== undefined ? pal[k] : fallbackPal[k];
 
     const resolvedMatchSides = pickPal("matchSides") !== undefined ? pickPal("matchSides") : cfg.matchSides;
+    const resolvedTransparent = pickPal("transparentSurface") !== undefined ? pickPal("transparentSurface") : cfg.transparentSurface;
     const resolvedContrast = pickPal("contrast") !== undefined ? pickPal("contrast") : cfg.contrast;
 
     merged = {
       ...(merged || {}),
       ...(cfg.grainStyle !== undefined ? { grainStyle: cfg.grainStyle } : {}),
+      ...(resolvedTransparent !== undefined ? { transparentSurface: resolvedTransparent } : {}),
       ...(cfg.mounting !== undefined ? { mounting: cfg.mounting } : {}),
       ...(resolvedMatchSides !== undefined ? { matchSides: resolvedMatchSides } : {}),
       ...(cfg.lockPositionWhenSelected !== undefined ? { lockPositionWhenSelected: cfg.lockPositionWhenSelected } : {}),
@@ -704,6 +709,18 @@ export function EcmdMetalButtonThemeGroupSection({
         <>
           <div style={cardBox}>
             <span style={secTitle}>Surface Mounting &amp; Rim Sync</span>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 700, color: "#0F766E", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(pal.transparentSurface ?? cfg.transparentSurface)}
+                onChange={(e) => {
+                  patchShared({ transparentSurface: e.target.checked });
+                  patchPalette({ transparentSurface: e.target.checked });
+                }}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Transparent Surface (Hide Metal Fill, Grain &amp; Rim)
+            </label>
             <label style={{ display: "grid", gap: 3, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
               Button Profile / Mounting Mode
               <select
