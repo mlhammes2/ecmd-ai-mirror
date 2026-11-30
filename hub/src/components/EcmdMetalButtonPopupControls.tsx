@@ -7,6 +7,7 @@ export type ButtonClickSelectionMode =
   | "momentary";
 
 export type MetalButtonFinishPreset = "Steel" | "Aluminum" | "Graphite";
+export type MetalButtonGrainStyle = "radial" | "linear";
 
 export interface MetalButtonLabelPopupConfig {
   font?: string;
@@ -27,6 +28,7 @@ export interface MetalButtonLabelPopupConfig {
 }
 
 export interface MetalButtonFinishPopupConfig {
+  grainStyle?: MetalButtonGrainStyle | undefined;
   finish?: MetalButtonFinishPreset;
   tint?: string;
   highlight?: number;
@@ -863,7 +865,33 @@ export function EcmdMetalButtonFinishPopupControl(props: any) {
         startEdgeResize,
         children: (
           <div style={sectionCardStyle}>
-            <span style={sectionTitleStyle}>Finish Presets</span>
+            <span style={sectionTitleStyle}>Grain Texture Engine</span>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+              {(["radial", "linear"] as const).map((gMode) => {
+                const currentGrain = cur.grainStyle ?? "radial";
+                const isAct = currentGrain === gMode;
+                return (
+                  <button
+                    key={gMode}
+                    type="button"
+                    onClick={() => update({ grainStyle: gMode })}
+                    style={{
+                      padding: "6px 8px",
+                      borderRadius: 6,
+                      border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                      background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                      color: isAct ? "#0F766E" : "#334155",
+                      fontSize: 11,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {gMode === "radial" ? "Radial Spun Grain" : "Linear Sheet Grain"}
+                  </button>
+                );
+              })}
+            </div>
+            <span style={{ ...sectionTitleStyle, marginTop: 4 }}>Finish Presets</span>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
               {(["Steel", "Aluminum", "Graphite"] as const).map((f) => {
                 const isAct = activeFinish === f;

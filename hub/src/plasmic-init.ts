@@ -817,12 +817,18 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
     width: {
       type: "string",
       defaultValue: "220px",
-      displayName: "Width",
+      displayName: "Width (px, %, or stretch)",
     },
     height: {
       type: "string",
       defaultValue: "35px",
-      displayName: "Height",
+      displayName: "Height (px or %)",
+    },
+    grainStyle: {
+      type: "choice",
+      options: ["radial", "linear"],
+      defaultValue: "radial",
+      displayName: "Grain Style",
     },
     labelSettings: {
       type: "custom",
@@ -853,6 +859,16 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
     elementId: {
       type: "string",
       displayName: "Element ID",
+    },
+    useCustomSlot: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Use Custom Content Slot",
+    },
+    children: {
+      type: "slot",
+      displayName: "Custom Content Slot",
+      hidden: (ps: any) => !ps?.useCustomSlot,
     },
   } as any,
 });
@@ -1024,8 +1040,9 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
 
 registerEcmdComponent(EcmdBrushedMetalButton, {
   name: "BrushedMetalButton",
-  displayName: "Brushed Metal Button",
+  displayName: "Brushed Metal Button (Legacy Alias)",
   importPath: "./src/components/EcmdBrushedMetalButton",
+  hideFromInsertMenu: true,
   props: {
     label: {
       type: "string",
@@ -1041,6 +1058,12 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
       type: "string",
       defaultValue: "35px",
       displayName: "Height (px or %)",
+    },
+    grainStyle: {
+      type: "choice",
+      options: ["radial", "linear"],
+      defaultValue: "linear",
+      displayName: "Grain Style",
     },
     labelSettings: {
       type: "custom",
@@ -1061,20 +1084,6 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
       type: "custom",
       control: EcmdMetalButtonDepthShadowPopupControl as any,
       displayName: "Corner, 3D Depth & Shadow",
-    },
-    elementId: {
-      type: "string",
-      displayName: "Element ID",
-    },
-    useCustomSlot: {
-      type: "boolean",
-      defaultValue: false,
-      displayName: "Use Custom Content Slot",
-    },
-    children: {
-      type: "slot",
-      displayName: "Custom Content Slot",
-      hidden: (ps: any) => !ps?.useCustomSlot,
     },
   } as any,
 });
