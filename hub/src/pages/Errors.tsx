@@ -1,3 +1,5 @@
+import { EcmdArchitectureIndexPanel } from "../components/EcmdArchitectureIndexPanel";
+import { EcmdWorkflowTwoWindowCard } from "../components/EcmdWorkflowTwoWindowCard";
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -458,6 +460,7 @@ export function Errors() {
 
   return (
     <div className="min-h-screen bg-[#040B14] text-[#F8FAFC] pb-16 font-sans">
+      <EcmdWorkflowTwoWindowCard />
       {/* Sticky Control Bar */}
       <div className="sticky top-14 z-30 border-b border-emerald-500/20 bg-[#071324]/95 backdrop-blur-md px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
@@ -1162,6 +1165,7 @@ export function Errors() {
           </div>
         </section>
       </div>
+          <EcmdArchitectureIndexPanel />
     </div>
   );
 }

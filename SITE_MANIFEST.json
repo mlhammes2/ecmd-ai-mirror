@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T06:26:34.221Z",
-  "latestTurn": "TURN-099",
+  "generatedAt": "2026-11-30T06:38:56.042Z",
+  "latestTurn": "TURN-100",
   "counts": {
-    "totalFiles": 522,
-    "hubFiles": 376,
+    "totalFiles": 525,
+    "hubFiles": 379,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T06:26:20.950Z",
+    "exportedAt": "2026-11-30T06:38:40.903Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 85,
+        "row_count": 86,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1005,14 +1005,14 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2335,
+      "sizeBytes": 2364,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 44210,
+      "sizeBytes": 44420,
       "purpose": "JSON data / config"
     },
     {
@@ -1201,7 +1201,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
-      "sizeBytes": 146081,
+      "sizeBytes": 149809,
       "purpose": "Text/config file"
     },
     {
@@ -1243,7 +1243,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 140684,
+      "sizeBytes": 140972,
       "purpose": "Text/config file"
     },
     {
@@ -1334,7 +1334,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1894,
+      "sizeBytes": 389,
       "purpose": "JSON data / config"
     },
     {
@@ -2011,6 +2011,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_mount_errors_panels_safe.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_mount_errors_panels_safe.mjs",
+      "sizeBytes": 5167,
+      "purpose": "exports: walkTsx"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_mount_in_route_component.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_mount_in_route_component.mjs",
       "sizeBytes": 1667,
@@ -2036,6 +2043,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_mount_ps_errors_box.mjs",
       "sizeBytes": 5732,
       "purpose": "exports: PsErrorsOnlyBox"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_move_bootup_to_errors_and_fix_pages.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_move_bootup_to_errors_and_fix_pages.mjs",
+      "sizeBytes": 14754,
+      "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard"
     },
     {
       "section": "hub",
@@ -2361,6 +2375,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/ensure-gh-pages-workflow.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/ensure-gh-pages-workflow.mjs",
+      "sizeBytes": 1259,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/fix-plasmic-shorthands.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/fix-plasmic-shorthands.mjs",
       "sizeBytes": 2113,
@@ -2482,7 +2503,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdArchitectureIndexPanel.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdArchitectureIndexPanel.tsx",
-      "sizeBytes": 14707,
+      "sizeBytes": 14607,
       "purpose": "exports: EcmdArchitectureIndexPanel"
     },
     {
@@ -2678,7 +2699,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdWorkflowTwoWindowCard.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdWorkflowTwoWindowCard.tsx",
-      "sizeBytes": 4708,
+      "sizeBytes": 6506,
       "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard"
     },
     {
@@ -2706,7 +2727,7 @@
       "section": "hub",
       "path": "hub/src/components/PsErrorsOnlyBox.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/PsErrorsOnlyBox.tsx",
-      "sizeBytes": 4762,
+      "sizeBytes": 4650,
       "purpose": "exports: PsResultsData, copyLatestPsOutput, PsErrorsOnlyBox"
     },
     {
@@ -3224,7 +3245,7 @@
       "section": "hub",
       "path": "hub/src/pages/Errors.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Errors.tsx",
-      "sizeBytes": 49472,
+      "sizeBytes": 49721,
       "purpose": "exports: UnifiedErrorsPayload, Errors"
     },
     {
@@ -4449,7 +4470,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 495853,
+      "sizeBytes": 496347,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

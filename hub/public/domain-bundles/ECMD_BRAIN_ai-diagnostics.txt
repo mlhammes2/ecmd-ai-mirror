@@ -1,8 +1,8 @@
 ECMD DOMAIN BRAIN BUNDLE: ai-diagnostics — Workflow, 0ms Errors, Carbon Bridge, Scout & PEN Telemetry
-Updated: 2026-11-30T06:16:59.786Z
+Updated: 2026-11-30T06:38:25.614Z
 Mapped Supabase Tables: ecmd_advanced_suggestions, ecmd_ai_registry, ecmd_brain, ecmd_diagnostic_runs, ecmd_external_ai_cms, ecmd_pen_turns, ecmd_plasmic_hydration, ecmd_wix_ai_brain_master_index, ecmd_wix_ai_capabilities_rules, ecmd_wix_ai_persona_response_rules, ecmd_wix_code_and_blueprints, ecmd_wix_legacy_vault
 
-==================== FILE: src/components/EcmdArchitectureIndexPanel.tsx (293L) ====================
+==================== FILE: src/components/EcmdArchitectureIndexPanel.tsx (379L) ====================
 import React, { useEffect, useMemo, useState } from "react";
 
 interface HubFileEntry {
@@ -42,6 +42,8 @@ export function EcmdArchitectureIndexPanel() {
   const [query, setQuery] = useState<string>("");
   const [copiedJson, setCopiedJson] = useState<boolean>(false);
   const [showRawJson, setShowRawJson] = useState<boolean>(false);
+  const [loadedBrainKey, setLoadedBrainKey] = useState<string>("");
+  const [loadedBrainText, setLoadedBrainText] = useState<string>("");
 
   const loadIndex = async () => {
     try {
@@ -49,6 +51,23 @@ export function EcmdArchitectureIndexPanel() {
       if (res.ok) {
         const json = (await res.json()) as ArchitectureIndexData;
         setData(json);
+      }
+    } catch {}
+  };
+
+  const loadBrainBundle = async (bundleKey: string) => {
+    if (loadedBrainKey === bundleKey) {
+      setLoadedBrainKey("");
+      setLoadedBrainText("");
+      return;
+    }
+    try {
+      const fileName = bundleKey === "SUPABASE_MIRROR" ? "ECMD_BRAIN_SUPABASE_MIRROR.txt" : `ECMD_BRAIN_${bundleKey}.txt`;
+      const res = await fetch(`/domain-bundles/${fileName}?t=${Date.now()}`);
+      if (res.ok) {
+        const txt = await res.text();
+        setLoadedBrainKey(bundleKey);
+        setLoadedBrainText(txt);
       }
     } catch {}
   };
@@ -105,10 +124,10 @@ export function EcmdArchitectureIndexPanel() {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap", marginBottom: "10px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           <span style={{ fontSize: "10.5px", fontWeight: 800, padding: "2px 8px", borderRadius: "999px", background: "rgba(56, 189, 248, 0.18)", color: "#7DD3FC", letterSpacing: "0.04em" }}>
-            0ms MASTER BRAIN INDEX
+            0ms MASTER BRAIN INDEX + SOURCE LOADER
           </span>
           <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#F8FAFC" }}>
-            Domain &amp; Engine Architecture Map (Zero Permission-Denied Roadblocks)
+            Domain &amp; Engine Architecture Map
           </h3>
           {data && (
             <span style={{ fontSize: "11px", color: "#94A3B8" }}>
@@ -117,6 +136,22 @@ export function EcmdArchitectureIndexPanel() {
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => void loadBrainBundle("SUPABASE_MIRROR")}
+            style={{
+              padding: "5px 10px",
+              borderRadius: "6px",
+              border: loadedBrainKey === "SUPABASE_MIRROR" ? "1px solid #10B981" : "1px solid #334155",
+              background: loadedBrainKey === "SUPABASE_MIRROR" ? "rgba(16, 185, 129, 0.22)" : "#1E293B",
+              color: "#5EEAD4",
+              fontSize: "11.5px",
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {loadedBrainKey === "SUPABASE_MIRROR" ? "✓ DB Schemas Exposed to AI" : "🗄️ Expose DB Schemas to AI"}
+          </button>
           <button
             type="button"
             onClick={() => void loadIndex()}
@@ -131,7 +166,7 @@ export function EcmdArchitectureIndexPanel() {
               cursor: "pointer",
             }}
           >
-            ↻ Refresh Index
+            ↻ Refresh
           </button>
           <button
             type="button"
@@ -147,7 +182,7 @@ export function EcmdArchitectureIndexPanel() {
               cursor: "pointer",
             }}
           >
-            {showRawJson ? "Hide Full JSON" : "View Full JSON"}
+            {showRawJson ? "Hide Index JSON" : "View Index JSON"}
           </button>
           <button
             type="button"
@@ -163,12 +198,11 @@ export function EcmdArchitectureIndexPanel() {
               cursor: "pointer",
             }}
           >
-            {copiedJson ? "✓ Copied Architecture JSON" : "📋 Copy Architecture JSON"}
+            {copiedJson ? "✓ Copied JSON" : "📋 Copy Index JSON"}
           </button>
         </div>
       </div>
 
-      {/* Search + Brain Filter Pills */}
       <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "12px" }}>
         <input
           type="text"
@@ -231,46 +265,98 @@ export function EcmdArchitectureIndexPanel() {
         )}
       </div>
 
-      {/* Domain Brain Cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "10px" }}>
-        {filteredDomains.map((dom) => (
-          <div
-            key={dom.key}
-            style={{
-              padding: "10px 12px",
-              borderRadius: "9px",
-              border: "1px solid #1E293B",
-              background: "#020617",
-              display: "flex",
-              flexDirection: "column",
-              gap: "6px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-              <span style={{ fontSize: "11.5px", fontWeight: 800, color: "#5EEAD4" }}>{dom.title}</span>
-              <code style={{ fontSize: "10px", color: "#64748B" }}>{dom.key}</code>
-            </div>
-            <div style={{ fontSize: "11px", color: "#CBD5E1", display: "flex", flexDirection: "column", gap: "3px", maxHeight: "155px", overflowY: "auto" }}>
-              {dom.hubFiles.map((f) => (
-                <div key={f.path} style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "10.5px", lineHeight: 1.35 }}>
-                  <span style={{ color: "#E2E8F0" }}>{f.path}</span>{" "}
-                  <span style={{ color: "#64748B" }}>({f.lines}L)</span>
-                  {f.exports && f.exports.length > 0 && (
-                    <span style={{ color: "#38BDF8" }}> [{f.exports.slice(0, 3).join(", ")}]</span>
-                  )}
-                </div>
-              ))}
-            </div>
-            {dom.supabaseTables.length > 0 && (
-              <div style={{ fontSize: "10px", color: "#94A3B8", borderTop: "1px dashed #1E293B", paddingTop: "4px" }}>
-                <b style={{ color: "#7DD3FC" }}>DB Tables:</b> {dom.supabaseTables.join(", ")}
+        {filteredDomains.map((dom) => {
+          const isLoaded = loadedBrainKey === dom.key;
+          return (
+            <div
+              key={dom.key}
+              style={{
+                padding: "10px 12px",
+                borderRadius: "9px",
+                border: isLoaded ? "1px solid #10B981" : "1px solid #1E293B",
+                background: "#020617",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+                <span style={{ fontSize: "11.5px", fontWeight: 800, color: "#5EEAD4" }}>{dom.title}</span>
+                <button
+                  type="button"
+                  onClick={() => void loadBrainBundle(dom.key)}
+                  title="Expose all .tsx/.ts source files in this domain directly into the page DOM (#ecmd-active-brain-source) for 0ms Gemini reading"
+                  style={{
+                    padding: "2px 7px",
+                    borderRadius: "5px",
+                    border: isLoaded ? "1px solid #10B981" : "1px solid #334155",
+                    background: isLoaded ? "rgba(16, 185, 129, 0.22)" : "#0F172A",
+                    color: isLoaded ? "#6EE7B7" : "#7DD3FC",
+                    fontSize: "10px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    flexShrink: 0,
+                  }}
+                >
+                  {isLoaded ? "✓ Source Exposed (0ms)" : "Load Source for AI"}
+                </button>
               </div>
-            )}
-          </div>
-        ))}
+              <div style={{ fontSize: "11px", color: "#CBD5E1", display: "flex", flexDirection: "column", gap: "3px", maxHeight: "155px", overflowY: "auto" }}>
+                {dom.hubFiles.map((f) => (
+                  <div key={f.path} style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "10.5px", lineHeight: 1.35 }}>
+                    <span style={{ color: "#E2E8F0" }}>{f.path}</span>{" "}
+                    <span style={{ color: "#64748B" }}>({f.lines}L)</span>
+                    {f.exports && f.exports.length > 0 && (
+                      <span style={{ color: "#38BDF8" }}> [{f.exports.slice(0, 3).join(", ")}]</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+              {dom.supabaseTables.length > 0 && (
+                <div style={{ fontSize: "10px", color: "#94A3B8", borderTop: "1px dashed #1E293B", paddingTop: "4px" }}>
+                  <b style={{ color: "#7DD3FC" }}>DB Tables:</b> {dom.supabaseTables.join(", ")}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* Always-present DOM <pre id="ecmd-architecture-index-json"> so Chrome Gemini reads the full map in 0ms! */}
+      {loadedBrainText && (
+        <div style={{ marginTop: "12px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "6px" }}>
+            <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#6EE7B7" }}>
+              ✓ Active 0ms Source Exposed to Chrome Gemini: {loadedBrainKey} ({Math.round(loadedBrainText.length / 1024)} KB)
+            </span>
+            <button
+              type="button"
+              onClick={() => { setLoadedBrainKey(""); setLoadedBrainText(""); }}
+              style={{ padding: "2px 8px", borderRadius: "5px", border: "1px solid #334155", background: "#1E293B", color: "#CBD5E1", fontSize: "10.5px", cursor: "pointer" }}
+            >
+              Close Source View
+            </button>
+          </div>
+          <pre
+            id="ecmd-active-brain-source"
+            style={{
+              maxHeight: "360px",
+              overflow: "auto",
+              padding: "12px",
+              borderRadius: "8px",
+              background: "#020617",
+              border: "1px solid rgba(16, 185, 129, 0.4)",
+              color: "#CBD5E1",
+              fontSize: "11px",
+              fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+              whiteSpace: "pre-wrap",
+            }}
+          >
+            {loadedBrainText}
+          </pre>
+        </div>
+      )}
+
       <pre
         id="ecmd-architecture-index-json"
         style={{
@@ -436,7 +522,7 @@ export function EcmdPowerShellResultsCard() {
 }
 
 
-==================== FILE: src/components/PsErrorsOnlyBox.tsx (156L) ====================
+==================== FILE: src/components/PsErrorsOnlyBox.tsx (154L) ====================
 import { EcmdArchitectureIndexPanel } from "./EcmdArchitectureIndexPanel";
 import React, { useEffect, useState } from "react";
 
@@ -821,7 +907,7 @@ export default ECMD_SIDEBAR_BOOT_PROMPT;
 export const ECMD_CARBON4_SKILL_ADDENDUM = "================================================================================\nECMD CARBON 4 — PERMANENT GEMINI SKILL & BOOT-UP ARCHITECTURE\n================================================================================\n1. 4-WAY AUTOMATIC TURN SYNC (LOCAL + LOCALHOST + SUPABASE + GITHUB MIRROR):\n   - Every PowerShell turn executed via `scripts\\run-ps-logged.ps1` automatically runs `scripts\\sync-4way.mjs` upon success:\n     (a) Localhost Console (`http://localhost:8080/errors`): Runs `npx tsc --noEmit`, increments `TURN-XXX` in `public/ai-telemetry.json`, and updates `/powershell-results.json`.\n     (b) Live Supabase (`lvynkeuceiqxafgpgdvs`): Refreshes `ecmd_plasmic_hydration` and logs `TURN-XXX` in `public.ecmd_pen_turns`.\n     (c) Public GitHub AI Mirror (`https://github.com/mlhammes2/ecmd-ai-mirror`): Scrubs all secrets and pushes `hub/`, `runner/`, `supabase-mirror/`, and `SITE_MANIFEST.json` to `origin/main`.\n     (d) Google Drive Reference (`G:\\My Drive\\ECMD AI Reference`): Updates reference manifests on exit.\n   - Always check `https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json` (or the shared `/errors` tab) right after the user runs a `pwsh` command to verify the new `TURN-XXX` and inspect exact live files.\n   - Desktop / Missing Context Fallback: Only if neither Chrome shared tabs nor GitHub raw URLs are reachable in a session, prompt the user once to share `https://github.com/mlhammes2/ecmd-ai-mirror` or upload the file in the desktop app.\n\n2. ZERO-PROMPT NON-INTERACTIVE POWERSHELL COMMANDS:\n   - Always invoke PowerShell commands non-interactively via:\n     `pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \".\\scripts\\run-ps-logged.ps1\" -Source \"<Short Task Title>\" -Command \"<command>\"`\n   - Never output commands that pause mid-run waiting for \"Enter\" or interactive confirmation; pass `-Force` / `--yes` on file/CLI operations (pass `-SkipSync` ONLY for pure read-only diagnostics).\n\n3. CANVAS-TO-CODE BLUEPRINT SYNC BRIDGE:\n   - Visual edits made on the Plasmic Studio canvas are captured via `src/lib/ecmdCanvasBlueprintCapture.ts` (`Alt+Shift+B` or canvas click) -> Vite endpoint `/__ecmd_canvas_blueprint` -> `public/canvas-blueprint.json` & `scripts/_latest_canvas_blueprint.json` (also mirrored to `hub/public/canvas-blueprint.json` on GitHub).\n   - Read `canvas-blueprint.json` whenever the user edits a component on canvas and asks to sync styles/attributes back into code.\n================================================================================";
 
 export const ECMD_STRICT_4WAY_SKILL = "ECMD CARBON 4 — WORKSPACE, STRICT 4-WAY PARITY & PLASMIC WORKFLOW SKILL\n\n1. MANDATORY 4-WAY PARITY LAW (EVERY CHANGE, EVERY TURN — ZERO DRIFT):\n   The ECMD ecosystem maintains four synchronized sources of truth:\n   (1) Local Workspace: C:\\ECMD & C:\\ECMD\\emerald-coast-detailing-hub\n   (2) Localhost Diagnostics Console: http://localhost:8080/errors (#ecmd-unified-errors-json, #ecmd-supabase-live-json, /powershell-results.json, /ai-telemetry.json)\n   (3) Live Supabase Database: lvynkeuceiqxafgpgdvs (https://lvynkeuceiqxafgpgdvs.supabase.co)\n   (4) Public GitHub Mirror & Google Drive Reference: https://github.com/mlhammes2/ecmd-ai-mirror (SITE_MANIFEST.json: https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json) + G:\\My Drive\\ECMD AI Reference\n\n   STRICT RULE: ANY change made to ANY ONE of these four locations (whether a local code/CSS edit, a Supabase SQL schema/row/function mutation, a Plasmic registration/blueprint update, or a mirror/config update) MUST be propagated to and reflected across ALL OTHER THREE locations on EVERY SINGLE TURN — never leave a partial or single-location change behind:\n   - If you mutate Supabase (SQL DDL/DML), you MUST update any corresponding local TypeScript types/migrations/snapshots AND run the 4-way sync (run-ps-logged.ps1 -> sync-4way.mjs) in the same turn so Localhost (/errors), GitHub (supabase-mirror/), and Google Drive match 1:1.\n   - If you edit local code or Plasmic registrations, you MUST run through scripts\\run-ps-logged.ps1 (without -SkipSync) so sync-4way.mjs verifies npx tsc --noEmit, updates Localhost telemetry, updates Supabase (ecmd_plasmic_hydration + ecmd_pen_turns), and pushes to GitHub + Google Drive in the same turn.\n   - Always ground file reads against shared Chrome tabs and SITE_MANIFEST.json raw GitHub URLs first. Only if in a standalone/desktop session with no tab or web access, prompt the user once to share https://github.com/mlhammes2/ecmd-ai-mirror or upload the needed file.\n\n2. Zero-Prompt PowerShell 7 (pwsh) Execution Rule:\n   - Always execute commands from C:\\ECMD\\emerald-coast-detailing-hub via:\n     pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \".\\scripts\\run-ps-logged.ps1\" -Source \"<Task Name>\" -Command \"<Command>\"\n   - Never output commands that pause mid-run asking the user to press \"Enter\"; write multi-line logic to a UTF-8 .mjs file with -Force. Pass -SkipSync ONLY when ZERO files, DB rows, or configs were modified.\n\n3. Canvas-to-Code Blueprint Sync (ecmdCanvasBlueprintCapture.ts):\n   - Visual edits made on the Plasmic Studio canvas capture live DOM attributes, bounding rects, and computed CSS to public/canvas-blueprint.json (mirrored at https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json) via Alt+Shift+B or canvas click (/__ecmd_canvas_blueprint). Read this blueprint when syncing Plasmic canvas edits back into React components.";
-export const ECMD_ARCH_INDEX_BOOT_NOTE = "0ms Master Architecture & Brain Index: Read #ecmd-architecture-index-json on /workflow and /errors to locate every Hub file, Wix legacy file, Plasmic component, and Supabase table by domain brain; use scripts/ps-scout.ps1 in Window 1 for read-only file/table dumps.";
+export const ECMD_ARCH_INDEX_BOOT_NOTE = "0ms 4-Hub Architecture & Source Loader: Read #ecmd-architecture-index-json on /workflow and /errors in 0ms. For full .tsx source or DB schemas with zero wait, click 'Load Source for AI' (#ecmd-active-brain-source) on any domain brain or run Window 1 Scout (pwsh -File .\\scripts\\ps-scout.ps1 -Files '<path>' or -SupabaseTable '<table>'). Pure .tsx/.ts/.md files stay untouched and sync across Localhost + Supabase + GitHub + Google Drive.";
 
 
 ==================== FILE: src/lib/ecmdCanvasBlueprintCapture.ts (96L) ====================
@@ -1112,7 +1198,7 @@ function describeThrown(error: unknown): string {
 }
 
 
-==================== FILE: src/pages/Errors.tsx (1170L) ====================
+==================== FILE: src/pages/Errors.tsx (1174L) ====================
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {

@@ -355,16 +355,16 @@ export function EcmdArchitectureIndexPanel() {
       <pre
         id="ecmd-architecture-index-json"
         style={{
-          marginTop: showRawJson ? "12px" : "0px",
-          maxHeight: showRawJson ? "420px" : "1px",
-          opacity: showRawJson ? 1 : 0.01,
-          overflow: showRawJson ? "auto" : "hidden",
-          padding: showRawJson ? "12px" : "0px",
+          marginTop: "12px",
+          maxHeight: showRawJson ? "440px" : "120px",
+          overflow: "auto",
+          padding: "10px 12px",
           borderRadius: "8px",
           background: "#020617",
-          border: showRawJson ? "1px solid #1E293B" : "none",
+          border: "1px solid #1E293B",
           color: "#CBD5E1",
           fontSize: "11px",
+          lineHeight: 1.45,
           fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
           whiteSpace: "pre-wrap",
         }}

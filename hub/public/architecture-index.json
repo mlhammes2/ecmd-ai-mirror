@@ -1,12 +1,12 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-11-30T06:16:59.604Z",
+  "generatedAt": "2026-11-30T06:38:25.506Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 154,
     "registeredPlasmicComponents": 12,
     "mappedSupabaseTables": 30,
-    "keyScriptsCount": 16
+    "keyScriptsCount": 17
   },
   "routes": [],
   "plasmicComponents": [
@@ -88,6 +88,7 @@
     "scripts/cms-dev-api.mjs",
     "scripts/diagnose-preview.ps1",
     "scripts/ecmd-sql.mjs",
+    "scripts/ensure-gh-pages-workflow.mjs",
     "scripts/fix-plasmic-shorthands.mjs",
     "scripts/generate-architecture-index.mjs",
     "scripts/inspect-repeater-and-root.ps1",
@@ -163,7 +164,7 @@
         },
         {
           "path": "src/components/EcmdWorkflowTwoWindowCard.tsx",
-          "lines": 101,
+          "lines": 143,
           "exports": [
             "TWO_WINDOW_BOOTUP_PROTOCOL",
             "EcmdWorkflowTwoWindowCard"
@@ -173,9 +174,11 @@
           ],
           "domIds": [
             "#ecmd-two-window-scout-protocol",
-            "#ecmd-two-window-bootup-json",
+            "#ecmd-bootup-reminder-json",
             "#ecmd-unified-errors-json",
-            "#ecmd-supabase-live-json"
+            "#ecmd-supabase-live-json",
+            "#ecmd-architecture-index-json",
+            "#ecmd-active-brain-source"
           ]
         },
         {
@@ -820,12 +823,13 @@
       "hubFiles": [
         {
           "path": "src/components/EcmdArchitectureIndexPanel.tsx",
-          "lines": 293,
+          "lines": 379,
           "exports": [
             "EcmdArchitectureIndexPanel"
           ],
           "domIds": [
             "#ecmd-architecture-index-section",
+            "#ecmd-active-brain-source",
             "#ecmd-architecture-index-json",
             "#elementIds"
           ]
@@ -842,7 +846,7 @@
         },
         {
           "path": "src/components/PsErrorsOnlyBox.tsx",
-          "lines": 156,
+          "lines": 154,
           "exports": [
             "copyLatestPsOutput",
             "PsErrorsOnlyBox"
@@ -886,7 +890,8 @@
           "domIds": [
             "#ecmd-unified-errors-json",
             "#ecmd-supabase-live-json",
-            "#ecmd-architecture-index-json"
+            "#ecmd-architecture-index-json",
+            "#ecmd-active-brain-source"
           ]
         },
         {
@@ -925,7 +930,7 @@
         },
         {
           "path": "src/pages/Errors.tsx",
-          "lines": 1170,
+          "lines": 1174,
           "exports": [
             "Errors"
           ],

@@ -1,4 +1,3 @@
-import { EcmdArchitectureIndexPanel } from "./EcmdArchitectureIndexPanel";
 import React, { useEffect, useState } from "react";
 
 export interface PsResultsData {
@@ -89,7 +88,6 @@ export function PsErrorsOnlyBox() {
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-      <EcmdArchitectureIndexPanel />
         <div>
           <div style={{ fontWeight: 700, fontSize: 14 }}>
             PowerShell Errors &amp; Terminal Output {isErr ? "(ERROR Exit " + info?.exitCode + ")" : "(OK)"}
