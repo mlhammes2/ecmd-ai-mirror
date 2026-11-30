@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T18:20:46.176Z",
-  "latestTurn": "TURN-103",
+  "generatedAt": "2026-11-30T18:35:08.089Z",
+  "latestTurn": "TURN-104",
   "counts": {
-    "totalFiles": 526,
-    "hubFiles": 381,
+    "totalFiles": 529,
+    "hubFiles": 383,
     "runnerFiles": 117,
-    "supabaseMirrorFiles": 28,
+    "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
     "supabasePublicTables": 57,
-    "supabaseMirroredTables": 24,
+    "supabaseMirroredTables": 25,
     "secretsRedacted": 84
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T07:01:35.126Z",
+    "exportedAt": "2026-11-30T18:34:52.742Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 89,
+        "row_count": 90,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -371,6 +371,7 @@
       "ecmd_packages",
       "ecmd_pen_turns",
       "ecmd_plasmic_hydration",
+      "ecmd_service_packages",
       "ecmd_site_blueprints",
       "ecmd_site_menu_buttons",
       "ecmd_whats_included",
@@ -714,7 +715,7 @@
     {
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 28870,
+      "sizeBytes": 29113,
       "purpose": "exports: EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
@@ -1004,21 +1005,21 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2328,
+      "sizeBytes": 2343,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 44420,
+      "sizeBytes": 44387,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13225,
+      "sizeBytes": 6956,
       "purpose": "JSON data / config"
     },
     {
@@ -1242,7 +1243,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 142770,
+      "sizeBytes": 142747,
       "purpose": "Text/config file"
     },
     {
@@ -1256,7 +1257,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt",
-      "sizeBytes": 486115,
+      "sizeBytes": 461000,
       "purpose": "Text/config file"
     },
     {
@@ -1312,7 +1313,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 344171,
+      "sizeBytes": 345833,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1326,14 +1327,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 758608,
+      "sizeBytes": 494322,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1938,
+      "sizeBytes": 631,
       "purpose": "JSON data / config"
     },
     {
@@ -1398,6 +1399,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_large_file_upload_rule.mjs",
       "sizeBytes": 2259,
       "purpose": "exports: ECMD_ARCH_INDEX_BOOT_NOTE"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_lock_position_selected_prop.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_lock_position_selected_prop.mjs",
+      "sizeBytes": 3919,
+      "purpose": "exports: patchButtonComponent"
     },
     {
       "section": "hub",
@@ -1677,6 +1685,13 @@
       "path": "hub/scripts/_fix_both_tests_clean.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_both_tests_clean.mjs",
       "sizeBytes": 3742,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_brushed_steel_lock_prop.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_brushed_steel_lock_prop.mjs",
+      "sizeBytes": 3570,
       "purpose": "Code module"
     },
     {
@@ -2005,7 +2020,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13225,
+      "sizeBytes": 6956,
       "purpose": "JSON data / config"
     },
     {
@@ -2544,14 +2559,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedMetalSurface.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedMetalSurface.tsx",
-      "sizeBytes": 16758,
+      "sizeBytes": 16904,
       "purpose": "exports: MetalFinishPreset, EcmdBrushedMetalSurfaceProps, METAL_FINISH_PRESETS, EcmdBrushedMetalSurface, EcmdBrushedMetalStudioControl"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 28870,
+      "sizeBytes": 29113,
       "purpose": "exports: EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
@@ -3391,7 +3406,7 @@
       "section": "hub",
       "path": "hub/src/styles/ecmd-brushed-steel-button.css",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/styles/ecmd-brushed-steel-button.css",
-      "sizeBytes": 5274,
+      "sizeBytes": 5869,
       "purpose": "Stylesheet"
     },
     {
@@ -4483,7 +4498,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 497714,
+      "sizeBytes": 498187,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
@@ -4492,6 +4507,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_plasmic_hydration.json",
       "sizeBytes": 10698,
       "purpose": "Supabase public.ecmd_plasmic_hydration table snapshot (scrubbed)"
+    },
+    {
+      "section": "supabase-mirror",
+      "path": "supabase-mirror/tables/ecmd_service_packages.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_service_packages.json",
+      "sizeBytes": 151859,
+      "purpose": "Supabase public.ecmd_service_packages table snapshot (scrubbed)"
     },
     {
       "section": "supabase-mirror",

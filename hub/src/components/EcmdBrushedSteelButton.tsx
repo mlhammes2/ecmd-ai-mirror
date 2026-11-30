@@ -16,6 +16,7 @@ import {
 export type EcmdButtonMode = ButtonClickSelectionMode;
 
 export interface EcmdBrushedSteelButtonProps {
+  lockPositionWhenSelected?: boolean;
   id?: string;
   elementId?: string;
   label?: string;
@@ -158,6 +159,7 @@ function isAutoMomentary(resolvedId?: string, label?: string, rootEl?: HTMLEleme
 }
 
 export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
+  const lockPositionWhenSelected = Boolean((props as { lockPositionWhenSelected?: boolean } | undefined)?.lockPositionWhenSelected);
   const {
     id,
     elementId,
@@ -506,7 +508,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const resolvedLabelText = typeof label === "string" && label.length > 0 ? label : "Exterior";
 
   return (
-    <div
+    <div data-ecmd-lock-selected={lockPositionWhenSelected ? "true" : undefined}
       ref={rootRef}
       id={resolvedId}
       data-ecmd-btn-mode={effectiveMomentary ? "momentary" : resolvedMode}

@@ -1,9 +1,9 @@
-ECMD SUPABASE SCHEMA & MIRRORED TABLE SNAPSHOTS (2026-11-30T07:01:20.012Z)
+ECMD SUPABASE SCHEMA & MIRRORED TABLE SNAPSHOTS (2026-11-30T18:34:37.806Z)
 
 === SCHEMA: schema_overview.sql ===
 -- ============================================================================
 -- ECMD Supabase Schema Overview (lvynkeuceiqxafgpgdvs)
--- Generated: 2026-11-30T07:01:02.785Z
+-- Generated: 2026-11-30T07:01:40.595Z
 -- Public schema tables, columns, constraints, triggers, RLS policies & custom SQL functions
 -- ============================================================================
 
@@ -393,7 +393,7 @@ CREATE TABLE IF NOT EXISTS public.ecmd_packages (
 --   CONSTRAINT ecmd_packages_pkey (PRIMARY KEY): PRIMARY KEY (id)
 --   CONSTRAINT ecmd_packages_slug_key (UNIQUE): UNIQUE (slug)
 
--- Table: public.ecmd_pen_turns (rows: 88, rls: OFF)
+-- Table: public.ecmd_pen_turns (rows: 89, rls: OFF)
 CREATE TABLE IF NOT EXISTS public.ecmd_pen_turns (
   ref_code text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
@@ -1373,7 +1373,7 @@ $function$
 === SCHEMA: tables_and_columns.json ===
 {
   "projectRef": "lvynkeuceiqxafgpgdvs",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "tableCount": 57,
   "tables": [
     {
@@ -3394,7 +3394,7 @@ $function$
 === TABLE: ecmd_advanced_suggestions ===
 {
   "table": "ecmd_advanced_suggestions",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 31,
   "exportedRowCount": 31,
   "rows": [
@@ -3668,7 +3668,7 @@ $function$
 === TABLE: ecmd_ai_registry ===
 {
   "table": "ecmd_ai_registry",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 31,
   "exportedRowCount": 31,
   "rows": [
@@ -4171,7 +4171,7 @@ $function$
 === TABLE: ecmd_brain ===
 {
   "table": "ecmd_brain",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 78,
   "exportedRowCount": 78,
   "rows": [
@@ -4218,7 +4218,7 @@ $function$
 === TABLE: ecmd_diagnostic_runs ===
 {
   "table": "ecmd_diagnostic_runs",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -4240,7 +4240,7 @@ $function$
 === TABLE: ecmd_external_ai_cms ===
 {
   "table": "ecmd_external_ai_cms",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 41,
   "exportedRowCount": 41,
   "rows": [
@@ -4267,7 +4267,7 @@ $function$
 === TABLE: ecmd_packages ===
 {
   "table": "ecmd_packages",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -4381,10 +4381,25 @@ $function$
 === TABLE: ecmd_pen_turns ===
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
-  "totalRowsInDb": 88,
-  "exportedRowCount": 88,
+  "exportedAt": "2026-11-30T07:01:35.126Z",
+  "totalRowsInDb": 89,
+  "exportedRowCount": 89,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-103",
+      "tsc_clean": true,
+      "created_at": "2026-11-30T07:01:33.838476+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-103: Add Large/Multi-File Upload Rule to Boot-Up",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-102",
@@ -4935,12 +4950,12 @@ $function$
         "[9:12] #83 AUTO-SYNC COMPLETE: mlhammes2/ecmd-ai-mirror updated"
       ],
       "errors_summary": "0 final compiler errors | agy 83 steps, 0 self-heals in 9:12",
-      "raw_cli_output": "=== ANTIGRAVITY (AGY) STEP & SELF-HEAL LOG ===\n[0:00] Booting Antigravity CLI (agy.exe --output-format stream-json)...\n[0:08] #1 TOOL read_file\n[0:08] #2 TOOL read_file\n[0:08] #3 TOOL run_command\n[0:10] #4 TOOL run_command\n[0:14] #5 TOOL read_file\n[0:14] #6 TOOL read_file\n[0:19] #7 TOOL read_file\n[0:19] #8 TOOL read_file\n[0:28] #9 TOOL read_file\n[0:28] #10 TOOL read_file\n[0:28] #11 TOOL read_file\n[0:28] #12 TOOL read_file\n[0:28] #13 TOOL read_file\n[0:28] #14 TOOL read_file\n[0:28] #15 TOOL read_file\n[0:28] #16 TOOL read_file\n[0:28] #17 TOOL read_file\n[0:28] #18 TOOL read_file\n[0:28] #19 TOOL run_command\n[0:30] #20 TOOL run_command\n[0:37] #21 TOOL read_file\n[0:37] #22 TOOL read_file\n[0:37] #23 TOOL read_file\n[0:37] #24 TOOL read_file\n[0:37] #25 TOOL read_file\n[0:37] #26 TOOL read_file\n[0:37] #27 TOOL read_file\n[0:37] #28 TOOL read_file\n[0:37] #29 TOOL run_command\n[0:39] #30 TOOL run_command\n[1:13] #31 TOOL run_command\n[1:14] #32 TOOL run_command\n[1:18] #33 TOOL read_file\n[1:18] #34 TOOL read_file\n[2:21] #35 TOOL run_command\n[2:23] #36 TOOL run_command\n[3:48] #37 TOOL write_file\n[3:49] #38 TOOL write_file\n[4:13] #39 TOOL edit_file\n[4:14] #40 TOOL edit_file\n[4:14] #41 TOOL edit_file\n[4:15] #42 TOOL edit_file\n[4:15] #43 TOOL edit_file\n[4:17] #44 TOOL edit_file\n[4:17] #45 TOOL edit_file\n[4:18] #46 TOOL edit_file\n[4:53] #47 TOOL edit_file\n[4:54] #48 TOOL edit_file\n[4:54] #49 TOOL edit_file\n[4:55] #50 TOOL edit_file\n[4:55] #51 TOOL edit_file\n[4:56] #52 TOOL edit_file\n[4:56] #53 TOOL edit_file\n[4:57] #54 TOOL edit_file\n[5:38] #55 TOOL edit_file\n[5:39] #56 TOOL edit_file\n[5:39] #57 TOOL edit_file\n[5:40] #58 TOOL edit_file\n[5:40] #59 TOOL edit_file\n[5:41] #60 TOOL edit_file\n[6:11] #61 TOOL edit_file\n[6:12] #62 TOOL edit_file\n[6:12] #63 TOOL edit_file\n[6:13] #64 TOOL edit_file\n[6:18] #65 TOOL run_command\n[6:20] #66 TOOL run_command\n[6:25] #67 TOOL run_command\n[6:36] #68 TOOL run_command\n[6:50] #69 TOOL edit_file\n[6:5
+      "raw_cli_output": "=== ANTIGRAVITY (AGY) STEP & SELF-HEAL LOG ===\n[0:00] Booting Antigravity CLI (agy.exe --output-format stream-json)...\n[0:08] #1 TOOL read_file\n[0:08] #2 TOOL read_file\n[0:08] #3 TOOL run_command\n[0:10] #4 TOOL run_command\n[0:14] #5 TOOL read_file\n[0:14] #6 TOOL read_file\n[0:19] #7 TOOL read_file\n[0:19] #8 TOOL read_file\n[0:28] #9 TOOL read_file\n[0:28] #10 TOOL read_file\n[0:28] #11 TOOL read_file\n[0:28] #12 TOOL read_file\n[0:28] #13 TOOL read_file\n[0:28] #14 TOOL read_file\n[0:28] #15 TOOL read_file\n[0:28] #16 TOOL read_file\n[0:28] #17 TOOL read_file\n[0:28] #18 TOOL read_file\n[0:28] #19 TOOL run_command\n[0:30] #20 TOOL run_command\n[0:37] #21 TOOL read_file\n[0:37] #22 TOOL read_file\n[0:37] #23 TOOL read_file\n[0:37] #24 TOOL read_file\n[0:37] #25 TOOL read_file\n[0:37] #26 TOOL read_file\n[0:37] #27 TOOL read_file\n[0:37] #28 TOOL read_file\n[0:37] #29 TOOL run_command\n[0:39] #30 TOOL run_command\n[1:13] #31 TOOL run_command\n[1:14] #32 TOOL run_command\n[1:18] #33 TOOL read_file\n[1:18] #34 TOOL read_file\n[2:21] #35 TOOL run_command\n[2:23] #36 TOOL run_command\n[3:48] #37 TOOL write_file\n[3:49] #38 TOOL write_file\n[4:13] #39 TOOL edit_file\n[4:14] #40 TOOL edit_file\n[4:14] #41 TOOL edit_file\n[4:15] #42 TOOL edit_file\n[4:15] #43 TOOL edit_file\n[4:17] #44 TOOL edit_file\n[4:17] #45 TOOL edit_file\n[4:18] #46 TOOL edit_file\n[4:53] #47 TOOL edit_file\n[4:54] #48 TOOL edit_file\n[4:54] #49 TOOL edit_file\n[4:55] #50 TOOL edit_file\n[4:55] #51 TOOL edit_file\n[4:56] #52 TOOL edit_file\n[4:56] #53 TO
 
 === TABLE: ecmd_plasmic_hydration ===
 {
   "table": "ecmd_plasmic_hydration",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -5266,418 +5281,10 @@ $function$
   ]
 }
 
-=== TABLE: ecmd_service_packages ===
-{
-  "table": "ecmd_service_packages",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
-  "totalRowsInDb": 36,
-  "exportedRowCount": 36,
-  "rows": [
-    {
-      "id": 28,
-      "price": 179,
-      "title": "Full Classic Detail",
-      "wix_id": "39fde2db-2db2-4cff-80f3-b54e45202440",
-      "enabled": true,
-      "duration": 2,
-      "payout_l1": 90,
-      "payout_l2": 100,
-      "sub_title": "Maintenance Wash",
-      "tier_sort": 1,
-      "wix_owner": "694137b8-3b61-4856-af22-0aaded220973",
-      "mobile_fee": 0,
-      "sale_price": 0,
-      "sale_title": "",
-      "sort_order": 1,
-      "updated_at": "2026-11-29T19:58:10.013733+00:00",
-      "description": "Our Full Classic Detail package offers professional-grade care for drivers seeking quality without a full restoration. while this package includes rim and tire cleaning, it features an advanced SiO₂-enhanced hand wash and wax, providing a hydrophobic shield against Florida's harsh elements. — Interior carpets and seats are completely vacuumed with a spot shampoo, and high-touch surfaces receive precision treatment to restore clarity and cleanliness. Excellent for new vehicles seeking upkeep.",
-      "detail_type": "Full",
-      "duration_ui": "1-3",
-      "monthly_flat": 140,
-      "raw_wix_data": {
-        "ID": "39fde2db-2db2-4cff-80f3-b54e45202440",
-        "sort": "01",
-        "Image": "wix:image://v1/694137_1ea32cdf0b254839af7da4b9b7495ff3~mv2.jpg/lamborghinihurac%C3%A1nside_edited_edited.jpg#originWidth=2500&originHeight=1286",
-        "Owner": "694137b8-3b61-4856-af22-0aaded220973",
-        "price": "179",
-        "title": "Full Classic Detail",
-        "Category": "Auto",
-        "duration": "2",
-        "payoutL1": "90",
-        "payoutL2": "100",
-        "subTitle": "Maintenance Wash",
-        "tierSort": "1",
-        "mobileFee": "",
-        "salePrice": "0",
-        "saleTitle": "",
-        "detailType": "Full",
-        "durationUi": "1-3",
-        "description": "Our Full Classic Detail package offers professional-grade care for drivers seeking quality without a full restoration. while this package includes rim and tire cleaning, it features an advanced SiO₂-enhanced hand wash and wax, providing a hydrophobic shield against Florida's harsh elements. — Interior carpets and seats are completely vacuumed with a spot shampoo, and high-touch surfaces receive precision treatment to restore clarity and cleanliness. Excellent for new vehicles seeking upkeep.",
-        "monthlyFlat": "140",
-        "subCategory": "Sedan",
-        "Created Date": "2026-08-13T17:59:51Z",
-        "Updated Date": "2026-10-05T18:22:28Z",
-        "biWeeklyFlat": "130",
-        "packageLevel": "Classic",
-        "quarterlyFlat": "150",
-        "monthlyPercent": "10",
-        "biWeeklyPercent": "15",
-        "discountPercent": "0",
-        "quarterlyPercent": "5"
-      },
-      "sub_category": "Sedan",
-      "package_level": "Classic",
-      "bi_weekly_flat": 130,
-      "quarterly_flat": 150,
-      "monthly_percent": 10,
-      "discount_percent": 0,
-      "service_category": "Auto",
-      "wix_created_date": "2026-08-13T17:59:51Z",
-      "wix_updated_date": "2026-10-05T18:22:28Z",
-      "bi_weekly_percent": 15,
-      "quarterly_percent": 5,
-      "main_display_image": "wix:image://v1/694137_1ea32cdf0b254839af7da4b9b7495ff3~mv2.jpg/lamborghinihurac%C3%A1nside_edited_edited.jpg#originWidth=2500&originHeight=1286",
-      "exterior_description": "The Classic Exterior Detail offers professional-grade protection against Florida’s demanding elements. This package features a thorough rim and tire cleaning followed by an advanced SiO₂-enhanced hand wash to remove surface contaminants. — We apply a high-quality wax to establish a durable, hydrophobic shield that enhances gloss and simplifies future maintenance. The ideal solution for preserving your vehicle’s finish and maintaining a clean, reflective aesthetic.",
-      "interior_description": "Our Classic Interior focus provides essential maintenance for drivers seeking a refreshed cabin environment without a full restoration. This service features comprehensive surface sanitization and a meticulous vacuuming of all textiles to remove debris and allergens. — High-touch surfaces receive a precision treatment to restore clarity, while we include expert spot shampooing to address minor spills and stains, ensuring a clean and comfortable interior for your daily commute."
-    },
-    {
-      "id": 29,
-      "price": 149,
-      "title": "Classic Interior Detail",
-      "wix_id": "36d966c2-388d-454b-8193-4724e762ccc0",
-      "enabled": true,
-      "duration": 1,
-      "payout_l1": 80,
-      "payout_l2": 90,
-      "sub_title": "Maintenance Wash",
-      "tier_sort": 1,
-      "wix_owner": "694137b8-3b61-4856-af22-0aaded220973",
-      "mobile_fee": 0,
-      "sale_price": 0,
-      "sale_title": "",
-      "sort_order": 2,
-      "updated_at": "2026-11-29T19:58:10.013733+00:00",
-      "description": "Our Classic Interior focus provides essential maintenance for drivers seeking a refreshed cabin environment without a full restoration. This service features comprehensive surface sanitization and a meticulous vacuuming of all textiles to remove debris and allergens. — High-touch surfaces receive a precision treatment to restore clarity, while we include expert spot shampooing to address minor spills and stains, ensuring a clean and comfortable interior for your daily commute.",
-      "detail_type": "Interior",
-      "duration_ui": "1-2",
-      "monthly_flat": 100,
-      "raw_wix_data": {
-        "ID": "36d966c2-388d-454b-8193-4724e762ccc0",
-        "sort": "02",
-        "Image": "wix:image://v1/694137_45aa1a032b404d9ebcf208e4e579960f~mv2.jpg/lamborghinihurac%C3%A1ninterior.jpg#originWidth=1000&originHeight=667",
-        "Owner": "694137b8-3b61-4856-af22-0aaded220973",
-        "price": "149",
-        "title": "Classic Interior Detail",
-        "Category": "Auto",
-        "duration": "1",
-        "payoutL1": "80",
-        "payoutL2": "90",
-        "subTitle": "Maintenance Wash",
-        "tierSort": "1",
-        "mobileFee": "",
-        "salePrice": "0",
-        "saleTitle": "",
-        "detailType": "Interior",
-        "durationUi": "1-2",
-        "description": "Our Classic Interior focus provides essential maintenance for drivers seeking a refreshed cabin environment without a full restoration. This service features comprehensive surface sanitization and a meticulous vacuuming of all textiles to remove debris and allergens. — High-touch surfaces receive a precision treatment to restore clarity, while we include expert spot shampooing to address minor spills and stains, ensuring a clean and comfortable interior for your daily commute.",
-        "monthlyFlat": "100",
-        "subCategory": "Sedan",
-        "Created Date": "2026-08-13T17:59:51Z",
-        "Updated Date": "2026-10-05T18:20:57Z",
-        "biWeeklyFlat": "90",
-        "packageLevel": "Classic",
-        "quarterlyFlat": "110",
-        "monthlyPercent": "10",
-        "biWeeklyPercent": "15",
-        "discountPercent": "0",
-        "quarterlyPercent": "5"
-      },
-      "sub_category": "Sedan",
-      "package_level": "Classic",
-      "bi_weekly_flat": 90,
-      "quarterly_flat": 110,
-      "monthly_percent": 10,
-      "discount_percent": 0,
-      "service_category": "Auto",
-      "wix_created_date": "2026-08-13T17:59:51Z",
-      "wix_updated_date": "2026-10-05T18:20:57Z",
-      "bi_weekly_percent": 15,
-      "quarterly_percent": 5,
-      "main_display_image": "wix:image://v1/694137_45aa1a032b404d9ebcf208e4e579960f~mv2.jpg/lamborghinihurac%C3%A1ninterior.jpg#originWidth=1000&originHeight=667",
-      "exterior_description": "The Classic Exterior Detail offers professional-grade protection against Florida’s demanding elements. This package features a thorough rim and tire cleaning followed by an advanced SiO₂-enhanced hand wash to remove surface contaminants. — We apply a high-quality wax to establish a durable, hydrophobic shield that enhances gloss and simplifies future maintenance. The ideal solution for preserving your vehicle’s finish and maintaining a clean, reflective aesthetic.",
-      "interior_description": "Our Classic Interior focus provides essential maintenance for drivers seeking a refreshed cabin environment without a full restoration. This service features comprehensive surface sanitization and a meticulous vacuuming of all textiles to remove debris and allergens. — High-touch surfaces receive a precision treatment to restore clarity, while we include expert spot shampooing to address minor spills and stains, ensuring a clean and comfortable interior for your daily commute."
-    },
-    {
-      "id": 30,
-      "price": 119,
-      "title": "Classic Exterior Detail",
-      "wix_id": "dd938d2d-97ae-4ddb-b61b-300d9da7a6d5",
-      "enabled": true,
-      "duration": 1,
-      "payout_l1": 50,
-      "payout_l2": 50,
-      "sub_title": "Maintenance Wash",
-      "tier_sort": 1,
-      "wix_owner": "694137b8-3b61-4856-af22-0aaded220973",
-      "mobile_fee": 0,
-      "sale_price": 0,
-      "sale_title": "",
-      "sort_order": 3,
-      "updated_at": "2026-11-29T19:58:10.666813+00:00",
-      "description": "The Classic Exterior Detail offers professional-grade protection against Florida’s demanding elements. This package features a thorough rim and tire cleaning followed by an advanced SiO₂-enhanced hand wash to remove surface contaminants. — We apply a high-quality wax to establish a durable, hydrophobic shield that enhances gloss and simplifies future maintenance. The ideal solution for preserving your vehicle’s finish and maintaining a clean, reflective aesthetic.",
-      "detail_type": "Exterior",
-      "duration_ui": "1-2",
-      "monthly_flat": 100,
-      "raw_wix_data": {
-        "ID": "dd938d2d-97ae-4ddb-b61b-300d9da7a6d5",
-        "sort": "03",
-        "Image": "wix:image://v1/694137_36eb58de1c8a4f6e9921817fc71f3727~mv2.jpg/lamborghinihurac%C3%A1nrear_edited_edited_edited_edited_edited.jpg#originWidth=2500&originHeight=1316",
-        "Owner": "694137b8-3b61-4856-af22-0aaded220973",
-        "price": "119",
-        "title": "Classic Exterior Detail",
-        "Category": "Auto",
-        "duration": "1",
-        "payoutL1": "50",
-        "payoutL2": "50",
-        "subTitle": "Maintenance Wash",
-        "tierSort": "1",
-        "mobileFee": "",
-        "salePrice": "0",
-        "saleTitle": "",
-        "detailType": "Exterior",
-        "durationUi": "1-2",
-        "description": "The Classic Exterior Detail offers professional-grade protection against Florida’s demanding elements. This package features a thorough rim and tire cleaning followed by an advanced SiO₂-enhanced hand wash to remove surface contaminants. — We apply a high-quality wax to establish a durable, hydrophobic shield that enhances gloss and simplifies future maintenance. The ideal solution for preserving your vehicle’s finish and maintaining a clean, reflective aesthetic.",
-        "monthlyFlat": "100",
-        "subCategory": "Sedan",
-        "Created Date": "2026-08-13T17:59:51Z",
-        "Updated Date": "2026-10-05T18:19:27Z",
-        "biWeeklyFlat": "90",
-        "packageLevel": "Classic",
-        "quarterlyFlat": "105",
-        "monthlyPercent": "10",
-        "biWeeklyPercent": "15",
-        "discountPercent": "0",
-        "quarterlyPercent": "5"
-      },
-      "sub_category": "Sedan",
-      "package_level": "Classic",
-      "bi_weekly_flat": 90,
-      "quarterly_flat": 105,
-      "monthly_percent": 10,
-      "discount_percent": 0,
-      "service_category": "Auto",
-      "wix_created_date": "2026-08-13T17:59:51Z",
-      "wix_updated_date": "2026-10-05T18:19:27Z",
-      "bi_weekly_percent": 15,
-      "quarterly_percent": 5,
-      "main_display_image": "wix:image://v1/694137_36eb58de1c8a4f6e9921817fc71f3727~mv2.jpg/lamborghinihurac%C3%A1nrear_edited_edited_edited_edited_edited.jpg#originWidth=2500&originHeight=1316",
-      "exterior_description": "The Classic Exterior Detail offers professional-grade protection against Florida’s demanding elements. This package features a thorough rim and tire cleaning followed by an advanced SiO₂-enhanced hand wash to remove surface contaminants. — We apply a high-quality wax to establish a durable, hydrophobic shield that enhances gloss and simplifies future maintenance. The ideal solution for preserving your vehicle’s finish and maintaining a clean, reflective aesthetic.",
-      "interior_description": "Our Classic Interior focus provides essential maintenance for drivers seeking a refreshed cabin environment without a full restoration. This service features comprehensive surface sanitization and a meticulous vacuuming of all textiles to remove debris and allergens. — High-touch surfaces receive a precision treatment to restore clarity, while we include expert spot shampooing to address minor spills and stains, ensuring a clean and comfortable interior for your daily commute."
-    },
-    {
-      "id": 31,
-      "price": 249,
-      "title": "Full Premium Detail",
-      "wix_id": "27dae97d-5f62-4ea5-b27f-894231436ad2",
-      "enabled": true,
-      "duration": 3,
-      "payout_l1": 90,
-      "payout_l2": 100,
-      "sub_title": "Deep Clean & Polish",
-      "tier_sort": 2,
-      "wix_owner": "694137b8-3b61-4856-af22-0aaded220973",
-      "mobile_fee": 29,
-      "sale_price": 149,
-      "sale_title": "Spring Sales Event -",
-      "sort_order": 4,
-      "updated_at": "2026-11-29T19:58:10.013733+00:00",
-      "description": "Our Premium Detail elevates your vehicle’s aesthetic through a comprehensive exterior decontamination. This package features hand-applied Carnauba wax to amplify paint depth and specialized headlight restoration for maximum clarity. — The interior receives an exhaustive revival, utilizing deep shampooing to lift grime from carpets and upholstery, while all vinyl and leather surfaces are meticulously cleaned, shined and conditioned to a refined, showroom-quality finish.",
-      "detail_type": "Full",
-      "duration_ui": "1-4",
-      "monthly_flat": 0,
-      "raw_wix_data": {
-        "ID": "27dae97d-5f62-4ea5-b27f-894231436ad2",
-        "sort": "04",
-        "Image": "wix:image://v1/694137_af65c6b919e14f51ba649b8399e2d931~mv2.jpg/LamborghiniSUV_edited.jpg#originWidth=2415&originHeight=1293",
-        "Owner": "694137b8-3b61-4856-af22-0aaded220973",
-        "price": "249",
-        "title": "Full Premium Detail",
-        "Category": "Auto",
-        "duration": "3",
-        "payoutL1": "90",
-        "payoutL2": "100",
-        "subTitle": "Deep Clean & Polish",
-        "tierSort": "2",
-        "mobileFee": "29",
-        "salePrice": "149",
-        "saleTitle": "Spring Sales Event -",
-        "detailType": "Full",
-        "durationUi": "1-4",
-        "description": "Our Premium Detail elevates your vehicle’s aesthetic through a comprehensive exterior decontamination. This package features hand-applied Carnauba wax to amplify paint depth and specialized headlight restoration for maximum clarity. — The interior receives an exhaustive revival, utilizing deep shampooing to lift grime from carpets and upholstery, while all vinyl and leather surfaces are meticulously cleaned, shined and conditioned to a refined, showroom-quality finish.",
-        "monthlyFlat": "0",
-        "subCategory": "Sedan",
-        "Created Date": "2026-08-13T17:59:51Z",
-        "Updated Date": "2026-10-05T18:22:35Z",
-        "biWeeklyFlat": "0",
-        "packageLevel": "Premium",
-        "quarterlyFlat": "0",
-        "monthlyPercent": "10",
-        "biWeeklyPercent": "15",
-        "discountPercent": "0",
-        "quarterlyPercent": "5"
-      },
-      "sub_category": "Sedan",
-      "package_level": "Premium",
-      "bi_weekly_flat": 0,
-      "quarterly_flat": 0,
-      "monthly_percent": 10,
-      "discount_percent": 0,
-      "service_category": "Auto",
-      "wix_created_date": "2026-08-13T17:59:51Z",
-      "wix_updated_date": "2026-10-05T18:22:35Z",
-      "bi_weekly_percent": 15,
-      "quarterly_percent": 5,
-      "main_display_image": "wix:image://v1/694137_af65c6b919e14f51ba649b8399e2d931~mv2.jpg/LamborghiniSUV_edited.jpg#originWidth=2415&originHeight=1293",
-      "exterior_description": "The Premium Exterior Detail is designed to revitalize your vehicle’s aesthetic and structural integrity. This service features a meticulous hand wash and comprehensive decontamination, paired with a targeted buff & polish to address specific surface imperfections. We perform a specialized headlight restoration to ensure crystal-clear visibility, followed by a hand-applied Carnauba wax for a deep luster and an enduring hydrophobic shield against the elements.",
-      "interior_description": "Our Full Premium Interior Detail provides a deep clean designed to refresh every inch of your cabin. We utilize a high-performance deep shampooing process to lift heavy-seated grime and stubborn stains from carpets and upholstery, followed by a specialized headliner spot cleaning. Finished with premium leather conditioning and UV-protective plastics treatment, this service ensures a pristine, showroom-quality environment while restoring high-touch surfaces for all passengers."
-    },
-    {
-      "id": 32,
-      "price": 179,
-      "title": "Premium Interior Detail",
-      "wix_id": "1160bf80-94a1-49d7-a694-476477b596d4",
-      "enabled": true,
-      "duration": 2,
-      "payout_l1": 90,
-      "payout_l2": 100,
-      "sub_title": "Deep Clean & Polish",
-      "tier_sort": 2,
-      "wix_owner": "694137b8-3b61-4856-af22-0aaded220973",
-      "mobile_fee": 0,
-      "sale_price": 0,
-      "sale_title": "",
-      "sort_order": 5,
-      "updated_at": "2026-11-29T19:58:10.013733+00:00",
-      "description": "Our Full Premium Interior Detail provides a deep clean designed to refresh every inch of your cabin. We utilize a high-performance deep shampooing process to lift heavy-seated grime and stubborn stains from carpets and upholstery, followed by a specialized headliner spot cleaning. Finished with premium leather conditioning and UV-protective plastics treatment, this service ensures a pristine, showroom-quality environment while restoring high-touch surfaces for all passengers.",
-      "detail_type": "Interior",
-      "duration_ui": "1-3",
-      "monthly_flat": 0,
-      "raw_wix_data": {
-        "ID": "1160bf80-94a1-49d7-a694-476477b596d4",
-        "sort": "05",
-        "Image": "wix:image://v1/694137_35cd80fe0cea40edb031337d38bf165c~mv2.jpg/2019LamborghiniSUVint.jpg#originWidth=1200&originHeight=801",
-        "Owner": "694137b8-3b61-4856-af22-0aaded220973",
-        "price": "179",
-        "title": "Premium Interior Detail",
-        "Category": "Auto",
-        "duration": "2",
-        "payoutL1": "90",
-        "payoutL2": "100",
-        "subTitle": "Deep Clean & Polish",
-        "tierSort": "2",
-        "mobileFee": "",
-        "salePrice": "0",
-        "saleTitle": "",
-        "detailType": "Interior",
-        "durationUi": "1-3",
-        "description": "Our Full Premium Interior Detail provides a deep clean designed to refresh every inch of your cabin. We utilize a high-performance deep shampooing process to lift heavy-seated grime and stubborn stains from carpets and upholstery, followed by a specialized headliner spot cleaning. Finished with premium leather conditioning and UV-protective plastics treatment, this service ensures a pristine, showroom-quality environment while restoring high-touch surfaces for all passengers.",
-        "monthlyFlat": "0",
-        "subCategory": "Sedan",
-        "Created Date": "2026-08-13T17:59:51Z",
-        "Updated Date": "2026-10-05T18:22:47Z",
-        "biWeeklyFlat": "0",
-        "packageLevel": "Premium",
-        "quarterlyFlat": "0",
-        "monthlyPercent": "10",
-        "biWeeklyPercent": "15",
-        "discountPercent": "0",
-        "quarterlyPercent": "5"
-      },
-      "sub_category": "Sedan",
-      "package_level": "Premium",
-      "bi_weekly_flat": 0,
-      "quarterly_flat": 0,
-      "monthly_percent": 10,
-      "discount_percent": 0,
-      "service_category": "Auto",
-      "wix_created_date": "2026-08-13T17:59:51Z",
-      "wix_updated_date": "2026-10-05T18:22:47Z",
-      "bi_weekly_percent": 15,
-      "quarterly_percent": 5,
-      "main_display_image": "wix:image://v1/694137_35cd80fe0cea40edb031337d38bf165c~mv2.jpg/2019LamborghiniSUVint.jpg#originWidth=1200&originHeight=801",
-      "exterior_description": "The Premium Exterior Detail is designed to revitalize your vehicle’s aesthetic and structural integrity. This service features a meticulous hand wash and comprehensive decontamination, paired with a targeted buff & polish to address specific surface imperfections. We perform a specialized headlight restoration to ensure crystal-clear visibility, followed by a hand-applied Carnauba wax for a deep luster and an enduring hydrophobic shield against the elements.",
-      "interior_description": "Our Full Premium Interior Detail provides a deep clean designed to refresh every inch of your cabin. We utilize a high-performance deep shampooing process to lift heavy-seated grime and stubborn stains from carpets and upholstery, followed by a specialized headliner spot cleaning. Finished with premium leather conditioning and UV-protective plastics treatment, this service ensures a pristine, showroom-quality environment while restoring high-touch surfaces for all passengers."
-    },
-    {
-      "id": 33,
-      "price": 149,
-      "title": "Premium Exterior Detail",
-      "wix_id": "66e217fc-ea1a-4f77-927f-a8089641afdc",
-      "enabled": true,
-      "duration": 2,
-      "payout_l1": 70,
-      "payout_l2": 80,
-      "sub_title": "Deep Clean & Polish",
-      "tier_sort": 2,
-      "wix_owner": "694137b8-3b61-4856-af22-0aaded220973",
-      "mobile_fee": 0,
-      "sale_price": 0,
-      "sale_title": "",
-      "sort_order": 6,
-      "updated_at": "2026-11-29T19:58:10.376208+00:00",
-      "description": "The Premium Exterior Detail is designed to revitalize your vehicle’s aesthetic and structural integrity. This service features a meticulous hand wash and comprehensive decontamination, paired with a targeted buff & polish to address specific surface imperfections. We perform a specialized headlight restoration to ensure crystal-clear visibility, followed by a hand-applied Carnauba wax for a deep luster and an enduring hydrophobic shield against the elements.",
-      "detail_type": "Exterior",
-      "duration_ui": "1-2",
-      "monthly_flat": 0,
-      "raw_wix_data": {
-        "ID": "66e217fc-ea1a-4f77-927f-a8089641afdc",
-        "sort": "06",
-        "Image": "wix:image://v1/694137_86d3005292514913971928bdb1755d9d~mv2.jpg/LamborghiniSUVrear_edited.jpg#originWidth=2572&originHeight=1443",
-        "Owner": "694137b8-3b61-4856-af22-0aaded220973",
-        "price": "149",
-        "title": "Premium Exterior Detail",
-        "Category": "Auto",
-        "duration": "2",
-        "payoutL1": "70",
-        "payoutL2": "80",
-        "subTitle": "Deep Clean & Polish",
-        "tierSort": "2",
-        "mobileFee": "",
-        "salePrice": "0",
-        "saleTitle": "",
-        "detailType": "Exterior",
-        "durationUi": "1-2",
-        "description": "The Premium Exterior Detail is designed to revitalize your vehicle’s aesthetic and structural integrity. This service features a meticulous hand wash and comprehensive decontamination, paired with a targeted buff & polish to address specific surface imperfections. We perform a specialized headlight restoration to ensure crystal-clear visibility, followed by a hand-applied Carnauba wax for a deep luster and an enduring hydrophobic shield against the elements.",
-        "monthlyFlat": "0",
-        "subCategory": "Sedan",
-        "Created Date": "2026-08-13T17:59:51Z",
-        "Updated Date": "2026-10-05T18:23:00Z",
-        "biWeeklyFlat": "0",
-        "packageLevel": "Premium",
-        "quarterlyFlat": "0",
-        "monthlyPercent": "10",
-        "biWeeklyPercent": "15",
-        "discountPercent": "0",
-        "quarterlyPercent": "5"
-      },
-      "sub_category": "Sedan",
-      "package_level": "Premium",
-      "bi_weekly_flat": 0,
-      "quarterly_flat": 0,
-      "monthly_percent": 10,
-      "discount_percent": 0,
-      "service_category": "Auto",
-      "wix_created_date": "2026-08-13T17:59:51Z",
-      "wix_updated_date": "2026-10-05T18:23:00Z",
-      "bi_weekly_percent": 15,
-      "quarterly_percent": 5,
-      "main_display_image": "wix:image://v1/694137_86d3005292514913971928bdb1755d9d~mv2.jpg/LamborghiniSUVrear_edited.jpg#originWidth=2572&originHeight=1443",
-      "exterior_description": "The Premium Exterior Detail is designed to revitalize your vehicle’s aesthetic and structural integrity. This service features a meticulous hand wash and comprehensive decontamination, paired with a targeted buff & polish to address specific surface imperfections. We perform a specialized headlight restoration to ensure crystal-clear visibility, followed by a hand-applied Carnauba wax for a deep luster an
-
 === TABLE: ecmd_site_blueprints ===
 {
   "table": "ecmd_site_blueprints",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 106,
   "exportedRowCount": 106,
   "rows": [
@@ -5704,7 +5311,7 @@ $function$
 === TABLE: ecmd_site_menu_buttons ===
 {
   "table": "ecmd_site_menu_buttons",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 17,
   "exportedRowCount": 17,
   "rows": [
@@ -5986,7 +5593,7 @@ $function$
 === TABLE: ecmd_whats_included ===
 {
   "table": "ecmd_whats_included",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 30,
   "exportedRowCount": 30,
   "rows": [
@@ -6167,7 +5774,7 @@ $function$
 === TABLE: ecmd_wix_ai_brain_master_index ===
 {
   "table": "ecmd_wix_ai_brain_master_index",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 7,
   "exportedRowCount": 7,
   "rows": [
@@ -6380,7 +5987,7 @@ $function$
 === TABLE: ecmd_wix_ai_capabilities_rules ===
 {
   "table": "ecmd_wix_ai_capabilities_rules",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 15,
   "exportedRowCount": 15,
   "rows": [
@@ -6772,7 +6379,7 @@ $function$
 === TABLE: ecmd_wix_ai_persona_response_rules ===
 {
   "table": "ecmd_wix_ai_persona_response_rules",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -6922,7 +6529,7 @@ $function$
 === TABLE: ecmd_wix_availability_rules ===
 {
   "table": "ecmd_wix_availability_rules",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -7068,7 +6675,7 @@ $function$
 === TABLE: ecmd_wix_calendar_time_slots ===
 {
   "table": "ecmd_wix_calendar_time_slots",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 3,
   "exportedRowCount": 3,
   "rows": [
@@ -7156,7 +6763,7 @@ $function$
 === TABLE: ecmd_wix_code_and_blueprints ===
 {
   "table": "ecmd_wix_code_and_blueprints",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 80,
   "exportedRowCount": 80,
   "rows": [
@@ -7205,7 +6812,7 @@ $function$
 === TABLE: ecmd_wix_discounts ===
 {
   "table": "ecmd_wix_discounts",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -7234,7 +6841,7 @@ $function$
 === TABLE: ecmd_wix_global_settings ===
 {
   "table": "ecmd_wix_global_settings",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -7261,7 +6868,7 @@ $function$
 === TABLE: ecmd_wix_legacy_vault ===
 {
   "table": "ecmd_wix_legacy_vault",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 106,
   "exportedRowCount": 106,
   "rows": [
@@ -7312,7 +6919,7 @@ $function$
 === TABLE: ecmd_wix_profile_buttons ===
 {
   "table": "ecmd_wix_profile_buttons",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 0,
   "exportedRowCount": 0,
   "rows": []
@@ -7321,7 +6928,7 @@ $function$
 === TABLE: ecmd_wix_promo_codes ===
 {
   "table": "ecmd_wix_promo_codes",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 0,
   "exportedRowCount": 0,
   "rows": []
@@ -7330,7 +6937,7 @@ $function$
 === TABLE: ecmd_wix_site_buttons ===
 {
   "table": "ecmd_wix_site_buttons",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 81,
   "exportedRowCount": 81,
   "rows": [
@@ -8066,7 +7673,7 @@ $function$
 === TABLE: ecmd_wix_vehicle_categories ===
 {
   "table": "ecmd_wix_vehicle_categories",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "exportedAt": "2026-11-30T07:01:35.126Z",
   "totalRowsInDb": 14,
   "exportedRowCount": 14,
   "rows": [

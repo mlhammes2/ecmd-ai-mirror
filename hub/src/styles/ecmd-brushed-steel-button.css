@@ -212,3 +212,17 @@
     box-sizing: border-box !important;
   }
 }
+/* Lock movement/position when selected & lockPositionWhenSelected is enabled */
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"],
+[data-ecmd-lock-selected="true"][aria-pressed="true"],
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"]:hover,
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"]:active,
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"]:focus-visible {
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+}

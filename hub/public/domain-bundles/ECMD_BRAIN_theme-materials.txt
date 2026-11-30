@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-11-30T07:01:19.896Z
+Updated: 2026-11-30T18:34:37.709Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (870L) ====================
@@ -896,7 +896,7 @@ export function EcmdBrushedMetalButton(props: EcmdBrushedSteelButtonProps) {
 export default EcmdBrushedMetalButton;
 
 
-==================== FILE: src/components/EcmdBrushedMetalSurface.tsx (513L) ====================
+==================== FILE: src/components/EcmdBrushedMetalSurface.tsx (515L) ====================
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type MetalFinishPreset = "steel" | "aluminum" | "graphite";
@@ -1411,7 +1411,7 @@ export function EcmdBrushedMetalStudioControl(props: any) {
 export default EcmdBrushedMetalSurface;
 
 
-==================== FILE: src/components/EcmdBrushedSteelButton.tsx (664L) ====================
+==================== FILE: src/components/EcmdBrushedSteelButton.tsx (666L) ====================
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import "../styles/ecmd-brushed-steel-button.css";
 import { METAL_THEME_SYNC_EVENT, resolveMatchedMetalGroupForElement, type ResolvedMetalGroupProps } from "./EcmdMetalButtonThemeGroupSection";
@@ -23419,7 +23419,7 @@ export function copyImageGroupAttributes(
 }
 
 
-==================== FILE: src/styles/ecmd-brushed-steel-button.css (215L) ====================
+==================== FILE: src/styles/ecmd-brushed-steel-button.css (229L) ====================
 ﻿.ecmd-steel-button-root.button-mount {
   padding: 4px 0;
   width: min(var(--button-width, 220px), 100%);

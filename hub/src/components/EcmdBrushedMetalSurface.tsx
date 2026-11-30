@@ -3,6 +3,7 @@ import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties,
 export type MetalFinishPreset = "steel" | "aluminum" | "graphite";
 
 export interface EcmdBrushedMetalSurfaceProps {
+  lockPositionWhenSelected?: boolean;
   finishPreset?: MetalFinishPreset;
   baseMetalTint?: string;
   highlightIntensity?: number;
@@ -95,6 +96,7 @@ function toCssSize(val: string | number | undefined, fallback: string): string {
 }
 
 export function EcmdBrushedMetalSurface({
+  lockPositionWhenSelected = false,
   finishPreset = "steel",
   baseMetalTint,
   highlightIntensity,
@@ -222,7 +224,7 @@ export function EcmdBrushedMetalSurface({
   };
 
   return (
-    <div
+    <div data-ecmd-lock-selected={lockPositionWhenSelected ? "true" : undefined}
       data-ecmd-metal-id={uid}
       data-ecmd-finish={activePresetKey}
       className={`ecmd-brushed-metal-surface ${className}`.trim()}
