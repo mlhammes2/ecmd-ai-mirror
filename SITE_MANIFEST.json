@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T19:03:12.348Z",
+  "generatedAt": "2026-11-30T19:05:54.889Z",
   "latestTurn": "TURN-107",
   "counts": {
-    "totalFiles": 532,
-    "hubFiles": 386,
+    "totalFiles": 533,
+    "hubFiles": 387,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T19:02:59.408Z",
+    "exportedAt": "2026-11-30T19:05:40.688Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1019,7 +1019,7 @@
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 6956,
+      "sizeBytes": 13225,
       "purpose": "JSON data / config"
     },
     {
@@ -1313,7 +1313,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 345953,
+      "sizeBytes": 344239,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1327,14 +1327,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 995540,
+      "sizeBytes": 621834,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1975,
+      "sizeBytes": 2659,
       "purpose": "JSON data / config"
     },
     {
@@ -2020,7 +2020,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 6956,
+      "sizeBytes": 13225,
       "purpose": "JSON data / config"
     },
     {
@@ -2281,6 +2281,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_sync_auth_from_blueprint.mjs",
       "sizeBytes": 36766,
       "purpose": "exports: ECMD_AUTH_LOGO_DATA_URI, EcmdAuthModalControllerProps, EcmdAuthModalController"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_sync_metal_button_group_upgrades.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_sync_metal_button_group_upgrades.mjs",
+      "sizeBytes": 2258,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
