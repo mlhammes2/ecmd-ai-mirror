@@ -1,10 +1,10 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-11-30T22:39:24.620Z",
+  "generatedAt": "2026-11-30T23:10:19.592Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
-    "totalHubFiles": 156,
-    "registeredPlasmicComponents": 12,
+    "totalHubFiles": 159,
+    "registeredPlasmicComponents": 13,
     "mappedSupabaseTables": 30,
     "keyScriptsCount": 17
   },
@@ -80,6 +80,12 @@
       "symbol": "EcmdBrushedMetalButton",
       "name": "BrushedMetalButton",
       "displayName": "BrushedMetalButton",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdAutomotivePaintSurface",
+      "name": "AutomotivePaintSurface",
+      "displayName": "AutomotivePaintSurface",
       "importPath": ""
     }
   ],
@@ -1030,6 +1036,30 @@
           ]
         },
         {
+          "path": "src/components/EcmdAutomotivePaintPopupControls.tsx",
+          "lines": 928,
+          "exports": [
+            "AUTO_PAINT_PRESETS",
+            "parseAutoPaintPopup",
+            "EcmdAutoPaintFinishPopupControl",
+            "EcmdAutoPaintBezelPopupControl",
+            "EcmdAutoPaintLightingPopupControl"
+          ],
+          "tables": [
+            "ecmd_auto_paint_popup_v1"
+          ]
+        },
+        {
+          "path": "src/components/EcmdAutomotivePaintSurface.tsx",
+          "lines": 734,
+          "exports": [
+            "hexToRgbTuple",
+            "sdRoundBoxWithGrad",
+            "renderAutomotiveSurfaceBuffer",
+            "EcmdAutomotivePaintSurface"
+          ]
+        },
+        {
           "path": "src/components/ui/accordion.tsx",
           "lines": 52
         },
@@ -1357,7 +1387,7 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1217,
+          "lines": 1339,
           "exports": [
             "PLASMIC"
           ],
@@ -1442,6 +1472,13 @@
         {
           "path": "src/test/app-routing.test.tsx",
           "lines": 36
+        },
+        {
+          "path": "src/test/automotive-paint-surface.test.tsx",
+          "lines": 91,
+          "domIds": [
+            "#siteFooter"
+          ]
         },
         {
           "path": "src/test/ecmd-telemetry-breakpoint.test.tsx",

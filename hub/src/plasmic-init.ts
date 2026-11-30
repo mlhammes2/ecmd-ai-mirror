@@ -6,6 +6,12 @@ import {
 } from "./components/EcmdMetalButtonPopupControls";
 import { EcmdBrushedMetalButton } from "./components/EcmdBrushedMetalButton";
 import { EcmdBrushedMetalSurface } from "./components/EcmdBrushedMetalSurface";
+import { EcmdAutomotivePaintSurface } from "./components/EcmdAutomotivePaintSurface";
+import {
+  EcmdAutoPaintFinishPopupControl,
+  EcmdAutoPaintBezelPopupControl,
+  EcmdAutoPaintLightingPopupControl,
+} from "./components/EcmdAutomotivePaintPopupControls";
 import "./lib/ecmdRuntimeBoot";
 import { initPlasmicLoader } from "@plasmicapp/loader-react";
 import { bindEcmdPlasmicLoader, registerEcmdComponent, reportEcmdRuntimeError } from "./lib/ecmdLiveComponentTelemetry";
@@ -1214,3 +1220,119 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
     },
   } as any,
 });
+
+
+// === ECMD_AUTOMOTIVE_PAINT_SURFACE_START ===
+registerEcmdComponent(EcmdAutomotivePaintSurface, {
+  name: "AutomotivePaintSurface",
+  displayName: "Automotive Paint Surface (Clear-Coat & Chrome)",
+  importPath: "./src/components/EcmdAutomotivePaintSurface",
+  props: {
+    preset: {
+      type: "choice",
+      options: [
+        { value: "obsidian-black", label: "Obsidian Piano Black" },
+        { value: "emerald-metallic", label: "Emerald Coast Metallic" },
+        { value: "guards-red", label: "Concours Rosso Red" },
+        { value: "miami-blue", label: "Riviera Miami Blue" },
+        { value: "pearl-white", label: "Bianco Isis Pearl" },
+        { value: "liquid-gunmetal", label: "Grigio Liquid Gunmetal" },
+        { value: "midnight-sapphire", label: "Midnight Sapphire Metallic" },
+        { value: "viola-parsifae", label: "Viola Pearl Candy" },
+      ],
+      defaultValue: "obsidian-black",
+      displayName: "Showroom Paint Preset",
+    },
+    paintColor: {
+      type: "color",
+      displayName: "Custom Paint Basecoat Color",
+    },
+    bezelMode: {
+      type: "choice",
+      options: [
+        { value: "chrome-bezel", label: "Tubular Mirror Chrome Border" },
+        { value: "sculpted-cushion", label: "Sculpted Painted Cushion + Seam" },
+        { value: "flush-panel", label: "Borderless Curved Car Panel" },
+      ],
+      defaultValue: "chrome-bezel",
+      displayName: "Chrome / Bezel Architecture",
+    },
+    finishSettings: {
+      type: "custom",
+      control: EcmdAutoPaintFinishPopupControl as any,
+      displayName: "Paint Color, Flake & Clear-Coat (Popup)",
+    },
+    bezelSettings: {
+      type: "custom",
+      control: EcmdAutoPaintBezelPopupControl as any,
+      displayName: "Chrome Border & Sculpted Bezel (Popup)",
+    },
+    lightingSettings: {
+      type: "custom",
+      control: EcmdAutoPaintLightingPopupControl as any,
+      displayName: "Studio Light Glare & Edge Bending (Popup)",
+    },
+    interactiveTiltGlare: {
+      type: "boolean",
+      defaultValue: true,
+      displayName: "Interactive Cursor Glare Motion",
+    },
+    transparentSurface: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Transparent Surface",
+    },
+    borderRadius: {
+      type: "string",
+      defaultValue: "28px",
+      displayName: "Corner Radius (0px - 999px)",
+    },
+    padding: {
+      type: "string",
+      defaultValue: "28px",
+      displayName: "Padding",
+    },
+    minHeight: {
+      type: "string",
+      defaultValue: "140px",
+      displayName: "Min Height",
+    },
+    themeGroup: {
+      type: "custom",
+      control: EcmdGroupSelectControl as any,
+      defaultValue: "none",
+      displayName: "Site Themes Group",
+    },
+    customClass: {
+      type: "string",
+      displayName: "Custom CSS Class",
+    },
+    elementId: {
+      type: "string",
+      displayName: "Element ID",
+    },
+    stickTo: {
+      type: "string",
+      displayName: "Stick To Target (data-ecmd-stick-to)",
+    },
+    textColor: {
+      type: "color",
+      displayName: "Text Color Override",
+    },
+    autoContrastText: {
+      type: "boolean",
+      defaultValue: true,
+      displayName: "Auto Contrast Text",
+    },
+    allowOverflow: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Allow Child Dropdown Overflow",
+    },
+    children: {
+      type: "slot",
+      displayName: "Content",
+    },
+  } as any,
+});
+// === ECMD_AUTOMOTIVE_PAINT_SURFACE_END ===

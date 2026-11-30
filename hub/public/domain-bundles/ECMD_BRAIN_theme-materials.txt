@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-11-30T22:39:24.709Z
+Updated: 2026-11-30T23:10:19.666Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (871L) ====================
@@ -926,6 +926,7 @@ export interface EcmdBrushedMetalSurfaceProps {
   stickTo?: string | undefined;
   "data-ecmd-stick-to"?: string | undefined;
   allowOverflow?: boolean | undefined;
+  transparentSurface?: boolean | undefined;
   lockPositionWhenSelected?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   mounting?: MetalButtonMountingMode | undefined;
@@ -1173,7 +1174,8 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
 
   const resolvedMounting: MetalButtonMountingMode =
     finCfg.mounting ?? props.mounting ?? grpCfg?.mounting ?? "Raised / Extruded";
-  const isSeamless = resolvedMounting === "Flush seamless";
+  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? grpCfg?.transparentSurface ?? false);
+  const isSeamless = resolvedMounting === "Flush seamless" || resolvedTransparent;
   const isRaised = resolvedMounting === "Raised / Extruded";
   const resolvedMatchSides = Boolean(finCfg.matchSides ?? props.matchSides ?? grpCfg?.matchSides ?? false);
 
@@ -1345,8 +1347,8 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
   position: relative;
   isolation: isolate;
   overflow: ${allowOverflow ? "visible" : "hidden"};
-  background-color: var(--metal-tint);
-  background-image: ${bgImageCss};
+  background-color: ${resolvedTransparent ? "transparent" : "var(--metal-tint)"};
+  background-image: ${resolvedTransparent ? "none" : bgImageCss};
   border: ${borderCss};
   box-shadow: ${boxShadowCss};
   transition: transform ${resolvedHoverSpeed}ms cubic-bezier(.22,1,.36,1), box-shadow ${resolvedHoverSpeed}ms cubic-bezier(.22,1,.36,1);
@@ -1361,15 +1363,15 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
   border-radius: inherit;
 }
 [data-ecmd-metal-id="${uid}"]::before {
-  background: ${sheenBgCss};
-  opacity: var(--highlight-intensity);
+  background: ${resolvedTransparent ? "none" : sheenBgCss};
+  opacity: ${resolvedTransparent ? 0 : "var(--highlight-intensity)"};
 }
 [data-ecmd-metal-id="${uid}"]::after {
-  background-image: ${grainUri};
+  background-image: ${resolvedTransparent ? "none" : grainUri};
   background-repeat: repeat;
   background-size: ${grainSize};
   mix-blend-mode: multiply;
-  opacity: var(--grain-opacity);
+  opacity: ${resolvedTransparent ? 0 : "var(--grain-opacity)"};
 }
 `;
   }, [
@@ -1449,6 +1451,7 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
       data-ecmd-finish={activePresetKey}
       data-ecmd-grain={resolvedGrainStyle}
       data-ecmd-mounting={resolvedMounting}
+      data-ecmd-transparent={resolvedTransparent ? "true" : "false"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={combinedClassName}
@@ -1864,6 +1867,7 @@ const BUILTIN_ICON_PATHS: Record<string, ReactNode> = {
 };
 
 export interface EcmdBrushedSteelButtonProps {
+  transparentSurface?: boolean | undefined;
   lockPositionWhenSelected?: boolean | undefined;
   id?: string | undefined;
   elementId?: string | undefined;
@@ -2166,7 +2170,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
 
   const resolvedMounting: MetalButtonMountingMode =
     finCfg.mounting ?? props.mounting ?? grpAny["mounting"] ?? "Raised / Extruded";
-  const isSeamless = resolvedMounting === "Flush seamless";
+  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? grpAny["transparentSurface"] ?? false);
+  const isSeamless = resolvedMounting === "Flush seamless" || resolvedTransparent;
   const isRaised = resolvedMounting === "Raised / Extruded";
   const resolvedMatchSides = Boolean(finCfg.matchSides ?? props.matchSides ?? grpAny["matchSides"] ?? false);
 
@@ -2358,7 +2363,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
 
   const hasCustomTint = resolvedTint.toUpperCase() !== "#A8ADB2";
   const hasCustomRadialOverlay =
-    !isLinearGrain && (hasCustomTint || resolvedHighlight !== 65 || resolvedAngle !== 110 || resolvedGrain !== 18);
+    !resolvedTransparent && !isLinearGrain && (hasCustomTint || resolvedHighlight !== 65 || resolvedAngle !== 110 || resolvedGrain !== 18);
 
   const resolvedEdgeGlowEnabled = (behCfg.edgeGlow ?? props.edgeGlow ?? grpAny["edgeGlow"]) !== false;
   const resolvedGlowShadowColor = String(behCfg.glowShadowColor ?? props.glowShadowColor ?? grpCfg?.glowShadowColor ?? "#54E9EA").trim() || "#54E9EA";
@@ -2417,7 +2422,21 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
         `[data-ecmd-steel-btn="${btnUid}"]::before { box-shadow: 0 0 3px 1px ${c1}, 0 3px 10px 2px ${c2}, 0 7px 24px 5px ${c3}, 0 12px 46px 9px ${c4} !important; }`
       );
     }
-    if (isLinearGrain) {
+    if (resolvedTransparent) {
+      rules.push(`
+[data-ecmd-steel-btn="${btnUid}"],
+[data-ecmd-steel-btn="${btnUid}"] .steel-face {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+[data-ecmd-steel-btn="${btnUid}"] .steel-face::before,
+[data-ecmd-steel-btn="${btnUid}"] .steel-face::after {
+  opacity: 0 !important;
+  background: none !important;
+}
+`);
+    } else if (isLinearGrain) {
       rules.push(`
 [data-ecmd-steel-btn="${btnUid}"] .steel-face {
   background-color: ${resolvedTint} !important;
@@ -2456,6 +2475,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     btnUid,
     resolvedEdgeGlowEnabled,
     resolvedGlowShadowColor,
+    resolvedTransparent,
     isLinearGrain,
     resolvedTint,
     resolvedAngle,
@@ -2651,6 +2671,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
       data-ecmd-finish={activeFinish}
       data-ecmd-grain={resolvedGrainStyle}
       data-ecmd-mounting={resolvedMounting}
+      data-ecmd-transparent={resolvedTransparent ? "true" : "false"}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       {...((props.stickTo || props["data-ecmd-stick-to"]) ? { "data-ecmd-stick-to": String(props.stickTo || props["data-ecmd-stick-to"]).trim() } : {})}
@@ -8958,6 +8979,7 @@ export interface MetalButtonLabelPopupConfig {
 }
 
 export interface MetalButtonFinishPopupConfig {
+  transparentSurface?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   finish?: MetalButtonFinishPreset | undefined;
   tint?: string | undefined;
@@ -10021,6 +10043,14 @@ export function EcmdMetalButtonFinishPopupControl(props: any) {
           <>
             <div style={sectionCardStyle}>
               <span style={sectionTitleStyle}>Surface Mounting Profile</span>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, fontWeight: 700, color: "#0F766E", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(cur.transparentSurface)}
+                  onChange={(e) => update({ transparentSurface: e.target.checked })}
+                />
+                Transparent Surface (Hide Metal Fill, Grain &amp; Rim)
+              </label>
               <label style={fieldLabelStyle}>
                 Button Profile / Mounting Mode
                 <select
@@ -10508,6 +10538,7 @@ export const METAL_BUTTON_PROFILE_ID = "metal-button";
 export const METAL_THEME_SYNC_EVENT = "ecmd-metal-theme-groups-sync";
 
 export interface MetalButtonPaletteSlice {
+  transparentSurface?: boolean | undefined;
   finish?: MetalButtonFinishPreset | undefined;
   tint?: string | undefined;
   highlight?: number | undefined;
@@ -10537,6 +10568,7 @@ export interface MetalButtonPaletteSlice {
 }
 
 export interface MetalButtonGroupConfig {
+  transparentSurface?: boolean | undefined;
   enabled?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   mounting?: MetalButtonMountingMode | undefined;
@@ -10638,6 +10670,7 @@ function matchesBreakpoint(bp: "all" | "desktop" | "tablet" | "mobile" | undefin
 }
 
 export interface ResolvedMetalGroupProps {
+  transparentSurface?: boolean | undefined;
   contentMode?: MetalButtonContentMode | undefined;
   icon?: string | undefined;
   iconSvg?: string | undefined;
@@ -10738,11 +10771,13 @@ export function resolveMatchedMetalGroupForElement(
       pal[k] !== undefined ? pal[k] : fallbackPal[k];
 
     const resolvedMatchSides = pickPal("matchSides") !== undefined ? pickPal("matchSides") : cfg.matchSides;
+    const resolvedTransparent = pickPal("transparentSurface") !== undefined ? pickPal("transparentSurface") : cfg.transparentSurface;
     const resolvedContrast = pickPal("contrast") !== undefined ? pickPal("contrast") : cfg.contrast;
 
     merged = {
       ...(merged || {}),
       ...(cfg.grainStyle !== undefined ? { grainStyle: cfg.grainStyle } : {}),
+      ...(resolvedTransparent !== undefined ? { transparentSurface: resolvedTransparent } : {}),
       ...(cfg.mounting !== undefined ? { mounting: cfg.mounting } : {}),
       ...(resolvedMatchSides !== undefined ? { matchSides: resolvedMatchSides } : {}),
       ...(cfg.lockPositionWhenSelected !== undefined ? { lockPositionWhenSelected: cfg.lockPositionWhenSelected } : {}),
@@ -11198,6 +11233,18 @@ export function EcmdMetalButtonThemeGroupSection({
         <>
           <div style={cardBox}>
             <span style={secTitle}>Surface Mounting &amp; Rim Sync</span>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 700, color: "#0F766E", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(pal.transparentSurface ?? cfg.transparentSurface)}
+                onChange={(e) => {
+                  patchShared({ transparentSurface: e.target.checked });
+                  patchPalette({ transparentSurface: e.target.checked });
+                }}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Transparent Surface (Hide Metal Fill, Grain &amp; Rim)
+            </label>
             <label style={{ display: "grid", gap: 3, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
               Button Profile / Mounting Mode
               <select
@@ -25309,6 +25356,34 @@ describe("BrushedMetalSurface Alloy Upgrade, Metal Surfaces Group & Stick-To", (
     expect(root.getAttribute("data-ecmd-mounting")).toBe("Flush seamless");
     expect(root.style.borderRadius).toBe("48px");
 
+    publishActiveMetalButtonGroups("cl", []);
+  });
+
+  it("supports transparentSurface toggle directly and via Metal Surfaces group", () => {
+    const direct = render(
+      <EcmdBrushedMetalSurface transparentSurface={true}>
+        <span>Clear Tray</span>
+      </EcmdBrushedMetalSurface>
+    );
+    const directRoot = direct.container.querySelector(".ecmd-brushed-metal-surface") as HTMLElement;
+    expect(directRoot.getAttribute("data-ecmd-transparent")).toBe("true");
+    expect(direct.container.innerHTML).toContain("background-color: transparent");
+
+    publishActiveMetalButtonGroups("cl", [
+      {
+        id: 9,
+        selector: ".clear-metal-group",
+        breakpointTarget: "all",
+        config: { enabled: true, transparentSurface: true },
+      },
+    ]);
+    const grouped = render(
+      <EcmdBrushedMetalSurface customClass="clear-metal-group">
+        <span>Group Clear Tray</span>
+      </EcmdBrushedMetalSurface>
+    );
+    const grpRoot = grouped.container.querySelector(".ecmd-brushed-metal-surface") as HTMLElement;
+    expect(grpRoot.getAttribute("data-ecmd-transparent")).toBe("true");
     publishActiveMetalButtonGroups("cl", []);
   });
 });
