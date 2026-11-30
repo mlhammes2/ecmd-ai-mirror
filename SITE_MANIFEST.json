@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T19:21:20.880Z",
-  "latestTurn": "TURN-109",
+  "generatedAt": "2026-11-30T19:22:21.991Z",
+  "latestTurn": "TURN-110",
   "counts": {
-    "totalFiles": 534,
+    "totalFiles": 533,
     "hubFiles": 388,
     "runnerFiles": 117,
-    "supabaseMirrorFiles": 29,
+    "supabaseMirrorFiles": 28,
     "registeredPlasmicComponents": 12,
     "supabasePublicTables": 57,
-    "supabaseMirroredTables": 25,
-    "secretsRedacted": 84
+    "supabaseMirroredTables": 24,
+    "secretsRedacted": 72
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T19:21:05.658Z",
+    "exportedAt": "2026-11-30T19:21:42.501Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 95,
+        "row_count": 96,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -364,7 +364,6 @@
     ],
     "mirroredTables": [
       "ecmd_advanced_suggestions",
-      "ecmd_ai_registry",
       "ecmd_brain",
       "ecmd_diagnostic_runs",
       "ecmd_external_ai_cms",
@@ -4496,13 +4495,6 @@
     },
     {
       "section": "supabase-mirror",
-      "path": "supabase-mirror/tables/ecmd_ai_registry.json",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_ai_registry.json",
-      "sizeBytes": 38480,
-      "purpose": "Supabase public.ecmd_ai_registry table snapshot (scrubbed)"
-    },
-    {
-      "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_brain.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_brain.json",
       "sizeBytes": 690955,
@@ -4533,7 +4525,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 500516,
+      "sizeBytes": 500992,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
