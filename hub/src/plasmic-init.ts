@@ -809,6 +809,11 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
   displayName: "Button: Brushed Steel",
   importPath: "./src/components/EcmdBrushedSteelButton",
   props: {
+      lockPositionWhenSelected: {
+        type: "boolean",
+        displayName: "Lock Position When Selected",
+        defaultValue: false,
+      },
     label: {
       type: "string",
       defaultValue: "Exterior",

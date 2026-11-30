@@ -1,6 +1,6 @@
 ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
-Updated: 2026-11-30T18:34:37.690Z
-Mapped Supabase Tables: ecmd_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
+Updated: 2026-11-30T18:40:49.545Z
+Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
 
 ==================== FILE: src/components/EcmdPackagesRepeater.tsx (1050L) ====================
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";

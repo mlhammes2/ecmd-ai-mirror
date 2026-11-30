@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-104",
+  "refCode": "TURN-105",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-11-30T18:34:50.479Z",
+  "updatedAt": "2026-11-30T18:41:02.234Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-104 (Fix lockPositionWhenSelected in EcmdBrushedSteelButton.tsx)",
+  "errorsSummary": "0 final compiler errors | TURN-105 (Register lockPositionWhenSelected Prop in Plasmic)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",

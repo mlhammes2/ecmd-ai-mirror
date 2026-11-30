@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-11-30T18:34:37.624Z",
+  "generatedAt": "2026-11-30T18:40:49.478Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 154,
     "registeredPlasmicComponents": 12,
-    "mappedSupabaseTables": 29,
+    "mappedSupabaseTables": 30,
     "keyScriptsCount": 17
   },
   "routes": [],
@@ -267,6 +267,7 @@
       ],
       "supabaseTables": [
         "ecmd_packages",
+        "ecmd_service_packages",
         "ecmd_whats_included",
         "ecmd_wix_vehicle_categories"
       ]
@@ -1344,7 +1345,7 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1090,
+          "lines": 1095,
           "exports": [
             "PLASMIC"
           ]

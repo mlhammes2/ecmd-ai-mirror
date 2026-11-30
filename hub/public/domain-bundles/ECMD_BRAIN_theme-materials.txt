@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-11-30T18:34:37.709Z
+Updated: 2026-11-30T18:40:49.565Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (870L) ====================
@@ -902,6 +902,7 @@ import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties,
 export type MetalFinishPreset = "steel" | "aluminum" | "graphite";
 
 export interface EcmdBrushedMetalSurfaceProps {
+  lockPositionWhenSelected?: boolean;
   finishPreset?: MetalFinishPreset;
   baseMetalTint?: string;
   highlightIntensity?: number;
@@ -994,6 +995,7 @@ function toCssSize(val: string | number | undefined, fallback: string): string {
 }
 
 export function EcmdBrushedMetalSurface({
+  lockPositionWhenSelected = false,
   finishPreset = "steel",
   baseMetalTint,
   highlightIntensity,
@@ -1121,7 +1123,7 @@ export function EcmdBrushedMetalSurface({
   };
 
   return (
-    <div
+    <div data-ecmd-lock-selected={lockPositionWhenSelected ? "true" : undefined}
       data-ecmd-metal-id={uid}
       data-ecmd-finish={activePresetKey}
       className={`ecmd-brushed-metal-surface ${className}`.trim()}
@@ -1430,6 +1432,7 @@ import {
 export type EcmdButtonMode = ButtonClickSelectionMode;
 
 export interface EcmdBrushedSteelButtonProps {
+  lockPositionWhenSelected?: boolean;
   id?: string;
   elementId?: string;
   label?: string;
@@ -1572,6 +1575,7 @@ function isAutoMomentary(resolvedId?: string, label?: string, rootEl?: HTMLEleme
 }
 
 export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
+  const lockPositionWhenSelected = Boolean((props as { lockPositionWhenSelected?: boolean } | undefined)?.lockPositionWhenSelected);
   const {
     id,
     elementId,
@@ -1920,7 +1924,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const resolvedLabelText = typeof label === "string" && label.length > 0 ? label : "Exterior";
 
   return (
-    <div
+    <div data-ecmd-lock-selected={lockPositionWhenSelected ? "true" : undefined}
       ref={rootRef}
       id={resolvedId}
       data-ecmd-btn-mode={effectiveMomentary ? "momentary" : resolvedMode}
@@ -23633,6 +23637,20 @@ export function copyImageGroupAttributes(
     min-width: 0 !important;
     box-sizing: border-box !important;
   }
+}
+/* Lock movement/position when selected & lockPositionWhenSelected is enabled */
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"],
+[data-ecmd-lock-selected="true"][aria-pressed="true"],
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"]:hover,
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"]:active,
+[data-ecmd-lock-selected="true"][data-ecmd-selected="true"]:focus-visible {
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  left: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
 }
 
 
