@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-084",
+  "refCode": "TURN-085",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-11-30T03:46:33.255Z",
+  "updatedAt": "2026-11-30T04:05:01.915Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-084 (Ensure Brushed Metal Button Label Prop Edits Cleanly)",
+  "errorsSummary": "0 final compiler errors | TURN-085 (Add Full Props & Label Inner/Outer Text Shadows to Both Metal Buttons)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",

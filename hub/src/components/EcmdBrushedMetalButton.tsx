@@ -3,6 +3,7 @@ import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties,
 export type AlloyFinishPreset = "Steel" | "Aluminum" | "Graphite";
 
 export interface EcmdBrushedMetalButtonProps {
+  label?: string;
   finish?: AlloyFinishPreset;
   tint?: string;
   highlight?: number;
@@ -16,10 +17,21 @@ export interface EcmdBrushedMetalButtonProps {
   glowColor?: string;
   glowIntensity?: number;
   glowSize?: number;
-  label?: string;
   font?: string;
   fontSize?: number;
+  fontWeight?: string | number;
+  labelColor?: string;
   labelColorOverride?: string;
+  textInnerShadowX?: number;
+  textInnerShadowY?: number;
+  textInnerShadowBlur?: number;
+  textInnerShadowColor?: string;
+  textInnerShadowOpacity?: number;
+  textOuterShadowX?: number;
+  textOuterShadowY?: number;
+  textOuterShadowBlur?: number;
+  textOuterShadowColor?: string;
+  textOuterShadowOpacity?: number;
   shadowX?: number;
   shadowY?: number;
   shadowBlur?: number;
@@ -27,6 +39,7 @@ export interface EcmdBrushedMetalButtonProps {
   shadowColor?: string;
   pressed?: boolean;
   defaultPressed?: boolean;
+  useCustomSlot?: boolean;
   onPressedChange?: (pressed: boolean) => void;
   onClick?: () => void;
   children?: ReactNode;
@@ -58,7 +71,7 @@ function computeLabelColor(tintHex: string, highlightPct: number): string {
   const r0 = parseInt(matches[0] ?? "a8", 16) / 255;
   const g0 = parseInt(matches[1] ?? "ad", 16) / 255;
   const b0 = parseInt(matches[2] ?? "b2", 16) / 255;
-  const weights = [0.2126, 0.7152, 0.0722];
+  const weights: [number, number, number] = [0.2126, 0.7152, 0.0722];
 
   const luminance = (channels: [number, number, number]) => {
     let sum = 0;
@@ -83,7 +96,9 @@ function computeLabelColor(tintHex: string, highlightPct: number): string {
   const lightest = luminance(lightChannels);
   return (darkest + 0.05) / 0.05 >= 1.05 / (lightest + 0.05) ? "#101613" : "#ffffff";
 }
+
 export function EcmdBrushedMetalButton({
+  label = "Exterior",
   finish = "Steel",
   tint,
   highlight,
@@ -97,10 +112,21 @@ export function EcmdBrushedMetalButton({
   glowColor = "#a3ad87",
   glowIntensity = 6.3,
   glowSize = 580,
-  label = "Exterior",
   font = '"DM Sans", sans-serif',
   fontSize = 19,
+  fontWeight = "700",
+  labelColor,
   labelColorOverride,
+  textInnerShadowX = 0,
+  textInnerShadowY = 1,
+  textInnerShadowBlur = 0.8,
+  textInnerShadowColor = "#000000",
+  textInnerShadowOpacity = 0,
+  textOuterShadowX = 0,
+  textOuterShadowY = 1,
+  textOuterShadowBlur = 0.8,
+  textOuterShadowColor = "#ffffff",
+  textOuterShadowOpacity = 18,
   shadowX = 0,
   shadowY = 14,
   shadowBlur = 22,
@@ -108,6 +134,7 @@ export function EcmdBrushedMetalButton({
   shadowColor = "#000000",
   pressed,
   defaultPressed = false,
+  useCustomSlot = false,
   onPressedChange,
   onClick,
   children,
@@ -115,6 +142,7 @@ export function EcmdBrushedMetalButton({
   style,
 }: EcmdBrushedMetalButtonProps) {
   const uid = "ecmd-metal-btn-" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const filterId = uid + "-txt-fx";
   const activeFinish: AlloyFinishPreset =
     finish === "Aluminum" || finish === "Graphite" ? finish : "Steel";
   const preset = ALLOY_FINISH_PRESETS[activeFinish];
@@ -164,7 +192,8 @@ export function EcmdBrushedMetalButton({
   const resolvedDepth = clampNum(depth, 3, 0, 24);
   const resolvedGlowIntensity = clampNum(glowIntensity, 6.3, 0, 100);
   const resolvedGlowSize = clampNum(glowSize, 580, 120, 3840);
-  const resolvedFontSize = clampNum(fontSize, 19, 10, 160);
+  const resolvedFontSize = clampNum(fontSize, 19, 8, 160);
+  const resolvedFontWeight = String(fontWeight ?? "700").trim() || "700";
   const resolvedShadowX = clampNum(shadowX, 0, -100, 100);
   const resolvedShadowY = clampNum(shadowY, 14, -100, 150);
   const resolvedShadowBlur = clampNum(shadowBlur, 22, 0, 160);
@@ -172,8 +201,22 @@ export function EcmdBrushedMetalButton({
   const resolvedShadowColor = (shadowColor && shadowColor.trim()) || "#000000";
   const resolvedGlowColor = (glowColor && glowColor.trim()) || "#a3ad87";
   const resolvedLabel = typeof label === "string" && label.length > 0 ? label : "Exterior";
-  const resolvedTextColor =
-    (labelColorOverride && labelColorOverride.trim()) || computeLabelColor(resolvedTint, resolvedHighlight);
+
+  const explicitColor = (labelColor && labelColor.trim()) || (labelColorOverride && labelColorOverride.trim());
+  const resolvedTextColor = explicitColor || computeLabelColor(resolvedTint, resolvedHighlight);
+
+  const inOpacity = clampNum(textInnerShadowOpacity, 0, 0, 100) / 100;
+  const outOpacity = clampNum(textOuterShadowOpacity, 18, 0, 100) / 100;
+  const hasTextFilter = inOpacity > 0 || outOpacity > 0;
+  const inDx = clampNum(textInnerShadowX, 0, -50, 50);
+  const inDy = clampNum(textInnerShadowY, 1, -50, 50);
+  const inBlur = Math.max(0.01, clampNum(textInnerShadowBlur, 0.8, 0, 40));
+  const inColor = (textInnerShadowColor && textInnerShadowColor.trim()) || "#000000";
+
+  const outDx = clampNum(textOuterShadowX, 0, -50, 50);
+  const outDy = clampNum(textOuterShadowY, 1, -50, 50);
+  const outBlur = Math.max(0.01, clampNum(textOuterShadowBlur, 0.8, 0, 40));
+  const outColor = (textOuterShadowColor && textOuterShadowColor.trim()) || "#ffffff";
 
   const edgeTop = Number(((resolvedDepth * 2) / 3).toFixed(2));
   const pressedOffset = Math.min(resolvedDepth, 3);
@@ -203,6 +246,7 @@ export function EcmdBrushedMetalButton({
   --glow-size: ${resolvedGlowSize}px;
   --label-font: ${font};
   --label-size: ${resolvedFontSize}px;
+  --label-weight: ${resolvedFontWeight};
   --shadow-x: ${resolvedShadowX}px;
   --shadow-y: ${resolvedShadowY}px;
   --shadow-blur: ${resolvedShadowBlur}px;
@@ -325,13 +369,16 @@ export function EcmdBrushedMetalButton({
   z-index: 1;
   font-family: var(--label-font);
   font-size: var(--label-size);
+  font-weight: var(--label-weight);
   line-height: 1.1;
   letter-spacing: -.025em;
-  font-weight: 700;
   color: var(--label-color);
-  text-shadow: 0 1px 1px #ffffff30;
-  white-space: nowrap;
+  text-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
   padding: 2px 7px;
+  ${hasTextFilter ? `filter: url(#${filterId});` : ""}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -347,6 +394,8 @@ export function EcmdBrushedMetalButton({
 `;
   }, [
     uid,
+    filterId,
+    hasTextFilter,
     resolvedTint,
     resolvedHighlight,
     resolvedAngle,
@@ -363,6 +412,7 @@ export function EcmdBrushedMetalButton({
     resolvedGlowSize,
     font,
     resolvedFontSize,
+    resolvedFontWeight,
     resolvedShadowX,
     resolvedShadowY,
     resolvedShadowBlur,
@@ -381,21 +431,78 @@ export function EcmdBrushedMetalButton({
   };
 
   return (
-    <button
-      type="button"
-      data-ecmd-metal-btn={uid}
-      data-ecmd-finish={activeFinish}
-      aria-pressed={isPressed}
-      aria-label={resolvedLabel}
-      onClick={handlePress}
-      className={`ecmd-brushed-metal-button ${className}`.trim()}
-      style={style}
-    >
-      <style dangerouslySetInnerHTML={{ __html: cssBlock }} />
-      <span className="ecmd-metal-btn-face">
-        {children ?? <span className="ecmd-metal-btn-label">{resolvedLabel}</span>}
-      </span>
-    </button>
+    <div style={{ position: "relative", display: "inline-flex", maxWidth: "100%" }}>
+      {hasTextFilter && (
+        <svg
+          width="0"
+          height="0"
+          aria-hidden="true"
+          style={{ position: "absolute", width: 0, height: 0, pointerEvents: "none", overflow: "hidden" }}
+        >
+          <defs>
+            <filter id={filterId} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
+              <feComponentTransfer in="SourceAlpha" result="invAlpha">
+                <feFuncA type="table" tableValues="1 0" />
+              </feComponentTransfer>
+              <feGaussianBlur in="invAlpha" stdDeviation={inBlur} result="blurInv" />
+              <feOffset in="blurInv" dx={inDx} dy={inDy} result="offInv" />
+              <feFlood floodColor={inColor} floodOpacity={inOpacity} result="inFlood" />
+              <feComposite in="inFlood" in2="offInv" operator="in" result="inRaw" />
+              <feComposite in="inRaw" in2="SourceAlpha" operator="in" result="inClip" />
+
+              <feGaussianBlur in="SourceAlpha" stdDeviation={outBlur} result="outBlur" />
+              <feOffset in="outBlur" dx={outDx} dy={outDy} result="outOff" />
+              <feFlood floodColor={outColor} floodOpacity={outOpacity} result="outFlood" />
+              <feComposite in="outFlood" in2="outOff" operator="in" result="outShadow" />
+
+              <feMerge>
+                <feMergeNode in="outShadow" />
+                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="inClip" />
+              </feMerge>
+            </filter>
+          </defs>
+        </svg>
+      )}
+
+      {resolvedGlowIntensity > 0 && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: `${resolvedGlowSize}px`,
+            height: `${Math.round(resolvedGlowSize / 2.9)}px`,
+            transform: "translate(-50%, -50%)",
+            background: `radial-gradient(ellipse, ${resolvedGlowColor}, transparent 65%)`,
+            opacity: resolvedGlowIntensity / 100,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
+      )}
+
+      <button
+        type="button"
+        data-ecmd-metal-btn={uid}
+        data-ecmd-finish={activeFinish}
+        aria-pressed={isPressed}
+        aria-label={resolvedLabel}
+        onClick={handlePress}
+        className={`ecmd-brushed-metal-button ${className}`.trim()}
+        style={{ position: "relative", zIndex: 1, ...style }}
+      >
+        <style dangerouslySetInnerHTML={{ __html: cssBlock }} />
+        <span className="ecmd-metal-btn-face">
+          {useCustomSlot && children ? (
+            children
+          ) : (
+            <span className="ecmd-metal-btn-label">{resolvedLabel}</span>
+          )}
+        </span>
+      </button>
+    </div>
   );
 }
 

@@ -803,11 +803,6 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
   displayName: "Button: Brushed Steel",
   importPath: "./src/components/EcmdBrushedSteelButton",
   props: {
-    elementId: {
-      type: "string",
-      defaultValue: "",
-      displayName: "Element ID",
-    },
     label: {
       type: "string",
       defaultValue: "Exterior",
@@ -815,38 +810,191 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
     },
     buttonMode: {
       type: "choice",
-      options: [
-        { value: "auto", label: "Auto (Scope = Toggle, Action = Momentary)" },
-        { value: "momentary", label: "Momentary Action (Click & Release — Never Stay Selected)" },
-        { value: "toggle", label: "Toggle (Stay Selected Until Clicked Again)" },
-      ],
+      options: ["auto", "toggle", "momentary"],
       defaultValue: "auto",
-      displayName: "Button Behavior Mode",
+      displayName: "Button Mode",
+    },
+    elementId: {
+      type: "string",
+      displayName: "Element ID",
     },
     width: {
       type: "string",
       defaultValue: "220px",
-      displayName: "Width (%, px, rem — e.g. 100% or 220px)",
+      displayName: "Width",
     },
     height: {
       type: "string",
       defaultValue: "35px",
-      displayName: "Height (px, %, rem — e.g. 35px)",
+      displayName: "Height",
+    },
+    font: {
+      type: "choice",
+      options: [
+        '"DM Sans", sans-serif',
+        '"Inter", sans-serif',
+        "Arial, sans-serif",
+        '"IBM Plex Mono", monospace',
+        "Georgia, serif",
+        "system-ui, sans-serif",
+      ],
+      defaultValue: '"DM Sans", sans-serif',
+      displayName: "Label Font Family",
+    },
+    fontSize: {
+      type: "number",
+      displayName: "Label Text Size (px)",
+    },
+    fontWeight: {
+      type: "choice",
+      options: ["400", "500", "600", "700", "800", "900"],
+      defaultValue: "700",
+      displayName: "Label Text Weight",
+    },
+    labelColor: {
+      type: "color",
+      displayName: "Label Text Color",
+    },
+    textInnerShadowOpacity: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Inner Shadow Opacity (%)",
+    },
+    textInnerShadowColor: {
+      type: "color",
+      defaultValue: "#000000",
+      displayName: "Label Inner Shadow Color",
+    },
+    textInnerShadowX: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Inner Shadow X (px)",
+    },
+    textInnerShadowY: {
+      type: "number",
+      defaultValue: 1,
+      displayName: "Label Inner Shadow Y (px)",
+    },
+    textInnerShadowBlur: {
+      type: "number",
+      defaultValue: 0.8,
+      displayName: "Label Inner Shadow Blur (px)",
+    },
+    textOuterShadowOpacity: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Outer Shadow Opacity (%)",
+    },
+    textOuterShadowColor: {
+      type: "color",
+      defaultValue: "#ffffff",
+      displayName: "Label Outer Shadow Color",
+    },
+    textOuterShadowX: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Outer Shadow X (px)",
+    },
+    textOuterShadowY: {
+      type: "number",
+      defaultValue: 1,
+      displayName: "Label Outer Shadow Y (px)",
+    },
+    textOuterShadowBlur: {
+      type: "number",
+      defaultValue: 0.8,
+      displayName: "Label Outer Shadow Blur (px)",
+    },
+    finish: {
+      type: "choice",
+      options: ["Steel", "Aluminum", "Graphite"],
+      defaultValue: "Steel",
+      displayName: "Finish Preset",
+    },
+    tint: {
+      type: "color",
+      defaultValue: "#a8adb2",
+      displayName: "Base Metal Tint",
+    },
+    highlight: {
+      type: "number",
+      defaultValue: 65,
+      displayName: "Highlight Intensity (%)",
+    },
+    angle: {
+      type: "number",
+      defaultValue: 110,
+      displayName: "Sheen Angle (deg)",
+    },
+    grain: {
+      type: "number",
+      defaultValue: 18,
+      displayName: "Grain Opacity (%)",
+    },
+    bevel: {
+      type: "number",
+      defaultValue: 60,
+      displayName: "Bevel Highlight (%)",
+    },
+    radius: {
+      type: "number",
+      displayName: "Corner Radius (px)",
+    },
+    depth: {
+      type: "number",
+      defaultValue: 0.5,
+      displayName: "Edge & Shadow Depth (px)",
+    },
+    glowColor: {
+      type: "color",
+      defaultValue: "#a3ad87",
+      displayName: "Stage Glow Color",
+    },
+    glowIntensity: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Stage Glow Intensity (%)",
+    },
+    glowSize: {
+      type: "number",
+      defaultValue: 580,
+      displayName: "Stage Glow Spread (px)",
+    },
+    shadowX: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Button Shadow X (px)",
+    },
+    shadowY: {
+      type: "number",
+      defaultValue: 14,
+      displayName: "Button Shadow Y (px)",
+    },
+    shadowBlur: {
+      type: "number",
+      defaultValue: 22,
+      displayName: "Button Shadow Blur (px)",
+    },
+    shadowSpread: {
+      type: "number",
+      defaultValue: -8,
+      displayName: "Button Shadow Spread (px)",
+    },
+    shadowColor: {
+      type: "color",
+      defaultValue: "#000000",
+      displayName: "Button Shadow Color",
+    },
+    pressed: {
+      type: "boolean",
+      displayName: "Pressed",
     },
     defaultPressed: {
       type: "boolean",
       defaultValue: false,
-      displayName: "Pressed by Default",
+      displayName: "Default Pressed",
     },
-    onPressedChange: {
-      type: "eventHandler",
-      argTypes: [{ name: "pressed", type: "boolean" }],
-    },
-    onAction: {
-      type: "eventHandler",
-      argTypes: [],
-    },
-  },
+  } as any,
 });
 // === ECMD_BRUSHED_STEEL_BUTTON_END ===
 
@@ -1019,6 +1167,98 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
   displayName: "Brushed Metal Button",
   importPath: "./src/components/EcmdBrushedMetalButton",
   props: {
+    label: {
+      type: "string",
+      defaultValue: "Exterior",
+      displayName: "Button Label",
+    },
+    width: {
+      type: "number",
+      defaultValue: 220,
+      displayName: "Width (px)",
+    },
+    height: {
+      type: "number",
+      defaultValue: 35,
+      displayName: "Height (px)",
+    },
+    font: {
+      type: "choice",
+      options: [
+        '"DM Sans", sans-serif',
+        '"Inter", sans-serif',
+        "Arial, sans-serif",
+        '"IBM Plex Mono", monospace',
+        "Georgia, serif",
+        "system-ui, sans-serif",
+      ],
+      defaultValue: '"DM Sans", sans-serif',
+      displayName: "Label Font Family",
+    },
+    fontSize: {
+      type: "number",
+      displayName: "Label Text Size (px)",
+    },
+    fontWeight: {
+      type: "choice",
+      options: ["400", "500", "600", "700", "800", "900"],
+      defaultValue: "700",
+      displayName: "Label Text Weight",
+    },
+    labelColor: {
+      type: "color",
+      displayName: "Label Text Color",
+    },
+    textInnerShadowOpacity: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Inner Shadow Opacity (%)",
+    },
+    textInnerShadowColor: {
+      type: "color",
+      defaultValue: "#000000",
+      displayName: "Label Inner Shadow Color",
+    },
+    textInnerShadowX: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Inner Shadow X (px)",
+    },
+    textInnerShadowY: {
+      type: "number",
+      defaultValue: 1,
+      displayName: "Label Inner Shadow Y (px)",
+    },
+    textInnerShadowBlur: {
+      type: "number",
+      defaultValue: 0.8,
+      displayName: "Label Inner Shadow Blur (px)",
+    },
+    textOuterShadowOpacity: {
+      type: "number",
+      defaultValue: 18,
+      displayName: "Label Outer Shadow Opacity (%)",
+    },
+    textOuterShadowColor: {
+      type: "color",
+      defaultValue: "#ffffff",
+      displayName: "Label Outer Shadow Color",
+    },
+    textOuterShadowX: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Label Outer Shadow X (px)",
+    },
+    textOuterShadowY: {
+      type: "number",
+      defaultValue: 1,
+      displayName: "Label Outer Shadow Y (px)",
+    },
+    textOuterShadowBlur: {
+      type: "number",
+      defaultValue: 0.8,
+      displayName: "Label Outer Shadow Blur (px)",
+    },
     finish: {
       type: "choice",
       options: ["Steel", "Aluminum", "Graphite"],
@@ -1026,7 +1266,7 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
       displayName: "Finish Preset",
     },
     tint: {
-      type: "string",
+      type: "color",
       defaultValue: "#a8adb2",
       displayName: "Base Metal Tint",
     },
@@ -1050,19 +1290,8 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
       defaultValue: 60,
       displayName: "Bevel Highlight (%)",
     },
-    width: {
-      type: "number",
-      defaultValue: 220,
-      displayName: "Width (px)",
-    },
-    height: {
-      type: "number",
-      defaultValue: 35,
-      displayName: "Height (px)",
-    },
     radius: {
       type: "number",
-      defaultValue: 4,
       displayName: "Corner Radius (px)",
     },
     depth: {
@@ -1071,78 +1300,58 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
       displayName: "Edge & Shadow Depth (px)",
     },
     glowColor: {
-      type: "string",
+      type: "color",
       defaultValue: "#a3ad87",
-      displayName: "Glow Color",
+      displayName: "Stage Glow Color",
     },
     glowIntensity: {
       type: "number",
       defaultValue: 6.3,
-      displayName: "Glow Intensity (%)",
+      displayName: "Stage Glow Intensity (%)",
     },
     glowSize: {
       type: "number",
       defaultValue: 580,
-      displayName: "Glow Spread (px)",
-    },
-    label: {
-      type: "string",
-      defaultValue: "Exterior",
-      displayName: "Button Label",
-    },
-    font: {
-      type: "choice",
-      options: [
-        '"DM Sans", sans-serif',
-        "Arial, sans-serif",
-        '"IBM Plex Mono", monospace',
-        "Georgia, serif",
-        "system-ui, sans-serif",
-      ],
-      defaultValue: '"DM Sans", sans-serif',
-      displayName: "Font Family",
-    },
-    fontSize: {
-      type: "number",
-      defaultValue: 19,
-      displayName: "Font Size (px)",
-    },
-    labelColorOverride: {
-      type: "string",
-      displayName: "Label Color Override",
+      displayName: "Stage Glow Spread (px)",
     },
     shadowX: {
       type: "number",
       defaultValue: 0,
-      displayName: "Shadow X Offset (px)",
+      displayName: "Button Shadow X (px)",
     },
     shadowY: {
       type: "number",
       defaultValue: 14,
-      displayName: "Shadow Y Offset (px)",
+      displayName: "Button Shadow Y (px)",
     },
     shadowBlur: {
       type: "number",
       defaultValue: 22,
-      displayName: "Shadow Blur (px)",
+      displayName: "Button Shadow Blur (px)",
     },
     shadowSpread: {
       type: "number",
       defaultValue: -8,
-      displayName: "Shadow Spread (px)",
+      displayName: "Button Shadow Spread (px)",
     },
     shadowColor: {
-      type: "string",
+      type: "color",
       defaultValue: "#000000",
-      displayName: "Shadow Color",
+      displayName: "Button Shadow Color",
     },
     pressed: {
       type: "boolean",
       displayName: "Pressed State",
     },
+    useCustomSlot: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Use Custom Content Slot",
+    },
     children: {
       type: "slot",
       displayName: "Custom Content Slot",
+      hidden: (ps: any) => !ps?.useCustomSlot,
     },
-  },
+  } as any,
 });
