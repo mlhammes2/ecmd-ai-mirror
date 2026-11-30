@@ -38,6 +38,7 @@ export interface MetalButtonFinishPopupConfig {
 }
 
 export interface MetalButtonBehaviorGlowPopupConfig {
+  lockPositionWhenSelected?: boolean;
   clickBehavior?: ButtonClickSelectionMode;
   pressed?: boolean | undefined;
   defaultPressed?: boolean;
@@ -1039,6 +1040,14 @@ export function EcmdMetalButtonBehaviorGlowPopupControl(props: any) {
               <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
                 <input
                   type="checkbox"
+                  checked={Boolean(cur.lockPositionWhenSelected)}
+                  onChange={(e) => update({ lockPositionWhenSelected: e.target.checked })}
+                />
+                Prevent Hover Lift &amp; Click Movement
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
                   checked={Boolean(cur.pressed)}
                   onChange={(e) => {
                     if (e.target.checked) {
@@ -1157,7 +1166,7 @@ export function EcmdMetalButtonDepthShadowPopupControl(props: any) {
                 label="Corner Radius"
                 value={cur.radius ?? 4}
                 min={0}
-                max={100}
+                max={300}
                 step={1}
                 unit="px"
                 onChange={(n) => update({ radius: n })}

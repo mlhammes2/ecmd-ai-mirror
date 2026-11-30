@@ -159,10 +159,8 @@ function isAutoMomentary(resolvedId?: string, label?: string, rootEl?: HTMLEleme
 }
 
 export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
-  const __ecmdRadiusRaw = (props as { cornerRadius?: number | string; borderRadius?: number | string } | undefined)?.cornerRadius ?? (props as { borderRadius?: number | string } | undefined)?.borderRadius;
-  const __ecmdRadiusCss = typeof __ecmdRadiusRaw === "number" ? `${Math.max(0, Math.min(300, __ecmdRadiusRaw))}px` : (__ecmdRadiusRaw || undefined); // ECMD_RADIUS_SYNC_MARKER
 
-  const lockPositionWhenSelected = Boolean((props as { lockPositionWhenSelected?: boolean } | undefined)?.lockPositionWhenSelected);
+  const rawPropLock = (props as { lockPositionWhenSelected?: boolean } | undefined)?.lockPositionWhenSelected;
   const {
     id,
     elementId,
@@ -333,6 +331,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
       ? style.width
       : undefined;
 
+  const resolvedLockPosition = Boolean(rawPropLock ?? (behCfg as { lockPositionWhenSelected?: boolean }).lockPositionWhenSelected ?? (grpCfg as { lockPositionWhenSelected?: boolean } | null)?.lockPositionWhenSelected ?? false);
   const resolvedRadius = geoCfg.radius ?? props.radius ?? grpCfg?.radius;
   const defaultDepth = isLinearGrain ? 3 : 0.5;
   const resolvedDepth = clampNum(geoCfg.depth ?? props.depth ?? grpCfg?.depth, defaultDepth, 0, 24);
@@ -504,14 +503,14 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     "--button-width": "100%",
     "--button-height": outerHeight,
     ...(typeof resolvedRadius === "number" && Number.isFinite(resolvedRadius) && resolvedRadius >= 0
-      ? { "--button-radius": `${clampNum(resolvedRadius, 4, 0, 180)}px` }
+      ? { "--ecmd-custom-radius": `${clampNum(resolvedRadius, 4, 0, 300)}px`, "--button-radius": `${clampNum(resolvedRadius, 4, 0, 300)}px` }
       : {}),
   };
 
   const resolvedLabelText = typeof label === "string" && label.length > 0 ? label : "Exterior";
 
   return (
-    <div data-ecmd-lock-selected={lockPositionWhenSelected ? "true" : undefined}
+    <div data-ecmd-lock-selected={resolvedLockPosition ? "true" : undefined}
       ref={rootRef}
       id={resolvedId}
       data-ecmd-btn-mode={effectiveMomentary ? "momentary" : resolvedMode}

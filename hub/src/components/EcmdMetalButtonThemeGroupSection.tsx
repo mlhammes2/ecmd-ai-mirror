@@ -113,6 +113,7 @@ function matchesBreakpoint(bp: "all" | "desktop" | "tablet" | "mobile" | undefin
 }
 
 export interface ResolvedMetalGroupProps {
+  lockPositionWhenSelected?: boolean;
   grainStyle?: MetalButtonGrainStyle | undefined;
   clickBehavior?: ButtonClickSelectionMode | undefined;
   defaultPressed?: boolean | undefined;
@@ -1010,7 +1011,7 @@ export function EcmdMetalButtonThemeGroupSection({
               label="Corner Radius"
               value={cfg.radius ?? 4}
               min={0}
-              max={100}
+              max={300}
               unit="px"
               onChange={(n) => patchShared({ radius: n })}
             />

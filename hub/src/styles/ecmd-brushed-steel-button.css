@@ -5,7 +5,7 @@
 }
 
 .ecmd-steel-button-root .steel-button {
-  --button-radius: clamp(4px, calc(var(--button-height, 35px) * 0.11), 11px);
+  --button-radius: var(--ecmd-custom-radius, clamp(4px, calc(var(--button-height, 35px) * 0.11), 11px));
   display: block;
   width: 100%;
   height: var(--button-height, 35px);
@@ -68,7 +68,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ecmd-steel-button-root.button-mount:hover .steel-button:not(:active) {
+  .ecmd-steel-button-root.button-mount:not([data-ecmd-lock-selected="true"]):hover .steel-button:not(:active) {
     transform: translateY(-4px);
     box-shadow:
       0 2px 0 #626262,
@@ -149,7 +149,7 @@
     0 0.65px 0.5px #ffffffb3;
 }
 
-.ecmd-steel-button-root .steel-button:active {
+.ecmd-steel-button-root:not([data-ecmd-lock-selected="true"]) .steel-button:active {
   transform: translateY(3px);
   box-shadow:
     0 1px 0 #626262,
