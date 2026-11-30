@@ -159,6 +159,9 @@ function isAutoMomentary(resolvedId?: string, label?: string, rootEl?: HTMLEleme
 }
 
 export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
+  const __ecmdRadiusRaw = (props as { cornerRadius?: number | string; borderRadius?: number | string } | undefined)?.cornerRadius ?? (props as { borderRadius?: number | string } | undefined)?.borderRadius;
+  const __ecmdRadiusCss = typeof __ecmdRadiusRaw === "number" ? `${Math.max(0, Math.min(300, __ecmdRadiusRaw))}px` : (__ecmdRadiusRaw || undefined); // ECMD_RADIUS_SYNC_MARKER
+
   const lockPositionWhenSelected = Boolean((props as { lockPositionWhenSelected?: boolean } | undefined)?.lockPositionWhenSelected);
   const {
     id,
