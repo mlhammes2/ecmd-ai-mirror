@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T07:00:39.050Z",
-  "latestTurn": "TURN-101",
+  "generatedAt": "2026-11-30T07:01:13.232Z",
+  "latestTurn": "TURN-102",
   "counts": {
-    "totalFiles": 526,
-    "hubFiles": 380,
+    "totalFiles": 527,
+    "hubFiles": 381,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T07:00:24.934Z",
+    "exportedAt": "2026-11-30T07:01:00.393Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 87,
+        "row_count": 88,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1005,7 +1005,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2321,
+      "sizeBytes": 2328,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1201,7 +1201,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
-      "sizeBytes": 149809,
+      "sizeBytes": 149846,
       "purpose": "Text/config file"
     },
     {
@@ -1243,7 +1243,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 140972,
+      "sizeBytes": 142770,
       "purpose": "Text/config file"
     },
     {
@@ -1334,7 +1334,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 43536,
+      "sizeBytes": 1592,
       "purpose": "JSON data / config"
     },
     {
@@ -1392,6 +1392,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_done_rule.mjs",
       "sizeBytes": 1594,
       "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_large_file_upload_rule.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_large_file_upload_rule.mjs",
+      "sizeBytes": 2259,
+      "purpose": "exports: ECMD_ARCH_INDEX_BOOT_NOTE"
     },
     {
       "section": "hub",
@@ -3105,7 +3112,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdBootPrompt.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdBootPrompt.ts",
-      "sizeBytes": 10704,
+      "sizeBytes": 10766,
       "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT, ECMD_CARBON4_SKILL_ADDENDUM, ECMD_STRICT_4WAY_SKILL, ECMD_ARCH_INDEX_BOOT_NOTE"
     },
     {
@@ -4477,7 +4484,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 496798,
+      "sizeBytes": 497256,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

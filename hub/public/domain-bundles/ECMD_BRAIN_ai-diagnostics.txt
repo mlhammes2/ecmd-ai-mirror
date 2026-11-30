@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: ai-diagnostics — Workflow, 0ms Errors, Carbon Bridge, Scout & PEN Telemetry
-Updated: 2026-11-30T06:38:25.614Z
+Updated: 2026-11-30T07:00:46.458Z
 Mapped Supabase Tables: ecmd_advanced_suggestions, ecmd_ai_registry, ecmd_brain, ecmd_diagnostic_runs, ecmd_external_ai_cms, ecmd_pen_turns, ecmd_plasmic_hydration, ecmd_wix_ai_brain_master_index, ecmd_wix_ai_capabilities_rules, ecmd_wix_ai_persona_response_rules, ecmd_wix_code_and_blueprints, ecmd_wix_legacy_vault
 
 ==================== FILE: src/components/EcmdArchitectureIndexPanel.tsx (379L) ====================
@@ -360,16 +360,16 @@ export function EcmdArchitectureIndexPanel() {
       <pre
         id="ecmd-architecture-index-json"
         style={{
-          marginTop: showRawJson ? "12px" : "0px",
-          maxHeight: showRawJson ? "420px" : "1px",
-          opacity: showRawJson ? 1 : 0.01,
-          overflow: showRawJson ? "auto" : "hidden",
-          padding: showRawJson ? "12px" : "0px",
+          marginTop: "12px",
+          maxHeight: showRawJson ? "440px" : "120px",
+          overflow: "auto",
+          padding: "10px 12px",
           borderRadius: "8px",
           background: "#020617",
-          border: showRawJson ? "1px solid #1E293B" : "none",
+          border: "1px solid #1E293B",
           color: "#CBD5E1",
           fontSize: "11px",
+          lineHeight: 1.45,
           fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
           whiteSpace: "pre-wrap",
         }}
@@ -523,7 +523,6 @@ export function EcmdPowerShellResultsCard() {
 
 
 ==================== FILE: src/components/PsErrorsOnlyBox.tsx (154L) ====================
-import { EcmdArchitectureIndexPanel } from "./EcmdArchitectureIndexPanel";
 import React, { useEffect, useState } from "react";
 
 export interface PsResultsData {
@@ -614,7 +613,6 @@ export function PsErrorsOnlyBox() {
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-      <EcmdArchitectureIndexPanel />
         <div>
           <div style={{ fontWeight: 700, fontSize: 14 }}>
             PowerShell Errors &amp; Terminal Output {isErr ? "(ERROR Exit " + info?.exitCode + ")" : "(OK)"}
@@ -1199,6 +1197,8 @@ function describeThrown(error: unknown): string {
 
 
 ==================== FILE: src/pages/Errors.tsx (1174L) ====================
+import { EcmdArchitectureIndexPanel } from "../components/EcmdArchitectureIndexPanel";
+import { EcmdWorkflowTwoWindowCard } from "../components/EcmdWorkflowTwoWindowCard";
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -1659,6 +1659,7 @@ export function Errors() {
 
   return (
     <div className="min-h-screen bg-[#040B14] text-[#F8FAFC] pb-16 font-sans">
+      <EcmdWorkflowTwoWindowCard />
       {/* Sticky Control Bar */}
       <div className="sticky top-14 z-30 border-b border-emerald-500/20 bg-[#071324]/95 backdrop-blur-md px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
@@ -2363,6 +2364,7 @@ export function Errors() {
           </div>
         </section>
       </div>
+          <EcmdArchitectureIndexPanel />
     </div>
   );
 }
