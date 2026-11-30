@@ -6,7 +6,7 @@ import {
 } from "./components/EcmdMetalButtonPopupControls";
 import { EcmdBrushedMetalButton } from "./components/EcmdBrushedMetalButton";
 import { EcmdBrushedMetalSurface } from "./components/EcmdBrushedMetalSurface";
-﻿import "./lib/ecmdRuntimeBoot";
+import "./lib/ecmdRuntimeBoot";
 import { initPlasmicLoader } from "@plasmicapp/loader-react";
 import { bindEcmdPlasmicLoader, registerEcmdComponent, reportEcmdRuntimeError } from "./lib/ecmdLiveComponentTelemetry";
 import { EcmdGroupSelectControl, getEcmdGroupChoiceOptions, EcmdDynamicGroupManagerControl, getDynamicGroupOptionsForPlasmic } from "./components/EcmdDynamicGroupManager";
@@ -890,6 +890,20 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
       type: "string",
       displayName: "Element ID",
     },
+    themeGroup: {
+      type: "custom",
+      control: EcmdGroupSelectControl as any,
+      defaultValue: "none",
+      displayName: "Site Themes Group",
+    },
+    customClass: {
+      type: "string",
+      displayName: "Custom CSS Class (for Metal Surfaces Group)",
+    },
+    stickTo: {
+      type: "string",
+      displayName: "Stick To Target (data-ecmd-stick-to)",
+    },
     useCustomSlot: {
       type: "boolean",
       defaultValue: false,
@@ -1007,11 +1021,73 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
   displayName: "Brushed Metal Surface",
   importPath: "./src/components/EcmdBrushedMetalSurface",
   props: {
+    themeGroup: {
+      type: "custom",
+      control: EcmdGroupSelectControl as any,
+      defaultValue: "none",
+      displayName: "Site Themes Group",
+    },
+    customClass: {
+      type: "string",
+      displayName: "Custom CSS Class (for Metal Surfaces Group)",
+      description: "Add one or more class names (e.g. vehicle-tray or metal-card) to target in Site Themes -> Metal Surfaces.",
+    },
+    elementId: {
+      type: "string",
+      displayName: "Element ID",
+    },
+    stickTo: {
+      type: "string",
+      displayName: "Stick To Target (data-ecmd-stick-to)",
+      description: "Declarative Stick-To rule (e.g. above:#siteFooter:0 or below:#header:0).",
+    },
+    "data-ecmd-stick-to": {
+      type: "string",
+      displayName: "data-ecmd-stick-to (Raw Attribute)",
+      hidden: (ps: any) => Boolean(ps?.stickTo),
+    },
+    grainStyle: {
+      type: "choice",
+      options: ["linear", "radial"],
+      defaultValue: "linear",
+      displayName: "Grain Style",
+    },
+    mounting: {
+      type: "choice",
+      options: ["Raised / Extruded", "Flush with seam", "Flush seamless"],
+      defaultValue: "Raised / Extruded",
+      displayName: "Mounting Profile",
+    },
+    matchSides: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Match 3D Rim & Sides to Metal Finish",
+    },
     finishPreset: {
       type: "choice",
       options: ["steel", "aluminum", "graphite"],
       defaultValue: "steel",
       displayName: "Finish Preset",
+    },
+    finishSettings: {
+      type: "custom",
+      control: EcmdMetalButtonFinishPopupControl as any,
+      displayName: "Metal Finish, Mounting & Grain (Popup)",
+    },
+    depthShadowSettings: {
+      type: "custom",
+      control: EcmdMetalButtonDepthShadowPopupControl as any,
+      displayName: "Corner, 3D Depth & Shadow (Popup)",
+    },
+    behaviorGlowSettings: {
+      type: "custom",
+      control: EcmdMetalButtonBehaviorGlowPopupControl as any,
+      displayName: "Motion, Lock & Glow Lighting (Popup)",
+    },
+    labelSettings: {
+      type: "custom",
+      control: EcmdMetalButtonLabelPopupControl as any,
+      displayName: "Typography & CNC Engraving (Popup)",
     },
     baseMetalTint: {
       type: "string",
@@ -1037,19 +1113,10 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
       defaultValue: 60,
       displayName: "Bevel Highlight (%)",
     },
-    textColor: {
-      type: "string",
-      displayName: "Text Color Override",
-    },
-    autoContrastText: {
-      type: "boolean",
-      defaultValue: true,
-      displayName: "Auto Contrast Text",
-    },
     borderRadius: {
       type: "string",
       defaultValue: "12px",
-      displayName: "Corner Radius",
+      displayName: "Corner Radius (0px - 999px)",
     },
     padding: {
       type: "string",
@@ -1060,11 +1127,30 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
       type: "string",
       displayName: "Min Height",
     },
+    textColor: {
+      type: "string",
+      displayName: "Text Color Override",
+    },
+    autoContrastText: {
+      type: "boolean",
+      defaultValue: true,
+      displayName: "Auto Contrast Text",
+    },
+    lockPositionWhenSelected: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Lock Position (Disable Hover Motion)",
+    },
+    allowOverflow: {
+      type: "boolean",
+      defaultValue: false,
+      displayName: "Allow Child Dropdown Overflow",
+    },
     children: {
       type: "slot",
       displayName: "Content",
     },
-  },
+  } as any,
 });
 
 

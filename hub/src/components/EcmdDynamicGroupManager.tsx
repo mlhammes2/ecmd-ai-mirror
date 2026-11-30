@@ -5221,7 +5221,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   const existing = (singleGroup.selector || "").trim();
                   const nextSel = existing
                     ? ".ecmd-steel-button-root, " + existing
-                    : ".ecmd-steel-button-root";
+                    : ".ecmd-steel-button-root, .ecmd-brushed-metal-surface";
                   updateSingleGroup(singleGroup.id, { selector: nextSel });
                 }}
                 onChangeConfig={(nextCfg) =>

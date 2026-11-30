@@ -81,7 +81,7 @@ function makeAttrMap(enabled: CoreAttributeKey[]): Record<CoreAttributeKey, bool
 export const BUILTIN_ATTRIBUTE_PROFILES: AttributeProfile[] = [
   {
     id: "metal-button",
-    name: "Metal Button",
+    name: "Metal Surfaces",
     builtIn: true,
     enabledAttrs: makeAttrMap([])
   },
@@ -213,7 +213,8 @@ export function loadAttributeProfilesStore(): AttributeProfilesStore {
       savedById.delete(b.id);
       if (deletedSet.has(b.id)) return;
       if (saved) {
-        merged.push({ ...saved, builtIn: true });
+        const upgradedName = b.id === "metal-button" && saved.name === "Metal Button" ? "Metal Surfaces" : saved.name;
+        merged.push({ ...saved, name: upgradedName, builtIn: true });
       } else {
         merged.push({ ...b, enabledAttrs: { ...b.enabledAttrs } });
       }

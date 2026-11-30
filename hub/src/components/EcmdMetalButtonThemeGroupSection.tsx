@@ -587,7 +587,7 @@ export function EcmdMetalButtonThemeGroupSection({
 
   const curLineHeight = cfg.lineHeight ?? 1.1;
   const numLineHeight = typeof curLineHeight === "number" ? curLineHeight : parseFloat(String(curLineHeight)) || 1.1;
-  const targetsAllSteel = (currentSelector || "").includes(".ecmd-steel-button-root");
+  const targetsAllSteel = (currentSelector || "").includes(".ecmd-steel-button-root") && (currentSelector || "").includes(".ecmd-brushed-metal-surface");
   const curTint = pal.tint ?? preset.tint;
   const curAngle = pal.angle ?? preset.angle;
   const curHi = (pal.highlight ?? preset.highlight) / 100;
@@ -609,7 +609,7 @@ export function EcmdMetalButtonThemeGroupSection({
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <span style={{ fontSize: 10.5, fontWeight: 800, color: "#0F766E" }}>
-            🔩 Alloy Metal Button Group ({isMs ? "Dark Theme" : "Light Theme"})
+            🔩 Metal Surfaces Group ({isMs ? "Dark Theme" : "Light Theme"})
           </span>
           <span style={{ fontSize: 9.5, color: "#475569" }}>
             Controls Finish, Flush Mounting, SVG Icons, CNC Engraving, Motion &amp; Cavity Glow
@@ -632,7 +632,7 @@ export function EcmdMetalButtonThemeGroupSection({
                 cursor: "pointer",
               }}
             >
-              Target All Metal Buttons
+              Target All Metal Surfaces & Buttons
             </button>
           )}
           <button

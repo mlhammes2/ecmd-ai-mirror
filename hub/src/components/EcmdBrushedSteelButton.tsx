@@ -109,6 +109,10 @@ export interface EcmdBrushedSteelButtonProps {
   lockPositionWhenSelected?: boolean | undefined;
   id?: string | undefined;
   elementId?: string | undefined;
+  customClass?: string | undefined;
+  themeGroup?: string | undefined;
+  stickTo?: string | undefined;
+  "data-ecmd-stick-to"?: string | undefined;
   label?: string | undefined;
   contentMode?: MetalButtonContentMode | undefined;
   icon?: string | undefined;
@@ -891,7 +895,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
       data-ecmd-mounting={resolvedMounting}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`ecmd-steel-button-root button-mount ${className}`.trim()}
+      {...((props.stickTo || props["data-ecmd-stick-to"]) ? { "data-ecmd-stick-to": String(props.stickTo || props["data-ecmd-stick-to"]).trim() } : {})}
+      className={["ecmd-steel-button-root button-mount", (props.themeGroup || "").replace(/^\.+/, "").replace(/^none$/, ""), (props.customClass || "").split(/[\s,]+/).map((t) => t.trim().replace(/^\.+/, "")).filter(Boolean).join(" "), className].filter(Boolean).join(" ").trim()}
       style={
         {
           position: "relative",

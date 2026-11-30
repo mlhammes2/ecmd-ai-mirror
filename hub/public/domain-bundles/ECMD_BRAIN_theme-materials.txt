@@ -1,8 +1,8 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-11-30T21:42:31.464Z
+Updated: 2026-11-30T22:12:26.319Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
-==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (870L) ====================
+==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (871L) ====================
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -896,7 +896,7 @@ export function EcmdBrushedMetalButton(props: EcmdBrushedSteelButtonProps) {
 export default EcmdBrushedMetalButton;
 
 
-==================== FILE: src/components/EcmdBrushedMetalSurface.tsx (515L) ====================
+==================== FILE: src/components/EcmdBrushedMetalSurface.tsx (856L) ====================
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type MetalFinishPreset = "steel" | "aluminum" | "graphite";
@@ -1413,7 +1413,7 @@ export function EcmdBrushedMetalStudioControl(props: any) {
 export default EcmdBrushedMetalSurface;
 
 
-==================== FILE: src/components/EcmdBrushedSteelButton.tsx (1066L) ====================
+==================== FILE: src/components/EcmdBrushedSteelButton.tsx (1071L) ====================
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import "../styles/ecmd-brushed-steel-button.css";
 import { METAL_THEME_SYNC_EVENT, resolveMatchedMetalGroupForElement, type ResolvedMetalGroupProps } from "./EcmdMetalButtonThemeGroupSection";
@@ -10149,8 +10149,12 @@ import React, { useState } from "react";
 import {
   BUTTON_FINISH_PRESETS,
   type ButtonClickSelectionMode,
+  type MetalButtonContentMode,
   type MetalButtonFinishPreset,
   type MetalButtonGrainStyle,
+  type MetalButtonHoverDirection,
+  type MetalButtonMountingMode,
+  type MetalButtonSelectDirection,
 } from "./EcmdMetalButtonPopupControls";
 
 export const METAL_BUTTON_PROFILE_ID = "metal-button";
@@ -10163,7 +10167,11 @@ export interface MetalButtonPaletteSlice {
   angle?: number | undefined;
   grain?: number | undefined;
   bevel?: number | undefined;
+  matchSides?: boolean | undefined;
   labelColor?: string | undefined;
+  contrast?: number | undefined;
+  selectedColor?: string | undefined;
+  idleColor?: string | undefined;
   textInnerShadowOpacity?: number | undefined;
   textInnerShadowColor?: string | undefined;
   textInnerShadowX?: number | undefined;
@@ -10184,9 +10192,32 @@ export interface MetalButtonPaletteSlice {
 export interface MetalButtonGroupConfig {
   enabled?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
+  mounting?: MetalButtonMountingMode | undefined;
+  matchSides?: boolean | undefined;
+  matchingStage?: boolean | undefined;
+  lockPositionWhenSelected?: boolean | undefined;
   clickBehavior?: ButtonClickSelectionMode | undefined;
   defaultPressed?: boolean | undefined;
   pressed?: boolean | undefined;
+  hoverDirection?: MetalButtonHoverDirection | undefined;
+  hoverDistance?: number | undefined;
+  hoverSpeed?: number | undefined;
+  selectDirection?: MetalButtonSelectDirection | undefined;
+  selectDistance?: number | undefined;
+  selectSpeed?: number | undefined;
+  edgeGlow?: boolean | undefined;
+  contentMode?: MetalButtonContentMode | undefined;
+  icon?: string | undefined;
+  iconSvg?: string | undefined;
+  iconSize?: number | undefined;
+  iconGap?: number | undefined;
+  iconPosition?: "Left" | "Right" | undefined;
+  engraveDepth?: number | undefined;
+  contrast?: number | undefined;
+  selectedGlow?: boolean | undefined;
+  deselectedGlow?: boolean | undefined;
+  hoverGlow?: boolean | undefined;
+  labelGlow?: number | undefined;
   width?: string | undefined;
   height?: string | undefined;
   radius?: number | undefined;
@@ -10260,7 +10291,7 @@ function matchesBreakpoint(bp: "all" | "desktop" | "tablet" | "mobile" | undefin
 }
 
 export interface ResolvedMetalGroupProps {
-  contentMode?: "Text only" | "Icon only" | "Icon + Text" | undefined;
+  contentMode?: MetalButtonContentMode | undefined;
   icon?: string | undefined;
   iconSvg?: string | undefined;
   iconSize?: number | undefined;
@@ -10274,16 +10305,16 @@ export interface ResolvedMetalGroupProps {
   selectedColor?: string | undefined;
   idleColor?: string | undefined;
   labelGlow?: number | undefined;
-  mounting?: "Raised / Extruded" | "Flush with seam" | "Flush seamless" | undefined;
+  mounting?: MetalButtonMountingMode | undefined;
   matchSides?: boolean | undefined;
-  hoverDirection?: "Raise" | "Recess / Depress" | "None" | undefined;
+  hoverDirection?: MetalButtonHoverDirection | undefined;
   hoverDistance?: number | undefined;
   hoverSpeed?: number | undefined;
-  selectDirection?: "Recess / Latch In" | "Raise" | "Neutral / Flat" | undefined;
+  selectDirection?: MetalButtonSelectDirection | undefined;
   selectDistance?: number | undefined;
   selectSpeed?: number | undefined;
   edgeGlow?: boolean | undefined;
-  lockPositionWhenSelected?: boolean;
+  lockPositionWhenSelected?: boolean | undefined;
   grainStyle?: MetalButtonGrainStyle | undefined;
   clickBehavior?: ButtonClickSelectionMode | undefined;
   defaultPressed?: boolean | undefined;
@@ -10359,12 +10390,37 @@ export function resolveMatchedMetalGroupForElement(
     const pickPal = <K extends keyof MetalButtonPaletteSlice>(k: K): MetalButtonPaletteSlice[K] =>
       pal[k] !== undefined ? pal[k] : fallbackPal[k];
 
+    const resolvedMatchSides = pickPal("matchSides") !== undefined ? pickPal("matchSides") : cfg.matchSides;
+    const resolvedContrast = pickPal("contrast") !== undefined ? pickPal("contrast") : cfg.contrast;
+
     merged = {
       ...(merged || {}),
       ...(cfg.grainStyle !== undefined ? { grainStyle: cfg.grainStyle } : {}),
+      ...(cfg.mounting !== undefined ? { mounting: cfg.mounting } : {}),
+      ...(resolvedMatchSides !== undefined ? { matchSides: resolvedMatchSides } : {}),
+      ...(cfg.lockPositionWhenSelected !== undefined ? { lockPositionWhenSelected: cfg.lockPositionWhenSelected } : {}),
       ...(cfg.clickBehavior !== undefined ? { clickBehavior: cfg.clickBehavior } : {}),
       ...(cfg.defaultPressed !== undefined ? { defaultPressed: cfg.defaultPressed } : {}),
       ...(cfg.pressed !== undefined ? { pressed: cfg.pressed } : {}),
+      ...(cfg.hoverDirection !== undefined ? { hoverDirection: cfg.hoverDirection } : {}),
+      ...(cfg.hoverDistance !== undefined ? { hoverDistance: cfg.hoverDistance } : {}),
+      ...(cfg.hoverSpeed !== undefined ? { hoverSpeed: cfg.hoverSpeed } : {}),
+      ...(cfg.selectDirection !== undefined ? { selectDirection: cfg.selectDirection } : {}),
+      ...(cfg.selectDistance !== undefined ? { selectDistance: cfg.selectDistance } : {}),
+      ...(cfg.selectSpeed !== undefined ? { selectSpeed: cfg.selectSpeed } : {}),
+      ...(cfg.edgeGlow !== undefined ? { edgeGlow: cfg.edgeGlow } : {}),
+      ...(cfg.contentMode !== undefined ? { contentMode: cfg.contentMode } : {}),
+      ...(cfg.icon !== undefined ? { icon: cfg.icon } : {}),
+      ...(cfg.iconSvg !== undefined ? { iconSvg: cfg.iconSvg } : {}),
+      ...(cfg.iconSize !== undefined ? { iconSize: cfg.iconSize } : {}),
+      ...(cfg.iconGap !== undefined ? { iconGap: cfg.iconGap } : {}),
+      ...(cfg.iconPosition !== undefined ? { iconPosition: cfg.iconPosition } : {}),
+      ...(cfg.engraveDepth !== undefined ? { engraveDepth: cfg.engraveDepth } : {}),
+      ...(resolvedContrast !== undefined ? { contrast: resolvedContrast } : {}),
+      ...(cfg.selectedGlow !== undefined ? { selectedGlow: cfg.selectedGlow } : {}),
+      ...(cfg.deselectedGlow !== undefined ? { deselectedGlow: cfg.deselectedGlow } : {}),
+      ...(cfg.hoverGlow !== undefined ? { hoverGlow: cfg.hoverGlow } : {}),
+      ...(cfg.labelGlow !== undefined ? { labelGlow: cfg.labelGlow } : {}),
       ...(cfg.width !== undefined && cfg.width.trim() ? { width: cfg.width } : {}),
       ...(cfg.height !== undefined && cfg.height.trim() ? { height: cfg.height } : {}),
       ...(cfg.radius !== undefined ? { radius: cfg.radius } : {}),
@@ -10384,6 +10440,8 @@ export function resolveMatchedMetalGroupForElement(
       ...(pickPal("grain") !== undefined ? { grain: pickPal("grain") } : {}),
       ...(pickPal("bevel") !== undefined ? { bevel: pickPal("bevel") } : {}),
       ...(pickPal("labelColor") !== undefined ? { labelColor: pickPal("labelColor") } : {}),
+      ...(pickPal("selectedColor") !== undefined ? { selectedColor: pickPal("selectedColor") } : {}),
+      ...(pickPal("idleColor") !== undefined ? { idleColor: pickPal("idleColor") } : {}),
       ...(pickPal("textInnerShadowOpacity") !== undefined ? { textInnerShadowOpacity: pickPal("textInnerShadowOpacity") } : {}),
       ...(pickPal("textInnerShadowColor") !== undefined ? { textInnerShadowColor: pickPal("textInnerShadowColor") } : {}),
       ...(pickPal("textInnerShadowX") !== undefined ? { textInnerShadowX: pickPal("textInnerShadowX") } : {}),
@@ -10406,12 +10464,13 @@ export function resolveMatchedMetalGroupForElement(
 
 const HEX_SWATCH_GRID = [
   "#101613", "#202625", "#39393C", "#414A50", "#64748B", "#A8ADB2", "#D2D5D2", "#FFFFFF",
-  "#54E9EA", "#22D3EE", "#14B8A6", "#0D9488", "#10B981", "#84CC16", "#A3AD87", "#F8FAFC",
+  "#54E9EA", "#D7F4FF", "#22D3EE", "#14B8A6", "#0D9488", "#10B981", "#84CC16", "#A3AD87",
   "#38BDF8", "#6366F1", "#A855F7", "#EC4899", "#F43F5E", "#F97316", "#F59E0B", "#000000",
 ];
 
 const FONT_OPTIONS = [
-  { label: "Inherit Button Default", value: "" },
+  { label: "Inherit Button / Plasmic Default", value: "inherit" },
+  { label: "No Group Override", value: "" },
   { label: "DM Sans", value: '"DM Sans", sans-serif' },
   { label: "Inter", value: '"Inter", sans-serif' },
   { label: "Manrope", value: '"Manrope", sans-serif' },
@@ -10420,6 +10479,8 @@ const FONT_OPTIONS = [
   { label: "Arial", value: "Arial, sans-serif" },
   { label: "System UI", value: "system-ui, sans-serif" },
 ];
+
+const BUILTIN_ICON_OPTIONS = ["Plus", "Check", "Arrow", "Power", "Star", "Sparkles", "Car", "Custom"];
 
 const cardBox: React.CSSProperties = {
   border: "1px solid #E2E8F0",
@@ -10561,8 +10622,8 @@ function MiniSlider({
   value: number;
   min: number;
   max: number;
-  step?: number;
-  unit?: string;
+  step?: number | undefined;
+  unit?: string | undefined;
   onChange: (n: number) => void;
 }) {
   return (
@@ -10623,6 +10684,8 @@ export function EcmdMetalButtonThemeGroupSection({
   onChangeConfig: (next: MetalButtonGroupConfig) => void;
 }) {
   const [subTab, setSubTab] = useState<"finish" | "label" | "glow" | "depth">("finish");
+  const [svgDraft, setSvgDraft] = useState("");
+  const [svgNotice, setSvgNotice] = useState("");
   const cfg: MetalButtonGroupConfig = config || {};
   const themeKey: "cl" | "ms" = isMs ? "ms" : "cl";
   const pal: MetalButtonPaletteSlice = cfg[themeKey] || {};
@@ -10630,6 +10693,8 @@ export function EcmdMetalButtonThemeGroupSection({
   const activeFinish: MetalButtonFinishPreset =
     pal.finish === "Aluminum" || pal.finish === "Graphite" ? pal.finish : "Steel";
   const preset = BUTTON_FINISH_PRESETS[activeFinish];
+  const activeMounting: MetalButtonMountingMode = cfg.mounting ?? "Raised / Extruded";
+  const curContentMode: MetalButtonContentMode = cfg.contentMode ?? "Text only";
 
   const patchShared = (patch: Partial<MetalButtonGroupConfig>) => {
     onChangeConfig({ ...cfg, enabled: true, ...patch });
@@ -10670,6 +10735,9 @@ export function EcmdMetalButtonThemeGroupSection({
   const curLineHeight = cfg.lineHeight ?? 1.1;
   const numLineHeight = typeof curLineHeight === "number" ? curLineHeight : parseFloat(String(curLineHeight)) || 1.1;
   const targetsAllSteel = (currentSelector || "").includes(".ecmd-steel-button-root");
+  const curTint = pal.tint ?? preset.tint;
+  const curAngle = pal.angle ?? preset.angle;
+  const curHi = (pal.highlight ?? preset.highlight) / 100;
 
   return (
     <div data-ecmd-metal-button-group-editor="true" style={{ display: "flex", flexDirection: "column", gap: 8, paddingTop: 4 }}>
@@ -10688,10 +10756,10 @@ export function EcmdMetalButtonThemeGroupSection({
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
           <span style={{ fontSize: 10.5, fontWeight: 800, color: "#0F766E" }}>
-            🔩 Metal Button Attribute Group ({isMs ? "Dark Theme" : "Light Theme"})
+            🔩 Alloy Metal Button Group ({isMs ? "Dark Theme" : "Light Theme"})
           </span>
           <span style={{ fontSize: 9.5, color: "#475569" }}>
-            Applies all Brushed Steel / Metal Button props to matching buttons
+            Controls Finish, Flush Mounting, SVG Icons, CNC Engraving, Motion &amp; Cavity Glow
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -10747,9 +10815,9 @@ export function EcmdMetalButtonThemeGroupSection({
       >
         {(
           [
-            { id: "finish", label: "Finish" },
-            { id: "label", label: "Label" },
-            { id: "glow", label: "Click/Glow" },
+            { id: "finish", label: "Finish/Mount" },
+            { id: "label", label: "SVG/Engrave" },
+            { id: "glow", label: "Motion/Glow" },
             { id: "depth", label: "3D/Shadow" },
           ] as const
         ).map((t) => {
@@ -10761,7 +10829,7 @@ export function EcmdMetalButtonThemeGroupSection({
               onClick={() => setSubTab(t.id)}
               style={{
                 padding: "4px 4px",
-                fontSize: 10,
+                fontSize: 9.5,
                 fontWeight: act ? 800 : 600,
                 borderRadius: 6,
                 border: act ? "1px solid #0D9488" : "1px solid transparent",
@@ -10780,103 +10848,410 @@ export function EcmdMetalButtonThemeGroupSection({
       </div>
 
       {subTab === "finish" && (
-        <div style={cardBox}>
-          <span style={secTitle}>Grain Texture Engine</span>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5 }}>
-            {(["radial", "linear"] as const).map((gMode) => {
-              const curMode = cfg.grainStyle ?? "radial";
-              const isAct = curMode === gMode;
-              return (
-                <button
-                  key={gMode}
-                  type="button"
-                  onClick={() => patchShared({ grainStyle: gMode })}
-                  style={{
-                    padding: "5px 7px",
-                    borderRadius: 6,
-                    border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
-                    background: isAct ? "rgba(13,148,136,0.14)" : "#FFFFFF",
-                    color: isAct ? "#0F766E" : "#334155",
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    cursor: "pointer",
+        <>
+          <div style={cardBox}>
+            <span style={secTitle}>Surface Mounting &amp; Rim Sync</span>
+            <label style={{ display: "grid", gap: 3, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
+              Button Profile / Mounting Mode
+              <select
+                value={activeMounting}
+                onChange={(e) => patchShared({ mounting: e.target.value as MetalButtonMountingMode })}
+                style={inpStyle}
+              >
+                <option value="Raised / Extruded">Raised / Extruded (3D Rim &amp; Drop Shadow)</option>
+                <option value="Flush with seam">Flush with Seam (0.25px Machined Seam, Flat)</option>
+                <option value="Flush seamless">Flush Seamless (Blends Into Metal Panel)</option>
+              </select>
+            </label>
+            {activeMounting === "Raised / Extruded" && (
+              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(pal.matchSides ?? cfg.matchSides)}
+                  onChange={(e) => {
+                    patchShared({ matchSides: e.target.checked });
+                    patchPalette({ matchSides: e.target.checked });
                   }}
-                >
-                  {gMode === "radial" ? "Radial Spun Grain" : "Linear Sheet Grain"}
-                </button>
-              );
-            })}
+                  style={{ accentColor: "#0D9488" }}
+                />
+                Match 3D Rim &amp; Extrusion Sides to Metal Finish
+              </label>
+            )}
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(cfg.matchingStage)}
+                onChange={(e) => patchShared({ matchingStage: e.target.checked })}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Show Matching Metal Stage Swatch Preview
+            </label>
+            {cfg.matchingStage && (
+              <div
+                style={{
+                  padding: "10px",
+                  borderRadius: 6,
+                  border: "1px solid #CBD5E1",
+                  background: `linear-gradient(${curAngle}deg, rgba(255,255,255,${(0.45 * curHi).toFixed(2)}), transparent 55%, rgba(0,0,0,0.18)), ${curTint}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  fontSize: 10,
+                  fontWeight: 700,
+                  color: "#1E293B",
+                }}
+              >
+                <span>Matching {activeFinish} Stage ({(cfg.grainStyle ?? "radial") === "linear" ? "Linear grain" : "Circular grain"})</span>
+                <span>{activeMounting}</span>
+              </div>
+            )}
           </div>
 
-          <span style={{ ...secTitle, marginTop: 3 }}>Metal Finish Presets ({isMs ? "Dark" : "Light"})</span>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 5 }}>
-            {(["Steel", "Aluminum", "Graphite"] as const).map((f) => {
-              const isAct = activeFinish === f;
-              return (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => applyFinishPreset(f)}
-                  style={{
-                    padding: "5px 6px",
-                    borderRadius: 6,
-                    border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
-                    background: isAct ? "rgba(13,148,136,0.14)" : "#FFFFFF",
-                    color: isAct ? "#0F766E" : "#334155",
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {f}
-                </button>
-              );
-            })}
-          </div>
+          <div style={cardBox}>
+            <span style={secTitle}>Grain Texture Engine</span>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5 }}>
+              {(["radial", "linear"] as const).map((gMode) => {
+                const curMode = cfg.grainStyle ?? "radial";
+                const isAct = curMode === gMode;
+                return (
+                  <button
+                    key={gMode}
+                    type="button"
+                    onClick={() => patchShared({ grainStyle: gMode })}
+                    style={{
+                      padding: "5px 7px",
+                      borderRadius: 6,
+                      border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                      background: isAct ? "rgba(13,148,136,0.14)" : "#FFFFFF",
+                      color: isAct ? "#0F766E" : "#334155",
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {gMode === "radial" ? "Circular / Radial Grain" : "Linear Brushed Sheet"}
+                  </button>
+                );
+              })}
+            </div>
 
-          <MiniHexField
-            label="Base Metal Tint"
-            value={pal.tint ?? preset.tint}
-            fallback={preset.tint}
-            onChange={(hex) => patchPalette({ tint: hex })}
-          />
-          <MiniSlider
-            label="Highlight Intensity"
-            value={pal.highlight ?? preset.highlight}
-            min={0}
-            max={100}
-            unit="%"
-            onChange={(n) => patchPalette({ highlight: n })}
-          />
-          <MiniSlider
-            label="Sheen Angle"
-            value={pal.angle ?? preset.angle}
-            min={0}
-            max={360}
-            unit="°"
-            onChange={(n) => patchPalette({ angle: n })}
-          />
-          <MiniSlider
-            label="Grain Opacity"
-            value={pal.grain ?? preset.grain}
-            min={0}
-            max={100}
-            unit="%"
-            onChange={(n) => patchPalette({ grain: n })}
-          />
-          <MiniSlider
-            label="Bevel Highlight"
-            value={pal.bevel ?? preset.bevel}
-            min={0}
-            max={100}
-            unit="%"
-            onChange={(n) => patchPalette({ bevel: n })}
-          />
-        </div>
+            <span style={{ ...secTitle, marginTop: 3 }}>Metal Finish Presets ({isMs ? "Dark" : "Light"})</span>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 5 }}>
+              {(["Steel", "Aluminum", "Graphite"] as const).map((f) => {
+                const isAct = activeFinish === f;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => applyFinishPreset(f)}
+                    style={{
+                      padding: "5px 6px",
+                      borderRadius: 6,
+                      border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                      background: isAct ? "rgba(13,148,136,0.14)" : "#FFFFFF",
+                      color: isAct ? "#0F766E" : "#334155",
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {f}
+                  </button>
+                );
+              })}
+            </div>
+
+            <MiniHexField
+              label="Base Metal Tint"
+              value={pal.tint ?? preset.tint}
+              fallback={preset.tint}
+              onChange={(hex) => patchPalette({ tint: hex })}
+            />
+            <MiniSlider
+              label="Highlight Intensity"
+              value={pal.highlight ?? preset.highlight}
+              min={0}
+              max={100}
+              unit="%"
+              onChange={(n) => patchPalette({ highlight: n })}
+            />
+            <MiniSlider
+              label="Sheen Angle"
+              value={pal.angle ?? preset.angle}
+              min={0}
+              max={360}
+              unit="°"
+              onChange={(n) => patchPalette({ angle: n })}
+            />
+            <MiniSlider
+              label="Grain Opacity"
+              value={pal.grain ?? preset.grain}
+              min={0}
+              max={100}
+              unit="%"
+              onChange={(n) => patchPalette({ grain: n })}
+            />
+            <MiniSlider
+              label="Bevel Highlight"
+              value={pal.bevel ?? preset.bevel}
+              min={0}
+              max={100}
+              unit="%"
+              onChange={(n) => patchPalette({ bevel: n })}
+            />
+          </div>
+        </>
       )}
 
       {subTab === "label" && (
         <>
+          <div style={cardBox}>
+            <span style={secTitle}>Content Mode &amp; Vector SVG Icon</span>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
+              {(["Text only", "Icon only", "Icon + Text"] as const).map((mode) => {
+                const isAct = curContentMode === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => patchShared({ contentMode: mode })}
+                    style={{
+                      padding: "4px 5px",
+                      borderRadius: 6,
+                      border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                      background: isAct ? "rgba(13,148,136,0.14)" : "#FFFFFF",
+                      color: isAct ? "#0F766E" : "#334155",
+                      fontSize: 10,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {mode}
+                  </button>
+                );
+              })}
+            </div>
+
+            {curContentMode !== "Text only" && (
+              <>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                  <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
+                    Icon Preset
+                    <select
+                      value={cfg.icon ?? "Plus"}
+                      onChange={(e) => patchShared({ icon: e.target.value })}
+                      style={inpStyle}
+                    >
+                      {BUILTIN_ICON_OPTIONS.map((ic) => (
+                        <option key={ic} value={ic}>
+                          {ic === "Custom" ? "Custom SVG" : ic}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {curContentMode === "Icon + Text" && (
+                    <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
+                      Icon Position
+                      <select
+                        value={cfg.iconPosition ?? "Left"}
+                        onChange={(e) => patchShared({ iconPosition: e.target.value as "Left" | "Right" })}
+                        style={inpStyle}
+                      >
+                        <option value="Left">Left</option>
+                        <option value="Right">Right</option>
+                      </select>
+                    </label>
+                  )}
+                </div>
+                <MiniSlider
+                  label="Icon Size"
+                  value={cfg.iconSize ?? 20}
+                  min={10}
+                  max={160}
+                  unit="px"
+                  onChange={(n) => patchShared({ iconSize: n })}
+                />
+                {curContentMode === "Icon + Text" && (
+                  <MiniSlider
+                    label="Icon-to-Text Gap"
+                    value={cfg.iconGap ?? 8}
+                    min={0}
+                    max={48}
+                    unit="px"
+                    onChange={(n) => patchShared({ iconGap: n })}
+                  />
+                )}
+                <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
+                  Upload Custom .svg File
+                  <input
+                    type="file"
+                    accept=".svg,image/svg+xml"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        const raw = await file.text();
+                        setSvgDraft(raw);
+                        patchShared({ iconSvg: raw, icon: "Custom" });
+                        setSvgNotice(`Applied "${file.name}".`);
+                      }
+                      e.target.value = "";
+                    }}
+                    style={{ fontSize: 10 }}
+                  />
+                </label>
+                <textarea
+                  rows={2}
+                  value={svgDraft || cfg.iconSvg || ""}
+                  onChange={(e) => setSvgDraft(e.target.value)}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  placeholder='Or paste <svg viewBox="0 0 24 24">...</svg>'
+                  style={{ ...inpStyle, fontFamily: "ui-monospace, monospace", fontSize: 10 }}
+                />
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 5 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const markup = (svgDraft || cfg.iconSvg || "").trim();
+                      if (markup) {
+                        patchShared({ iconSvg: markup, icon: "Custom" });
+                        setSvgNotice("Custom SVG applied to group.");
+                      }
+                    }}
+                    style={{
+                      padding: "3px 8px",
+                      fontSize: 10,
+                      fontWeight: 700,
+                      borderRadius: 5,
+                      border: "1px solid #0D9488",
+                      background: "rgba(13,148,136,0.12)",
+                      color: "#0F766E",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Apply Pasted SVG
+                  </button>
+                  {cfg.iconSvg && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSvgDraft("");
+                        patchShared({ iconSvg: "", icon: "Plus" });
+                        setSvgNotice("Cleared group SVG.");
+                      }}
+                      style={{
+                        padding: "3px 7px",
+                        fontSize: 10,
+                        fontWeight: 600,
+                        borderRadius: 5,
+                        border: "1px solid #CBD5E1",
+                        background: "#FFFFFF",
+                        color: "#64748B",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Clear SVG
+                    </button>
+                  )}
+                </div>
+                {svgNotice && <span style={{ fontSize: 9.5, color: "#0F766E", fontWeight: 600 }}>{svgNotice}</span>}
+              </>
+            )}
+          </div>
+
+          <div style={cardBox}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4 }}>
+              <span style={secTitle}>CNC Recessed Engraving (Text &amp; Icon)</span>
+              <button
+                type="button"
+                onClick={() => patchShared({ engraveDepth: (cfg.engraveDepth ?? 0) > 0 ? 0 : 0.7 })}
+                style={{
+                  border: "1px solid #0D9488",
+                  background: (cfg.engraveDepth ?? 0) > 0 ? "rgba(13,148,136,0.16)" : "#FFFFFF",
+                  color: "#0F766E",
+                  borderRadius: 4,
+                  padding: "1px 6px",
+                  fontSize: 9,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {(cfg.engraveDepth ?? 0) > 0 ? "Disable Engrave" : "CNC 0.7px"}
+              </button>
+            </div>
+            <MiniSlider
+              label="Engraving Carve Depth"
+              value={cfg.engraveDepth ?? 0}
+              min={0}
+              max={3}
+              step={0.1}
+              unit="px"
+              onChange={(n) => patchShared({ engraveDepth: Number(n.toFixed(2)) })}
+            />
+            <MiniSlider
+              label="Cavity Ink Contrast"
+              value={pal.contrast ?? cfg.contrast ?? 85}
+              min={0}
+              max={100}
+              unit="%"
+              onChange={(n) => {
+                patchShared({ contrast: n });
+                patchPalette({ contrast: n });
+              }}
+            />
+          </div>
+
+          <div style={cardBox}>
+            <span style={secTitle}>Engraved Cavity Illumination ({isMs ? "Dark" : "Light"})</span>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(cfg.selectedGlow)}
+                onChange={(e) => patchShared({ selectedGlow: e.target.checked })}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Illuminate Cavity When Selected
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(cfg.hoverGlow)}
+                onChange={(e) => patchShared({ hoverGlow: e.target.checked })}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Illuminate Cavity On Hover
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(cfg.deselectedGlow)}
+                onChange={(e) => patchShared({ deselectedGlow: e.target.checked })}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Illuminate Cavity When Deselected (Idle)
+            </label>
+            <MiniHexField
+              label="Selected Cavity Glow Color"
+              value={pal.selectedColor ?? "#54E9EA"}
+              fallback="#54E9EA"
+              onChange={(hex) => patchPalette({ selectedColor: hex })}
+            />
+            <MiniHexField
+              label="Hover / Idle Cavity Glow Color"
+              value={pal.idleColor ?? "#D7F4FF"}
+              fallback="#D7F4FF"
+              onChange={(hex) => patchPalette({ idleColor: hex })}
+            />
+            <MiniSlider
+              label="Cavity Glow Intensity / Radius"
+              value={cfg.labelGlow ?? 8}
+              min={0}
+              max={30}
+              step={0.5}
+              unit="px"
+              onChange={(n) => patchShared({ labelGlow: n })}
+            />
+          </div>
+
           <div style={cardBox}>
             <span style={secTitle}>Label Font, Size, Weight &amp; Line Height</span>
             <label style={{ display: "grid", gap: 3, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
@@ -10899,7 +11274,7 @@ export function EcmdMetalButtonThemeGroupSection({
             <input
               type="text"
               value={cfg.font ?? ""}
-              placeholder={'Custom CSS font-family (e.g. "DM Sans", sans-serif)'}
+              placeholder={'Custom CSS font-family or "inherit"'}
               onChange={(e) => patchShared({ font: e.target.value })}
               onKeyDown={(e) => e.stopPropagation()}
               style={inpStyle}
@@ -10949,120 +11324,12 @@ export function EcmdMetalButtonThemeGroupSection({
               onChange={(n) => patchShared({ lineHeight: Number(n.toFixed(2)) })}
             />
             <MiniHexField
-              label="Label Text Color"
+              label="Custom Ink Override"
               value={pal.labelColor}
               fallback="#202625"
               allowAuto
               onChange={(hex) => patchPalette({ labelColor: hex })}
             />
-          </div>
-
-          <div style={cardBox}>
-            <span style={secTitle}>Inner Label Shadow (Engraved Inside Letters)</span>
-            <MiniSlider
-              label="Inner Shadow Opacity"
-              value={pal.textInnerShadowOpacity ?? 0}
-              min={0}
-              max={100}
-              unit="%"
-              onChange={(n) => patchPalette({ textInnerShadowOpacity: n })}
-            />
-            <MiniHexField
-              label="Inner Shadow Color"
-              value={pal.textInnerShadowColor ?? "#000000"}
-              fallback="#000000"
-              onChange={(hex) => patchPalette({ textInnerShadowColor: hex })}
-            />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 5 }}>
-              <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-                X (px)
-                <input
-                  type="number"
-                  step="0.25"
-                  value={pal.textInnerShadowX ?? 0}
-                  onChange={(e) => patchPalette({ textInnerShadowX: Number(e.target.value) || 0 })}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  style={inpStyle}
-                />
-              </label>
-              <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-                Y (px)
-                <input
-                  type="number"
-                  step="0.25"
-                  value={pal.textInnerShadowY ?? 1}
-                  onChange={(e) => patchPalette({ textInnerShadowY: Number(e.target.value) || 0 })}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  style={inpStyle}
-                />
-              </label>
-              <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-                Blur (px)
-                <input
-                  type="number"
-                  min="0"
-                  step="0.2"
-                  value={pal.textInnerShadowBlur ?? 0.8}
-                  onChange={(e) => patchPalette({ textInnerShadowBlur: Number(e.target.value) || 0 })}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  style={inpStyle}
-                />
-              </label>
-            </div>
-          </div>
-
-          <div style={cardBox}>
-            <span style={secTitle}>Outer Label Shadow (Drop / Rim Around Letters)</span>
-            <MiniSlider
-              label="Outer Shadow Opacity"
-              value={pal.textOuterShadowOpacity ?? 0}
-              min={0}
-              max={100}
-              unit="%"
-              onChange={(n) => patchPalette({ textOuterShadowOpacity: n })}
-            />
-            <MiniHexField
-              label="Outer Shadow Color"
-              value={pal.textOuterShadowColor ?? "#FFFFFF"}
-              fallback="#FFFFFF"
-              onChange={(hex) => patchPalette({ textOuterShadowColor: hex })}
-            />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 5 }}>
-              <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-                X (px)
-                <input
-                  type="number"
-                  step="0.25"
-                  value={pal.textOuterShadowX ?? 0}
-                  onChange={(e) => patchPalette({ textOuterShadowX: Number(e.target.value) || 0 })}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  style={inpStyle}
-                />
-              </label>
-              <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-                Y (px)
-                <input
-                  type="number"
-                  step="0.25"
-                  value={pal.textOuterShadowY ?? 1}
-                  onChange={(e) => patchPalette({ textOuterShadowY: Number(e.target.value) || 0 })}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  style={inpStyle}
-                />
-              </label>
-              <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-                Blur (px)
-                <input
-                  type="number"
-                  min="0"
-                  step="0.2"
-                  value={pal.textOuterShadowBlur ?? 0.8}
-                  onChange={(e) => patchPalette({ textOuterShadowBlur: Number(e.target.value) || 0 })}
-                  onKeyDown={(e) => e.stopPropagation()}
-                  style={inpStyle}
-                />
-              </label>
-            </div>
           </div>
         </>
       )}
@@ -11084,7 +11351,7 @@ export function EcmdMetalButtonThemeGroupSection({
                 <option value="momentary">Momentary Action (Do Not Stay Selected)</option>
               </select>
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={Boolean(cfg.defaultPressed)}
@@ -11093,7 +11360,16 @@ export function EcmdMetalButtonThemeGroupSection({
               />
               Start Enabled / Selected By Default
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(cfg.lockPositionWhenSelected)}
+                onChange={(e) => patchShared({ lockPositionWhenSelected: e.target.checked })}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Lock Position (Disable Hover &amp; Click Movement)
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={Boolean(cfg.pressed)}
@@ -11110,9 +11386,87 @@ export function EcmdMetalButtonThemeGroupSection({
           </div>
 
           <div style={cardBox}>
-            <span style={secTitle}>Active Selected Glow Shadow ({isMs ? "Dark" : "Light"})</span>
+            <span style={secTitle}>Hover &amp; Select Motion Actuation</span>
+            <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
+              Hover Direction
+              <select
+                value={cfg.hoverDirection ?? "Raise"}
+                onChange={(e) => patchShared({ hoverDirection: e.target.value as MetalButtonHoverDirection })}
+                style={inpStyle}
+              >
+                <option value="Raise">Raise (Lift Up Off Surface)</option>
+                <option value="Recess / Depress">Recess / Depress (Press Into Surface)</option>
+                <option value="None">None (Stay Still on Hover)</option>
+              </select>
+            </label>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+              <MiniSlider
+                label="Hover Distance"
+                value={cfg.hoverDistance ?? 2.4}
+                min={0}
+                max={12}
+                step={0.1}
+                unit="px"
+                onChange={(n) => patchShared({ hoverDistance: Number(n.toFixed(1)) })}
+              />
+              <MiniSlider
+                label="Hover Speed"
+                value={cfg.hoverSpeed ?? 220}
+                min={0}
+                max={800}
+                step={10}
+                unit="ms"
+                onChange={(n) => patchShared({ hoverSpeed: n })}
+              />
+            </div>
+
+            <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155", marginTop: 3 }}>
+              Selected / Latched Direction
+              <select
+                value={cfg.selectDirection ?? "Neutral / Flat"}
+                onChange={(e) => patchShared({ selectDirection: e.target.value as MetalButtonSelectDirection })}
+                style={inpStyle}
+              >
+                <option value="Recess / Latch In">Recess / Latch In (Stay Depressed)</option>
+                <option value="Raise">Raise (Stay Elevated)</option>
+                <option value="Neutral / Flat">Neutral / Flat (Resting Plane)</option>
+              </select>
+            </label>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+              <MiniSlider
+                label="Select Distance"
+                value={cfg.selectDistance ?? 2}
+                min={0}
+                max={10}
+                step={0.1}
+                unit="px"
+                onChange={(n) => patchShared({ selectDistance: Number(n.toFixed(1)) })}
+              />
+              <MiniSlider
+                label="Select Speed"
+                value={cfg.selectSpeed ?? 280}
+                min={0}
+                max={800}
+                step={10}
+                unit="ms"
+                onChange={(n) => patchShared({ selectSpeed: n })}
+              />
+            </div>
+          </div>
+
+          <div style={cardBox}>
+            <span style={secTitle}>Active Selected Edge Rim Glow ({isMs ? "Dark" : "Light"})</span>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={cfg.edgeGlow !== false}
+                onChange={(e) => patchShared({ edgeGlow: e.target.checked })}
+                style={{ accentColor: "#0D9488" }}
+              />
+              Enable Outer Edge Glow When Selected
+            </label>
             <MiniHexField
-              label="Glow Shadow Color (Selected Rim)"
+              label="Edge & Focus Glow Color"
               value={pal.glowShadowColor ?? "#54E9EA"}
               fallback="#54E9EA"
               onChange={(hex) => patchPalette({ glowShadowColor: hex })}
@@ -11152,7 +11506,7 @@ export function EcmdMetalButtonThemeGroupSection({
       {subTab === "depth" && (
         <>
           <div style={cardBox}>
-            <span style={secTitle}>Dimensions, Corner Radius &amp; 3D Rim Depth</span>
+            <span style={secTitle}>Dimensions, Circle Radius (0–999px) &amp; 3D Depth</span>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
               <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
                 Group Width Override
@@ -11197,7 +11551,7 @@ export function EcmdMetalButtonThemeGroupSection({
           </div>
 
           <div style={cardBox}>
-            <span style={secTitle}>Unselected Button Drop Shadow</span>
+            <span style={secTitle}>Unselected Button Drop Shadow ({isMs ? "Dark" : "Light"})</span>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
               <MiniSlider
                 label="X Offset"
@@ -24534,6 +24888,79 @@ describe("Alloy Brushed Steel Button & Site Themes Metal Button Group", () => {
     );
     fireEvent.click(editor.getByText("SVG/Engrave"));
     expect(editor.getByText(/CNC Recessed Engraving/i)).toBeTruthy();
+
+    publishActiveMetalButtonGroups("cl", []);
+  });
+});
+
+
+==================== FILE: src/test/brushed-metal-surface-alloy.test.tsx (71L) ====================
+import { describe, expect, it } from "vitest";
+import React from "react";
+import { render } from "@testing-library/react";
+import { EcmdBrushedMetalSurface } from "../components/EcmdBrushedMetalSurface";
+import { BUILTIN_ATTRIBUTE_PROFILES } from "../components/EcmdAttributeProfilesModal";
+import { publishActiveMetalButtonGroups } from "../components/EcmdMetalButtonThemeGroupSection";
+
+describe("BrushedMetalSurface Alloy Upgrade, Metal Surfaces Group & Stick-To", () => {
+  it("renames built-in profile id 'metal-button' display name to 'Metal Surfaces'", () => {
+    const metalProfile = BUILTIN_ATTRIBUTE_PROFILES.find((p) => p.id === "metal-button");
+    expect(metalProfile).toBeDefined();
+    expect(metalProfile?.name).toBe("Metal Surfaces");
+  });
+
+  it("applies customClass, themeGroup, and data-ecmd-stick-to onto BrushedMetalSurface root", () => {
+    const { container } = render(
+      <EcmdBrushedMetalSurface
+        elementId="vehicleTraySurface"
+        themeGroup="ecmd-group-6"
+        customClass=".vehicle-tray, tray-metal"
+        stickTo="above:#siteFooter:0"
+        mounting="Flush with seam"
+        grainStyle="radial"
+        borderRadius={300}
+      >
+        <div>Vehicle Tray Content</div>
+      </EcmdBrushedMetalSurface>
+    );
+    const root = container.querySelector(".ecmd-brushed-metal-surface") as HTMLElement;
+    expect(root).not.toBeNull();
+    expect(root.id).toBe("vehicleTraySurface");
+    expect(root.classList.contains("ecmd-group-6")).toBe(true);
+    expect(root.classList.contains("vehicle-tray")).toBe(true);
+    expect(root.classList.contains("tray-metal")).toBe(true);
+    expect(root.getAttribute("data-ecmd-stick-to")).toBe("above:#siteFooter:0");
+    expect(root.getAttribute("data-ecmd-mounting")).toBe("Flush with seam");
+    expect(root.getAttribute("data-ecmd-grain")).toBe("radial");
+    expect(root.style.borderRadius).toBe("300px");
+  });
+
+  it("syncs BrushedMetalSurface live with Site Themes Metal Surfaces group via customClass", () => {
+    publishActiveMetalButtonGroups("ms", [
+      {
+        id: 6,
+        selector: ".vehicle-metal-tray",
+        breakpointTarget: "all",
+        config: {
+          enabled: true,
+          grainStyle: "radial",
+          mounting: "Flush seamless",
+          radius: 48,
+          ms: { finish: "Graphite", tint: "#414A50" },
+        },
+      },
+    ]);
+
+    const { container } = render(
+      <EcmdBrushedMetalSurface customClass="vehicle-metal-tray">
+        <span>Synced Tray</span>
+      </EcmdBrushedMetalSurface>
+    );
+    const root = container.querySelector(".ecmd-brushed-metal-surface") as HTMLElement;
+    expect(root.getAttribute("data-ecmd-finish")).toBe("graphite");
+    expect(root.getAttribute("data-ecmd-grain")).toBe("radial");
+    expect(root.getAttribute("data-ecmd-mounting")).toBe("Flush seamless");
+    expect(root.style.borderRadius).toBe("48px");
 
     publishActiveMetalButtonGroups("cl", []);
   });

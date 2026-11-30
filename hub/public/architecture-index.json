@@ -1,9 +1,9 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-11-30T21:42:31.357Z",
+  "generatedAt": "2026-11-30T22:12:26.227Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
-    "totalHubFiles": 155,
+    "totalHubFiles": 156,
     "registeredPlasmicComponents": 12,
     "mappedSupabaseTables": 30,
     "keyScriptsCount": 17
@@ -426,7 +426,7 @@
       "hubFiles": [
         {
           "path": "src/components/EcmdAttributeProfilesModal.tsx",
-          "lines": 870,
+          "lines": 871,
           "exports": [
             "CORE_STYLE_ATTRIBUTES",
             "BUILTIN_ATTRIBUTE_PROFILES",
@@ -450,7 +450,7 @@
         },
         {
           "path": "src/components/EcmdBrushedMetalSurface.tsx",
-          "lines": 515,
+          "lines": 856,
           "exports": [
             "METAL_FINISH_PRESETS",
             "EcmdBrushedMetalSurface",
@@ -459,7 +459,7 @@
         },
         {
           "path": "src/components/EcmdBrushedSteelButton.tsx",
-          "lines": 1066,
+          "lines": 1071,
           "exports": [
             "parseSanitizedSvg",
             "EcmdBrushedSteelButton"
@@ -631,6 +631,13 @@
         {
           "path": "src/test/alloy-metal-button.test.tsx",
           "lines": 87
+        },
+        {
+          "path": "src/test/brushed-metal-surface-alloy.test.tsx",
+          "lines": 71,
+          "domIds": [
+            "#siteFooter"
+          ]
         },
         {
           "path": "src/test/theme-border-controls.test.tsx",
@@ -1350,9 +1357,12 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1120,
+          "lines": 1206,
           "exports": [
             "PLASMIC"
+          ],
+          "domIds": [
+            "#siteFooter"
           ]
         },
         {
