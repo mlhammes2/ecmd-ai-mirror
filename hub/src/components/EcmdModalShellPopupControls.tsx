@@ -35,6 +35,15 @@ function parseVal<T extends object>(raw: any): Partial<T> {
   return {};
 }
 
+function emitPopupValue(props: any, nextObj: Record<string, any>) {
+  if (typeof props?.updateValue === "function") {
+    props.updateValue(nextObj);
+  }
+  if (typeof props?.onChange === "function" && props.onChange !== props.updateValue) {
+    props.onChange(nextObj);
+  }
+}
+
 function clampPopupBox(box: PopupBoxRect, minW: number, minH: number, docWin: Window): PopupBoxRect {
   const vw = docWin.innerWidth || 1280;
   const vh = docWin.innerHeight || 800;
@@ -95,7 +104,7 @@ function useGroupsStyleWindow(storageKey: string, open: boolean, fallback: Popup
 
   const startHeaderDrag = (e: React.MouseEvent) => {
     const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
-    if (tag === "select" || tag === "option" || tag === "button" || tag === "input") return;
+    if (tag === "select" || tag === "option" || tag === "button" || tag === "input" || tag === "label") return;
     e.preventDefault();
     e.stopPropagation();
     hasMovedRef.current = true;
@@ -176,6 +185,7 @@ function renderGroupsFloatingWindow(opts: {
     <div
       ref={opts.popupRef}
       onMouseDown={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
       style={{
         position: "fixed",
@@ -194,7 +204,7 @@ function renderGroupsFloatingWindow(opts: {
         zIndex: 2147483550,
         fontFamily: "Inter, system-ui, sans-serif",
         fontSize: "12px",
-        userSelect: "none",
+        userSelect: "text",
       }}
     >
       <div
@@ -215,6 +225,7 @@ function renderGroupsFloatingWindow(opts: {
           background: "#F8FAFC",
           borderRadius: "12px 12px 0 0",
           cursor: "grab",
+          userSelect: "none",
           flexShrink: 0,
         }}
       >
@@ -246,7 +257,7 @@ function renderGroupsFloatingWindow(opts: {
           ✕
         </button>
       </div>
-      <div style={{ flex: 1, minHeight: 0, padding: "10px 14px 16px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px" }}>
+      <div style={{ flex: 1, minHeight: 0, padding: "10px 14px 16px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px", userSelect: "text" }}>
         {opts.children}
       </div>
       <div title="Drag left edge to resize width" onMouseDown={opts.startEdgeResize("left")} style={{ position: "absolute", top: "14px", bottom: "14px", left: "-4px", width: "8px", cursor: "ew-resize", zIndex: 22 }} />
@@ -289,8 +300,14 @@ export function EcmdShellPositionPopupControl(props: any) {
   const minW = 326;
   const minH = 225;
   const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("placement", open, { top: 84, left: 460, width: 346, height: 245 }, minW, minH);
-  const cur = parseVal<ShellPositionConfig>(props.value);
-  const update = (patch: Partial<ShellPositionConfig>) => props.onChange?.({ ...cur, ...patch });
+  const parsed = parseVal<ShellPositionConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellPositionConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellPositionConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
   return (
     <div ref={hostRef} style={{ width: "100%" }}>
       <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
@@ -349,8 +366,14 @@ export function EcmdShellCardFramePopupControl(props: any) {
   const minW = 326;
   const minH = 260;
   const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("cardFrame", open, { top: 110, left: 460, width: 346, height: 295 }, minW, minH);
-  const cur = parseVal<ShellCardFrameConfig>(props.value);
-  const update = (patch: Partial<ShellCardFrameConfig>) => props.onChange?.({ ...cur, ...patch });
+  const parsed = parseVal<ShellCardFrameConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellCardFrameConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellCardFrameConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
   const groupOptions = getEcmdGroupChoiceOptions(props.contextValues);
   return (
     <div ref={hostRef} style={{ width: "100%" }}>
@@ -404,8 +427,14 @@ export function EcmdShellBackdropPopupControl(props: any) {
   const minW = 326;
   const minH = 265;
   const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("backdrop", open, { top: 136, left: 460, width: 346, height: 300 }, minW, minH);
-  const cur = parseVal<ShellBackdropDismissConfig>(props.value);
-  const update = (patch: Partial<ShellBackdropDismissConfig>) => props.onChange?.({ ...cur, ...patch });
+  const parsed = parseVal<ShellBackdropDismissConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellBackdropDismissConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellBackdropDismissConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
   return (
     <div ref={hostRef} style={{ width: "100%" }}>
       <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
@@ -425,21 +454,21 @@ export function EcmdShellBackdropPopupControl(props: any) {
         startEdgeResize,
         children: (
           <>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5 }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.dimBackdrop ?? true} onChange={(e) => update({ dimBackdrop: e.target.checked })} /> Dim Page Behind Modal
             </label>
             <label style={fieldLabelStyle}>Dim Opacity (01)<input type="number" step="0.05" min="0" max="1" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Number(e.target.value) })} style={inputStyle} /></label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5 }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.blurBackdrop ?? false} onChange={(e) => update({ blurBackdrop: e.target.checked })} /> Blur Page Behind Modal
             </label>
             <label style={fieldLabelStyle}>Backdrop Blur (px)<input type="number" min="0" max="40" value={cur.backdropBlurPx ?? 4} onChange={(e) => update({ backdropBlurPx: Number(e.target.value) || 0 })} style={inputStyle} /></label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5 }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.closeOnBackdropClick ?? true} onChange={(e) => update({ closeOnBackdropClick: e.target.checked })} /> Close on Backdrop Click
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5 }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.closeOnEscape ?? true} onChange={(e) => update({ closeOnEscape: e.target.checked })} /> Close on Escape
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5 }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.showCloseButton ?? true} onChange={(e) => update({ showCloseButton: e.target.checked })} /> Show Corner ✕ Button
             </label>
           </>
