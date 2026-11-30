@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-11-30T18:54:17.091Z
+Updated: 2026-11-30T19:02:21.664Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (870L) ====================
@@ -23652,6 +23652,24 @@ export function copyImageGroupAttributes(
   right: auto !important;
   bottom: auto !important;
 }
+
+/* ECMD_HOVER_LOCK_START */
+[data-ecmd-lock-selected="true"],
+[data-ecmd-lock-selected="true"]:hover,
+[data-ecmd-lock-selected="true"]:focus-visible,
+[data-ecmd-lock-selected="true"]:active,
+[data-ecmd-lock-selected="true"] :hover,
+[data-ecmd-lock-selected="true"] :focus-visible,
+[data-ecmd-lock-selected="true"] :active {
+  transform: none !important;
+  translate: 0 0 !important;
+  scale: 1 !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+/* ECMD_HOVER_LOCK_END */
 
 
 ==================== FILE: src/test/theme-border-controls.test.tsx (441L) ====================

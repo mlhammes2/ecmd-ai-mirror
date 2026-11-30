@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T18:54:47.976Z",
+  "generatedAt": "2026-11-30T19:02:38.062Z",
   "latestTurn": "TURN-106",
   "counts": {
-    "totalFiles": 531,
-    "hubFiles": 385,
+    "totalFiles": 532,
+    "hubFiles": 386,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T18:54:32.885Z",
+    "exportedAt": "2026-11-30T19:02:23.138Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1264,7 +1264,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1067962,
+      "sizeBytes": 1068498,
       "purpose": "Text/config file"
     },
     {
@@ -1327,14 +1327,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1006337,
+      "sizeBytes": 995540,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1920,
+      "sizeBytes": 1975,
       "purpose": "JSON data / config"
     },
     {
@@ -2288,6 +2288,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_unify_metal_buttons.mjs",
       "sizeBytes": 35133,
       "purpose": "exports: MetalButtonGrainStyle, MetalButtonFinishPreset, MetalButtonFinishPopupConfig, EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_unlock_button_radius_300px.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_unlock_button_radius_300px.mjs",
+      "sizeBytes": 1878,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
