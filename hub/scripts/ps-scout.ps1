@@ -8,7 +8,7 @@ param(
   [string]$Search = "",
   [string[]]$Files = @(),
   [string]$SupabaseTable = "",
-  [int]$MaxLinesPerFile = 450
+  [int]$MaxLinesPerFile = 4000
 )
 
 $ErrorActionPreference = "Stop"
