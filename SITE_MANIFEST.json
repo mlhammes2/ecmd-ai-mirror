@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T04:49:46.856Z",
-  "latestTurn": "TURN-090",
+  "generatedAt": "2026-11-30T05:16:24.070Z",
+  "latestTurn": "TURN-092",
   "counts": {
-    "totalFiles": 498,
-    "hubFiles": 352,
+    "totalFiles": 501,
+    "hubFiles": 355,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T04:49:34.337Z",
+    "exportedAt": "2026-11-30T05:16:09.832Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 79,
+        "row_count": 80,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -709,7 +709,7 @@
     {
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 26381,
+      "sizeBytes": 28870,
       "purpose": "exports: EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
@@ -721,7 +721,7 @@
     {
       "path": "hub/src/components/EcmdThemeGroupController.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdThemeGroupController.tsx",
-      "sizeBytes": 70082,
+      "sizeBytes": 69424,
       "purpose": "exports: PresetTheme, EcmdThemeGroupControllerProps, buildFluidClampCss, wrapCssWithBreakpointMedia"
     },
     {
@@ -999,7 +999,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2348,
+      "sizeBytes": 2321,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1230,7 +1230,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 345818,
+      "sizeBytes": 347479,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1244,14 +1244,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1150696,
+      "sizeBytes": 1110383,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1667,
+      "sizeBytes": 918,
       "purpose": "JSON data / config"
     },
     {
@@ -1316,6 +1316,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_metal_button_popups.mjs",
       "sizeBytes": 91624,
       "purpose": "exports: ButtonClickSelectionMode, MetalButtonFinishPreset, MetalButtonLabelPopupConfig, MetalButtonFinishPopupConfig, MetalButtonBehaviorGlowPopupConfig, MetalButtonDepthShadowPopupConfig"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_metal_button_theme_group.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_metal_button_theme_group.mjs",
+      "sizeBytes": 62032,
+      "purpose": "exports: METAL_BUTTON_PROFILE_ID, METAL_THEME_SYNC_EVENT, MetalButtonPaletteSlice, MetalButtonGroupConfig, ActiveMetalThemeGroupEntry, ActiveMetalThemeRegistry"
     },
     {
       "section": "hub",
@@ -1777,6 +1784,13 @@
       "path": "hub/scripts/_fix_test_imports_clean.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_test_imports_clean.mjs",
       "sizeBytes": 1718,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_ts5076_line_height.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_ts5076_line_height.mjs",
+      "sizeBytes": 815,
       "purpose": "Code module"
     },
     {
@@ -2329,7 +2343,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdAttributeProfilesModal.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAttributeProfilesModal.tsx",
-      "sizeBytes": 29571,
+      "sizeBytes": 29683,
       "purpose": "exports: CoreAttributeKey, MappedGroupPropKey, CoreAttributeDef, CORE_STYLE_ATTRIBUTES, AttributeProfile, AttributeProfilesStore"
     },
     {
@@ -2357,7 +2371,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdBrushedSteelButton.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdBrushedSteelButton.tsx",
-      "sizeBytes": 26381,
+      "sizeBytes": 28870,
       "purpose": "exports: EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
     },
     {
@@ -2371,7 +2385,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdDynamicGroupManager.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDynamicGroupManager.tsx",
-      "sizeBytes": 284682,
+      "sizeBytes": 280569,
       "purpose": "exports: GroupStateKey, SubGroupStateKey, GROUP_STATE_TABS, GroupStateThemeValues, GroupStateOverride, ThemeGroupBreakpointTarget"
     },
     {
@@ -2387,6 +2401,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonPopupControls.tsx",
       "sizeBytes": 43010,
       "purpose": "exports: ButtonClickSelectionMode, MetalButtonFinishPreset, MetalButtonGrainStyle, MetalButtonLabelPopupConfig, MetalButtonFinishPopupConfig, MetalButtonBehaviorGlowPopupConfig"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdMetalButtonThemeGroupSection.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonThemeGroupSection.tsx",
+      "sizeBytes": 40388,
+      "purpose": "exports: METAL_BUTTON_PROFILE_ID, METAL_THEME_SYNC_EVENT, MetalButtonPaletteSlice, MetalButtonGroupConfig, ActiveMetalThemeGroupEntry, ActiveMetalThemeRegistry"
     },
     {
       "section": "hub",
@@ -2469,7 +2490,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdThemeGroupController.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdThemeGroupController.tsx",
-      "sizeBytes": 70082,
+      "sizeBytes": 69424,
       "purpose": "exports: PresetTheme, EcmdThemeGroupControllerProps, buildFluidClampCss, wrapCssWithBreakpointMedia"
     },
     {
@@ -4275,7 +4296,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 493042,
+      "sizeBytes": 493493,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

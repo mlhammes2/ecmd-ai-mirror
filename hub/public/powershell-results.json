@@ -1,7 +1,7 @@
 {
-  "output": "Unified both buttons into Button: Brushed Steel with Radial/Linear grain switching and safe legacy alias!\n[4-Way Sync] Step 1/4: Running TypeScript verification (npx tsc --noEmit)...\n[4-Way Sync] Updated Localhost telemetry -> TURN-089 (tscClean: true)\n[4-Way Sync] Step 2/4: Syncing CSV catalog -> Supabase, refreshing Plasmic Hydration & recording turn...\n[sync-plasmic-hydration] Synced 12 registered components (0 pages, 0 components).\n[4-Way Sync] Step 3/4 & 4/4: Pushing scrubbed mirror (Hub + Runner + Supabase) -> GitHub & Google Drive...\n[sync-ai-mirror] Building ECMD Public AI Mirror -> C:\\ECMD\\.ai-mirror\n[sync-ai-mirror] Mirrored hub/: 352 files\n[sync-ai-mirror] Mirrored runner/: 117 files\n[sync-ai-mirror] Mirrored supabase-mirror/: 57 schema tables, 25 safe table snapshots, 3 edge function entries\n[sync-ai-mirror] Generated SITE_MANIFEST.md & SITE_MANIFEST.json (498 indexed files, 83 secrets redacted)\n[sync-ai-mirror] Committed locally: sync(TURN-089): ECMD AI mirror (498 files, 83 redactions)\n[sync-ai-mirror] Pushed cleanly to https://github.com/mlhammes2/ecmd-ai-mirror.git (main)\n[sync-ai-mirror] Manifest URL: https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md\n[sync-ai-mirror] Done in 20.4s.\n[Drive Sync] Synced 9 reference files to G:\\My Drive\\ECMD AI Reference\n[4-Way Sync] COMPLETE: Localhost + Supabase + GitHub (TURN-089) + Drive are 100% in sync!",
-  "source": "Unify Brushed Steel & Brushed Metal Buttons with Grain Switcher",
-  "updatedAt": "2026-11-29T21:48:59.1762663-07:00",
-  "exitCode": 0,
-  "summary": "Completed cleanly + 4-Way Synced (exit code 0)."
+  "exitCode": 2,
+  "source": "Add Metal Button Group Type to Site Themes (CRLF Safe)",
+  "updatedAt": "2026-11-29T22:14:47.9451338-07:00",
+  "output": "Step A: Wrote EcmdMetalButtonThemeGroupSection.tsx\nStep B: Metal Button profile already present in EcmdAttributeProfilesModal.tsx\nStep C: Patched EcmdDynamicGroupManager.tsx\nStep D: Patched EcmdThemeGroupController.tsx\nStep E: Patched EcmdBrushedSteelButton.tsx\nSUCCESS: Added Metal Button group type to Site Themes!\n[4-Way Sync] Step 1/4: Running TypeScript verification (npx tsc --noEmit)...\n[4-Way Sync] Updated Localhost telemetry -> TURN-091 (tscClean: false)\n[4-Way Sync] TypeScript errors found ΓÇö halting push until TSC is clean:\nsrc/components/EcmdBrushedSteelButton.tsx(465,51): error TS5076: '??' and '&&' operations cannot be mixed without parentheses.",
+  "summary": "Command failed with exit code 2. See PowerShell output box."
 }

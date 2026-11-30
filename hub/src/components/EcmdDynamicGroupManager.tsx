@@ -1,3 +1,4 @@
+import { EcmdMetalButtonThemeGroupSection, METAL_BUTTON_PROFILE_ID, type MetalButtonGroupConfig } from "./EcmdMetalButtonThemeGroupSection";
 ﻿import { EcmdPlasmicColorRow, EcmdPlasmicShadowRow } from "./EcmdPlasmicColorRow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -202,6 +203,7 @@ export interface DynamicGroupItem extends ThemeTextShadowConfig {
   innerShadow?: string | undefined;
   disabledProps?: Record<string, boolean> | undefined;
   attributeProfileId?: string | undefined;
+  metalButtonConfig?: MetalButtonGroupConfig | undefined;
   tokenRefs?: ThemeStateTokenRefs | undefined;
   stateOverrides?: Partial<Record<SubGroupStateKey, GroupStateOverride>> | undefined;
 }
@@ -580,7 +582,11 @@ export function createGroupWithAttributeProfile(
     id: slotId,
     enabled: true,
     name,
-    selector: prev?.selector && prev.selector.trim() ? prev.selector : (".gm-group-" + slotId),
+    selector: prev?.selector && prev.selector.trim()
+      ? prev.selector
+      : profile?.id === METAL_BUTTON_PROFILE_ID
+        ? (".ecmd-steel-button-root, .gm-group-" + slotId)
+        : (".gm-group-" + slotId),
     radius: prev?.radius || "",
     spacing: prev?.spacing ?? false,
     padding: prev?.padding || "",
@@ -1974,7 +1980,16 @@ export function EcmdDynamicGroupManagerControl(props: any) {
     if (!cur || !profile) return;
     updateSingleGroup(id, {
       attributeProfileId: profile.id,
-      disabledProps: applyAttributeProfileToDisabledProps(cur.disabledProps, profile)
+      disabledProps: applyAttributeProfileToDisabledProps(cur.disabledProps, profile),
+      ...(profile.id === METAL_BUTTON_PROFILE_ID
+        ? {
+            metalButtonConfig: cur.metalButtonConfig || {
+              enabled: true,
+              grainStyle: "radial",
+              clickBehavior: "auto",
+            },
+          }
+        : {}),
     });
   };
 
@@ -4299,6 +4314,14 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 </select>
               </div>
 
+              {multiTargetGroups.length > 0 && multiTargetGroups.every((g) => g.attributeProfileId === METAL_BUTTON_PROFILE_ID) ? (
+                <EcmdMetalButtonThemeGroupSection
+                  config={multiTargetGroups[0]?.metalButtonConfig}
+                  isMs={isMs}
+                  onChangeConfig={(nextCfg) => updateMultipleGroups({ metalButtonConfig: nextCfg })}
+                />
+              ) : (
+                <>
               {/* 6-State Interactive Variant Bar + Live Canvas State Preview Toggle */}
               {renderLiveStatePreviewRow()}
               <div
@@ -4838,6 +4861,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   </div>
                 );
               })()}
+                </>
+              )}
             </div>
           )
         ) : enabledGroups.length > 0 ? (
@@ -5187,6 +5212,24 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               </select>
             </div>
 
+            {singleGroup.attributeProfileId === METAL_BUTTON_PROFILE_ID ? (
+              <EcmdMetalButtonThemeGroupSection
+                config={singleGroup.metalButtonConfig}
+                isMs={isMs}
+                currentSelector={singleGroup.selector}
+                onQuickTargetAllButtons={() => {
+                  const existing = (singleGroup.selector || "").trim();
+                  const nextSel = existing
+                    ? ".ecmd-steel-button-root, " + existing
+                    : ".ecmd-steel-button-root";
+                  updateSingleGroup(singleGroup.id, { selector: nextSel });
+                }}
+                onChangeConfig={(nextCfg) =>
+                  updateSingleGroup(singleGroup.id, { metalButtonConfig: nextCfg })
+                }
+              />
+            ) : (
+              <>
             {/* 6-State Interactive Variant Bar + Live Canvas State Preview Toggle */}
             {renderLiveStatePreviewRow()}
             <div
@@ -5743,6 +5786,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 </div>
               );
             })()}
+            </>
+            )}
                       </div>
                     )}
                   </div>

@@ -80,6 +80,12 @@ function makeAttrMap(enabled: CoreAttributeKey[]): Record<CoreAttributeKey, bool
 
 export const BUILTIN_ATTRIBUTE_PROFILES: AttributeProfile[] = [
   {
+    id: "metal-button",
+    name: "Metal Button",
+    builtIn: true,
+    enabledAttrs: makeAttrMap([])
+  },
+  {
     id: "interactive-button",
     name: "Interactive Button",
     builtIn: true,

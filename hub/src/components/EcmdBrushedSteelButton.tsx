@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import "../styles/ecmd-brushed-steel-button.css";
+import { METAL_THEME_SYNC_EVENT, resolveMatchedMetalGroupForElement, type ResolvedMetalGroupProps } from "./EcmdMetalButtonThemeGroupSection";
 import {
   BUTTON_FINISH_PRESETS,
   parsePopupConfig,
@@ -161,8 +162,6 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     id,
     elementId,
     label = "Exterior",
-    width = "220px",
-    height = "35px",
     useCustomSlot = false,
     onPressedChange,
     onAction,
@@ -181,21 +180,52 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const btnUid = uid + "-btn";
   const rootRef = useRef<HTMLDivElement | null>(null);
   const resolvedId = elementId || id || undefined;
+  const [grpCfg, setGrpCfg] = useState<ResolvedMetalGroupProps | null>(null);
+
+  useEffect(() => {
+    const syncFromThemeGroups = () => {
+      setGrpCfg(resolveMatchedMetalGroupForElement(rootRef.current));
+    };
+    syncFromThemeGroups();
+    const docWin = rootRef.current?.ownerDocument?.defaultView || (typeof window !== "undefined" ? window : null);
+    if (!docWin) return;
+    docWin.addEventListener(METAL_THEME_SYNC_EVENT, syncFromThemeGroups);
+    docWin.addEventListener("resize", syncFromThemeGroups);
+    if (typeof window !== "undefined" && window !== docWin) {
+      window.addEventListener(METAL_THEME_SYNC_EVENT, syncFromThemeGroups);
+    }
+    return () => {
+      docWin.removeEventListener(METAL_THEME_SYNC_EVENT, syncFromThemeGroups);
+      docWin.removeEventListener("resize", syncFromThemeGroups);
+      if (typeof window !== "undefined" && window !== docWin) {
+        window.removeEventListener(METAL_THEME_SYNC_EVENT, syncFromThemeGroups);
+      }
+    };
+  }, [className, resolvedId]);
+
+  const width =
+    props.width !== undefined && String(props.width) !== "220px"
+      ? props.width
+      : grpCfg?.width ?? props.width ?? "220px";
+  const height =
+    props.height !== undefined && String(props.height) !== "35px"
+      ? props.height
+      : grpCfg?.height ?? props.height ?? "35px";
 
   const resolvedGrainStyle: MetalButtonGrainStyle =
-    (finCfg.grainStyle ?? props.grainStyle ?? "radial") === "linear" ? "linear" : "radial";
+    (finCfg.grainStyle ?? (props.grainStyle !== undefined && props.grainStyle !== "radial" ? props.grainStyle : undefined) ?? grpCfg?.grainStyle ?? props.grainStyle ?? "radial") === "linear" ? "linear" : "radial";
   const isLinearGrain = resolvedGrainStyle === "linear";
 
   const resolvedMode: ButtonClickSelectionMode =
-    behCfg.clickBehavior ?? props.clickBehavior ?? props.buttonMode ?? "auto";
-  const resolvedDefaultPressed = behCfg.defaultPressed ?? props.defaultPressed ?? false;
-  const controlledPressed = behCfg.pressed !== undefined ? behCfg.pressed : props.pressed;
+    behCfg.clickBehavior ?? props.clickBehavior ?? (props.buttonMode !== undefined && props.buttonMode !== "auto" ? props.buttonMode : undefined) ?? grpCfg?.clickBehavior ?? props.buttonMode ?? "auto";
+  const resolvedDefaultPressed = behCfg.defaultPressed ?? props.defaultPressed ?? grpCfg?.defaultPressed ?? false;
+  const controlledPressed = behCfg.pressed !== undefined ? behCfg.pressed : props.pressed !== undefined ? props.pressed : grpCfg?.pressed;
 
   const effectiveMomentary =
     resolvedMode === "momentary" ||
     (resolvedMode === "auto" && isAutoMomentary(resolvedId, label, rootRef.current));
 
-  const finishRaw = finCfg.finish ?? props.finish ?? "Steel";
+  const finishRaw = finCfg.finish ?? props.finish ?? grpCfg?.finish ?? "Steel";
   const activeFinish: MetalButtonFinishPreset =
     finishRaw === "Aluminum" || finishRaw === "Graphite" ? finishRaw : "Steel";
   const preset = BUTTON_FINISH_PRESETS[activeFinish];
@@ -255,7 +285,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     onClick?.();
   }
 
-  const rawTint = String(finCfg.tint ?? props.tint ?? "").trim();
+  const rawTint = String(finCfg.tint ?? props.tint ?? grpCfg?.tint ?? "").trim();
   const isDefaultSteelTint = !rawTint || rawTint.toUpperCase() === "#A8ADB2";
   const resolvedTint =
     activeFinish === "Steel"
@@ -264,25 +294,25 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
         ? preset.tint
         : rawTint;
 
-  const rawHighlight = finCfg.highlight ?? props.highlight;
+  const rawHighlight = finCfg.highlight ?? props.highlight ?? grpCfg?.highlight;
   const resolvedHighlight =
     rawHighlight !== undefined && !(finishChanged && rawHighlight === 65)
       ? clampNum(rawHighlight, preset.highlight, 0, 100)
       : preset.highlight;
 
-  const rawAngle = finCfg.angle ?? props.angle;
+  const rawAngle = finCfg.angle ?? props.angle ?? grpCfg?.angle;
   const resolvedAngle =
     rawAngle !== undefined && !(finishChanged && rawAngle === 110)
       ? clampNum(rawAngle, preset.angle, 0, 360)
       : preset.angle;
 
-  const rawGrain = finCfg.grain ?? props.grain;
+  const rawGrain = finCfg.grain ?? props.grain ?? grpCfg?.grain;
   const resolvedGrain =
     rawGrain !== undefined && !(finishChanged && rawGrain === 18)
       ? clampNum(rawGrain, preset.grain, 0, 100)
       : preset.grain;
 
-  const rawBevel = finCfg.bevel ?? props.bevel;
+  const rawBevel = finCfg.bevel ?? props.bevel ?? grpCfg?.bevel;
   const resolvedBevel =
     rawBevel !== undefined && !(finishChanged && rawBevel === 60)
       ? clampNum(rawBevel, preset.bevel, 0, 100)
@@ -298,16 +328,16 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
       ? style.width
       : undefined;
 
-  const resolvedRadius = geoCfg.radius ?? props.radius;
+  const resolvedRadius = geoCfg.radius ?? props.radius ?? grpCfg?.radius;
   const defaultDepth = isLinearGrain ? 3 : 0.5;
-  const resolvedDepth = clampNum(geoCfg.depth ?? props.depth, defaultDepth, 0, 24);
+  const resolvedDepth = clampNum(geoCfg.depth ?? props.depth ?? grpCfg?.depth, defaultDepth, 0, 24);
   const edgeTop = Number((resolvedDepth * (isLinearGrain ? 2 / 3 : 0.5)).toFixed(2));
 
-  const resolvedShadowX = clampNum(geoCfg.shadowX ?? props.shadowX, 0, -100, 100);
-  const resolvedShadowY = clampNum(geoCfg.shadowY ?? props.shadowY, 14, -100, 150);
-  const resolvedShadowBlur = clampNum(geoCfg.shadowBlur ?? props.shadowBlur, 22, 0, 160);
-  const resolvedShadowSpread = clampNum(geoCfg.shadowSpread ?? props.shadowSpread, -8, -50, 100);
-  const resolvedShadowColor = String(geoCfg.shadowColor ?? props.shadowColor ?? "#000000").trim() || "#000000";
+  const resolvedShadowX = clampNum(geoCfg.shadowX ?? props.shadowX ?? grpCfg?.shadowX, 0, -100, 100);
+  const resolvedShadowY = clampNum(geoCfg.shadowY ?? props.shadowY ?? grpCfg?.shadowY, 14, -100, 150);
+  const resolvedShadowBlur = clampNum(geoCfg.shadowBlur ?? props.shadowBlur ?? grpCfg?.shadowBlur, 22, 0, 160);
+  const resolvedShadowSpread = clampNum(geoCfg.shadowSpread ?? props.shadowSpread ?? grpCfg?.shadowSpread, -8, -50, 100);
+  const resolvedShadowColor = String(geoCfg.shadowColor ?? props.shadowColor ?? grpCfg?.shadowColor ?? "#000000").trim() || "#000000";
 
   const isDefaultRadialShadow =
     !isLinearGrain &&
@@ -341,7 +371,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const hasCustomRadialOverlay =
     !isLinearGrain && (hasCustomTint || resolvedHighlight !== 65 || resolvedAngle !== 110 || resolvedGrain !== 18);
 
-  const resolvedGlowShadowColor = String(behCfg.glowShadowColor ?? props.glowShadowColor ?? "#54E9EA").trim() || "#54E9EA";
+  const resolvedGlowShadowColor = String(behCfg.glowShadowColor ?? props.glowShadowColor ?? grpCfg?.glowShadowColor ?? "#54E9EA").trim() || "#54E9EA";
   const hasCustomGlowShadowColor = resolvedGlowShadowColor.toUpperCase() !== "#54E9EA";
 
   const customScopedCss = useMemo(() => {
@@ -402,25 +432,25 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     resolvedGrain,
   ]);
 
-  const resolvedGlowIntensity = clampNum(behCfg.glowIntensity ?? props.glowIntensity, 0, 0, 100);
-  const resolvedGlowSize = clampNum(behCfg.glowSize ?? props.glowSize, 260, 80, 3840);
-  const resolvedGlowColor = String(behCfg.glowColor ?? props.glowColor ?? "#a3ad87").trim() || "#a3ad87";
+  const resolvedGlowIntensity = clampNum(behCfg.glowIntensity ?? props.glowIntensity ?? grpCfg?.glowIntensity, 0, 0, 100);
+  const resolvedGlowSize = clampNum(behCfg.glowSize ?? props.glowSize ?? grpCfg?.glowSize, 260, 80, 3840);
+  const resolvedGlowColor = String(behCfg.glowColor ?? props.glowColor ?? grpCfg?.glowColor ?? "#a3ad87").trim() || "#a3ad87";
 
   const defaultOutOpacity = isLinearGrain ? 18 : 0;
-  const inOpacity = clampNum(lblCfg.textInnerShadowOpacity ?? props.textInnerShadowOpacity, 0, 0, 100) / 100;
-  const outOpacity = clampNum(lblCfg.textOuterShadowOpacity ?? props.textOuterShadowOpacity, defaultOutOpacity, 0, 100) / 100;
+  const inOpacity = clampNum(lblCfg.textInnerShadowOpacity ?? props.textInnerShadowOpacity ?? grpCfg?.textInnerShadowOpacity, 0, 0, 100) / 100;
+  const outOpacity = clampNum(lblCfg.textOuterShadowOpacity ?? props.textOuterShadowOpacity ?? grpCfg?.textOuterShadowOpacity, defaultOutOpacity, 0, 100) / 100;
   const useCustomTextShadows = inOpacity > 0 || outOpacity > 0;
-  const inDx = clampNum(lblCfg.textInnerShadowX ?? props.textInnerShadowX, 0, -50, 50);
-  const inDy = clampNum(lblCfg.textInnerShadowY ?? props.textInnerShadowY, isLinearGrain ? 1 : 0.65, -50, 50);
-  const inBlur = Math.max(0.01, clampNum(lblCfg.textInnerShadowBlur ?? props.textInnerShadowBlur, isLinearGrain ? 0.8 : 0.5, 0, 40));
-  const inColor = String(lblCfg.textInnerShadowColor ?? props.textInnerShadowColor ?? (isLinearGrain ? "#000000" : "#161618")).trim() || "#161618";
+  const inDx = clampNum(lblCfg.textInnerShadowX ?? props.textInnerShadowX ?? grpCfg?.textInnerShadowX, 0, -50, 50);
+  const inDy = clampNum(lblCfg.textInnerShadowY ?? props.textInnerShadowY ?? grpCfg?.textInnerShadowY, isLinearGrain ? 1 : 0.65, -50, 50);
+  const inBlur = Math.max(0.01, clampNum(lblCfg.textInnerShadowBlur ?? props.textInnerShadowBlur ?? grpCfg?.textInnerShadowBlur, isLinearGrain ? 0.8 : 0.5, 0, 40));
+  const inColor = String(lblCfg.textInnerShadowColor ?? props.textInnerShadowColor ?? grpCfg?.textInnerShadowColor ?? (isLinearGrain ? "#000000" : "#161618")).trim() || "#161618";
 
-  const outDx = clampNum(lblCfg.textOuterShadowX ?? props.textOuterShadowX, 0, -50, 50);
-  const outDy = clampNum(lblCfg.textOuterShadowY ?? props.textOuterShadowY, isLinearGrain ? 1 : 0.65, -50, 50);
-  const outBlur = Math.max(0.01, clampNum(lblCfg.textOuterShadowBlur ?? props.textOuterShadowBlur, isLinearGrain ? 0.8 : 0.5, 0, 40));
-  const outColor = String(lblCfg.textOuterShadowColor ?? props.textOuterShadowColor ?? "#ffffff").trim() || "#ffffff";
+  const outDx = clampNum(lblCfg.textOuterShadowX ?? props.textOuterShadowX ?? grpCfg?.textOuterShadowX, 0, -50, 50);
+  const outDy = clampNum(lblCfg.textOuterShadowY ?? props.textOuterShadowY ?? grpCfg?.textOuterShadowY, isLinearGrain ? 1 : 0.65, -50, 50);
+  const outBlur = Math.max(0.01, clampNum(lblCfg.textOuterShadowBlur ?? props.textOuterShadowBlur ?? grpCfg?.textOuterShadowBlur, isLinearGrain ? 0.8 : 0.5, 0, 40));
+  const outColor = String(lblCfg.textOuterShadowColor ?? props.textOuterShadowColor ?? grpCfg?.textOuterShadowColor ?? "#ffffff").trim() || "#ffffff";
 
-  const rawLabelColor = String(lblCfg.labelColor ?? props.labelColor ?? props.labelColorOverride ?? "").trim();
+  const rawLabelColor = String(lblCfg.labelColor ?? props.labelColor ?? props.labelColorOverride ?? grpCfg?.labelColor ?? "").trim();
   const resolvedLabelColor = useMemo(() => {
     if (rawLabelColor) return rawLabelColor;
     if (isLinearGrain || hasCustomTint) {
@@ -429,10 +459,10 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     return undefined;
   }, [rawLabelColor, isLinearGrain, hasCustomTint, resolvedTint, resolvedHighlight]);
 
-  const resolvedFont = lblCfg.font ?? props.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
-  const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? (isLinearGrain ? 19 : undefined);
-  const resolvedFontWeight = lblCfg.fontWeight ?? props.fontWeight;
-  const resolvedLineHeight = lblCfg.lineHeight ?? props.lineHeight;
+  const resolvedFont = lblCfg.font ?? props.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
+  const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? grpCfg?.fontSize ?? (isLinearGrain ? 19 : undefined);
+  const resolvedFontWeight = lblCfg.fontWeight ?? props.fontWeight ?? grpCfg?.fontWeight;
+  const resolvedLineHeight = lblCfg.lineHeight ?? props.lineHeight ?? grpCfg?.lineHeight;
 
   const labelStyle: CSSProperties = {
     position: "relative",
