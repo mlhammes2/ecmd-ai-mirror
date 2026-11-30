@@ -14,6 +14,8 @@ import {
   EcmdShellPositionPopupControl,
   EcmdShellCardFramePopupControl,
   EcmdShellBackdropPopupControl,
+  EcmdShellColorGradientPopupControl,
+  EcmdShellPaddingMapPopupControl,
 } from "./components/EcmdModalShellPopupControls";
 
 export const PLASMIC = initPlasmicLoader({
@@ -56,6 +58,16 @@ registerEcmdComponent(EcmdModalShell, {
       type: "custom",
       control: EcmdShellBackdropPopupControl as any,
       displayName: "Backdrop & Close Rules",
+    },
+    colorGradientSettings: {
+      type: "custom",
+      control: EcmdShellColorGradientPopupControl as any,
+      displayName: "Color, Gradient & Border",
+    },
+    paddingMapSettings: {
+      type: "custom",
+      control: EcmdShellPaddingMapPopupControl as any,
+      displayName: "Padding Map & Spacing",
     },
     trigger: { type: "slot", displayName: "Trigger Slot" },
     children: { type: "slot", displayName: "Drop-In Card Slot" },

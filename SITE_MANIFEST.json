@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T00:32:09.402Z",
-  "latestTurn": "TURN-074",
+  "generatedAt": "2026-11-30T01:25:52.199Z",
+  "latestTurn": "TURN-076",
   "counts": {
-    "totalFiles": 481,
-    "hubFiles": 335,
+    "totalFiles": 483,
+    "hubFiles": 337,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 10,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T00:31:56.311Z",
+    "exportedAt": "2026-11-30T01:25:36.997Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 68,
+        "row_count": 69,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -987,7 +987,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2329,
+      "sizeBytes": 2322,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1218,7 +1218,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 345192,
+      "sizeBytes": 347240,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1232,14 +1232,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 402970,
+      "sizeBytes": 938995,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1650,
+      "sizeBytes": 1096,
       "purpose": "JSON data / config"
     },
     {
@@ -1290,6 +1290,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_momentary_button_mode.mjs",
       "sizeBytes": 12925,
       "purpose": "exports: parseStickShorthand, StickToConfig, EcmdButtonMode, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_shell_detail_popups.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_shell_detail_popups.mjs",
+      "sizeBytes": 55285,
+      "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellGradientMode, ShellPositionConfig, ShellCardFrameConfig"
     },
     {
       "section": "hub",
@@ -1654,6 +1661,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_sec_and_inspect_routes.mjs",
       "sizeBytes": 673,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_shell_hex_ts.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_shell_hex_ts.mjs",
+      "sizeBytes": 1549,
+      "purpose": "exports: hexToRgba"
     },
     {
       "section": "hub",
@@ -2261,14 +2275,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdModalShell.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShell.tsx",
-      "sizeBytes": 15827,
-      "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellPositionConfig, ShellCardFrameConfig, ShellBackdropDismissConfig"
+      "sizeBytes": 19504,
+      "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellGradientMode, ShellPositionConfig, ShellCardFrameConfig"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdModalShellPopupControls.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShellPopupControls.tsx",
-      "sizeBytes": 21544,
+      "sizeBytes": 34026,
       "purpose": "exports: EcmdShellPositionPopupControl"
     },
     {
@@ -2954,7 +2968,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 61305,
+      "sizeBytes": 61695,
       "purpose": "exports: PLASMIC"
     },
     {
@@ -4144,7 +4158,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 487894,
+      "sizeBytes": 488346,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

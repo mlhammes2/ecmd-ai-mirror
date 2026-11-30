@@ -5,6 +5,8 @@ import type {
   ShellAnchorSide,
   ShellBackdropDismissConfig,
   ShellCardFrameConfig,
+  ShellColorGradientConfig,
+  ShellPaddingMapConfig,
   ShellPlacementMode,
   ShellPositionConfig,
 } from "./EcmdModalShell";
@@ -22,6 +24,12 @@ interface PersistedShellPopupUI {
 }
 
 const STORAGE_PREFIX = "ecmd_shell_groups_popup_v1:";
+const HEX_SWATCH_GRID = [
+  "#0B1520", "#0F172A", "#1E293B", "#334155", "#64748B", "#CBD5E1", "#F8FAFC", "#FFFFFF",
+  "#042F2E", "#115E59", "#0D9488", "#14B8A6", "#5EEAD4", "#99F6E4", "#0EA5E9", "#38BDF8",
+  "#1E1B4B", "#3730A3", "#4F46E5", "#818CF8", "#7C2D12", "#EA580C", "#F59E0B", "#10B981",
+];
+const PADDING_PRESETS = ["0px", "12px", "18px", "24px", "32px"];
 
 function parseVal<T extends object>(raw: any): Partial<T> {
   if (!raw) return {};
@@ -457,7 +465,7 @@ export function EcmdShellBackdropPopupControl(props: any) {
             <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.dimBackdrop ?? true} onChange={(e) => update({ dimBackdrop: e.target.checked })} /> Dim Page Behind Modal
             </label>
-            <label style={fieldLabelStyle}>Dim Opacity (01)<input type="number" step="0.05" min="0" max="1" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Number(e.target.value) })} style={inputStyle} /></label>
+            <label style={fieldLabelStyle}>Dim Opacity (0 to 1)<input type="number" step="0.05" min="0" max="1" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Number(e.target.value) })} style={inputStyle} /></label>
             <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.blurBackdrop ?? false} onChange={(e) => update({ blurBackdrop: e.target.checked })} /> Blur Page Behind Modal
             </label>
@@ -471,6 +479,208 @@ export function EcmdShellBackdropPopupControl(props: any) {
             <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.showCloseButton ?? true} onChange={(e) => update({ showCloseButton: e.target.checked })} /> Show Corner ✕ Button
             </label>
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+export function EcmdShellColorGradientPopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 336;
+  const minH = 340;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("colorGradient", open, { top: 84, left: 820, width: 360, height: 420 }, minW, minH);
+  const parsed = parseVal<ShellColorGradientConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellColorGradientConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const update = (patch: Partial<ShellColorGradientConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  const baseHex = cur.baseHex || "#0B1520";
+  const pickerHex = /^#[0-9a-fA-F]{6}$/.test(baseHex) ? baseHex : "#0B1520";
+  const opacityVal = typeof cur.opacity === "number" ? cur.opacity : 1;
+  const gradMode = cur.gradientMode || "none";
+  const gradStart = cur.gradientStart || "#0F172A";
+  const gradEnd = cur.gradientEnd || "#115E59";
+  const gradAngle = typeof cur.gradientAngle === "number" ? cur.gradientAngle : 135;
+  const previewBg =
+    gradMode === "linear"
+      ? `linear-gradient(${gradAngle}deg, ${gradStart}, ${gradEnd})`
+      : gradMode === "radial"
+        ? `radial-gradient(circle at top left, ${gradStart}, ${gradEnd})`
+        : baseHex;
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Color, Gradient &amp; Border</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "Color, Gradient & Border",
+        badge: "Hex + Grad",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <div style={{ height: 34, borderRadius: 8, border: "1px solid #CBD5E1", background: previewBg, opacity: opacityVal, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 10px", fontSize: 10.5, fontWeight: 700, color: "#F8FAFC", textShadow: "0 1px 2px rgba(0,0,0,0.8)" }}>
+              <span>Live Swatch Preview</span>
+              <span>{gradMode === "none" ? `${baseHex} · ${Math.round(opacityVal * 100)}%` : `${gradMode.toUpperCase()} ${gradAngle}°`}</span>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <input type="color" value={pickerHex} onChange={(e) => update({ baseHex: e.target.value.toUpperCase() })} style={{ width: 34, height: 28, padding: 0, border: "1px solid #CBD5E1", borderRadius: 6, cursor: "pointer" }} />
+              <label style={{ ...fieldLabelStyle, flex: 1 }}>Hex Color
+                <input type="text" value={baseHex} onChange={(e) => update({ baseHex: e.target.value })} style={inputStyle} />
+              </label>
+            </div>
+            <label style={fieldLabelStyle}>Opacity ({Math.round(opacityVal * 100)}%)
+              <input type="range" min={0} max={1} step={0.05} value={opacityVal} onChange={(e) => update({ opacity: Number(e.target.value) })} style={{ width: "100%", accentColor: "#0D9488", cursor: "pointer" }} />
+            </label>
+            <div style={fieldLabelStyle}>Hex Grid Presets
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", gap: 4 }}>
+                {HEX_SWATCH_GRID.map((hex) => (
+                  <button key={hex} type="button" title={hex} onClick={() => update({ baseHex: hex, gradientMode: "none" })} style={{ height: 20, borderRadius: 4, border: baseHex.toUpperCase() === hex ? "2px solid #0D9488" : "1px solid #CBD5E1", background: hex, cursor: "pointer" }} />
+                ))}
+              </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Gradient Mode
+                <select value={gradMode} onChange={(e) => update({ gradientMode: e.target.value as any })} style={inputStyle}>
+                  <option value="none">Solid Color</option>
+                  <option value="linear">Linear Gradient</option>
+                  <option value="radial">Radial Gradient</option>
+                </select>
+              </label>
+              <label style={fieldLabelStyle}>Angle (deg)<input type="number" value={gradAngle} onChange={(e) => update({ gradientAngle: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+            </div>
+            {gradMode !== "none" && (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <label style={fieldLabelStyle}>Gradient Start<input type="text" value={gradStart} onChange={(e) => update({ gradientStart: e.target.value })} style={inputStyle} /></label>
+                <label style={fieldLabelStyle}>Gradient End<input type="text" value={gradEnd} onChange={(e) => update({ gradientEnd: e.target.value })} style={inputStyle} /></label>
+              </div>
+            )}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Border Style
+                <select value={cur.borderStyle ?? "solid"} onChange={(e) => update({ borderStyle: e.target.value as any })} style={inputStyle}>
+                  <option value="solid">Solid</option>
+                  <option value="dashed">Dashed</option>
+                  <option value="dotted">Dotted</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+              <label style={fieldLabelStyle}>Border Width (px)<input type="number" min={0} max={20} value={cur.borderWidthPx ?? 1} onChange={(e) => update({ borderWidthPx: Number(e.target.value) || 0 })} style={inputStyle} /></label>
+            </div>
+            <label style={fieldLabelStyle}>Shadow Preset
+              <select value={cur.shadowPreset ?? "medium"} onChange={(e) => update({ shadowPreset: e.target.value as any })} style={inputStyle}>
+                <option value="medium">Medium (Default)</option>
+                <option value="soft">Soft</option>
+                <option value="deep">Deep</option>
+                <option value="none">None</option>
+                <option value="custom">Custom CSS</option>
+              </select>
+            </label>
+            {cur.shadowPreset === "custom" && (
+              <label style={fieldLabelStyle}>Custom Box Shadow<input type="text" value={cur.customShadow ?? ""} placeholder="0 20px 50px rgba(0,0,0,0.6)" onChange={(e) => update({ customShadow: e.target.value })} style={inputStyle} /></label>
+            )}
+          </>
+        ),
+      })}
+    </div>
+  );
+}
+
+export function EcmdShellPaddingMapPopupControl(props: any) {
+  const [open, setOpen] = useState(false);
+  const minW = 336;
+  const minH = 310;
+  const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useGroupsStyleWindow("paddingMap", open, { top: 120, left: 820, width: 360, height: 360 }, minW, minH);
+  const parsed = parseVal<ShellPaddingMapConfig>(props.value);
+  const [localPatch, setLocalPatch] = useState<Partial<ShellPaddingMapConfig>>({});
+  const cur = { ...parsed, ...localPatch };
+  const linkSides = cur.linkSides ?? true;
+  const update = (patch: Partial<ShellPaddingMapConfig>) => {
+    const next = { ...cur, ...patch };
+    setLocalPatch(next);
+    emitPopupValue(props, next);
+  };
+  const setSide = (sideName: "top" | "right" | "bottom" | "left", val: string) => {
+    if (linkSides) {
+      update({ top: val, right: val, bottom: val, left: val });
+    } else {
+      update({ [sideName]: val });
+    }
+  };
+  const tVal = cur.top ?? "18px";
+  const rVal = cur.right ?? "18px";
+  const bVal = cur.bottom ?? "18px";
+  const lVal = cur.left ?? "18px";
+  return (
+    <div ref={hostRef} style={{ width: "100%" }}>
+      <button type="button" onClick={() => setOpen((o) => !o)} style={{ ...triggerBtnStyle, borderColor: open ? "#0D9488" : "#CBD5E1", background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC" }}>
+        <span>Padding Map &amp; Spacing</span>
+        <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
+      </button>
+      {renderGroupsFloatingWindow({
+        open,
+        onClose: () => setOpen(false),
+        title: "4-Side Padding Map",
+        badge: "Box Map",
+        popupRef,
+        box,
+        minW,
+        minH,
+        startHeaderDrag,
+        startEdgeResize,
+        children: (
+          <>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
+                <input type="checkbox" checked={linkSides} onChange={(e) => update({ linkSides: e.target.checked })} /> Link All 4 Sides Together
+              </label>
+              <span style={{ fontSize: 10, color: "#64748B" }}>px, %, rem, vh</span>
+            </div>
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+              {PADDING_PRESETS.map((p) => (
+                <button key={p} type="button" onClick={() => update({ top: p, right: p, bottom: p, left: p })} style={{ border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#0F766E", borderRadius: 5, padding: "2px 7px", fontSize: 10.5, fontWeight: 700, cursor: "pointer" }}>
+                  {p}
+                </button>
+              ))}
+            </div>
+            <div style={{ border: "1px dashed #94A3B8", borderRadius: 10, padding: 10, background: "#F8FAFC", display: "grid", gap: 8 }}>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <label style={{ ...fieldLabelStyle, width: 96, textAlign: "center" }}>Top
+                  <input type="text" value={tVal} onChange={(e) => setSide("top", e.target.value)} style={inputStyle} />
+                </label>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 6, alignItems: "center" }}>
+                <label style={fieldLabelStyle}>Left<input type="text" value={lVal} onChange={(e) => setSide("left", e.target.value)} style={inputStyle} /></label>
+                <div style={{ padding: "8px 10px", borderRadius: 7, background: "#E2E8F0", color: "#0F172A", fontSize: 10, fontWeight: 700, textAlign: "center" }}>Card</div>
+                <label style={fieldLabelStyle}>Right<input type="text" value={rVal} onChange={(e) => setSide("right", e.target.value)} style={inputStyle} /></label>
+              </div>
+              <div style={{ display: "flex", justifyContent: "center" }}>
+                <label style={{ ...fieldLabelStyle, width: 96, textAlign: "center" }}>Bottom
+                  <input type="text" value={bVal} onChange={(e) => setSide("bottom", e.target.value)} style={inputStyle} />
+                </label>
+              </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Item Gap<input type="text" value={cur.innerGap ?? ""} placeholder="e.g. 12px" onChange={(e) => update({ innerGap: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Vertical Scroll
+                <select value={cur.overflowY ?? "auto"} onChange={(e) => update({ overflowY: e.target.value as any })} style={inputStyle}>
+                  <option value="auto">Auto</option>
+                  <option value="scroll">Always Scroll</option>
+                  <option value="hidden">Clip / Hidden</option>
+                </select>
+              </label>
+            </div>
           </>
         ),
       })}

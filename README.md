@@ -4,5 +4,5 @@ Automatically mirrored from `C:\ECMD`, `C:\ECMD\emerald-coast-detailing-hub`, an
 
 - **Start here:** [https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md)
 - **Machine JSON:** [https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json)
-- **Latest Turn:** `TURN-074`
-- **Last Synced:** `2026-11-30T00:32:09.402Z`
+- **Latest Turn:** `TURN-076`
+- **Last Synced:** `2026-11-30T01:25:52.199Z`

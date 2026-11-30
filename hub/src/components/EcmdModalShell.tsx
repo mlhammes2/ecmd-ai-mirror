@@ -4,6 +4,7 @@ import { DataProvider } from "@plasmicapp/loader-react";
 export type ShellPlacementMode = "centered" | "near-trigger";
 export type ShellAnchorSide = "auto" | "below" | "above";
 export type ShellAnchorAlign = "left" | "center" | "right";
+export type ShellGradientMode = "none" | "linear" | "radial";
 
 export interface ShellPositionConfig {
   placementMode?: ShellPlacementMode;
@@ -37,6 +38,29 @@ export interface ShellBackdropDismissConfig {
   showCloseButton?: boolean;
 }
 
+export interface ShellColorGradientConfig {
+  baseHex?: string;
+  opacity?: number;
+  gradientMode?: ShellGradientMode;
+  gradientStart?: string;
+  gradientEnd?: string;
+  gradientAngle?: number;
+  borderStyle?: "none" | "solid" | "dashed" | "dotted";
+  borderWidthPx?: number;
+  shadowPreset?: "none" | "soft" | "medium" | "deep" | "custom";
+  customShadow?: string;
+}
+
+export interface ShellPaddingMapConfig {
+  linkSides?: boolean;
+  top?: string;
+  right?: string;
+  bottom?: string;
+  left?: string;
+  innerGap?: string;
+  overflowY?: "auto" | "scroll" | "hidden";
+}
+
 export interface EcmdModalShellProps {
   modalId?: string;
   previewOpen?: boolean;
@@ -51,6 +75,8 @@ export interface EcmdModalShellProps {
   positionSettings?: ShellPositionConfig | string;
   cardFrameSettings?: ShellCardFrameConfig | string;
   backdropDismissSettings?: ShellBackdropDismissConfig | string;
+  colorGradientSettings?: ShellColorGradientConfig | string;
+  paddingMapSettings?: ShellPaddingMapConfig | string;
   trigger?: ReactNode;
   children?: ReactNode;
   onOpenChange?: (open: boolean) => void;
@@ -102,6 +128,36 @@ function parseJsonOrObject<T extends object>(raw: T | string | undefined): Parti
   }
 }
 
+function hexToRgba(hex: string | undefined, alpha: number): string {
+  const clean = (hex || "#0B1520").trim().replace(/^#/, "");
+  const clampedAlpha = Math.max(0, Math.min(1, Number.isFinite(alpha) ? alpha : 1));
+  if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+    const c0 = clean.charAt(0);
+    const c1 = clean.charAt(1);
+    const c2 = clean.charAt(2);
+    const r = parseInt(c0 + c0, 16);
+    const g = parseInt(c1 + c1, 16);
+    const b = parseInt(c2 + c2, 16);
+    return `rgba(${r}, ${g}, ${b}, ${clampedAlpha})`;
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${clampedAlpha})`;
+  }
+  return hex || `rgba(11, 21, 32, ${clampedAlpha})`;
+}
+
+function shadowPresetToCss(preset?: string, customShadow?: string): string | undefined {
+  if (preset === "custom" && customShadow && customShadow.trim()) return customShadow.trim();
+  if (preset === "none") return "none";
+  if (preset === "soft") return "0 10px 25px rgba(0, 0, 0, 0.35)";
+  if (preset === "deep") return "0 30px 75px rgba(0, 0, 0, 0.72)";
+  if (preset === "medium") return "0 24px 60px rgba(0, 0, 0, 0.55)";
+  return undefined;
+}
+
 function isStudioDesignCanvas(): boolean {
   if (typeof window === "undefined") return false;
   try {
@@ -131,6 +187,8 @@ export function EcmdModalShell({
   positionSettings,
   cardFrameSettings,
   backdropDismissSettings,
+  colorGradientSettings,
+  paddingMapSettings,
   trigger,
   children,
   onOpenChange,
@@ -140,6 +198,8 @@ export function EcmdModalShell({
   const posCfg = useMemo(() => parseJsonOrObject<ShellPositionConfig>(positionSettings), [positionSettings]);
   const frameCfg = useMemo(() => parseJsonOrObject<ShellCardFrameConfig>(cardFrameSettings), [cardFrameSettings]);
   const bdCfg = useMemo(() => parseJsonOrObject<ShellBackdropDismissConfig>(backdropDismissSettings), [backdropDismissSettings]);
+  const cgCfg = useMemo(() => parseJsonOrObject<ShellColorGradientConfig>(colorGradientSettings), [colorGradientSettings]);
+  const padCfg = useMemo(() => parseJsonOrObject<ShellPaddingMapConfig>(paddingMapSettings), [paddingMapSettings]);
 
   const resolvedPlacement: ShellPlacementMode = posCfg.placementMode ?? placementMode;
   const side: ShellAnchorSide = posCfg.side ?? "auto";
@@ -152,12 +212,36 @@ export function EcmdModalShell({
   const resolvedCardHeight = normalizeModalCssSize(cardHeight, "auto");
   const resolvedMaxWidth = normalizeModalCssSize(frameCfg.maxWidth, "94vw");
   const resolvedMaxHeight = normalizeModalCssSize(frameCfg.maxHeight, "86dvh");
-  const resolvedPadding = normalizeModalCssSize(frameCfg.padding, "18px");
   const resolvedRadius = normalizeModalCssSize(frameCfg.borderRadius, "14px");
-  const cardBackground = frameCfg.cardBackground ?? "rgba(11, 21, 32, 0.94)";
-  const cardBorderColor = frameCfg.cardBorderColor ?? "rgba(20, 184, 166, 0.35)";
-  const cardShadow = frameCfg.cardShadow ?? "0 24px 60px rgba(0, 0, 0, 0.55)";
+
+  const hasCustomPadSides = Boolean(padCfg.top || padCfg.right || padCfg.bottom || padCfg.left);
+  const resolvedPadding = hasCustomPadSides
+    ? `${normalizeModalCssSize(padCfg.top, normalizeModalCssSize(frameCfg.padding, "18px"))} ${normalizeModalCssSize(padCfg.right, normalizeModalCssSize(frameCfg.padding, "18px"))} ${normalizeModalCssSize(padCfg.bottom, normalizeModalCssSize(frameCfg.padding, "18px"))} ${normalizeModalCssSize(padCfg.left, normalizeModalCssSize(frameCfg.padding, "18px"))}`
+    : normalizeModalCssSize(frameCfg.padding, "18px");
+
+  const gradMode: ShellGradientMode = cgCfg.gradientMode ?? "none";
+  const gradStart = cgCfg.gradientStart || "#0F172A";
+  const gradEnd = cgCfg.gradientEnd || "#115E59";
+  const gradAngle = Number.isFinite(Number(cgCfg.gradientAngle)) ? Number(cgCfg.gradientAngle) : 135;
+  const hasOpacityOverride = typeof cgCfg.opacity === "number" && Number.isFinite(cgCfg.opacity);
+  const baseSolidBg = cgCfg.baseHex
+    ? hexToRgba(cgCfg.baseHex, hasOpacityOverride ? (cgCfg.opacity as number) : 1)
+    : frameCfg.cardBackground ?? "rgba(11, 21, 32, 0.94)";
+
+  const computedBackgroundImage =
+    gradMode === "linear"
+      ? `linear-gradient(${gradAngle}deg, ${gradStart}, ${gradEnd})`
+      : gradMode === "radial"
+        ? `radial-gradient(circle at top left, ${gradStart}, ${gradEnd})`
+        : undefined;
+
+  const cardBorderColor = cgCfg.baseHex && !frameCfg.cardBorderColor ? cgCfg.baseHex : (frameCfg.cardBorderColor ?? "rgba(20, 184, 166, 0.35)");
+  const resolvedBorderStyle = cgCfg.borderStyle ?? "solid";
+  const resolvedBorderWidth = typeof cgCfg.borderWidthPx === "number" ? `${Math.max(0, cgCfg.borderWidthPx)}px` : "1px";
+  const cardShadow = shadowPresetToCss(cgCfg.shadowPreset, cgCfg.customShadow) ?? frameCfg.cardShadow ?? "0 24px 60px rgba(0, 0, 0, 0.55)";
   const themeGroup = frameCfg.themeGroup && frameCfg.themeGroup !== "none" ? frameCfg.themeGroup : "";
+  const resolvedOverflowY = padCfg.overflowY ?? "auto";
+  const resolvedInnerGap = padCfg.innerGap ? normalizeModalCssSize(padCfg.innerGap, "0px") : undefined;
 
   const resolvedTriggerWidth = normalizeModalCssSize(triggerWidth, "auto");
   const resolvedTriggerHeight = normalizeModalCssSize(triggerHeight, "auto");
@@ -224,7 +308,6 @@ export function EcmdModalShell({
     return { top: Math.round(top), left: Math.round(left) };
   };
 
-  // Listen to external trigger events scoped by `modalId` (e.g. from repeater buttons or custom actions)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const onOpenModal = (ev: Event) => {
@@ -254,7 +337,6 @@ export function EcmdModalShell({
     };
   }, [modalId, resolvedPlacement, side, align, gapPx, offsetX, offsetY]);
 
-  // Keep near-trigger modal anchored smoothly during scroll/resize
   useEffect(() => {
     if (!isOpen || resolvedPlacement !== "near-trigger" || typeof window === "undefined") return;
     const updatePos = () => setAnchorPos(computeAnchorCoords(activeAnchorElRef.current));
@@ -269,7 +351,6 @@ export function EcmdModalShell({
     };
   }, [isOpen, resolvedPlacement, side, align, gapPx, offsetX, offsetY]);
 
-  // Escape key dismiss
   useEffect(() => {
     if (!isOpen || !closeOnEscape || typeof window === "undefined") return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -302,40 +383,36 @@ export function EcmdModalShell({
     pointerEvents: showBackdrop || dimBackdrop ? "auto" : "none",
   };
 
+  const sharedCardVisual: CSSProperties = {
+    width: resolvedCardWidth,
+    height: resolvedCardHeight,
+    maxWidth: resolvedMaxWidth,
+    maxHeight: resolvedMaxHeight,
+    overflowY: resolvedOverflowY,
+    padding: resolvedPadding,
+    borderRadius: resolvedRadius,
+    backgroundColor: baseSolidBg,
+    ...(computedBackgroundImage ? { backgroundImage: computedBackgroundImage } : {}),
+    borderStyle: resolvedBorderStyle,
+    borderWidth: resolvedBorderWidth,
+    borderColor: cardBorderColor,
+    boxShadow: cardShadow,
+    boxSizing: "border-box",
+    pointerEvents: "auto",
+  };
+
   const cardFrameStyle: CSSProperties =
     resolvedPlacement === "near-trigger"
       ? {
+          ...sharedCardVisual,
           position: "fixed",
           top: `${anchorPos?.top ?? 120}px`,
           left: `${anchorPos?.left ?? 120}px`,
-          width: resolvedCardWidth,
-          height: resolvedCardHeight,
-          maxWidth: resolvedMaxWidth,
-          maxHeight: resolvedMaxHeight,
-          overflowY: "auto",
-          padding: resolvedPadding,
-          borderRadius: resolvedRadius,
-          backgroundColor: cardBackground,
-          border: `1px solid ${cardBorderColor}`,
-          boxShadow: cardShadow,
-          boxSizing: "border-box",
           zIndex: 9995,
-          pointerEvents: "auto",
         }
       : {
+          ...sharedCardVisual,
           position: "relative",
-          width: resolvedCardWidth,
-          height: resolvedCardHeight,
-          maxWidth: resolvedMaxWidth,
-          maxHeight: resolvedMaxHeight,
-          overflowY: "auto",
-          padding: resolvedPadding,
-          borderRadius: resolvedRadius,
-          backgroundColor: cardBackground,
-          border: `1px solid ${cardBorderColor}`,
-          boxShadow: cardShadow,
-          boxSizing: "border-box",
-          pointerEvents: "auto",
         };
 
   const shellContextPayload = useMemo(
@@ -414,7 +491,9 @@ export function EcmdModalShell({
                   ✕
                 </button>
               )}
-              {children}
+              <div style={resolvedInnerGap ? { display: "flex", flexDirection: "column", gap: resolvedInnerGap } : undefined}>
+                {children}
+              </div>
             </div>
           </div>
         )}
