@@ -1,3 +1,4 @@
+import { EcmdWorkflowTwoWindowCard, TWO_WINDOW_BOOTUP_PROTOCOL } from "../components/EcmdWorkflowTwoWindowCard";
 ﻿import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { carbonQuery } from "../integrations/supabase/client";
@@ -84,6 +85,7 @@ export default function Workflow() {
 
   return (
     <div className="min-h-screen bg-[#040B14] text-[#F8FAFC] pb-16 font-sans">
+      <EcmdWorkflowTwoWindowCard />
       {/* Hero Header */}
       <div className="border-b border-emerald-500/20 bg-gradient-to-b from-[#062825] to-[#040B14] px-4 py-10 sm:px-8">
         <div className="mx-auto max-w-5xl">
@@ -427,3 +429,5 @@ export default function Workflow() {
 
 
 
+
+void TWO_WINDOW_BOOTUP_PROTOCOL;

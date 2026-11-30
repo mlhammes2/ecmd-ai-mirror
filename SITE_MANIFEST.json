@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T05:16:24.070Z",
-  "latestTurn": "TURN-092",
+  "generatedAt": "2026-11-30T05:35:22.308Z",
+  "latestTurn": "TURN-093",
   "counts": {
-    "totalFiles": 501,
-    "hubFiles": 355,
+    "totalFiles": 504,
+    "hubFiles": 358,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 12,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T05:16:09.832Z",
+    "exportedAt": "2026-11-30T05:35:08.264Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 80,
+        "row_count": 81,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -999,7 +999,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2321,
+      "sizeBytes": 2345,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1230,7 +1230,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 347479,
+      "sizeBytes": 344171,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1244,14 +1244,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1110383,
+      "sizeBytes": 758608,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 918,
+      "sizeBytes": 1608,
       "purpose": "JSON data / config"
     },
     {
@@ -2138,6 +2138,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_update_workflow_bootup.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_update_workflow_bootup.mjs",
+      "sizeBytes": 8136,
+      "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_upgrade_dynamic_csv_repeater.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_dynamic_csv_repeater.mjs",
       "sizeBytes": 29863,
@@ -2260,6 +2267,13 @@
       "path": "hub/scripts/inspect-repeater-impl.ps1",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/inspect-repeater-impl.ps1",
       "sizeBytes": 616,
+      "purpose": "PowerShell automation script"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/ps-scout.ps1",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/ps-scout.ps1",
+      "sizeBytes": 4083,
       "purpose": "PowerShell automation script"
     },
     {
@@ -2527,6 +2541,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdVehicleDropdown.tsx",
       "sizeBytes": 11885,
       "purpose": "exports: SizeInput, VehicleOptionItem, EcmdVehicleDropdownProps, EcmdVehicleDropdown"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdWorkflowTwoWindowCard.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdWorkflowTwoWindowCard.tsx",
+      "sizeBytes": 4308,
+      "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard"
     },
     {
       "section": "hub",
@@ -3099,7 +3120,7 @@
       "section": "hub",
       "path": "hub/src/pages/Workflow.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Workflow.tsx",
-      "sizeBytes": 24283,
+      "sizeBytes": 24062,
       "purpose": "exports: Workflow"
     },
     {
@@ -4296,7 +4317,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 493493,
+      "sizeBytes": 493968,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
