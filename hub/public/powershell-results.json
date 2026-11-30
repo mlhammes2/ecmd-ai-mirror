@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-29T18:24:09.5958660-07:00",
+  "output": "Created EcmdBrushedMetalSurface.tsx and registered Brushed Metal Surface in plasmic-init.ts!\n[4-Way Sync] Step 1/4: Running TypeScript verification (npx tsc --noEmit)...\n[4-Way Sync] Updated Localhost telemetry -> TURN-077 (tscClean: false)\n[4-Way Sync] TypeScript errors found ΓÇö halting push until TSC is clean:\nsrc/plasmic-init.ts(950,1): error TS2552: Cannot find name 'registerComponent'. Did you mean 'registerEcmdComponent'?",
+  "updatedAt": "2026-11-29T19:47:37.8846810-07:00",
   "summary": "Command failed with exit code 2. See PowerShell output box.",
   "exitCode": 2,
-  "output": "Added Color/Gradient Studio popup and 4-Side Padding Map popup to Modal: Shell!\n[4-Way Sync] Step 1/4: Running TypeScript verification (npx tsc --noEmit)...\n[4-Way Sync] Updated Localhost telemetry -> TURN-075 (tscClean: false)\n[4-Way Sync] TypeScript errors found ΓÇö halting push until TSC is clean:\nsrc/components/EcmdModalShell.tsx(135,24): error TS2532: Object is possibly 'undefined'.\nsrc/components/EcmdModalShell.tsx(135,35): error TS2532: Object is possibly 'undefined'.\nsrc/components/EcmdModalShell.tsx(136,24): error TS2532: Object is possibly 'undefined'.\nsrc/components/EcmdModalShell.tsx(136,35): error TS2532: Object is possibly 'undefined'.\nsrc/components/EcmdModalShell.tsx(137,24): error TS2532: Object is possibly 'undefined'.\nsrc/components/EcmdModalShell.tsx(137,35): error TS2532: Object is possibly 'undefined'.",
-  "source": "Add Color/Gradient & 4-Side Padding Map Popups to Modal: Shell"
+  "source": "Add Brushed Metal Surface Component"
 }

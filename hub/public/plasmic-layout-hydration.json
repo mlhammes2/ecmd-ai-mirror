@@ -1,7 +1,7 @@
 {
   "projectId": "mrkoQykvpZZfVbEc1yjabw",
   "tokenConfigured": true,
-  "componentsCount": 10,
+  "componentsCount": 11,
   "registeredComponents": [
     {
       "symbol": "EcmdModalShell",
@@ -95,6 +95,15 @@
       "slots": [
         "children"
       ]
+    },
+    {
+      "symbol": "EcmdBrushedMetalSurface",
+      "name": "Brushed Metal Surface",
+      "displayName": "Brushed Metal Surface",
+      "importPath": "./src/components/EcmdBrushedMetalSurface",
+      "slots": [
+        "children"
+      ]
     }
   ],
   "imageGroupClassTokens": {
@@ -105,5 +114,5 @@
   },
   "livePages": [],
   "liveComponents": [],
-  "updatedAt": "2026-11-30T01:25:34.780Z"
+  "updatedAt": "2026-11-30T02:49:17.912Z"
 }

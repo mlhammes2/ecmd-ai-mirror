@@ -1,3 +1,4 @@
+import { EcmdBrushedMetalSurface } from "./components/EcmdBrushedMetalSurface";
 ﻿import "./lib/ecmdRuntimeBoot";
 import { initPlasmicLoader } from "@plasmicapp/loader-react";
 import { bindEcmdPlasmicLoader, registerEcmdComponent, reportEcmdRuntimeError } from "./lib/ecmdLiveComponentTelemetry";
@@ -944,3 +945,70 @@ registerEcmdComponent(EcmdStickTo, {
   },
 });
 // === ECMD_STICK_TO_END ===
+
+
+registerEcmdComponent(EcmdBrushedMetalSurface, {
+  name: "Brushed Metal Surface",
+  displayName: "Brushed Metal Surface",
+  importPath: "./src/components/EcmdBrushedMetalSurface",
+  props: {
+    finishPreset: {
+      type: "choice",
+      options: ["steel", "aluminum", "graphite"],
+      defaultValue: "steel",
+      displayName: "Finish Preset",
+    },
+    baseMetalTint: {
+      type: "string",
+      defaultValue: "#A8ADB2",
+      displayName: "Base Metal Tint",
+    },
+    highlightIntensity: {
+      type: "number",
+      defaultValue: 65,
+      displayName: "Highlight Intensity (%)",
+    },
+    sheenAngle: {
+      type: "number",
+      defaultValue: 110,
+      displayName: "Sheen Angle (deg)",
+    },
+    grainOpacity: {
+      type: "number",
+      defaultValue: 18,
+      displayName: "Grain Opacity (%)",
+    },
+    bevelHighlight: {
+      type: "number",
+      defaultValue: 60,
+      displayName: "Bevel Highlight (%)",
+    },
+    textColor: {
+      type: "string",
+      displayName: "Text Color Override",
+    },
+    autoContrastText: {
+      type: "boolean",
+      defaultValue: true,
+      displayName: "Auto Contrast Text",
+    },
+    borderRadius: {
+      type: "string",
+      defaultValue: "12px",
+      displayName: "Corner Radius",
+    },
+    padding: {
+      type: "string",
+      defaultValue: "24px",
+      displayName: "Padding",
+    },
+    minHeight: {
+      type: "string",
+      displayName: "Min Height",
+    },
+    children: {
+      type: "slot",
+      displayName: "Content",
+    },
+  },
+});
