@@ -3,8 +3,8 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T19:05:54.889Z",
-  "latestTurn": "TURN-107",
+  "generatedAt": "2026-11-30T19:06:28.105Z",
+  "latestTurn": "TURN-108",
   "counts": {
     "totalFiles": 533,
     "hubFiles": 387,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T19:05:40.688Z",
+    "exportedAt": "2026-11-30T19:06:13.964Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 93,
+        "row_count": 94,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1005,7 +1005,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2323,
+      "sizeBytes": 2336,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1019,7 +1019,7 @@
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13225,
+      "sizeBytes": 6956,
       "purpose": "JSON data / config"
     },
     {
@@ -1313,7 +1313,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 344239,
+      "sizeBytes": 345833,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1327,7 +1327,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 621834,
+      "sizeBytes": 748952,
       "purpose": "JSON data / config"
     },
     {
@@ -2020,7 +2020,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13225,
+      "sizeBytes": 6956,
       "purpose": "JSON data / config"
     },
     {
@@ -4526,7 +4526,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 499574,
+      "sizeBytes": 500040,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
