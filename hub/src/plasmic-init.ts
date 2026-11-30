@@ -948,7 +948,7 @@ registerEcmdComponent(EcmdStickTo, {
 
 
 registerEcmdComponent(EcmdBrushedMetalSurface, {
-  name: "Brushed Metal Surface",
+  name: "BrushedMetalSurface",
   displayName: "Brushed Metal Surface",
   importPath: "./src/components/EcmdBrushedMetalSurface",
   props: {
