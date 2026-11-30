@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-11-30T07:01:00.393Z",
-  "totalRowsInDb": 88,
-  "exportedRowCount": 88,
+  "exportedAt": "2026-11-30T07:01:35.126Z",
+  "totalRowsInDb": 89,
+  "exportedRowCount": 89,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-103",
+      "tsc_clean": true,
+      "created_at": "2026-11-30T07:01:33.838476+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-103: Add Large/Multi-File Upload Rule to Boot-Up",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-102",

@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-11-30T07:01:13.232Z",
-  "latestTurn": "TURN-102",
+  "generatedAt": "2026-11-30T18:20:46.176Z",
+  "latestTurn": "TURN-103",
   "counts": {
-    "totalFiles": 527,
+    "totalFiles": 526,
     "hubFiles": 381,
     "runnerFiles": 117,
-    "supabaseMirrorFiles": 29,
+    "supabaseMirrorFiles": 28,
     "registeredPlasmicComponents": 12,
     "supabasePublicTables": 57,
-    "supabaseMirroredTables": 25,
+    "supabaseMirroredTables": 24,
     "secretsRedacted": 84
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-11-30T07:01:00.393Z",
+    "exportedAt": "2026-11-30T07:01:35.126Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 88,
+        "row_count": 89,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -371,7 +371,6 @@
       "ecmd_packages",
       "ecmd_pen_turns",
       "ecmd_plasmic_hydration",
-      "ecmd_service_packages",
       "ecmd_site_blueprints",
       "ecmd_site_menu_buttons",
       "ecmd_whats_included",
@@ -1201,7 +1200,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
-      "sizeBytes": 149846,
+      "sizeBytes": 149908,
       "purpose": "Text/config file"
     },
     {
@@ -1334,7 +1333,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1592,
+      "sizeBytes": 1938,
       "purpose": "JSON data / config"
     },
     {
@@ -4484,7 +4483,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 497256,
+      "sizeBytes": 497714,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
@@ -4493,13 +4492,6 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_plasmic_hydration.json",
       "sizeBytes": 10698,
       "purpose": "Supabase public.ecmd_plasmic_hydration table snapshot (scrubbed)"
-    },
-    {
-      "section": "supabase-mirror",
-      "path": "supabase-mirror/tables/ecmd_service_packages.json",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_service_packages.json",
-      "sizeBytes": 151859,
-      "purpose": "Supabase public.ecmd_service_packages table snapshot (scrubbed)"
     },
     {
       "section": "supabase-mirror",

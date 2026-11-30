@@ -1,9 +1,9 @@
-ECMD SUPABASE SCHEMA & MIRRORED TABLE SNAPSHOTS (2026-11-30T07:00:46.542Z)
+ECMD SUPABASE SCHEMA & MIRRORED TABLE SNAPSHOTS (2026-11-30T07:01:20.012Z)
 
 === SCHEMA: schema_overview.sql ===
 -- ============================================================================
 -- ECMD Supabase Schema Overview (lvynkeuceiqxafgpgdvs)
--- Generated: 2026-11-30T07:00:27.755Z
+-- Generated: 2026-11-30T07:01:02.785Z
 -- Public schema tables, columns, constraints, triggers, RLS policies & custom SQL functions
 -- ============================================================================
 
@@ -393,7 +393,7 @@ CREATE TABLE IF NOT EXISTS public.ecmd_packages (
 --   CONSTRAINT ecmd_packages_pkey (PRIMARY KEY): PRIMARY KEY (id)
 --   CONSTRAINT ecmd_packages_slug_key (UNIQUE): UNIQUE (slug)
 
--- Table: public.ecmd_pen_turns (rows: 87, rls: OFF)
+-- Table: public.ecmd_pen_turns (rows: 88, rls: OFF)
 CREATE TABLE IF NOT EXISTS public.ecmd_pen_turns (
   ref_code text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
@@ -1373,7 +1373,7 @@ $function$
 === SCHEMA: tables_and_columns.json ===
 {
   "projectRef": "lvynkeuceiqxafgpgdvs",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "tableCount": 57,
   "tables": [
     {
@@ -3394,7 +3394,7 @@ $function$
 === TABLE: ecmd_advanced_suggestions ===
 {
   "table": "ecmd_advanced_suggestions",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 31,
   "exportedRowCount": 31,
   "rows": [
@@ -3668,7 +3668,7 @@ $function$
 === TABLE: ecmd_ai_registry ===
 {
   "table": "ecmd_ai_registry",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 31,
   "exportedRowCount": 31,
   "rows": [
@@ -4171,7 +4171,7 @@ $function$
 === TABLE: ecmd_brain ===
 {
   "table": "ecmd_brain",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 78,
   "exportedRowCount": 78,
   "rows": [
@@ -4218,7 +4218,7 @@ $function$
 === TABLE: ecmd_diagnostic_runs ===
 {
   "table": "ecmd_diagnostic_runs",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -4240,7 +4240,7 @@ $function$
 === TABLE: ecmd_external_ai_cms ===
 {
   "table": "ecmd_external_ai_cms",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 41,
   "exportedRowCount": 41,
   "rows": [
@@ -4267,7 +4267,7 @@ $function$
 === TABLE: ecmd_packages ===
 {
   "table": "ecmd_packages",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -4381,10 +4381,25 @@ $function$
 === TABLE: ecmd_pen_turns ===
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
-  "totalRowsInDb": 87,
-  "exportedRowCount": 87,
+  "exportedAt": "2026-11-30T07:01:00.393Z",
+  "totalRowsInDb": 88,
+  "exportedRowCount": 88,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-102",
+      "tsc_clean": true,
+      "created_at": "2026-11-30T07:00:59.063919+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-102: Add Large/Multi-File Upload Rule to Boot-Up",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-101",
@@ -4920,12 +4935,12 @@ $function$
         "[9:12] #83 AUTO-SYNC COMPLETE: mlhammes2/ecmd-ai-mirror updated"
       ],
       "errors_summary": "0 final compiler errors | agy 83 steps, 0 self-heals in 9:12",
-      "raw_cli_output": "=== ANTIGRAVITY (AGY) STEP & SELF-HEAL LOG ===\n[0:00] Booting Antigravity CLI (agy.exe --output-format stream-json)...\n[0:08] #1 TOOL read_file\n[0:08] #2 TOOL read_file\n[0:08] #3 TOOL run_command\n[0:10] #4 TOOL run_command\n[0:14] #5 TOOL read_file\n[0:14] #6 TOOL read_file\n[0:19] #7 TOOL read_file\n[0:19] #8 TOOL read_file\n[0:28] #9 TOOL read_file\n[0:28] #10 TOOL read_file\n[0:28] #11 TOOL read_file\n[0:28] #12 TOOL read_file\n[0:28] #13 TOOL read_file\n[0:28] #14 TOOL read_file\n[0:28] #15 TOOL read_file\n[0:28] #16 TOOL read_file\n[0:28] #17 TOOL read_file\n[0:28] #18 TOOL read_file\n[0:28] #19 TOOL run_command\n[0:30] #20 TOOL run_command\n[0:37] #21 TOOL read_file\n[0:37] #22 TOOL read_file\n[0:37] #23 TOOL read_file\n[0:37] #24 TOOL read_file\n[0:37] #25 TOOL read_file\n[0:37] #26 TOOL read_file\n[0:37] #27 TOOL read_file\n[0:37] #28 TOOL read_file\n[0:37] #29 TOOL run_command\n[0:39] #30 TOOL run_command\n[1:13] #31 TOOL run_command\n[1:14] #32 TOOL run_command\n[1:18] #33 TOOL read_file\n[1:18] #34 TOOL read_file\n[2:21] #35 TOOL run_command\n[2:23] #36 TOOL run_command\n[3:48] #37 TOOL write_file\n[3:49] #38 TOOL write_file\n[4:13] #39 TOOL edit_file\n[4:14] #40 TOOL edit_file\n[4:14] #41 TOOL edit_file\n[4:15] #42 TOOL edit_file\n[4:15] #43 TOOL edit_file\n[4:17] #44 TOOL edit_file\n[4:17] #45 TOOL edit_file\n[4:18] #46 TOOL edit_file\n[4:53] #47 TOOL edit_file\n[4:54] #48 TOOL edit_file\n[4:54] #49 TOOL edit_file\n[4:55] #50 TOOL edit_file\n[4:55] #51 TOOL edit_file\n[4:56] #52 TOOL edit_file\n[4:56] #53 TOOL edit_file\n[4:57] #54 TOOL edit_file\n[5:38] #55 TOOL edit_file\n[5:39] #56 TOOL edit_file\n[5:39] #57 TOOL edit_file\n[5:40] #58 TOOL edit_file\n[5:40] #59 TOOL edit_file\n[5:41] #60 TOOL edit_file\n[6:11] #61 TOOL edit_file\n[6:12] #62 TOOL edit_file\n[6:12] #63 TOOL edit_file\n[6:13] #64 TOOL edit_file\n[6:18] #65 TOOL run_command\n[6:20] #66 TOOL run_command\n[6:25] #67 TOOL run_command\n[6:36] #68 TOOL run_command\n[6:50] #69 TOOL edit_file\n[6:51] #70 TOOL edit_file\n[6:57] #71 TOOL run_command\n[7:12] #72 AGY ORCHESTRATOR: root agent idle; waiting for 1 background task(s) to finish\n[7:23] #73 TOOL run_command\n[7:33] #74 TOOL edit_file\n[7:34] #75 TOOL edit_file\n[7:34] #76 TOOL run_command\n[7:35] #77 TOOL run_command\n[7:41] #78 TOOL run_command\n[8:07] #79 TOOL run_command\n[8:25] #80 FINAL CHECK: npx tsc --noEmit\n[8:35] #81 FINAL CHECK: npx vitest run\n[8:49] #82 AUTO-SYNC: node C:\\ECMD
+      "raw_cli_output": "=== ANTIGRAVITY (AGY) STEP & SELF-HEAL LOG ===\n[0:00] Booting Antigravity CLI (agy.exe --output-format stream-json)...\n[0:08] #1 TOOL read_file\n[0:08] #2 TOOL read_file\n[0:08] #3 TOOL run_command\n[0:10] #4 TOOL run_command\n[0:14] #5 TOOL read_file\n[0:14] #6 TOOL read_file\n[0:19] #7 TOOL read_file\n[0:19] #8 TOOL read_file\n[0:28] #9 TOOL read_file\n[0:28] #10 TOOL read_file\n[0:28] #11 TOOL read_file\n[0:28] #12 TOOL read_file\n[0:28] #13 TOOL read_file\n[0:28] #14 TOOL read_file\n[0:28] #15 TOOL read_file\n[0:28] #16 TOOL read_file\n[0:28] #17 TOOL read_file\n[0:28] #18 TOOL read_file\n[0:28] #19 TOOL run_command\n[0:30] #20 TOOL run_command\n[0:37] #21 TOOL read_file\n[0:37] #22 TOOL read_file\n[0:37] #23 TOOL read_file\n[0:37] #24 TOOL read_file\n[0:37] #25 TOOL read_file\n[0:37] #26 TOOL read_file\n[0:37] #27 TOOL read_file\n[0:37] #28 TOOL read_file\n[0:37] #29 TOOL run_command\n[0:39] #30 TOOL run_command\n[1:13] #31 TOOL run_command\n[1:14] #32 TOOL run_command\n[1:18] #33 TOOL read_file\n[1:18] #34 TOOL read_file\n[2:21] #35 TOOL run_command\n[2:23] #36 TOOL run_command\n[3:48] #37 TOOL write_file\n[3:49] #38 TOOL write_file\n[4:13] #39 TOOL edit_file\n[4:14] #40 TOOL edit_file\n[4:14] #41 TOOL edit_file\n[4:15] #42 TOOL edit_file\n[4:15] #43 TOOL edit_file\n[4:17] #44 TOOL edit_file\n[4:17] #45 TOOL edit_file\n[4:18] #46 TOOL edit_file\n[4:53] #47 TOOL edit_file\n[4:54] #48 TOOL edit_file\n[4:54] #49 TOOL edit_file\n[4:55] #50 TOOL edit_file\n[4:55] #51 TOOL edit_file\n[4:56] #52 TOOL edit_file\n[4:56] #53 TOOL edit_file\n[4:57] #54 TOOL edit_file\n[5:38] #55 TOOL edit_file\n[5:39] #56 TOOL edit_file\n[5:39] #57 TOOL edit_file\n[5:40] #58 TOOL edit_file\n[5:40] #59 TOOL edit_file\n[5:41] #60 TOOL edit_file\n[6:11] #61 TOOL edit_file\n[6:12] #62 TOOL edit_file\n[6:12] #63 TOOL edit_file\n[6:13] #64 TOOL edit_file\n[6:18] #65 TOOL run_command\n[6:20] #66 TOOL run_command\n[6:25] #67 TOOL run_command\n[6:36] #68 TOOL run_command\n[6:50] #69 TOOL edit_file\n[6:5
 
 === TABLE: ecmd_plasmic_hydration ===
 {
   "table": "ecmd_plasmic_hydration",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -5254,7 +5269,7 @@ $function$
 === TABLE: ecmd_service_packages ===
 {
   "table": "ecmd_service_packages",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 36,
   "exportedRowCount": 36,
   "rows": [
@@ -5662,7 +5677,7 @@ $function$
 === TABLE: ecmd_site_blueprints ===
 {
   "table": "ecmd_site_blueprints",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 106,
   "exportedRowCount": 106,
   "rows": [
@@ -5689,7 +5704,7 @@ $function$
 === TABLE: ecmd_site_menu_buttons ===
 {
   "table": "ecmd_site_menu_buttons",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 17,
   "exportedRowCount": 17,
   "rows": [
@@ -5971,7 +5986,7 @@ $function$
 === TABLE: ecmd_whats_included ===
 {
   "table": "ecmd_whats_included",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 30,
   "exportedRowCount": 30,
   "rows": [
@@ -6152,7 +6167,7 @@ $function$
 === TABLE: ecmd_wix_ai_brain_master_index ===
 {
   "table": "ecmd_wix_ai_brain_master_index",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 7,
   "exportedRowCount": 7,
   "rows": [
@@ -6365,7 +6380,7 @@ $function$
 === TABLE: ecmd_wix_ai_capabilities_rules ===
 {
   "table": "ecmd_wix_ai_capabilities_rules",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 15,
   "exportedRowCount": 15,
   "rows": [
@@ -6757,7 +6772,7 @@ $function$
 === TABLE: ecmd_wix_ai_persona_response_rules ===
 {
   "table": "ecmd_wix_ai_persona_response_rules",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -6907,7 +6922,7 @@ $function$
 === TABLE: ecmd_wix_availability_rules ===
 {
   "table": "ecmd_wix_availability_rules",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -7053,7 +7068,7 @@ $function$
 === TABLE: ecmd_wix_calendar_time_slots ===
 {
   "table": "ecmd_wix_calendar_time_slots",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 3,
   "exportedRowCount": 3,
   "rows": [
@@ -7141,7 +7156,7 @@ $function$
 === TABLE: ecmd_wix_code_and_blueprints ===
 {
   "table": "ecmd_wix_code_and_blueprints",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 80,
   "exportedRowCount": 80,
   "rows": [
@@ -7190,7 +7205,7 @@ $function$
 === TABLE: ecmd_wix_discounts ===
 {
   "table": "ecmd_wix_discounts",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -7219,7 +7234,7 @@ $function$
 === TABLE: ecmd_wix_global_settings ===
 {
   "table": "ecmd_wix_global_settings",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -7246,7 +7261,7 @@ $function$
 === TABLE: ecmd_wix_legacy_vault ===
 {
   "table": "ecmd_wix_legacy_vault",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 106,
   "exportedRowCount": 106,
   "rows": [
@@ -7297,7 +7312,7 @@ $function$
 === TABLE: ecmd_wix_profile_buttons ===
 {
   "table": "ecmd_wix_profile_buttons",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 0,
   "exportedRowCount": 0,
   "rows": []
@@ -7306,7 +7321,7 @@ $function$
 === TABLE: ecmd_wix_promo_codes ===
 {
   "table": "ecmd_wix_promo_codes",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 0,
   "exportedRowCount": 0,
   "rows": []
@@ -7315,7 +7330,7 @@ $function$
 === TABLE: ecmd_wix_site_buttons ===
 {
   "table": "ecmd_wix_site_buttons",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 81,
   "exportedRowCount": 81,
   "rows": [
@@ -8051,7 +8066,7 @@ $function$
 === TABLE: ecmd_wix_vehicle_categories ===
 {
   "table": "ecmd_wix_vehicle_categories",
-  "exportedAt": "2026-11-30T07:00:24.934Z",
+  "exportedAt": "2026-11-30T07:01:00.393Z",
   "totalRowsInDb": 14,
   "exportedRowCount": 14,
   "rows": [
