@@ -353,7 +353,7 @@ export function EcmdModalShell({
       <div
         data-ecmd-modal-id={modalId}
         className={`ecmd-modal-shell-root ${className}`.trim()}
-        style={{ display: "inline-flex", alignItems: "center", maxWidth: "100%", ...style }}
+        style={{ display: "inline-flex", alignItems: "center", maxWidth: "100%", minWidth: 0, overflow: "hidden", ...style }}
       >
         {!hideTrigger && trigger && (
           <div
@@ -364,6 +364,8 @@ export function EcmdModalShell({
               height: resolvedTriggerHeight,
               display: "inline-flex",
               alignItems: "center",
+              maxWidth: "100%",
+              minWidth: 0,
               boxSizing: "border-box",
               cursor: "pointer",
             }}

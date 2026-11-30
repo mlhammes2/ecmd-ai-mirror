@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-11-29T23:31:16.103Z",
-  "totalRowsInDb": 66,
-  "exportedRowCount": 66,
+  "exportedAt": "2026-11-30T00:01:26.423Z",
+  "totalRowsInDb": 67,
+  "exportedRowCount": 67,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-073",
+      "tsc_clean": true,
+      "created_at": "2026-11-30T00:01:25.286493+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-073: Match Modal: Shell Popups to Groups Window Style",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-072",

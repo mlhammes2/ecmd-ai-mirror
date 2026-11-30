@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-11-29T23:13:11.708Z",
-  "totalActive": 4,
+  "updatedAt": "2026-11-30T00:01:15.943Z",
+  "totalActive": 3,
   "totalDismissed": 0,
   "dismissedIds": [],
   "removedEntries": {
-    "EcmdSideMenuController::desktop-1440": "2026-11-29T23:12:03.524Z",
-    "EcmdThemeGroupController::desktop-1440": "2026-11-29T23:12:03.532Z",
-    "EcmdAuthModalController::desktop-1440": "2026-11-29T23:12:03.539Z",
-    "EcmdBrushedSteelButton::desktop-1440": "2026-11-29T23:12:03.547Z",
-    "EcmdVehicleDropdown::desktop-1440": "2026-11-29T23:12:03.555Z",
+    "EcmdSideMenuController::desktop-1440": "2026-11-29T23:32:01.654Z",
+    "EcmdThemeGroupController::desktop-1440": "2026-11-29T23:32:01.665Z",
+    "EcmdAuthModalController::desktop-1440": "2026-11-29T23:32:01.675Z",
+    "EcmdBrushedSteelButton::desktop-1440": "2026-11-29T23:32:01.691Z",
+    "EcmdVehicleDropdown::desktop-1440": "2026-11-29T23:32:01.699Z",
     "EcmdAuthModalController::desktop-1602": "2026-11-28T21:54:21.142Z",
     "EcmdBrushedSteelButton::desktop-1602": "2026-11-28T21:54:21.161Z",
     "EcmdSideMenuController::desktop-1602": "2026-11-28T21:54:21.123Z",
@@ -4764,26 +4764,14 @@
     "EcmdStickTo::desktop-1440": "2026-11-29T20:17:21.043Z",
     "EcmdStickTo::tablet-1023": "2026-11-29T20:17:21.329Z",
     "EcmdStickTo::mobile-430": "2026-11-29T20:17:21.481Z",
-    "EcmdModalShell::desktop-1440": "2026-11-29T23:12:42.697Z"
+    "EcmdModalShell::desktop-1440": "2026-11-29T23:32:32.664Z",
+    "EcmdModalShell::tablet-1023": "2026-11-29T23:32:18.642Z",
+    "EcmdModalShell::mobile-430": "2026-11-29T23:32:30.679Z"
   },
   "removedComponents": {},
   "rescanResetAt": "2026-11-28T03:20:29.831Z",
   "diagnostics": [
     {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "mobile",
-      "componentName": "EcmdBrushedSteelButton",
-      "artboardTag": "mobile-430",
-      "viewportMode": "mobile",
-      "element": "span.steel-face (\"Whats Included?\")",
-      "message": "Horizontal overflow detected (+29px: scrollWidth=113px > clientWidth=84px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-29T23:12:43.690Z"
-    },
-    {
       "id": "ecmdmodalshell::tablet-1023::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
@@ -4795,21 +4783,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1023).",
-      "detectedAt": "2026-11-29T23:13:11.705Z"
-    },
-    {
-      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
-      "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-29T23:13:10.946Z"
+      "detectedAt": "2026-11-30T00:01:15.899Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -4823,25 +4797,25 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-29T23:12:43.663Z"
+      "detectedAt": "2026-11-30T00:01:15.940Z"
+    },
+    {
+      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "desktop",
+      "componentName": "EcmdModalShell",
+      "artboardTag": "desktop-1440",
+      "viewportMode": "desktop",
+      "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
+      "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
+      "detectedAt": "2026-11-30T00:01:15.901Z"
     }
   ],
   "activeDiagnostics": [
     {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "mobile",
-      "componentName": "EcmdBrushedSteelButton",
-      "artboardTag": "mobile-430",
-      "viewportMode": "mobile",
-      "element": "span.steel-face (\"Whats Included?\")",
-      "message": "Horizontal overflow detected (+29px: scrollWidth=113px > clientWidth=84px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-29T23:12:43.690Z"
-    },
-    {
       "id": "ecmdmodalshell::tablet-1023::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
@@ -4853,21 +4827,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1023).",
-      "detectedAt": "2026-11-29T23:13:11.705Z"
-    },
-    {
-      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
-      "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-29T23:13:10.946Z"
+      "detectedAt": "2026-11-30T00:01:15.899Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -4881,7 +4841,21 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-11-29T23:12:43.663Z"
+      "detectedAt": "2026-11-30T00:01:15.940Z"
+    },
+    {
+      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "desktop",
+      "componentName": "EcmdModalShell",
+      "artboardTag": "desktop-1440",
+      "viewportMode": "desktop",
+      "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
+      "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
+      "detectedAt": "2026-11-30T00:01:15.901Z"
     }
   ]
 }
