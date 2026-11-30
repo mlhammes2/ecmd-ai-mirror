@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-11-30T22:34:49.246Z",
+  "capturedAt": "2026-11-30T23:24:46.688Z",
   "url": "http://localhost:8080/plasmic-host#live=true&origin=https%3A%2F%2Fstudio.plasmic.app&staticBaseUrl=https%3A%2F%2Fstudio-static.plasmic.app%2Fstatic",
   "viewport": {
     "width": 1440,
-    "height": 1140
+    "height": 1129
   },
   "focusedTarget": null,
   "authRoots": [
