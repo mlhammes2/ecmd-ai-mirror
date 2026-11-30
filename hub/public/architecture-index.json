@@ -1,0 +1,1567 @@
+{
+  "schemaVersion": "ecmd-arch-index-v1",
+  "generatedAt": "2026-11-30T05:56:33.931Z",
+  "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
+  "summary": {
+    "totalHubFiles": 154,
+    "registeredPlasmicComponents": 12,
+    "mappedSupabaseTables": 30,
+    "keyScriptsCount": 15
+  },
+  "routes": [],
+  "plasmicComponents": [
+    {
+      "symbol": "EcmdModalShell",
+      "name": "EcmdModalShell",
+      "displayName": "EcmdModalShell",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdAuthModalController",
+      "name": "EcmdAuthModalController",
+      "displayName": "EcmdAuthModalController",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdThemeImage",
+      "name": "EcmdBrandIcon",
+      "displayName": "EcmdBrandIcon",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdThemeImage",
+      "name": "EcmdBrandWordMark",
+      "displayName": "EcmdBrandWordMark",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdThemeGroupController",
+      "name": "EcmdThemeGroupController",
+      "displayName": "EcmdThemeGroupController",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdSideMenuController",
+      "name": "EcmdSideMenuController",
+      "displayName": "EcmdSideMenuController",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdBrushedSteelButton",
+      "name": "EcmdBrushedSteelButton",
+      "displayName": "EcmdBrushedSteelButton",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdVehicleDropdown",
+      "name": "EcmdVehicleDropdown",
+      "displayName": "EcmdVehicleDropdown",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdPackagesRepeater",
+      "name": "EcmdPackagesRepeater",
+      "displayName": "EcmdPackagesRepeater",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdStickTo",
+      "name": "EcmdStickTo",
+      "displayName": "EcmdStickTo",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdBrushedMetalSurface",
+      "name": "BrushedMetalSurface",
+      "displayName": "BrushedMetalSurface",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdBrushedMetalButton",
+      "name": "BrushedMetalButton",
+      "displayName": "BrushedMetalButton",
+      "importPath": ""
+    }
+  ],
+  "keyScripts": [
+    "scripts/archive-wix-vault.mjs",
+    "scripts/cms-dev-api.mjs",
+    "scripts/diagnose-preview.ps1",
+    "scripts/ecmd-sql.mjs",
+    "scripts/fix-plasmic-shorthands.mjs",
+    "scripts/generate-architecture-index.mjs",
+    "scripts/inspect-repeater-and-root.ps1",
+    "scripts/inspect-repeater-impl.ps1",
+    "scripts/ps-scout.ps1",
+    "scripts/run-ps-logged.ps1",
+    "scripts/sync-4way.mjs",
+    "scripts/sync-csv-catalog.mjs",
+    "scripts/sync-plasmic-hydration.mjs",
+    "scripts/sync-wix-vault.mjs",
+    "scripts/update-pen-runner.mjs"
+  ],
+  "domains": {
+    "packages-catalog": {
+      "title": "Packages, Pricing, Vehicle Selector & What's Included",
+      "hubFiles": [
+        {
+          "path": "src/components/EcmdPackagesRepeater.tsx",
+          "lines": 1050,
+          "exports": [
+            "SCOPE_BUTTON_TEXT_PATTERNS",
+            "autoHealPackageScopeButtons",
+            "ECMD_PKG_HERO_PLACEHOLDER_URI",
+            "ECMD_PKG_GUARANTEE_BADGE_URI",
+            "EcmdPackagesRepeater"
+          ],
+          "tables": [
+            "ecmd_service_packages",
+            "ecmd_packages",
+            "ecmd_selected_vehicle"
+          ],
+          "domIds": [
+            "#shine",
+            "#packageTitle",
+            "#packageRepTitle",
+            "#packageDescription",
+            "#packageRepDescrition",
+            "#packageVehicle"
+          ]
+        },
+        {
+          "path": "src/components/EcmdSupabaseVisualPanel.tsx",
+          "lines": 242,
+          "exports": [
+            "EcmdSupabaseVisualPanel"
+          ],
+          "tables": [
+            "ecmd_service_packages",
+            "ecmd_whats_included",
+            "ecmd_site_menu_buttons",
+            "ecmd_wix_legacy_vault",
+            "ecmd_external_ai_cms",
+            "ecmd_pen_turns"
+          ],
+          "domIds": [
+            "#ecmd-supabase-visual-panel",
+            "#ecmd-supabase-live-json"
+          ]
+        },
+        {
+          "path": "src/components/EcmdVehicleDropdown.tsx",
+          "lines": 254,
+          "exports": [
+            "EcmdVehicleDropdown"
+          ],
+          "domIds": [
+            "#vehicleSelectDropText",
+            "#vehicleSelectDropChevron",
+            "#vehicleSelectOptionText",
+            "#vehicleSelectOptionCheck"
+          ]
+        },
+        {
+          "path": "src/components/EcmdWorkflowTwoWindowCard.tsx",
+          "lines": 101,
+          "exports": [
+            "TWO_WINDOW_BOOTUP_PROTOCOL",
+            "EcmdWorkflowTwoWindowCard"
+          ],
+          "tables": [
+            "ecmd_whats_included"
+          ],
+          "domIds": [
+            "#ecmd-two-window-scout-protocol",
+            "#ecmd-two-window-bootup-json",
+            "#ecmd-unified-errors-json",
+            "#ecmd-supabase-live-json"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdPackageMatcher.ts",
+          "lines": 571,
+          "exports": [
+            "DEFAULT_PACKAGE_LEVEL_ORDER",
+            "ADDON_MEMORY_STORAGE_KEY",
+            "ADDON_MEMORY_TTL_MS",
+            "normalizeToPackageSubCategory",
+            "mapVehicleKeyToSubCategory",
+            "mapSubCategoryToVehicleKey",
+            "getVehicleKeyDisplayLabel",
+            "scopeToDetailType"
+          ],
+          "tables": [
+            "ecmd_service_packages",
+            "ecmd_packages"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdPackagesEngine.ts",
+          "lines": 31,
+          "exports": [
+            "startPackagesDomEngine"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdPackagesEngineDom.ts",
+          "lines": 804,
+          "exports": [
+            "resolveWixMediaUrl",
+            "useEcmdPackagesEngineDom"
+          ],
+          "tables": [
+            "ecmd_service_packages",
+            "ecmd_whats_included",
+            "ecmd_selected_vehicle",
+            "ecmd_draft_envelope"
+          ],
+          "domIds": [
+            "#packageRep",
+            "#vehicleTypeError",
+            "#vehicleSelectDropButton",
+            "#packageRepInteriorButton",
+            "#scopeInteriorBtn",
+            "#packageRepFullButton"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdServicePackagesCsvLoader.ts",
+          "lines": 182,
+          "exports": [
+            "ECMD_CMS_SYNC_CHANNEL",
+            "ECMD_CMS_STORAGE_PING",
+            "broadcastEcmdCmsUpdate",
+            "subscribeToEcmdCmsUpdates",
+            "parseRfc4180Csv",
+            "fetchLocalServicePackagesCsv",
+            "mergeSupabaseAndCsvPackages"
+          ],
+          "tables": [
+            "ecmd_cms_last_sync_ts"
+          ]
+        },
+        {
+          "path": "src/test/packages-matrix-engine.test.tsx",
+          "lines": 134
+        },
+        {
+          "path": "src/test/packages-repeater.test.tsx",
+          "lines": 220
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/package.json",
+        ".ai-mirror/runner/scripts/import-wix-csvs.mjs",
+        ".ai-mirror/runner/src/backend/vehicleClassifier.web.js",
+        ".ai-mirror/runner/src/pages/packages.kujb1.js",
+        ".ai-mirror/runner/src/public/filePackageEdits.js",
+        ".ai-mirror/runner/src/public/fileVehicleAdd.js",
+        ".ai-mirror/runner/src/public/fileWhatsIncluded.js",
+        ".ai-mirror/runner/src/public/fileWhatsIncludedG.js",
+        ".ai-mirror/runner/src/public/packageMatcher.js",
+        ".ai-mirror/runner/src/public/packagesEngine.js"
+      ],
+      "supabaseTables": [
+        "ecmd_packages",
+        "ecmd_service_packages",
+        "ecmd_whats_included",
+        "ecmd_wix_vehicle_categories"
+      ]
+    },
+    "calendar-booking": {
+      "title": "Booking HQ, Calendar, Time Slots & Availability Brain",
+      "hubFiles": [
+        {
+          "path": "src/components/booking-hq/index.ts",
+          "lines": 2
+        },
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "lines": 178
+        },
+        {
+          "path": "src/engines/hqCalendar.ts",
+          "lines": 76,
+          "exports": [
+            "buildHqWeekMatrix"
+          ],
+          "tables": [
+            "ecmd_crm_jobs"
+          ]
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/src/backend/calendarTasks.js",
+        ".ai-mirror/runner/src/backend/detailerScheduleClean.jsw",
+        ".ai-mirror/runner/src/pages/Booking HQ.k657b.js",
+        ".ai-mirror/runner/src/public/calendarEngine.js",
+        ".ai-mirror/runner/src/public/hqBookingEngine.js",
+        ".ai-mirror/runner/src/public/hqCalendar.js"
+      ],
+      "supabaseTables": [
+        "ecmd_wix_availability_rules",
+        "ecmd_wix_calendar_time_slots"
+      ]
+    },
+    "checkout-payments": {
+      "title": "Cart, Checkout, Promo Codes, Discounts & Apple/Google Pay",
+      "hubFiles": [
+        {
+          "path": "src/components/EcmdDeviceGlobalContext.tsx",
+          "lines": 283,
+          "exports": [
+            "EcmdDeviceGlobalContext"
+          ]
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/src/backend/stripeEngine.jsw",
+        ".ai-mirror/runner/src/pages/checkout.qpi7b.js",
+        ".ai-mirror/runner/src/pages/payment.cr0ig.js",
+        ".ai-mirror/runner/src/public/cartEngine.js",
+        ".ai-mirror/runner/src/public/cartUIEngine.js",
+        ".ai-mirror/runner/src/public/cartWidget.js",
+        ".ai-mirror/runner/src/public/custom-elements/stripeWallet.js",
+        ".ai-mirror/runner/src/public/fileCartEdits.js",
+        ".ai-mirror/runner/src/public/filePaymentPortal.js",
+        ".ai-mirror/runner/src/public/hqTabsAndCart.js"
+      ],
+      "supabaseTables": [
+        "ecmd_wix_discounts",
+        "ecmd_wix_promo_codes"
+      ]
+    },
+    "payroll-contractors": {
+      "title": "Contractors, Dispatch, Payouts/Payroll & Service Locations",
+      "hubFiles": [
+        {
+          "path": "src/engines/profileEngine.ts",
+          "lines": 31,
+          "exports": [
+            "fetchCrmSnapshot"
+          ],
+          "tables": [
+            "ecmd_crm_customers",
+            "ecmd_crm_vehicles",
+            "ecmd_crm_packages",
+            "ecmd_crm_contractors",
+            "ecmd_crm_jobs",
+            "ecmd_page_blueprints"
+          ]
+        },
+        {
+          "path": "src/pages/SecurityPage.tsx",
+          "lines": 746,
+          "exports": [
+            "SecurityPage"
+          ],
+          "tables": [
+            "ecmd_security_passcode_v1",
+            "ecmd_security_rls_overrides_v1",
+            "ecmd_crm_",
+            "ecmd_wix_bookings",
+            "ecmd_wix_payment_methods",
+            "ecmd_cli_queue",
+            "ecmd_advanced_suggestions",
+            "ecmd_ai_inbox"
+          ]
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/src/backend/calendar-dispatcher.web.js",
+        ".ai-mirror/runner/src/backend/emailDispatchEngine.jsw",
+        ".ai-mirror/runner/src/backend/testDispatch.jsw"
+      ],
+      "supabaseTables": []
+    },
+    "auth-crm": {
+      "title": "Member Auth, Security, Customer Profiles, Contacts & Vehicles",
+      "hubFiles": [
+        {
+          "path": "src/components/EcmdAuthModalController.tsx",
+          "lines": 844,
+          "exports": [
+            "ECMD_AUTH_LOGO_DATA_URI",
+            "EcmdAuthModalController"
+          ],
+          "tables": [
+            "ecmd_auth_remember_email",
+            "ecmd_auth_user"
+          ],
+          "domIds": [
+            "#ecmd-auth-trigger-slot",
+            "#ecmd-auth-trigger-row",
+            "#ecmd-auth-trigger-btn",
+            "#ecmd-auth-signup-trigger-btn",
+            "#ecmd-auth-modal",
+            "#ecmd-auth-close-icon"
+          ]
+        },
+        {
+          "path": "src/routes/security.tsx",
+          "lines": 7,
+          "exports": [
+            "Route"
+          ]
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/src/backend/authBackend.jsw",
+        ".ai-mirror/runner/src/backend/securityActions.jsw",
+        ".ai-mirror/runner/src/public/authEngine.js",
+        ".ai-mirror/runner/src/public/fileLoginSecurity.js",
+        ".ai-mirror/runner/src/public/hqCustomerForms.js",
+        ".ai-mirror/runner/src/public/profileEngine.js"
+      ],
+      "supabaseTables": [
+        "ecmd_wix_profile_buttons"
+      ]
+    },
+    "theme-materials": {
+      "title": "Site Themes, Groups Inspector, Tokens & Brushed Metal Engine",
+      "hubFiles": [
+        {
+          "path": "src/components/EcmdAttributeProfilesModal.tsx",
+          "lines": 870,
+          "exports": [
+            "CORE_STYLE_ATTRIBUTES",
+            "BUILTIN_ATTRIBUTE_PROFILES",
+            "ATTRIBUTE_PROFILES_STORAGE_KEY",
+            "ATTRIBUTE_PROFILES_EVENT",
+            "getDefaultAttributeProfilesStore",
+            "loadAttributeProfilesStore",
+            "deleteAttributeProfileFromStore",
+            "hasModifiedOrDeletedBuiltIns"
+          ],
+          "domIds": [
+            "#ecmd-attribute-profiles-modal"
+          ]
+        },
+        {
+          "path": "src/components/EcmdBrushedMetalButton.tsx",
+          "lines": 20,
+          "exports": [
+            "EcmdBrushedMetalButton"
+          ]
+        },
+        {
+          "path": "src/components/EcmdBrushedMetalSurface.tsx",
+          "lines": 513,
+          "exports": [
+            "METAL_FINISH_PRESETS",
+            "EcmdBrushedMetalSurface",
+            "EcmdBrushedMetalStudioControl"
+          ]
+        },
+        {
+          "path": "src/components/EcmdBrushedSteelButton.tsx",
+          "lines": 664,
+          "exports": [
+            "EcmdBrushedSteelButton"
+          ]
+        },
+        {
+          "path": "src/components/EcmdDynamicGroupManager.tsx",
+          "lines": 6079,
+          "exports": [
+            "GROUP_STATE_TABS",
+            "THEME_GROUP_BREAKPOINT_OPTIONS",
+            "bindTokenToGroupState",
+            "detachTokenFromGroupState",
+            "deleteDesignTokenWithGroupFallback",
+            "hydrateLegacyStateOverrides",
+            "hasStateOverrides",
+            "createGroupWithAttributeProfile"
+          ],
+          "domIds": [
+            "#ecmd-theme-live-state-preview"
+          ]
+        },
+        {
+          "path": "src/components/EcmdMetalButtonPopupControls.tsx",
+          "lines": 1225,
+          "exports": [
+            "BUTTON_FINISH_PRESETS",
+            "parsePopupConfig",
+            "EcmdMetalButtonLabelPopupControl",
+            "EcmdMetalButtonFinishPopupControl",
+            "EcmdMetalButtonBehaviorGlowPopupControl",
+            "EcmdMetalButtonDepthShadowPopupControl"
+          ]
+        },
+        {
+          "path": "src/components/EcmdMetalButtonThemeGroupSection.tsx",
+          "lines": 1076,
+          "exports": [
+            "METAL_BUTTON_PROFILE_ID",
+            "METAL_THEME_SYNC_EVENT",
+            "publishActiveMetalButtonGroups",
+            "resolveMatchedMetalGroupForElement",
+            "EcmdMetalButtonThemeGroupSection"
+          ]
+        },
+        {
+          "path": "src/components/EcmdPlasmicColorRow.tsx",
+          "lines": 2410,
+          "exports": [
+            "GM3_COLOR_PRESETS",
+            "EcmdPlasmicColorRow",
+            "OUTER_SHADOW_PRESETS",
+            "INNER_SHADOW_PRESETS",
+            "splitShadowLayers",
+            "normalizeOuterShadow",
+            "ensureInsetShadow",
+            "resolveCombinedBoxShadow"
+          ],
+          "tables": [
+            "ecmd_custom_color_presets_v1",
+            "ecmd_custom_gradient_presets_v1"
+          ]
+        },
+        {
+          "path": "src/components/EcmdSpacingBoxControl.tsx",
+          "lines": 789,
+          "exports": [
+            "createSpacingControl",
+            "EcmdPaddingBoxControl",
+            "EcmdMarginBoxControl",
+            "EcmdGapControl",
+            "EcmdRadiusBoxControl",
+            "EcmdTogglesModalControl"
+          ]
+        },
+        {
+          "path": "src/components/EcmdTextShadowControl.tsx",
+          "lines": 607,
+          "exports": [
+            "EcmdTextShadowControl"
+          ]
+        },
+        {
+          "path": "src/components/EcmdThemeGroupController.tsx",
+          "lines": 1566,
+          "exports": [
+            "buildFluidClampCss",
+            "wrapCssWithBreakpointMedia",
+            "makeCssRule",
+            "EcmdThemeGroupController"
+          ],
+          "tables": [
+            "ecmd_none",
+            "ecmd_site_theme_user_override_v1"
+          ],
+          "domIds": [
+            "#ecmd-theme-dynamic-styles",
+            "#ecmd-theme-trigger",
+            "#ecmd-theme-dropdown-card",
+            "#ecmd-auth-modal",
+            "#gemini-color",
+            "#ecmd-theme-trigger-btn"
+          ]
+        },
+        {
+          "path": "src/components/EcmdThemeImage.tsx",
+          "lines": 62,
+          "exports": [
+            "EcmdThemeImage"
+          ]
+        },
+        {
+          "path": "src/components/EcmdThemeImagesTab.tsx",
+          "lines": 1741,
+          "exports": [
+            "EcmdThemeImagesTab"
+          ],
+          "tables": [
+            "ecmd_theme_images_sort_v1"
+          ]
+        },
+        {
+          "path": "src/components/EcmdThemeTokensTab.tsx",
+          "lines": 1114,
+          "exports": [
+            "countGroupsUsingToken",
+            "EcmdThemeTokensTab"
+          ],
+          "tables": [
+            "ecmd_theme_tokens_sort_v1"
+          ]
+        },
+        {
+          "path": "src/components/EcmdTokenBindingBar.tsx",
+          "lines": 557,
+          "exports": [
+            "EcmdLinkedTokenPill",
+            "EcmdTokenPopoverSection"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdThemeEngine.ts",
+          "lines": 4092,
+          "exports": [
+            "ECMD_THEME_ASSETS_BUCKET",
+            "DEFAULT_THEME_PALETTE_KEYS",
+            "DEFAULT_THEME_IMAGE_CLASS_TOKENS",
+            "normalizeThemeImagePaletteKey",
+            "createEmptyImageVariant",
+            "slugifyImageGroupId",
+            "buildImageGroupSelector",
+            "extractPrimaryImageClass"
+          ],
+          "tables": [
+            "ecmd_none",
+            "ecmd_site_design_tokens_v1",
+            "ecmd_preview_none"
+          ],
+          "domIds": [
+            "#ecmd-theme-live-state-preview",
+            "#ecmd-auth-modal",
+            "#ecmd-theme-dynamic-styles"
+          ]
+        },
+        {
+          "path": "src/styles/ecmd-brushed-steel-button.css",
+          "lines": 215
+        },
+        {
+          "path": "src/test/theme-border-controls.test.tsx",
+          "lines": 441
+        },
+        {
+          "path": "src/test/theme-copy-attributes.test.tsx",
+          "lines": 537
+        },
+        {
+          "path": "src/test/theme-design-tokens.test.tsx",
+          "lines": 385
+        },
+        {
+          "path": "src/test/theme-gradient-studio.test.tsx",
+          "lines": 302,
+          "tables": [
+            "ecmd_custom_gradient_presets_v1"
+          ]
+        },
+        {
+          "path": "src/test/theme-image-groups.test.tsx",
+          "lines": 318,
+          "domIds": [
+            "#test-header-img",
+            "#test-header-svg",
+            "#orig-svg-path"
+          ]
+        },
+        {
+          "path": "src/test/theme-live-state-preview.test.tsx",
+          "lines": 305,
+          "tables": [
+            "ecmd_preview_none"
+          ],
+          "domIds": [
+            "#ecmd-theme-live-state-preview",
+            "#ecmd-theme-dynamic-styles"
+          ]
+        },
+        {
+          "path": "src/test/theme-scale-navigation.test.tsx",
+          "lines": 327,
+          "domIds": [
+            "#ecmd-auth-email-input"
+          ]
+        },
+        {
+          "path": "src/test/theme-text-shadow.test.tsx",
+          "lines": 416
+        }
+      ],
+      "wixLegacyFiles": [],
+      "supabaseTables": [
+        "ecmd_site_blueprints",
+        "ecmd_wix_site_buttons"
+      ]
+    },
+    "navigation-layout": {
+      "title": "Header, Side Menu, Dock, Modals & Stick-To Layout",
+      "hubFiles": [
+        {
+          "path": "src/components/dock/HqDockPrimitives.tsx",
+          "lines": 271,
+          "exports": [
+            "HqDockRail",
+            "HqDockIconButton",
+            "HqSlideOutDrawer",
+            "HqHoverPopupItem"
+          ]
+        },
+        {
+          "path": "src/components/dock/index.ts",
+          "lines": 2
+        },
+        {
+          "path": "src/components/EcmdHoverTooltip.tsx",
+          "lines": 156,
+          "exports": [
+            "EcmdHoverTooltip"
+          ]
+        },
+        {
+          "path": "src/components/EcmdModalShell.tsx",
+          "lines": 506,
+          "exports": [
+            "normalizeModalCssSize",
+            "EcmdModalShell"
+          ]
+        },
+        {
+          "path": "src/components/EcmdModalShellPopupControls.tsx",
+          "lines": 690,
+          "exports": [
+            "EcmdShellPositionPopupControl",
+            "EcmdShellCardFramePopupControl",
+            "EcmdShellBackdropPopupControl",
+            "EcmdShellColorGradientPopupControl",
+            "EcmdShellPaddingMapPopupControl"
+          ],
+          "tables": [
+            "ecmd_shell_groups_popup_v1"
+          ]
+        },
+        {
+          "path": "src/components/EcmdSideMenuController.tsx",
+          "lines": 798,
+          "exports": [
+            "DEFAULT_WIX_SITE_MENU_BUTTONS",
+            "EcmdSideMenuController"
+          ],
+          "tables": [
+            "ecmd_site_menu_buttons"
+          ],
+          "domIds": [
+            "#ecmd-side-menu-trigger",
+            "#ecmd-side-menu-card",
+            "#ecmd-side-menu-header",
+            "#ecmd-side-menu-list",
+            "#ecmd-side-menu-footer"
+          ]
+        },
+        {
+          "path": "src/components/EcmdStickTo.tsx",
+          "lines": 67,
+          "exports": [
+            "EcmdStickTo"
+          ]
+        },
+        {
+          "path": "src/components/EcmdStickToHelperModal.tsx",
+          "lines": 206,
+          "exports": [
+            "EcmdStickToHelperModal"
+          ]
+        },
+        {
+          "path": "src/components/layout/AppHeader.tsx",
+          "lines": 291,
+          "exports": [
+            "AppHeader"
+          ],
+          "domIds": [
+            "#ecmd-top-bar-copy-ps-btn"
+          ]
+        },
+        {
+          "path": "src/components/layout/nav-links.ts",
+          "lines": 7,
+          "exports": [
+            "NAV_LINKS"
+          ]
+        },
+        {
+          "path": "src/components/layout/PageShell.tsx",
+          "lines": 26,
+          "exports": [
+            "PageShell"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdStickTo.ts",
+          "lines": 321,
+          "exports": [
+            "normalizeStickSide",
+            "normalizeStickAlign",
+            "normalizeStickMode",
+            "parseStickShorthand",
+            "attachStickToTarget",
+            "syncDeclarativeStickToAttributes"
+          ],
+          "domIds": [
+            "#siteFooter",
+            "#Footer",
+            "#siteHeader",
+            "#Header"
+          ]
+        },
+        {
+          "path": "src/styles/ecmd-100dvh-layout.css",
+          "lines": 48
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/src/public/custom-elements/footer-tracker.js",
+        ".ai-mirror/runner/src/public/headerEngine.js"
+      ],
+      "supabaseTables": [
+        "ecmd_site_menu_buttons",
+        "ecmd_wix_global_settings"
+      ]
+    },
+    "ai-diagnostics": {
+      "title": "Workflow, 0ms Errors, Carbon Bridge, Scout & PEN Telemetry",
+      "hubFiles": [
+        {
+          "path": "src/components/EcmdArchitectureIndexPanel.tsx",
+          "lines": 293,
+          "exports": [
+            "EcmdArchitectureIndexPanel"
+          ],
+          "domIds": [
+            "#ecmd-architecture-index-section",
+            "#ecmd-architecture-index-json",
+            "#elementIds"
+          ]
+        },
+        {
+          "path": "src/components/EcmdPowerShellResultsCard.tsx",
+          "lines": 137,
+          "exports": [
+            "EcmdPowerShellResultsCard"
+          ],
+          "domIds": [
+            "#ecmd-powershell-copy-textarea"
+          ]
+        },
+        {
+          "path": "src/components/PsErrorsOnlyBox.tsx",
+          "lines": 156,
+          "exports": [
+            "copyLatestPsOutput",
+            "PsErrorsOnlyBox"
+          ],
+          "domIds": [
+            "#ps-errors-only-box",
+            "#ps-errors-only-box-textarea"
+          ]
+        },
+        {
+          "path": "src/components/PsOnlyOutputPanel.tsx",
+          "lines": 216,
+          "exports": [
+            "formatPowerShellResultsText",
+            "fetchPowerShellResults",
+            "copyPowerShellErrorsText",
+            "PsOnlyOutputPanel"
+          ],
+          "domIds": [
+            "#ecmd-ps-errors-output-box",
+            "#ecmd-ps-box-copy-btn",
+            "#ps-only-output-textarea",
+            "#ecmd-unified-errors-json"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdBootPrompt.ts",
+          "lines": 10,
+          "exports": [
+            "ECMD_SIDEBAR_BOOT_PROMPT",
+            "ECMD_CARBON4_SKILL_ADDENDUM",
+            "ECMD_STRICT_4WAY_SKILL",
+            "ECMD_ARCH_INDEX_BOOT_NOTE"
+          ],
+          "tables": [
+            "ecmd_wix_legacy_vault",
+            "ecmd_external_ai_cms",
+            "ecmd_plasmic_hydration",
+            "ecmd_pen_turns"
+          ],
+          "domIds": [
+            "#ecmd-unified-errors-json",
+            "#ecmd-supabase-live-json",
+            "#ecmd-architecture-index-json"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdCanvasBlueprintCapture.ts",
+          "lines": 96,
+          "exports": [
+            "serializeDomSubtree",
+            "captureCanvasBlueprints"
+          ],
+          "domIds": [
+            "#ecmd-auth-trigger-row",
+            "#ecmd-auth-inputs-stack"
+          ]
+        },
+        {
+          "path": "src/lib/error-capture.ts",
+          "lines": 82,
+          "exports": [
+            "describeError",
+            "consumeLastCapturedError"
+          ]
+        },
+        {
+          "path": "src/lib/error-page.ts",
+          "lines": 31,
+          "exports": [
+            "renderErrorPage"
+          ]
+        },
+        {
+          "path": "src/lib/lovable-error-reporting.ts",
+          "lines": 71,
+          "exports": [
+            "reportLovableError"
+          ]
+        },
+        {
+          "path": "src/pages/Errors.tsx",
+          "lines": 1170,
+          "exports": [
+            "Errors"
+          ],
+          "domIds": [
+            "#ecmd-errors-bar-copy-ps-btn",
+            "#ecmd-compiler-status",
+            "#ecmd-canvas-diagnostics",
+            "#ecmd-runtime-errors",
+            "#ecmd-unified-errors-json"
+          ]
+        },
+        {
+          "path": "src/pages/Workflow.tsx",
+          "lines": 434,
+          "exports": [
+            "Workflow"
+          ],
+          "domIds": [
+            "#ecmd-theme-live-state-preview"
+          ]
+        },
+        {
+          "path": "src/routes/errors.tsx",
+          "lines": 17,
+          "exports": [
+            "Route"
+          ]
+        },
+        {
+          "path": "src/routes/workflow.tsx",
+          "lines": 17,
+          "exports": [
+            "Route"
+          ]
+        },
+        {
+          "path": "src/test/errors-page.test.tsx",
+          "lines": 594,
+          "domIds": [
+            "#ecmd-unified-errors-json",
+            "#packagesRep"
+          ]
+        }
+      ],
+      "wixLegacyFiles": [],
+      "supabaseTables": [
+        "ecmd_advanced_suggestions",
+        "ecmd_ai_registry",
+        "ecmd_brain",
+        "ecmd_diagnostic_runs",
+        "ecmd_external_ai_cms",
+        "ecmd_pen_turns",
+        "ecmd_plasmic_hydration",
+        "ecmd_wix_ai_brain_master_index",
+        "ecmd_wix_ai_capabilities_rules",
+        "ecmd_wix_ai_persona_response_rules",
+        "ecmd_wix_code_and_blueprints",
+        "ecmd_wix_legacy_vault"
+      ]
+    },
+    "core-lib": {
+      "title": "App Router, Plasmic Init, Supabase Client & Shared Utilities",
+      "hubFiles": [
+        {
+          "path": "src/client.tsx",
+          "lines": 116,
+          "exports": [
+            "ECMD_PLASMIC_HOST_ROOT_ID",
+            "BENIGN_RESIZE_OBSERVER_ERROR_RE",
+            "isBenignResizeObserverError",
+            "installBenignResizeObserverErrorGuard",
+            "isPlasmicHostPathname",
+            "mountPlasmicHostClientOnly",
+            "bootstrapEcmdClient"
+          ],
+          "domIds": [
+            "#plasmic-app"
+          ]
+        },
+        {
+          "path": "src/cms-dev-api.d.ts",
+          "lines": 7,
+          "exports": [
+            "attachEcmdCmsMiddleware"
+          ]
+        },
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "lines": 52
+        },
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "lines": 116
+        },
+        {
+          "path": "src/components/ui/alert.tsx",
+          "lines": 50
+        },
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "lines": 6
+        },
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "lines": 48
+        },
+        {
+          "path": "src/components/ui/badge.tsx",
+          "lines": 33
+        },
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "lines": 102
+        },
+        {
+          "path": "src/components/ui/button.tsx",
+          "lines": 50
+        },
+        {
+          "path": "src/components/ui/card.tsx",
+          "lines": 56
+        },
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "lines": 241
+        },
+        {
+          "path": "src/components/ui/chart.tsx",
+          "lines": 332
+        },
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "lines": 27
+        },
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "lines": 12
+        },
+        {
+          "path": "src/components/ui/command.tsx",
+          "lines": 144
+        },
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "lines": 187
+        },
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "lines": 105
+        },
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "lines": 99
+        },
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "lines": 188
+        },
+        {
+          "path": "src/components/ui/form.tsx",
+          "lines": 172
+        },
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "lines": 28
+        },
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "lines": 74
+        },
+        {
+          "path": "src/components/ui/input.tsx",
+          "lines": 23
+        },
+        {
+          "path": "src/components/ui/label.tsx",
+          "lines": 22
+        },
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "lines": 229
+        },
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "lines": 121
+        },
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "lines": 99
+        },
+        {
+          "path": "src/components/ui/popover.tsx",
+          "lines": 32
+        },
+        {
+          "path": "src/components/ui/progress.tsx",
+          "lines": 26
+        },
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "lines": 37
+        },
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "lines": 38
+        },
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "lines": 45
+        },
+        {
+          "path": "src/components/ui/select.tsx",
+          "lines": 153
+        },
+        {
+          "path": "src/components/ui/separator.tsx",
+          "lines": 25
+        },
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "lines": 123
+        },
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "lines": 745
+        },
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "lines": 8
+        },
+        {
+          "path": "src/components/ui/slider.tsx",
+          "lines": 24
+        },
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "lines": 24
+        },
+        {
+          "path": "src/components/ui/switch.tsx",
+          "lines": 28
+        },
+        {
+          "path": "src/components/ui/table.tsx",
+          "lines": 95
+        },
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "lines": 54
+        },
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "lines": 22
+        },
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "lines": 58
+        },
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "lines": 43
+        },
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "lines": 33
+        },
+        {
+          "path": "src/engines/stateManager.ts",
+          "lines": 77,
+          "exports": [
+            "stateManager"
+          ],
+          "tables": [
+            "ecmd_carbon_booking_state_v4"
+          ]
+        },
+        {
+          "path": "src/hooks/use-mobile.tsx",
+          "lines": 20,
+          "exports": [
+            "useIsMobile"
+          ]
+        },
+        {
+          "path": "src/integrations/supabase/client.ts",
+          "lines": 58,
+          "exports": [
+            "SUPABASE_URL",
+            "BRIDGE_URL",
+            "BRIDGE_KEY",
+            "carbonBridge",
+            "carbonQuery",
+            "carbonInsert",
+            "carbonUpdate"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdDiagnosticsStore.ts",
+          "lines": 645,
+          "exports": [
+            "CLIENT_DISMISS_STORAGE_KEY",
+            "DEFAULT_PASSIVE_STALE_MS",
+            "DEFAULT_CLEAR_STALE_MS",
+            "makeLiveDomEntryKey",
+            "createDiagnosticsRuntimeState",
+            "pruneUnregisteredEntries",
+            "pruneStaleEntries",
+            "ingestLiveDomSnapshot"
+          ],
+          "tables": [
+            "ecmd_diagnostics_dismiss_state_v1"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdLiveComponentTelemetry.ts",
+          "lines": 1146,
+          "exports": [
+            "ALLOWED_PLASMIC_TOKEN_TYPES",
+            "ECMD_REGISTERED_COMPONENTS",
+            "getDiagnosticBreakpoint",
+            "getDiagnosticSeverityTier",
+            "bindEcmdPlasmicLoader",
+            "serializeLiveDomTree",
+            "runCanvasDiagnostics",
+            "reportEcmdRuntimeError"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdRootSizing.ts",
+          "lines": 114,
+          "exports": [
+            "ECMD_ROOT_SIZING_STYLE_ID",
+            "ECMD_ROOT_SIZING_CSS",
+            "ensureEcmdRootSizingStyles"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdRuntimeBoot.ts",
+          "lines": 44,
+          "exports": [
+            "installPlasmicHostTsrRouterGuard"
+          ]
+        },
+        {
+          "path": "src/lib/mediaCms.ts",
+          "lines": 36,
+          "exports": [
+            "DEFAULT_LOGO_PATH",
+            "getMediaUrl"
+          ]
+        },
+        {
+          "path": "src/lib/useEcmdBreakpoint.ts",
+          "lines": 334,
+          "exports": [
+            "getViewportWidthPx",
+            "classifyBreakpointFromWidth",
+            "computeEcmdBreakpointState",
+            "useEcmdBreakpoint",
+            "resolveBreakpointAction",
+            "executeBreakpointAction",
+            "handleDelegatedBreakpointAction"
+          ]
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "lines": 7,
+          "exports": [
+            "cn"
+          ]
+        },
+        {
+          "path": "src/pages/CmsStudio.tsx",
+          "lines": 571,
+          "exports": [
+            "CmsStudio"
+          ]
+        },
+        {
+          "path": "src/pages/ecmd-brain.tsx",
+          "lines": 1,
+          "exports": [
+            "EcmdBrainLive"
+          ],
+          "domIds": [
+            "#ecmd-live-json"
+          ]
+        },
+        {
+          "path": "src/pages/EcmdBrainLive.tsx",
+          "lines": 1,
+          "exports": [
+            "EcmdBrainLive"
+          ],
+          "domIds": [
+            "#ecmd-live-json"
+          ]
+        },
+        {
+          "path": "src/pages/Homepage.tsx",
+          "lines": 83,
+          "exports": [
+            "Homepage"
+          ]
+        },
+        {
+          "path": "src/pages/PlasmicHost.tsx",
+          "lines": 15,
+          "exports": [
+            "PlasmicHostPage"
+          ]
+        },
+        {
+          "path": "src/plasmic-init.ts",
+          "lines": 1090,
+          "exports": [
+            "PLASMIC"
+          ]
+        },
+        {
+          "path": "src/router.tsx",
+          "lines": 20,
+          "exports": [
+            "getRouter"
+          ]
+        },
+        {
+          "path": "src/routes/cms.tsx",
+          "lines": 7,
+          "exports": [
+            "Route"
+          ]
+        },
+        {
+          "path": "src/routes/index.tsx",
+          "lines": 7,
+          "exports": [
+            "Route"
+          ]
+        },
+        {
+          "path": "src/routes/plasmic-host.tsx",
+          "lines": 37,
+          "exports": [
+            "ECMD_PLASMIC_HOST_ROOT_ID",
+            "Route"
+          ],
+          "domIds": [
+            "#ecmd-plasmic-host-root"
+          ]
+        },
+        {
+          "path": "src/routes/__root.tsx",
+          "lines": 301,
+          "exports": [
+            "BENIGN_RESIZE_OBSERVER_ERROR_RE",
+            "isBenignResizeObserverError",
+            "ECMD_DEV_EARLY_ERROR_BRIDGE_SCRIPT",
+            "Route"
+          ],
+          "domIds": [
+            "#ecmd-dev-early-error-bridge"
+          ]
+        },
+        {
+          "path": "src/routeTree.gen.ts",
+          "lines": 168,
+          "exports": [
+            "routeTree"
+          ]
+        },
+        {
+          "path": "src/server.ts",
+          "lines": 65
+        },
+        {
+          "path": "src/start.ts",
+          "lines": 36,
+          "exports": [
+            "startInstance"
+          ]
+        },
+        {
+          "path": "src/styles.css",
+          "lines": 213
+        },
+        {
+          "path": "src/telemetryData.ts",
+          "lines": 6,
+          "exports": [
+            "LIVE_SNAP"
+          ]
+        },
+        {
+          "path": "src/test/app-routing.test.tsx",
+          "lines": 36
+        },
+        {
+          "path": "src/test/ecmd-telemetry-breakpoint.test.tsx",
+          "lines": 554,
+          "domIds": [
+            "#btn-tri",
+            "#btn-fallback",
+            "#pricing-section"
+          ]
+        },
+        {
+          "path": "src/test/media-cms.test.ts",
+          "lines": 43
+        },
+        {
+          "path": "src/test/plasmic-controllers.test.tsx",
+          "lines": 1218,
+          "tables": [
+            "ecmd_auth_user"
+          ],
+          "domIds": [
+            "#ecmd-theme-trigger-btn",
+            "#custom-nested-theme-btn",
+            "#nested-span",
+            "#nested-svg",
+            "#nested-header-btn-box",
+            "#nested-hamburger-icon"
+          ]
+        },
+        {
+          "path": "src/test/plasmic-host-boot.test.tsx",
+          "lines": 404,
+          "domIds": [
+            "#plasmic-app",
+            "#ecmd-plasmic-host-root"
+          ]
+        },
+        {
+          "path": "src/test/plasmic-init-styles.test.ts",
+          "lines": 276,
+          "exports": [
+            "ALLOWED_PLASMIC_STYLE_KEYS"
+          ]
+        },
+        {
+          "path": "src/test/setup.ts",
+          "lines": 52
+        },
+        {
+          "path": "src/test/side-menu.test.tsx",
+          "lines": 144,
+          "domIds": [
+            "#ecmd-side-menu-trigger",
+            "#ecmd-side-menu-card",
+            "#ecmd-menu-btn",
+            "#ecmd-menu-btn-automotive-detailing",
+            "#ecmd-menu-btn-my-garage",
+            "#ecmd-menu-btn-booking-hq"
+          ]
+        },
+        {
+          "path": "src/test/supabase-visual-panel.test.tsx",
+          "lines": 16,
+          "domIds": [
+            "#ecmd-supabase-live-json"
+          ]
+        },
+        {
+          "path": "src/test/wix-vault.test.ts",
+          "lines": 34,
+          "tables": [
+            "ecmd_wix_legacy_vault"
+          ]
+        },
+        {
+          "path": "src/utils/ecmdDeviceEnv.ts",
+          "lines": 113,
+          "exports": [
+            "detectEcmdDeviceProfile",
+            "applyDeviceAttributesToDom"
+          ]
+        }
+      ],
+      "wixLegacyFiles": [
+        ".ai-mirror/runner/carbon4-hydration-manifest.json",
+        ".ai-mirror/runner/cloudflare-proxy/worker.js",
+        ".ai-mirror/runner/dependencies-metadata.json",
+        ".ai-mirror/runner/ecmd-console/carbon-mirror.json",
+        ".ai-mirror/runner/scripts/run-pen-task.mjs",
+        ".ai-mirror/runner/scripts/sync-ai-mirror.mjs",
+        ".ai-mirror/runner/scripts/sync-google-drive-ref.mjs",
+        ".ai-mirror/runner/scripts/wix-auto-publish.js",
+        ".ai-mirror/runner/src/backend/admin-tools.web.js",
+        ".ai-mirror/runner/src/backend/aiBrain.web.js",
+        ".ai-mirror/runner/src/backend/braintreeEngine.jsw",
+        ".ai-mirror/runner/src/backend/data.js",
+        ".ai-mirror/runner/src/backend/dataMigration.jsw",
+        ".ai-mirror/runner/src/backend/geminiAssistant.web.js",
+        ".ai-mirror/runner/src/backend/googleMaps.jsw",
+        ".ai-mirror/runner/src/backend/googleReviews.jsw",
+        ".ai-mirror/runner/src/backend/http-functions.js",
+        ".ai-mirror/runner/src/backend/permissions.json",
+        ".ai-mirror/runner/src/backend/twilioProxy.jsw",
+        ".ai-mirror/runner/src/pages/account.a9k07.js",
+        ".ai-mirror/runner/src/pages/Blank.sss70.js",
+        ".ai-mirror/runner/src/pages/Confirmation.f7bn3.js",
+        ".ai-mirror/runner/src/pages/Detailer Portal.k61r5.js",
+        ".ai-mirror/runner/src/pages/Extra.c1dmp.js",
+        ".ai-mirror/runner/src/pages/Home.s4vq4.js",
+        ".ai-mirror/runner/src/pages/masterPage.js",
+        ".ai-mirror/runner/src/pages/privacy policy.kgmav.js",
+        ".ai-mirror/runner/src/pages/register.mjuyh.js",
+        ".ai-mirror/runner/src/pages/terms of service.j02j1.js",
+        ".ai-mirror/runner/src/public/aiTelemetry.js",
+        ".ai-mirror/runner/src/public/animationsEngine.js",
+        ".ai-mirror/runner/src/public/custom-elements/height-tracker.js",
+        ".ai-mirror/runner/src/public/custom-elements/title-tracker.js",
+        ".ai-mirror/runner/src/public/detailerPortal.js",
+        ".ai-mirror/runner/src/public/fileContactLocation.js",
+        ".ai-mirror/runner/src/public/fileDetailInfo.js",
+        ".ai-mirror/runner/src/public/fileSiteMenu.js",
+        ".ai-mirror/runner/src/public/fileSummary.js",
+        ".ai-mirror/runner/src/public/garageEngine.js",
+        ".ai-mirror/runner/src/public/hqDetailBuilder.js",
+        ".ai-mirror/runner/src/public/hqOfficeAndCorrections.js",
+        ".ai-mirror/runner/src/public/hqState.js",
+        ".ai-mirror/runner/src/public/loggerConfig.js",
+        ".ai-mirror/runner/src/public/repeaterEngine.js",
+        ".ai-mirror/runner/src/public/reviewWidget.js",
+        ".ai-mirror/runner/src/public/routerEngine.js",
+        ".ai-mirror/runner/src/public/siteBlueprintMapper.js",
+        ".ai-mirror/runner/src/public/stateManager.js",
+        ".ai-mirror/runner/wix.config.json"
+      ],
+      "supabaseTables": [
+        "exportedAt",
+        "functions",
+        "projectRef",
+        "tableCount",
+        "tables"
+      ]
+    }
+  }
+}

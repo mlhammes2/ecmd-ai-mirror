@@ -1,3 +1,4 @@
+import { EcmdArchitectureIndexPanel } from "./EcmdArchitectureIndexPanel";
 import React, { useState } from "react";
 
 export const TWO_WINDOW_BOOTUP_PROTOCOL = `=== ECMD 2-WINDOW LOW-TURN AI PROTOCOL ===
@@ -47,6 +48,7 @@ export function EcmdWorkflowTwoWindowCard() {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "10px" }}>
+      <EcmdArchitectureIndexPanel />
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           <span style={{ fontSize: "10.5px", fontWeight: 800, padding: "2px 8px", borderRadius: "999px", background: "rgba(20, 184, 166, 0.18)", color: "#5EEAD4", letterSpacing: "0.04em" }}>
             SAVED BOOT-UP WORKFLOW

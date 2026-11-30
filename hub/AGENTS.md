@@ -72,3 +72,7 @@ use the editor.
 - **Mandatory GitHub + Supabase + Drive Sync (PowerShell):** Every PowerShell script updates local files and/or Supabase (`node scripts/ecmd-sql.mjs`), verifies `npx tsc --noEmit` & `npx vitest run`, and runs `node C:\ECMD\scripts\sync-ai-mirror.mjs --push` so GitHub (`mlhammes2/ecmd-ai-mirror`), Supabase (`lvynkeuceiqxafgpgdvs`), and Google Drive (`G:\My Drive\ECMD AI Reference`) never drift.
 - **4-Target Sync Rule:** Workflow/runner updates sync `src/lib/ecmdBootPrompt.ts`, `AGENTS.md`, `GEMINI.md` (< 6 KB), and `public.ecmd_external_ai_cms` in the same turn.
 - **Plain-English & Paste Rules:** Explain in everyday plain English (owner is a hands-on small business owner, not a coder). End every PowerShell script with `Write-Host "DONE"` + trailing blank line. (`epen`/`agy -p` optional < 10 turns).
+
+## 0ms Architecture Index & 2-Window Scout
+- Read `#ecmd-architecture-index-json` on `/workflow` or `/errors` in 0ms to map every domain brain, component, and DB table without GitHub raw fetch blocks.
+- Use `pwsh -File .\scripts\ps-scout.ps1 -Files "<path>"` or `-SupabaseTable "<table>"` in Window 1 to stream exact file/table contents to `/errors` (`/powershell-results.json`) without triggering 4-Way Sync.
