@@ -113,6 +113,29 @@ function matchesBreakpoint(bp: "all" | "desktop" | "tablet" | "mobile" | undefin
 }
 
 export interface ResolvedMetalGroupProps {
+  contentMode?: "Text only" | "Icon only" | "Icon + Text" | undefined;
+  icon?: string | undefined;
+  iconSvg?: string | undefined;
+  iconSize?: number | undefined;
+  iconGap?: number | undefined;
+  iconPosition?: "Left" | "Right" | undefined;
+  engraveDepth?: number | undefined;
+  contrast?: number | undefined;
+  selectedGlow?: boolean | undefined;
+  deselectedGlow?: boolean | undefined;
+  hoverGlow?: boolean | undefined;
+  selectedColor?: string | undefined;
+  idleColor?: string | undefined;
+  labelGlow?: number | undefined;
+  mounting?: "Raised / Extruded" | "Flush with seam" | "Flush seamless" | undefined;
+  matchSides?: boolean | undefined;
+  hoverDirection?: "Raise" | "Recess / Depress" | "None" | undefined;
+  hoverDistance?: number | undefined;
+  hoverSpeed?: number | undefined;
+  selectDirection?: "Recess / Latch In" | "Raise" | "Neutral / Flat" | undefined;
+  selectDistance?: number | undefined;
+  selectSpeed?: number | undefined;
+  edgeGlow?: boolean | undefined;
   lockPositionWhenSelected?: boolean;
   grainStyle?: MetalButtonGrainStyle | undefined;
   clickBehavior?: ButtonClickSelectionMode | undefined;
@@ -1011,7 +1034,7 @@ export function EcmdMetalButtonThemeGroupSection({
               label="Corner Radius"
               value={cfg.radius ?? 4}
               min={0}
-              max={300}
+              max={999}
               unit="px"
               onChange={(n) => patchShared({ radius: n })}
             />

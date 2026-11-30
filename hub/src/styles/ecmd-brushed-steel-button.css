@@ -68,7 +68,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ecmd-steel-button-root.button-mount:not([data-ecmd-lock-selected="true"]):hover .steel-button:not(:active) {
+  .ecmd-steel-button-root.button-mount:not([data-ecmd-lock-selected="true"]):not([data-ecmd-alloy-motion="true"]):hover .steel-button:not(:active) {
     transform: translateY(-4px);
     box-shadow:
       0 2px 0 #626262,

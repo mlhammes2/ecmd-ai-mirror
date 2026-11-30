@@ -8,54 +8,81 @@ export type ButtonClickSelectionMode =
 
 export type MetalButtonFinishPreset = "Steel" | "Aluminum" | "Graphite";
 export type MetalButtonGrainStyle = "radial" | "linear";
+export type MetalButtonMountingMode = "Raised / Extruded" | "Flush with seam" | "Flush seamless";
+export type MetalButtonContentMode = "Text only" | "Icon only" | "Icon + Text";
+export type MetalButtonHoverDirection = "Raise" | "Recess / Depress" | "None";
+export type MetalButtonSelectDirection = "Recess / Latch In" | "Raise" | "Neutral / Flat";
 
 export interface MetalButtonLabelPopupConfig {
-  font?: string;
-  fontSize?: number;
-  fontWeight?: string;
-  lineHeight?: string | number;
-  labelColor?: string;
-  textInnerShadowOpacity?: number;
-  textInnerShadowColor?: string;
-  textInnerShadowX?: number;
-  textInnerShadowY?: number;
-  textInnerShadowBlur?: number;
-  textOuterShadowOpacity?: number;
-  textOuterShadowColor?: string;
-  textOuterShadowX?: number;
-  textOuterShadowY?: number;
-  textOuterShadowBlur?: number;
+  contentMode?: MetalButtonContentMode | undefined;
+  icon?: string | undefined;
+  iconSvg?: string | undefined;
+  iconSize?: number | undefined;
+  iconGap?: number | undefined;
+  iconPosition?: "Left" | "Right" | undefined;
+  engraveDepth?: number | undefined;
+  contrast?: number | undefined;
+  selectedGlow?: boolean | undefined;
+  deselectedGlow?: boolean | undefined;
+  hoverGlow?: boolean | undefined;
+  selectedColor?: string | undefined;
+  idleColor?: string | undefined;
+  labelGlow?: number | undefined;
+  font?: string | undefined;
+  fontSize?: number | undefined;
+  fontWeight?: string | undefined;
+  lineHeight?: string | number | undefined;
+  labelColor?: string | undefined;
+  textInnerShadowOpacity?: number | undefined;
+  textInnerShadowColor?: string | undefined;
+  textInnerShadowX?: number | undefined;
+  textInnerShadowY?: number | undefined;
+  textInnerShadowBlur?: number | undefined;
+  textOuterShadowOpacity?: number | undefined;
+  textOuterShadowColor?: string | undefined;
+  textOuterShadowX?: number | undefined;
+  textOuterShadowY?: number | undefined;
+  textOuterShadowBlur?: number | undefined;
 }
 
 export interface MetalButtonFinishPopupConfig {
   grainStyle?: MetalButtonGrainStyle | undefined;
-  finish?: MetalButtonFinishPreset;
-  tint?: string;
-  highlight?: number;
-  angle?: number;
-  grain?: number;
-  bevel?: number;
+  finish?: MetalButtonFinishPreset | undefined;
+  tint?: string | undefined;
+  highlight?: number | undefined;
+  angle?: number | undefined;
+  grain?: number | undefined;
+  bevel?: number | undefined;
+  mounting?: MetalButtonMountingMode | undefined;
+  matchSides?: boolean | undefined;
 }
 
 export interface MetalButtonBehaviorGlowPopupConfig {
-  lockPositionWhenSelected?: boolean;
-  clickBehavior?: ButtonClickSelectionMode;
+  lockPositionWhenSelected?: boolean | undefined;
+  clickBehavior?: ButtonClickSelectionMode | undefined;
   pressed?: boolean | undefined;
-  defaultPressed?: boolean;
-  glowShadowColor?: string;
-  glowColor?: string;
-  glowIntensity?: number;
-  glowSize?: number;
+  defaultPressed?: boolean | undefined;
+  hoverDirection?: MetalButtonHoverDirection | undefined;
+  hoverDistance?: number | undefined;
+  hoverSpeed?: number | undefined;
+  selectDirection?: MetalButtonSelectDirection | undefined;
+  selectDistance?: number | undefined;
+  selectSpeed?: number | undefined;
+  edgeGlow?: boolean | undefined;
+  glowShadowColor?: string | undefined;
+  glowColor?: string | undefined;
+  glowIntensity?: number | undefined;
+  glowSize?: number | undefined;
 }
 
 export interface MetalButtonDepthShadowPopupConfig {
-  radius?: number;
-  depth?: number;
-  shadowX?: number;
-  shadowY?: number;
-  shadowBlur?: number;
-  shadowSpread?: number;
-  shadowColor?: string;
+  radius?: number | undefined;
+  depth?: number | undefined;
+  shadowX?: number | undefined;
+  shadowY?: number | undefined;
+  shadowBlur?: number | undefined;
+  shadowSpread?: number | undefined;
+  shadowColor?: string | undefined;
 }
 
 export const BUTTON_FINISH_PRESETS: Record<
@@ -69,11 +96,12 @@ export const BUTTON_FINISH_PRESETS: Record<
 
 const HEX_SWATCH_GRID = [
   "#101613", "#202625", "#39393C", "#414A50", "#64748B", "#A8ADB2", "#D2D5D2", "#FFFFFF",
-  "#54E9EA", "#22D3EE", "#14B8A6", "#0D9488", "#10B981", "#84CC16", "#A3AD87", "#F8FAFC",
+  "#54E9EA", "#D7F4FF", "#22D3EE", "#14B8A6", "#0D9488", "#10B981", "#84CC16", "#A3AD87",
   "#38BDF8", "#6366F1", "#A855F7", "#EC4899", "#F43F5E", "#F97316", "#F59E0B", "#000000",
 ];
 
 const FONT_OPTIONS = [
+  { label: "Inherit (Parent / Plasmic)", value: "inherit" },
   { label: "DM Sans", value: '"DM Sans", sans-serif' },
   { label: "Inter", value: '"Inter", sans-serif' },
   { label: "Manrope", value: '"Manrope", sans-serif' },
@@ -82,6 +110,8 @@ const FONT_OPTIONS = [
   { label: "Arial", value: "Arial, sans-serif" },
   { label: "System UI", value: "system-ui, sans-serif" },
 ];
+
+const BUILTIN_ICON_OPTIONS = ["Plus", "Check", "Arrow", "Power", "Star", "Sparkles", "Car", "Custom"];
 
 interface PopupBoxRect {
   top: number;
@@ -180,7 +210,7 @@ function useDraggableGroupsWindow(storageKey: string, open: boolean, fallback: P
 
   const startHeaderDrag = (e: React.MouseEvent) => {
     const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
-    if (tag === "select" || tag === "option" || tag === "button" || tag === "input" || tag === "label") return;
+    if (tag === "select" || tag === "option" || tag === "button" || tag === "input" || tag === "label" || tag === "textarea") return;
     e.preventDefault();
     e.stopPropagation();
     hasMovedRef.current = true;
@@ -247,7 +277,7 @@ function renderFloatingPopupWindow(opts: {
   open: boolean;
   onClose: () => void;
   title: string;
-  badge?: string;
+  badge?: string | undefined;
   popupRef: React.RefObject<HTMLDivElement | null>;
   box: PopupBoxRect;
   minW: number;
@@ -505,8 +535,8 @@ function SliderNumberRow({
   value: number;
   min: number;
   max: number;
-  step?: number;
-  unit?: string;
+  step?: number | undefined;
+  unit?: string | undefined;
   onChange: (n: number) => void;
 }) {
   return (
@@ -552,15 +582,17 @@ function SliderNumberRow({
   );
 }
 
-// POPUP 1: Label Typography + Inner/Outer Label Shadows
+// POPUP 1: Content Mode (Text / SVG Icon / Both) + CNC Engraving + Cavity Glow + Typography
 export function EcmdMetalButtonLabelPopupControl(props: any) {
   const [open, setOpen] = useState(false);
-  const minW = 348;
-  const minH = 380;
+  const [svgDraft, setSvgDraft] = useState("");
+  const [svgStatus, setSvgStatus] = useState("");
+  const minW = 356;
+  const minH = 420;
   const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useDraggableGroupsWindow(
     "btnLabelTypography",
     open,
-    { top: 72, left: 440, width: 376, height: 490 },
+    { top: 64, left: 430, width: 392, height: 560 },
     minW,
     minH
   );
@@ -576,6 +608,7 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
     emitPopupValue(props, next);
   };
 
+  const curContentMode: MetalButtonContentMode = cur.contentMode ?? "Text only";
   const curFont = cur.font ?? '"DM Sans", sans-serif';
   const curLineHeight = cur.lineHeight ?? 1.1;
   const numericLineHeight = typeof curLineHeight === "number" ? curLineHeight : parseFloat(String(curLineHeight)) || 1.1;
@@ -591,14 +624,14 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
           background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC",
         }}
       >
-        <span>Label, Font &amp; Text Shadows</span>
+        <span>Label, SVG Icon &amp; CNC Engraving</span>
         <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
       </button>
       {renderFloatingPopupWindow({
         open,
         onClose: () => setOpen(false),
-        title: "Label Font & Text Shadows",
-        badge: "Typography",
+        title: "Label, SVG Icon & CNC Engraving",
+        badge: curContentMode,
         popupRef,
         box,
         minW,
@@ -607,6 +640,256 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
         startEdgeResize,
         children: (
           <>
+            <div style={sectionCardStyle}>
+              <span style={sectionTitleStyle}>Content Mode &amp; Vector SVG Icon</span>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 5 }}>
+                {(["Text only", "Icon only", "Icon + Text"] as const).map((mode) => {
+                  const isAct = curContentMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => update({ contentMode: mode })}
+                      style={{
+                        padding: "5px 6px",
+                        borderRadius: 6,
+                        border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                        background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                        color: isAct ? "#0F766E" : "#334155",
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {mode}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {curContentMode !== "Text only" && (
+                <>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                    <label style={fieldLabelStyle}>
+                      Icon Preset
+                      <select
+                        value={cur.icon ?? "Plus"}
+                        onChange={(e) => update({ icon: e.target.value })}
+                        style={inputStyle}
+                      >
+                        {BUILTIN_ICON_OPTIONS.map((ic) => (
+                          <option key={ic} value={ic}>
+                            {ic === "Custom" ? "Custom Uploaded SVG" : ic}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {curContentMode === "Icon + Text" && (
+                      <label style={fieldLabelStyle}>
+                        Icon Position
+                        <select
+                          value={cur.iconPosition ?? "Left"}
+                          onChange={(e) => update({ iconPosition: e.target.value as "Left" | "Right" })}
+                          style={inputStyle}
+                        >
+                          <option value="Left">Left of Text</option>
+                          <option value="Right">Right of Text</option>
+                        </select>
+                      </label>
+                    )}
+                  </div>
+
+                  <SliderNumberRow
+                    label="Icon Size"
+                    value={cur.iconSize ?? 20}
+                    min={10}
+                    max={160}
+                    step={1}
+                    unit="px"
+                    onChange={(n) => update({ iconSize: n })}
+                  />
+                  {curContentMode === "Icon + Text" && (
+                    <SliderNumberRow
+                      label="Icon-to-Text Gap"
+                      value={cur.iconGap ?? 8}
+                      min={0}
+                      max={48}
+                      step={1}
+                      unit="px"
+                      onChange={(n) => update({ iconGap: n })}
+                    />
+                  )}
+
+                  <div style={{ borderTop: "1px dashed #CBD5E1", paddingTop: 6, display: "flex", flexDirection: "column", gap: 6 }}>
+                    <label style={fieldLabelStyle}>
+                      Upload Custom .svg File (Auto-Carved &amp; Sanitized)
+                      <input
+                        type="file"
+                        accept=".svg,image/svg+xml"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            const rawText = await file.text();
+                            setSvgDraft(rawText);
+                            update({ iconSvg: rawText, icon: "Custom" });
+                            setSvgStatus(`Loaded "${file.name}" into engraved SVG slot.`);
+                          }
+                          e.target.value = "";
+                        }}
+                        style={{ fontSize: 10.5 }}
+                      />
+                    </label>
+                    <label style={fieldLabelStyle}>
+                      Or Paste Raw &lt;svg&gt; Markup
+                      <textarea
+                        rows={2}
+                        value={svgDraft || cur.iconSvg || ""}
+                        onChange={(e) => setSvgDraft(e.target.value)}
+                        placeholder='<svg viewBox="0 0 24 24">...</svg>'
+                        style={{ ...inputStyle, fontFamily: "ui-monospace, monospace", fontSize: 10.5, resize: "vertical" }}
+                      />
+                    </label>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const markup = (svgDraft || cur.iconSvg || "").trim();
+                          if (markup) {
+                            update({ iconSvg: markup, icon: "Custom" });
+                            setSvgStatus("Custom SVG sanitized & applied.");
+                          }
+                        }}
+                        style={{
+                          border: "1px solid #0D9488",
+                          background: "rgba(13, 148, 136, 0.12)",
+                          color: "#0F766E",
+                          borderRadius: 5,
+                          padding: "4px 9px",
+                          fontSize: 10.5,
+                          fontWeight: 700,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Apply Pasted SVG
+                      </button>
+                      {cur.iconSvg && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSvgDraft("");
+                            update({ iconSvg: "", icon: "Plus" });
+                            setSvgStatus("Cleared custom SVG.");
+                          }}
+                          style={{
+                            border: "1px solid #CBD5E1",
+                            background: "#FFFFFF",
+                            color: "#64748B",
+                            borderRadius: 5,
+                            padding: "4px 8px",
+                            fontSize: 10.5,
+                            fontWeight: 600,
+                            cursor: "pointer",
+                          }}
+                        >
+                          Clear SVG
+                        </button>
+                      )}
+                    </div>
+                    {svgStatus && <span style={{ fontSize: 10, color: "#0F766E", fontWeight: 600 }}>{svgStatus}</span>}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div style={sectionCardStyle}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
+                <span style={sectionTitleStyle}>CNC Recessed Engraving (Text &amp; Icon)</span>
+                <button
+                  type="button"
+                  onClick={() => update({ engraveDepth: (cur.engraveDepth ?? 0) > 0 ? 0 : 0.7, contrast: cur.contrast ?? 85 })}
+                  style={{
+                    border: "1px solid #0D9488",
+                    background: (cur.engraveDepth ?? 0) > 0 ? "rgba(13, 148, 136, 0.16)" : "#FFFFFF",
+                    color: "#0F766E",
+                    borderRadius: 4,
+                    padding: "2px 6px",
+                    fontSize: 9.5,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {(cur.engraveDepth ?? 0) > 0 ? "Disable Engrave" : "CNC Preset (0.7px)"}
+                </button>
+              </div>
+              <SliderNumberRow
+                label="Engraving Carve Depth"
+                value={cur.engraveDepth ?? 0}
+                min={0}
+                max={3}
+                step={0.1}
+                unit="px"
+                onChange={(n) => update({ engraveDepth: Number(n.toFixed(2)) })}
+              />
+              <SliderNumberRow
+                label="Cavity Ink Contrast"
+                value={cur.contrast ?? 85}
+                min={0}
+                max={100}
+                step={1}
+                unit="%"
+                onChange={(n) => update({ contrast: n })}
+              />
+            </div>
+
+            <div style={sectionCardStyle}>
+              <span style={sectionTitleStyle}>Engraved Cavity Illumination (Inner + Outer Glow)</span>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 600, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(cur.selectedGlow)}
+                  onChange={(e) => update({ selectedGlow: e.target.checked })}
+                />
+                Illuminate Cavity When Selected
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 600, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(cur.hoverGlow)}
+                  onChange={(e) => update({ hoverGlow: e.target.checked })}
+                />
+                Illuminate Cavity On Hover
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 600, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(cur.deselectedGlow)}
+                  onChange={(e) => update({ deselectedGlow: e.target.checked })}
+                />
+                Illuminate Cavity When Deselected (Idle)
+              </label>
+              <HexColorSelectorField
+                label="Selected Cavity Glow Color"
+                value={cur.selectedColor ?? "#54E9EA"}
+                fallback="#54E9EA"
+                onChange={(hex) => update({ selectedColor: hex })}
+              />
+              <HexColorSelectorField
+                label="Hover / Idle Cavity Glow Color"
+                value={cur.idleColor ?? "#D7F4FF"}
+                fallback="#D7F4FF"
+                onChange={(hex) => update({ idleColor: hex })}
+              />
+              <SliderNumberRow
+                label="Cavity Glow Intensity / Radius"
+                value={cur.labelGlow ?? 8}
+                min={0}
+                max={30}
+                step={0.5}
+                unit="px"
+                onChange={(n) => update({ labelGlow: n })}
+              />
+            </div>
+
             <div style={sectionCardStyle}>
               <span style={sectionTitleStyle}>Font, Size &amp; Line Height</span>
               <label style={fieldLabelStyle}>
@@ -632,7 +915,7 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
                   type="text"
                   value={curFont}
                   onChange={(e) => update({ font: e.target.value })}
-                  placeholder={'"DM Sans", sans-serif'}
+                  placeholder={'"DM Sans", sans-serif or inherit'}
                   style={inputStyle}
                 />
               </label>
@@ -681,7 +964,7 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
                 onChange={(n) => update({ lineHeight: Number(n.toFixed(2)) })}
               />
               <HexColorSelectorField
-                label="Label Text Color"
+                label="Custom Text / Icon Ink Override"
                 value={cur.labelColor}
                 fallback="#202625"
                 allowAutoClear
@@ -690,7 +973,7 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
             </div>
 
             <div style={sectionCardStyle}>
-              <span style={sectionTitleStyle}>Inner Text Shadow (Engraved Inside Letters)</span>
+              <span style={sectionTitleStyle}>Custom SVG Filter Text Shadow Override (Optional)</span>
               <SliderNumberRow
                 label="Inner Shadow Opacity"
                 value={cur.textInnerShadowOpacity ?? 0}
@@ -739,58 +1022,15 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
                   />
                 </label>
               </div>
-            </div>
-
-            <div style={sectionCardStyle}>
-              <span style={sectionTitleStyle}>Outer Text Shadow (Drop / Rim Around Letters)</span>
               <SliderNumberRow
                 label="Outer Shadow Opacity"
-                value={cur.textOuterShadowOpacity ?? 18}
+                value={cur.textOuterShadowOpacity ?? 0}
                 min={0}
                 max={100}
                 step={1}
                 unit="%"
                 onChange={(n) => update({ textOuterShadowOpacity: n })}
               />
-              <HexColorSelectorField
-                label="Outer Shadow Color"
-                value={cur.textOuterShadowColor ?? "#FFFFFF"}
-                fallback="#FFFFFF"
-                onChange={(hex) => update({ textOuterShadowColor: hex })}
-              />
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
-                <label style={fieldLabelStyle}>
-                  X (px)
-                  <input
-                    type="number"
-                    step="0.25"
-                    value={cur.textOuterShadowX ?? 0}
-                    onChange={(e) => update({ textOuterShadowX: Number(e.target.value) || 0 })}
-                    style={inputStyle}
-                  />
-                </label>
-                <label style={fieldLabelStyle}>
-                  Y (px)
-                  <input
-                    type="number"
-                    step="0.25"
-                    value={cur.textOuterShadowY ?? 1}
-                    onChange={(e) => update({ textOuterShadowY: Number(e.target.value) || 0 })}
-                    style={inputStyle}
-                  />
-                </label>
-                <label style={fieldLabelStyle}>
-                  Blur (px)
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.2"
-                    value={cur.textOuterShadowBlur ?? 0.8}
-                    onChange={(e) => update({ textOuterShadowBlur: Number(e.target.value) || 0 })}
-                    style={inputStyle}
-                  />
-                </label>
-              </div>
             </div>
           </>
         ),
@@ -799,15 +1039,15 @@ export function EcmdMetalButtonLabelPopupControl(props: any) {
   );
 }
 
-// POPUP 2: Metal Finish, Sheen & Grain
+// POPUP 2: Metal Finish, Mounting Mode & Synced Rim
 export function EcmdMetalButtonFinishPopupControl(props: any) {
   const [open, setOpen] = useState(false);
-  const minW = 340;
-  const minH = 340;
+  const minW = 344;
+  const minH = 380;
   const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useDraggableGroupsWindow(
     "btnMetalFinish",
     open,
-    { top: 96, left: 470, width: 366, height: 410 },
+    { top: 96, left: 470, width: 374, height: 470 },
     minW,
     minH
   );
@@ -820,6 +1060,7 @@ export function EcmdMetalButtonFinishPopupControl(props: any) {
   const activeFinish: MetalButtonFinishPreset =
     cur.finish === "Aluminum" || cur.finish === "Graphite" ? cur.finish : "Steel";
   const preset = BUTTON_FINISH_PRESETS[activeFinish];
+  const activeMounting: MetalButtonMountingMode = cur.mounting ?? "Raised / Extruded";
 
   const update = (patch: Partial<MetalButtonFinishPopupConfig>) => {
     const next = { ...cur, ...patch };
@@ -850,13 +1091,13 @@ export function EcmdMetalButtonFinishPopupControl(props: any) {
           background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC",
         }}
       >
-        <span>Metal Finish, Sheen &amp; Grain</span>
+        <span>Metal Finish, Mounting &amp; Grain</span>
         <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
       </button>
       {renderFloatingPopupWindow({
         open,
         onClose: () => setOpen(false),
-        title: "Metal Finish, Sheen & Grain",
+        title: "Metal Finish, Mounting & Grain",
         badge: activeFinish,
         popupRef,
         box,
@@ -865,112 +1106,140 @@ export function EcmdMetalButtonFinishPopupControl(props: any) {
         startHeaderDrag,
         startEdgeResize,
         children: (
-          <div style={sectionCardStyle}>
-            <span style={sectionTitleStyle}>Grain Texture Engine</span>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
-              {(["radial", "linear"] as const).map((gMode) => {
-                const currentGrain = cur.grainStyle ?? "radial";
-                const isAct = currentGrain === gMode;
-                return (
-                  <button
-                    key={gMode}
-                    type="button"
-                    onClick={() => update({ grainStyle: gMode })}
-                    style={{
-                      padding: "6px 8px",
-                      borderRadius: 6,
-                      border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
-                      background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
-                      color: isAct ? "#0F766E" : "#334155",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      cursor: "pointer",
-                    }}
-                  >
-                    {gMode === "radial" ? "Radial Spun Grain" : "Linear Sheet Grain"}
-                  </button>
-                );
-              })}
+          <>
+            <div style={sectionCardStyle}>
+              <span style={sectionTitleStyle}>Surface Mounting Profile</span>
+              <label style={fieldLabelStyle}>
+                Button Profile / Mounting Mode
+                <select
+                  value={activeMounting}
+                  onChange={(e) => update({ mounting: e.target.value as MetalButtonMountingMode })}
+                  style={inputStyle}
+                >
+                  <option value="Raised / Extruded">Raised / Extruded (3D Rim &amp; Drop Shadow)</option>
+                  <option value="Flush with seam">Flush with Seam (0.25px Machined Seam, Flat)</option>
+                  <option value="Flush seamless">Flush Seamless (Blends Into Metal Panel)</option>
+                </select>
+              </label>
+              {activeMounting === "Raised / Extruded" && (
+                <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 600, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(cur.matchSides)}
+                    onChange={(e) => update({ matchSides: e.target.checked })}
+                  />
+                  Match 3D Rim &amp; Extrusion Sides to Metal Finish
+                </label>
+              )}
             </div>
-            <span style={{ ...sectionTitleStyle, marginTop: 4 }}>Finish Presets</span>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
-              {(["Steel", "Aluminum", "Graphite"] as const).map((f) => {
-                const isAct = activeFinish === f;
-                return (
-                  <button
-                    key={f}
-                    type="button"
-                    onClick={() => selectPreset(f)}
-                    style={{
-                      padding: "6px 8px",
-                      borderRadius: 6,
-                      border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
-                      background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
-                      color: isAct ? "#0F766E" : "#334155",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      cursor: "pointer",
-                    }}
-                  >
-                    {f}
-                  </button>
-                );
-              })}
+
+            <div style={sectionCardStyle}>
+              <span style={sectionTitleStyle}>Grain Texture Engine</span>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                {(["radial", "linear"] as const).map((gMode) => {
+                  const currentGrain = cur.grainStyle ?? "radial";
+                  const isAct = currentGrain === gMode;
+                  return (
+                    <button
+                      key={gMode}
+                      type="button"
+                      onClick={() => update({ grainStyle: gMode })}
+                      style={{
+                        padding: "6px 8px",
+                        borderRadius: 6,
+                        border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                        background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                        color: isAct ? "#0F766E" : "#334155",
+                        fontSize: 11,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {gMode === "radial" ? "Circular / Radial Grain" : "Linear Brushed Sheet"}
+                    </button>
+                  );
+                })}
+              </div>
+              <span style={{ ...sectionTitleStyle, marginTop: 4 }}>Finish Presets</span>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
+                {(["Steel", "Aluminum", "Graphite"] as const).map((f) => {
+                  const isAct = activeFinish === f;
+                  return (
+                    <button
+                      key={f}
+                      type="button"
+                      onClick={() => selectPreset(f)}
+                      style={{
+                        padding: "6px 8px",
+                        borderRadius: 6,
+                        border: isAct ? "1.5px solid #0D9488" : "1px solid #CBD5E1",
+                        background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                        color: isAct ? "#0F766E" : "#334155",
+                        fontSize: 11,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {f}
+                    </button>
+                  );
+                })}
+              </div>
+              <HexColorSelectorField
+                label="Base Metal Tint"
+                value={cur.tint ?? preset.tint}
+                fallback={preset.tint}
+                onChange={(hex) => update({ tint: hex })}
+              />
+              <SliderNumberRow
+                label="Highlight Intensity"
+                value={cur.highlight ?? preset.highlight}
+                min={0}
+                max={100}
+                unit="%"
+                onChange={(n) => update({ highlight: n })}
+              />
+              <SliderNumberRow
+                label="Sheen Angle"
+                value={cur.angle ?? preset.angle}
+                min={0}
+                max={360}
+                unit="°"
+                onChange={(n) => update({ angle: n })}
+              />
+              <SliderNumberRow
+                label="Grain Opacity"
+                value={cur.grain ?? preset.grain}
+                min={0}
+                max={100}
+                unit="%"
+                onChange={(n) => update({ grain: n })}
+              />
+              <SliderNumberRow
+                label="Bevel Highlight"
+                value={cur.bevel ?? preset.bevel}
+                min={0}
+                max={100}
+                unit="%"
+                onChange={(n) => update({ bevel: n })}
+              />
             </div>
-            <HexColorSelectorField
-              label="Base Metal Tint"
-              value={cur.tint ?? preset.tint}
-              fallback={preset.tint}
-              onChange={(hex) => update({ tint: hex })}
-            />
-            <SliderNumberRow
-              label="Highlight Intensity"
-              value={cur.highlight ?? preset.highlight}
-              min={0}
-              max={100}
-              unit="%"
-              onChange={(n) => update({ highlight: n })}
-            />
-            <SliderNumberRow
-              label="Sheen Angle"
-              value={cur.angle ?? preset.angle}
-              min={0}
-              max={360}
-              unit="°"
-              onChange={(n) => update({ angle: n })}
-            />
-            <SliderNumberRow
-              label="Grain Opacity"
-              value={cur.grain ?? preset.grain}
-              min={0}
-              max={100}
-              unit="%"
-              onChange={(n) => update({ grain: n })}
-            />
-            <SliderNumberRow
-              label="Bevel Highlight"
-              value={cur.bevel ?? preset.bevel}
-              min={0}
-              max={100}
-              unit="%"
-              onChange={(n) => update({ bevel: n })}
-            />
-          </div>
+          </>
         ),
       })}
     </div>
   );
 }
 
-// POPUP 3: Click Behavior & Active / Stage Glow
+// POPUP 3: Click Behavior, Hover/Select Motion Actuation & Edge/Stage Glow
 export function EcmdMetalButtonBehaviorGlowPopupControl(props: any) {
   const [open, setOpen] = useState(false);
-  const minW = 344;
-  const minH = 340;
+  const minW = 352;
+  const minH = 400;
   const { hostRef, popupRef, box, startHeaderDrag, startEdgeResize } = useDraggableGroupsWindow(
     "btnBehaviorGlow",
     open,
-    { top: 120, left: 500, width: 372, height: 430 },
+    { top: 110, left: 500, width: 386, height: 530 },
     minW,
     minH
   );
@@ -998,13 +1267,13 @@ export function EcmdMetalButtonBehaviorGlowPopupControl(props: any) {
           background: open ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC",
         }}
       >
-        <span>Click Mode &amp; Glow Lighting</span>
+        <span>Click, Motion &amp; Glow Lighting</span>
         <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 700 }}>{open ? "Open" : "Edit"}</span>
       </button>
       {renderFloatingPopupWindow({
         open,
         onClose: () => setOpen(false),
-        title: "Click Selection & Glow Lighting",
+        title: "Click, Motion Actuation & Glow",
         badge: "Interactive",
         popupRef,
         box,
@@ -1043,7 +1312,7 @@ export function EcmdMetalButtonBehaviorGlowPopupControl(props: any) {
                   checked={Boolean(cur.lockPositionWhenSelected)}
                   onChange={(e) => update({ lockPositionWhenSelected: e.target.checked })}
                 />
-                Prevent Hover Lift &amp; Click Movement
+                Lock Position (Disable Hover &amp; Click Movement)
               </label>
               <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, fontWeight: 600, cursor: "pointer" }}>
                 <input
@@ -1065,9 +1334,86 @@ export function EcmdMetalButtonBehaviorGlowPopupControl(props: any) {
             </div>
 
             <div style={sectionCardStyle}>
-              <span style={sectionTitleStyle}>Active Selected Glow Shadow</span>
+              <span style={sectionTitleStyle}>Hover &amp; Select Motion Actuation</span>
+              <label style={fieldLabelStyle}>
+                Hover Direction
+                <select
+                  value={cur.hoverDirection ?? "Raise"}
+                  onChange={(e) => update({ hoverDirection: e.target.value as MetalButtonHoverDirection })}
+                  style={inputStyle}
+                >
+                  <option value="Raise">Raise (Lift Up Off Surface)</option>
+                  <option value="Recess / Depress">Recess / Depress (Press Into Surface)</option>
+                  <option value="None">None (Stay Still on Hover)</option>
+                </select>
+              </label>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <SliderNumberRow
+                  label="Hover Distance"
+                  value={cur.hoverDistance ?? 2.4}
+                  min={0}
+                  max={12}
+                  step={0.1}
+                  unit="px"
+                  onChange={(n) => update({ hoverDistance: Number(n.toFixed(1)) })}
+                />
+                <SliderNumberRow
+                  label="Hover Speed"
+                  value={cur.hoverSpeed ?? 220}
+                  min={0}
+                  max={800}
+                  step={10}
+                  unit="ms"
+                  onChange={(n) => update({ hoverSpeed: n })}
+                />
+              </div>
+
+              <label style={{ ...fieldLabelStyle, marginTop: 4 }}>
+                Selected / Latched Direction
+                <select
+                  value={cur.selectDirection ?? "Neutral / Flat"}
+                  onChange={(e) => update({ selectDirection: e.target.value as MetalButtonSelectDirection })}
+                  style={inputStyle}
+                >
+                  <option value="Recess / Latch In">Recess / Latch In (Stay Physically Depressed)</option>
+                  <option value="Raise">Raise (Stay Elevated While Selected)</option>
+                  <option value="Neutral / Flat">Neutral / Flat (Resting Plane)</option>
+                </select>
+              </label>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <SliderNumberRow
+                  label="Select Distance"
+                  value={cur.selectDistance ?? 2}
+                  min={0}
+                  max={10}
+                  step={0.1}
+                  unit="px"
+                  onChange={(n) => update({ selectDistance: Number(n.toFixed(1)) })}
+                />
+                <SliderNumberRow
+                  label="Select Speed"
+                  value={cur.selectSpeed ?? 280}
+                  min={0}
+                  max={800}
+                  step={10}
+                  unit="ms"
+                  onChange={(n) => update({ selectSpeed: n })}
+                />
+              </div>
+            </div>
+
+            <div style={sectionCardStyle}>
+              <span style={sectionTitleStyle}>Active Selected Edge Rim Glow</span>
+              <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 600, cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={cur.edgeGlow !== false}
+                  onChange={(e) => update({ edgeGlow: e.target.checked })}
+                />
+                Enable Outer Edge Glow When Selected
+              </label>
               <HexColorSelectorField
-                label="Glow Shadow Color (Selected Rim)"
+                label="Edge & Focus Glow Color"
                 value={cur.glowShadowColor ?? "#54E9EA"}
                 fallback="#54E9EA"
                 onChange={(hex) => update({ glowShadowColor: hex })}
@@ -1108,7 +1454,7 @@ export function EcmdMetalButtonBehaviorGlowPopupControl(props: any) {
   );
 }
 
-// POPUP 4: Dimensions, 3D Depth & Unselected Button Shadow
+// POPUP 4: Dimensions, Circle-Capable Radius (0-999px), 3D Depth & Drop Shadow
 export function EcmdMetalButtonDepthShadowPopupControl(props: any) {
   const [open, setOpen] = useState(false);
   const minW = 340;
@@ -1161,12 +1507,12 @@ export function EcmdMetalButtonDepthShadowPopupControl(props: any) {
         children: (
           <>
             <div style={sectionCardStyle}>
-              <span style={sectionTitleStyle}>Corner Radius &amp; 3D Rim Depth</span>
+              <span style={sectionTitleStyle}>Corner Radius (Up to 999px Circle) &amp; 3D Depth</span>
               <SliderNumberRow
                 label="Corner Radius"
                 value={cur.radius ?? 4}
                 min={0}
-                max={300}
+                max={999}
                 step={1}
                 unit="px"
                 onChange={(n) => update({ radius: n })}

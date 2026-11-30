@@ -6,71 +6,185 @@ import {
   parsePopupConfig,
   type ButtonClickSelectionMode,
   type MetalButtonBehaviorGlowPopupConfig,
+  type MetalButtonContentMode,
   type MetalButtonDepthShadowPopupConfig,
   type MetalButtonFinishPopupConfig,
   type MetalButtonFinishPreset,
   type MetalButtonGrainStyle,
+  type MetalButtonHoverDirection,
   type MetalButtonLabelPopupConfig,
+  type MetalButtonMountingMode,
+  type MetalButtonSelectDirection,
 } from "./EcmdMetalButtonPopupControls";
 
 export type EcmdButtonMode = ButtonClickSelectionMode;
 
+export interface ParsedAlloySvg {
+  viewBox: string;
+  vbHeight: number;
+  innerHtml: string;
+  fill: string;
+  stroke: string;
+  strokeWidth?: string | undefined;
+  strokeLinecap?: "butt" | "round" | "square" | "inherit" | undefined;
+  strokeLinejoin?: "miter" | "round" | "bevel" | "inherit" | undefined;
+}
+
+export function parseSanitizedSvg(markup?: string | null): ParsedAlloySvg | null {
+  if (typeof DOMParser === "undefined" || !markup || !markup.trim()) return null;
+  const doc = new DOMParser().parseFromString(markup, "image/svg+xml");
+  if (doc.querySelector("parsererror") || doc.documentElement.localName !== "svg") return null;
+  const tags = new Set(["svg", "g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon", "title"]);
+  const attrs = new Set([
+    "viewBox", "d", "x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry",
+    "width", "height", "points", "transform", "fill", "stroke", "stroke-width",
+    "stroke-linecap", "stroke-linejoin", "fill-rule", "clip-rule", "opacity",
+  ]);
+  const walk = (el: Element) => {
+    for (const child of Array.from(el.children)) {
+      if (!tags.has(child.localName)) child.remove();
+      else walk(child);
+    }
+    for (const a of Array.from(el.attributes)) {
+      if (!attrs.has(a.name) || /url\s*\(|[<>]/i.test(a.value)) el.removeAttribute(a.name);
+      else if (a.name === "fill" || a.name === "stroke") {
+        el.setAttribute(a.name, a.value.trim().toLowerCase() === "none" ? "none" : "currentColor");
+      }
+    }
+  };
+  const root = doc.documentElement;
+  walk(root);
+  const fallbackW = parseFloat(root.getAttribute("width") || "24") || 24;
+  const fallbackH = parseFloat(root.getAttribute("height") || "24") || 24;
+  const viewBox = root.getAttribute("viewBox") || `0 0 ${fallbackW} ${fallbackH}`;
+  const parts = viewBox.trim().split(/[\s,]+/).map(Number);
+  const vbHeight = parts.length === 4 && Number.isFinite(parts[3]) && (parts[3] ?? 0) > 0 ? (parts[3] as number) : fallbackH;
+  const rootFill = root.getAttribute("fill");
+  const rootStroke = root.getAttribute("stroke");
+  const serializer = new XMLSerializer();
+  const innerHtml = Array.from(root.children)
+    .filter((el) => el.localName !== "title")
+    .map((el) => serializer.serializeToString(el))
+    .join("");
+  if (!innerHtml) return null;
+  return {
+    viewBox,
+    vbHeight,
+    innerHtml,
+    fill: rootFill === "none" ? "none" : "currentColor",
+    stroke: rootStroke ? (rootStroke === "none" ? "none" : "currentColor") : "none",
+    strokeWidth: root.getAttribute("stroke-width") || undefined,
+    strokeLinecap: (root.getAttribute("stroke-linecap") as ParsedAlloySvg["strokeLinecap"]) || undefined,
+    strokeLinejoin: (root.getAttribute("stroke-linejoin") as ParsedAlloySvg["strokeLinejoin"]) || undefined,
+  };
+}
+
+const BUILTIN_ICON_PATHS: Record<string, ReactNode> = {
+  Power: (
+    <>
+      <path d="M12 3v9" />
+      <path d="M6.3 5.8a9 9 0 1 0 11.4 0" />
+    </>
+  ),
+  Arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
+  Plus: <path d="M12 4v16M4 12h16" />,
+  Check: <path d="m4 12 5 5L20 6" />,
+  Star: <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />,
+  Sparkles: (
+    <>
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+      <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" />
+    </>
+  ),
+  Car: (
+    <>
+      <path d="M5 17h14v-5l-2-5H7L5 12v5z" />
+      <circle cx="7.5" cy="17" r="1.5" />
+      <circle cx="16.5" cy="17" r="1.5" />
+    </>
+  ),
+};
+
 export interface EcmdBrushedSteelButtonProps {
-  lockPositionWhenSelected?: boolean;
-  id?: string;
-  elementId?: string;
-  label?: string;
-  grainStyle?: MetalButtonGrainStyle;
-  buttonMode?: EcmdButtonMode;
-  clickBehavior?: ButtonClickSelectionMode;
-  finish?: MetalButtonFinishPreset;
-  tint?: string;
-  highlight?: number;
-  angle?: number;
-  grain?: number;
-  bevel?: number;
-  width?: string | number;
-  height?: string | number;
-  radius?: number;
-  depth?: number;
-  glowShadowColor?: string;
-  glowColor?: string;
-  glowIntensity?: number;
-  glowSize?: number;
-  font?: string;
-  fontSize?: number;
-  fontWeight?: string | number;
-  lineHeight?: string | number;
-  labelColor?: string;
-  labelColorOverride?: string;
-  textInnerShadowX?: number;
-  textInnerShadowY?: number;
-  textInnerShadowBlur?: number;
-  textInnerShadowColor?: string;
-  textInnerShadowOpacity?: number;
-  textOuterShadowX?: number;
-  textOuterShadowY?: number;
-  textOuterShadowBlur?: number;
-  textOuterShadowColor?: string;
-  textOuterShadowOpacity?: number;
-  shadowX?: number;
-  shadowY?: number;
-  shadowBlur?: number;
-  shadowSpread?: number;
-  shadowColor?: string;
-  pressed?: boolean;
-  defaultPressed?: boolean;
-  useCustomSlot?: boolean;
-  labelSettings?: MetalButtonLabelPopupConfig | string;
-  finishSettings?: MetalButtonFinishPopupConfig | string;
-  behaviorGlowSettings?: MetalButtonBehaviorGlowPopupConfig | string;
-  depthShadowSettings?: MetalButtonDepthShadowPopupConfig | string;
-  onPressedChange?: (pressed: boolean) => void;
-  onAction?: () => void;
-  onClick?: () => void;
-  children?: ReactNode;
-  className?: string;
-  style?: CSSProperties;
+  lockPositionWhenSelected?: boolean | undefined;
+  id?: string | undefined;
+  elementId?: string | undefined;
+  label?: string | undefined;
+  contentMode?: MetalButtonContentMode | undefined;
+  icon?: string | undefined;
+  iconSvg?: string | undefined;
+  iconSize?: number | undefined;
+  iconGap?: number | undefined;
+  iconPosition?: "Left" | "Right" | undefined;
+  iconSlot?: ReactNode | undefined;
+  engraveDepth?: number | undefined;
+  contrast?: number | undefined;
+  selectedGlow?: boolean | undefined;
+  deselectedGlow?: boolean | undefined;
+  hoverGlow?: boolean | undefined;
+  selectedColor?: string | undefined;
+  idleColor?: string | undefined;
+  labelGlow?: number | undefined;
+  mounting?: MetalButtonMountingMode | undefined;
+  matchSides?: boolean | undefined;
+  hoverDirection?: MetalButtonHoverDirection | undefined;
+  hoverDistance?: number | undefined;
+  hoverSpeed?: number | undefined;
+  selectDirection?: MetalButtonSelectDirection | undefined;
+  selectDistance?: number | undefined;
+  selectSpeed?: number | undefined;
+  edgeGlow?: boolean | undefined;
+  grainStyle?: MetalButtonGrainStyle | undefined;
+  buttonMode?: EcmdButtonMode | undefined;
+  clickBehavior?: ButtonClickSelectionMode | undefined;
+  finish?: MetalButtonFinishPreset | undefined;
+  tint?: string | undefined;
+  highlight?: number | undefined;
+  angle?: number | undefined;
+  grain?: number | undefined;
+  bevel?: number | undefined;
+  width?: string | number | undefined;
+  height?: string | number | undefined;
+  radius?: number | undefined;
+  depth?: number | undefined;
+  glowShadowColor?: string | undefined;
+  glowColor?: string | undefined;
+  glowIntensity?: number | undefined;
+  glowSize?: number | undefined;
+  font?: string | undefined;
+  fontSize?: number | undefined;
+  fontWeight?: string | number | undefined;
+  lineHeight?: string | number | undefined;
+  labelColor?: string | undefined;
+  labelColorOverride?: string | undefined;
+  textInnerShadowX?: number | undefined;
+  textInnerShadowY?: number | undefined;
+  textInnerShadowBlur?: number | undefined;
+  textInnerShadowColor?: string | undefined;
+  textInnerShadowOpacity?: number | undefined;
+  textOuterShadowX?: number | undefined;
+  textOuterShadowY?: number | undefined;
+  textOuterShadowBlur?: number | undefined;
+  textOuterShadowColor?: string | undefined;
+  textOuterShadowOpacity?: number | undefined;
+  shadowX?: number | undefined;
+  shadowY?: number | undefined;
+  shadowBlur?: number | undefined;
+  shadowSpread?: number | undefined;
+  shadowColor?: string | undefined;
+  pressed?: boolean | undefined;
+  defaultPressed?: boolean | undefined;
+  useCustomSlot?: boolean | undefined;
+  labelSettings?: MetalButtonLabelPopupConfig | string | undefined;
+  finishSettings?: MetalButtonFinishPopupConfig | string | undefined;
+  behaviorGlowSettings?: MetalButtonBehaviorGlowPopupConfig | string | undefined;
+  depthShadowSettings?: MetalButtonDepthShadowPopupConfig | string | undefined;
+  onPressedChange?: ((pressed: boolean) => void) | undefined;
+  onAction?: (() => void) | undefined;
+  onClick?: (() => void) | undefined;
+  children?: ReactNode | undefined;
+  className?: string | undefined;
+  style?: CSSProperties | undefined;
 }
 
 const LINEAR_GRAIN_DATA_URI =
@@ -80,6 +194,8 @@ const MOMENTARY_ID_PATTERN =
   /^(packageRepWhatsIncluded|whatsIncludedBtn|packageRepCartButton|addToCartBtn)$/i;
 const MOMENTARY_LABEL_PATTERN =
   /^(what['’]?s\s+included\??|add\s+to\s+cart|book\s+now|checkout|continue|submit|save|close|cancel)$/i;
+
+const fmtPx = (n: number) => `${Number(n.toFixed(2))}px`;
 
 function clampNum(val: unknown, fallback: number, min: number, max: number): number {
   const n = typeof val === "number" ? val : Number(val);
@@ -109,6 +225,14 @@ function hexToRgba(hex: string, alpha: number): string {
   const g = parseInt(full.slice(2, 4), 16);
   const b = parseInt(full.slice(4, 6), 16);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function contrastInk(tint: string): string {
+  const hex = /^#[\da-f]{6}$/i.test(tint) ? tint : "#a8adb2";
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return r * 0.299 + g * 0.587 + b * 0.114 < 118 ? "#f4f6f1" : "#181e1b";
 }
 
 function computeContrastColor(tintHex: string, highlightPct: number, linearMode: boolean): string {
@@ -158,9 +282,64 @@ function isAutoMomentary(resolvedId?: string, label?: string, rootEl?: HTMLEleme
   return false;
 }
 
-export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
+function computeAlloyRigShadows(opts: {
+  mounting: MetalButtonMountingMode;
+  matchSides: boolean;
+  tint: string;
+  depth: number;
+  shadowX: number;
+  shadowY: number;
+  shadowBlur: number;
+  shadowSpread: number;
+  shadowColor: string;
+  isLinearGrain: boolean;
+  offset: number;
+}) {
+  const raised = opts.mounting === "Raised / Extruded";
+  const seamless = opts.mounting === "Flush seamless";
+  const lift = opts.offset < 0 ? -opts.offset : 0;
+  const recess = opts.offset > 0 ? opts.offset : 0;
+  const sideMid = opts.matchSides ? `color-mix(in srgb,${opts.tint},#000 32%)` : "#626262";
+  const sideDark = opts.matchSides ? `color-mix(in srgb,${opts.tint},#000 58%)` : "#333333";
 
-  const rawPropLock = (props as { lockPositionWhenSelected?: boolean } | undefined)?.lockPositionWhenSelected;
+  const edgeDepth = raised ? (recess > 0 ? Math.max(0, opts.depth - recess) : opts.depth) : 0;
+  const edgeTopRatio = opts.isLinearGrain ? 2 / 3 : 0.5;
+  const edgeShadow =
+    edgeDepth > 0
+      ? `0 ${fmtPx(edgeDepth * edgeTopRatio)} 0 ${sideMid}, 0 ${fmtPx(edgeDepth)} 0 ${sideDark}`
+      : "0 0 0 transparent, 0 0 0 transparent";
+
+  let dropShadow = "0 0 0 0 transparent, 0 0 0 transparent";
+  if (raised) {
+    const baseDepthRef = opts.isLinearGrain ? 3 : 0.5;
+    const baseDropY = opts.shadowY + Math.max(0, opts.depth - baseDepthRef);
+    const dropY = lift > 0 ? baseDropY + lift : Math.max(0, baseDropY - recess * 1.5);
+    const dropBlur = lift > 0 ? opts.shadowBlur + lift * 1.5 : Math.max(0, opts.shadowBlur - recess * 1.5);
+    const contactY = lift > 0 ? 4 + lift : Math.max(0, 4 - recess);
+    const contactBlur = lift > 0 ? 6 + lift * 1.2 : Math.max(0, 6 - recess * 1.2);
+    dropShadow = `${fmtPx(opts.shadowX)} ${fmtPx(dropY)} ${fmtPx(dropBlur)} ${fmtPx(opts.shadowSpread)} ${opts.shadowColor}, 0 ${fmtPx(contactY)} ${fmtPx(contactBlur)} #0006`;
+  } else if (lift > 0) {
+    dropShadow = `${fmtPx(opts.shadowX)} ${fmtPx(lift * 2)} ${fmtPx(lift * 3.2)} -2px ${opts.shadowColor}, 0 ${fmtPx(lift)} ${fmtPx(lift * 1.6)} #0006`;
+  }
+
+  const socketDepth = raised ? Math.max(0, recess - opts.depth) : recess;
+  const socketShadow =
+    socketDepth > 0
+      ? `inset 0 ${fmtPx(Math.max(1, socketDepth * 1.05))} ${fmtPx(Math.max(1.8, socketDepth * 2.1))} #000b, inset 0 0.75px 0.4px #0009`
+      : "inset 0 0 0 transparent, inset 0 0 0 transparent";
+
+  const topRimShadow = seamless ? "inset 0 0 0 transparent" : "inset 0 0.25px 0.25px #fff9";
+  return {
+    edgeDepth,
+    edgeShadow,
+    dropShadow,
+    socketShadow,
+    topRimShadow,
+    combinedButtonShadow: `${edgeShadow}, ${dropShadow}, ${topRimShadow}`,
+  };
+}
+
+export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const {
     id,
     elementId,
@@ -180,10 +359,12 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const geoCfg = useMemo(() => parsePopupConfig<MetalButtonDepthShadowPopupConfig>(props.depthShadowSettings), [props.depthShadowSettings]);
 
   const uid = "ecmd-steel-fx-" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  const iconFilterId = uid + "-ico";
   const btnUid = uid + "-btn";
   const rootRef = useRef<HTMLDivElement | null>(null);
   const resolvedId = elementId || id || undefined;
   const [grpCfg, setGrpCfg] = useState<ResolvedMetalGroupProps | null>(null);
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     const syncFromThemeGroups = () => {
@@ -206,6 +387,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     };
   }, [className, resolvedId]);
 
+  const grpAny = (grpCfg || {}) as Record<string, any>;
+
   const width =
     props.width !== undefined && String(props.width) !== "220px"
       ? props.width
@@ -218,6 +401,12 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const resolvedGrainStyle: MetalButtonGrainStyle =
     (finCfg.grainStyle ?? (props.grainStyle !== undefined && props.grainStyle !== "radial" ? props.grainStyle : undefined) ?? grpCfg?.grainStyle ?? props.grainStyle ?? "radial") === "linear" ? "linear" : "radial";
   const isLinearGrain = resolvedGrainStyle === "linear";
+
+  const resolvedMounting: MetalButtonMountingMode =
+    finCfg.mounting ?? props.mounting ?? grpAny["mounting"] ?? "Raised / Extruded";
+  const isSeamless = resolvedMounting === "Flush seamless";
+  const isRaised = resolvedMounting === "Raised / Extruded";
+  const resolvedMatchSides = Boolean(finCfg.matchSides ?? props.matchSides ?? grpAny["matchSides"] ?? false);
 
   const resolvedMode: ButtonClickSelectionMode =
     behCfg.clickBehavior ?? props.clickBehavior ?? (props.buttonMode !== undefined && props.buttonMode !== "auto" ? props.buttonMode : undefined) ?? grpCfg?.clickBehavior ?? props.buttonMode ?? "auto";
@@ -324,37 +513,67 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const outerWidth = resolveCssSize(width, "220px");
   const outerHeight = resolveCssSize(height, "35px");
   const hasExplicitPropWidth = outerWidth !== "220px";
-  // Honor Plasmic Size -> Width: Stretch (style.width) when Width prop is left at its default "220px"
   const effectiveRootWidth = hasExplicitPropWidth
     ? outerWidth
     : style?.width !== undefined
       ? style.width
       : undefined;
 
-  const resolvedLockPosition = Boolean(rawPropLock ?? (behCfg as { lockPositionWhenSelected?: boolean }).lockPositionWhenSelected ?? (grpCfg as { lockPositionWhenSelected?: boolean } | null)?.lockPositionWhenSelected ?? false);
+  const resolvedLockPosition = Boolean(
+    props.lockPositionWhenSelected ?? behCfg.lockPositionWhenSelected ?? grpAny["lockPositionWhenSelected"] ?? false
+  );
+
   const resolvedRadius = geoCfg.radius ?? props.radius ?? grpCfg?.radius;
   const defaultDepth = isLinearGrain ? 3 : 0.5;
   const resolvedDepth = clampNum(geoCfg.depth ?? props.depth ?? grpCfg?.depth, defaultDepth, 0, 24);
-  const edgeTop = Number((resolvedDepth * (isLinearGrain ? 2 / 3 : 0.5)).toFixed(2));
-
   const resolvedShadowX = clampNum(geoCfg.shadowX ?? props.shadowX ?? grpCfg?.shadowX, 0, -100, 100);
   const resolvedShadowY = clampNum(geoCfg.shadowY ?? props.shadowY ?? grpCfg?.shadowY, 14, -100, 150);
   const resolvedShadowBlur = clampNum(geoCfg.shadowBlur ?? props.shadowBlur ?? grpCfg?.shadowBlur, 22, 0, 160);
   const resolvedShadowSpread = clampNum(geoCfg.shadowSpread ?? props.shadowSpread ?? grpCfg?.shadowSpread, -8, -50, 100);
   const resolvedShadowColor = String(geoCfg.shadowColor ?? props.shadowColor ?? grpCfg?.shadowColor ?? "#000000").trim() || "#000000";
 
-  const isDefaultRadialShadow =
-    !isLinearGrain &&
-    resolvedShadowX === 0 &&
-    resolvedShadowY === 14 &&
-    resolvedShadowBlur === 22 &&
-    resolvedShadowSpread === -8 &&
-    resolvedShadowColor.toLowerCase() === "#000000" &&
-    resolvedDepth === 0.5;
+  // Motion & Actuation (Hover + Select Latch-In / Raise)
+  const resolvedHoverDirection: MetalButtonHoverDirection = resolvedLockPosition
+    ? "None"
+    : (behCfg.hoverDirection ?? props.hoverDirection ?? grpAny["hoverDirection"] ?? "Raise");
+  const resolvedHoverDistance = clampNum(behCfg.hoverDistance ?? props.hoverDistance ?? grpAny["hoverDistance"], 2.4, 0, 12);
+  const resolvedHoverSpeed = clampNum(behCfg.hoverSpeed ?? props.hoverSpeed ?? grpAny["hoverSpeed"], 220, 0, 800);
 
-  const computedButtonShadow = isDefaultRadialShadow
-    ? "0 0.25px 0 #626262, 0 0.5px 0 #333333, 0 14px 22px -8px #000c, 0 4px 6px #0008, inset 0 0.25px 0.25px #fff"
-    : `0 ${edgeTop}px 0 #626262, 0 ${resolvedDepth}px 0 #333333, ${resolvedShadowX}px ${Number((resolvedShadowY + resolvedDepth - (isLinearGrain ? 3 : 0.5)).toFixed(2))}px ${resolvedShadowBlur}px ${resolvedShadowSpread}px ${resolvedShadowColor}, inset 0 0.25px 0.25px #fff`;
+  const resolvedSelectDirection: MetalButtonSelectDirection = resolvedLockPosition
+    ? "Neutral / Flat"
+    : (behCfg.selectDirection ?? props.selectDirection ?? grpAny["selectDirection"] ?? "Neutral / Flat");
+  const resolvedSelectDistance = clampNum(behCfg.selectDistance ?? props.selectDistance ?? grpAny["selectDistance"], 2, 0, 10);
+  const resolvedSelectSpeed = clampNum(behCfg.selectSpeed ?? props.selectSpeed ?? grpAny["selectSpeed"], 280, 0, 800);
+
+  const useSelectMotion = active && (resolvedSelectDirection !== "Neutral / Flat" || !hovered);
+  const activeMotionDir = useSelectMotion ? resolvedSelectDirection : hovered ? resolvedHoverDirection : "None";
+  const activeMotionDist = useSelectMotion ? resolvedSelectDistance : hovered ? resolvedHoverDistance : 0;
+  const motionOffset =
+    activeMotionDir === "Raise" ? -activeMotionDist : activeMotionDir.startsWith("Recess") ? activeMotionDist : 0;
+
+  const rig = computeAlloyRigShadows({
+    mounting: resolvedMounting,
+    matchSides: resolvedMatchSides,
+    tint: resolvedTint,
+    depth: resolvedDepth,
+    shadowX: resolvedShadowX,
+    shadowY: resolvedShadowY,
+    shadowBlur: resolvedShadowBlur,
+    shadowSpread: resolvedShadowSpread,
+    shadowColor: resolvedShadowColor,
+    isLinearGrain,
+    offset: motionOffset,
+  });
+
+  const machinedRim = resolvedMatchSides
+    ? `conic-gradient(from 30deg,color-mix(in srgb,${resolvedTint},#fff 55%) 0deg,color-mix(in srgb,${resolvedTint},#000 32%) 32deg,color-mix(in srgb,${resolvedTint},#fff 42%) 65deg,color-mix(in srgb,${resolvedTint},#000 52%) 110deg,color-mix(in srgb,${resolvedTint},#fff 20%) 145deg,color-mix(in srgb,${resolvedTint},#fff 62%) 177deg,color-mix(in srgb,${resolvedTint},#000 38%) 210deg,color-mix(in srgb,${resolvedTint},#fff 36%) 248deg,color-mix(in srgb,${resolvedTint},#000 48%) 285deg,color-mix(in srgb,${resolvedTint},#fff 28%) 322deg,color-mix(in srgb,${resolvedTint},#fff 55%) 360deg)`
+    : undefined;
+
+  const rimBackgroundOverride = isSeamless
+    ? "transparent"
+    : isRaised
+      ? machinedRim
+      : `color-mix(in srgb,${resolvedTint},#000 42%)`;
 
   const bevelScale = resolvedBevel / 60;
   const sideAlpha = Math.min(1, Number((0.4 * bevelScale).toFixed(3)));
@@ -365,22 +584,69 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const linearBevelLeft = Math.min(1, Number(((resolvedBevel / 100) * 0.75).toFixed(3)));
   const linearBevelGlow = Number((linearBevelTop * 0.55).toFixed(3));
 
-  const computedFaceBevel = isLinearGrain
-    ? `inset 0 1px 0 rgba(255,255,255,${linearBevelTop}), inset 1px 0 0 rgba(255,255,255,${linearBevelLeft}), inset 0 2px 3px rgba(255,255,255,${linearBevelGlow}), inset 0 -0.25px 0 #0003`
-    : resolvedBevel === 60
-      ? "inset 0.25px 0 0.25px #fff6, inset -0.25px 0 0.25px #fff6, inset 0 0.25px 0.25px #fff9, inset 0 -0.25px 0.25px #ffffff80"
-      : `inset 0.25px 0 0.25px rgba(255,255,255,${sideAlpha}), inset -0.25px 0 0.25px rgba(255,255,255,${sideAlpha}), inset 0 0.5px 0.5px rgba(255,255,255,${topAlpha}), inset 0 -0.25px 0.25px rgba(255,255,255,${botAlpha})`;
+  const baseFaceBevel = isSeamless
+    ? "inset 0 0 0 transparent"
+    : isLinearGrain
+      ? `inset 0 1px 0 rgba(255,255,255,${linearBevelTop}), inset 1px 0 0 rgba(255,255,255,${linearBevelLeft}), inset 0 2px 3px rgba(255,255,255,${linearBevelGlow}), inset 0 -0.25px 0 #0003`
+      : resolvedBevel === 60
+        ? "inset 0.25px 0 0.25px #fff6, inset -0.25px 0 0.25px #fff6, inset 0 0.25px 0.25px #fff9, inset 0 -0.25px 0.25px #ffffff80"
+        : `inset 0.25px 0 0.25px rgba(255,255,255,${sideAlpha}), inset -0.25px 0 0.25px rgba(255,255,255,${sideAlpha}), inset 0 0.5px 0.5px rgba(255,255,255,${topAlpha}), inset 0 -0.25px 0.25px rgba(255,255,255,${botAlpha})`;
+
+  const computedFaceBevel = `${baseFaceBevel}, ${rig.socketShadow}`;
 
   const hasCustomTint = resolvedTint.toUpperCase() !== "#A8ADB2";
   const hasCustomRadialOverlay =
     !isLinearGrain && (hasCustomTint || resolvedHighlight !== 65 || resolvedAngle !== 110 || resolvedGrain !== 18);
 
+  const resolvedEdgeGlowEnabled = (behCfg.edgeGlow ?? props.edgeGlow ?? grpAny["edgeGlow"]) !== false;
   const resolvedGlowShadowColor = String(behCfg.glowShadowColor ?? props.glowShadowColor ?? grpCfg?.glowShadowColor ?? "#54E9EA").trim() || "#54E9EA";
-  const hasCustomGlowShadowColor = resolvedGlowShadowColor.toUpperCase() !== "#54E9EA";
+
+  // Content Mode, SVG Icon & CNC Engraving + Cavity Illumination
+  const resolvedContentMode: MetalButtonContentMode =
+    lblCfg.contentMode ?? props.contentMode ?? grpAny["contentMode"] ?? "Text only";
+  const resolvedIconName = String(lblCfg.icon ?? props.icon ?? grpAny["icon"] ?? "Plus").trim() || "Plus";
+  const resolvedIconSvgRaw = String(lblCfg.iconSvg ?? props.iconSvg ?? grpAny["iconSvg"] ?? "");
+  const resolvedIconSize = clampNum(lblCfg.iconSize ?? props.iconSize ?? grpAny["iconSize"], 20, 10, 160);
+  const resolvedIconGap = clampNum(lblCfg.iconGap ?? props.iconGap ?? grpAny["iconGap"], 8, 0, 48);
+  const resolvedIconPosition = (lblCfg.iconPosition ?? props.iconPosition ?? grpAny["iconPosition"] ?? "Left") === "Right" ? "Right" : "Left";
+
+  const parsedCustomSvg = useMemo(
+    () => (resolvedIconName === "Custom" && resolvedIconSvgRaw ? parseSanitizedSvg(resolvedIconSvgRaw) : null),
+    [resolvedIconName, resolvedIconSvgRaw]
+  );
+
+  const resolvedEngraveDepth = clampNum(lblCfg.engraveDepth ?? props.engraveDepth ?? grpAny["engraveDepth"], 0, 0, 3);
+  const resolvedContrast = clampNum(lblCfg.contrast ?? props.contrast ?? grpAny["contrast"], 85, 0, 100);
+  const resolvedSelectedGlow = Boolean(lblCfg.selectedGlow ?? props.selectedGlow ?? grpAny["selectedGlow"] ?? false);
+  const resolvedDeselectedGlow = Boolean(lblCfg.deselectedGlow ?? props.deselectedGlow ?? grpAny["deselectedGlow"] ?? false);
+  const resolvedHoverGlow = Boolean(lblCfg.hoverGlow ?? props.hoverGlow ?? grpAny["hoverGlow"] ?? false);
+  const resolvedSelectedColor = String(lblCfg.selectedColor ?? props.selectedColor ?? grpAny["selectedColor"] ?? "#54E9EA").trim() || "#54E9EA";
+  const resolvedIdleColor = String(lblCfg.idleColor ?? props.idleColor ?? grpAny["idleColor"] ?? "#D7F4FF").trim() || "#D7F4FF";
+  const resolvedLabelGlow = clampNum(lblCfg.labelGlow ?? props.labelGlow ?? grpAny["labelGlow"], 8, 0, 30);
+
+  const isCavityLit = active ? resolvedSelectedGlow : hovered ? resolvedHoverGlow || resolvedDeselectedGlow : resolvedDeselectedGlow;
+  const activeLightColor = active ? resolvedSelectedColor : resolvedIdleColor;
+  const hasEngraveOrCavityGlow = resolvedEngraveDepth > 0 || isCavityLit;
+
+  const rawLabelColor = String(lblCfg.labelColor ?? props.labelColor ?? props.labelColorOverride ?? grpCfg?.labelColor ?? "").trim();
+  const baseInk = rawLabelColor || contrastInk(resolvedTint);
+  const cavityInk = rawLabelColor ? rawLabelColor : `color-mix(in srgb,${baseInk} ${resolvedContrast}%,${resolvedTint})`;
+
+  const engravedLabelFill = isCavityLit
+    ? `radial-gradient(ellipse at 50% 54%,#ffffffd9 0%,${activeLightColor} 54%,color-mix(in srgb,${activeLightColor} 58%,#000 42%) 100%)`
+    : `linear-gradient(180deg,color-mix(in srgb,${cavityInk},#000 ${resolvedEngraveDepth > 0 ? 46 : 0}%) 0%,${cavityInk} 42%,color-mix(in srgb,${cavityInk},#000 ${resolvedEngraveDepth > 0 ? 16 : 0}%) 100%)`;
+
+  const engraveCutColor = resolvedEngraveDepth > 0 ? "rgb(0 0 0 / .34)" : "transparent";
+  const engraveLipColor = resolvedEngraveDepth > 0 ? "rgb(255 255 255 / .46)" : "transparent";
+  const haloTight = isCavityLit && resolvedLabelGlow > 0 ? `color-mix(in srgb,${activeLightColor},transparent 28%)` : "transparent";
+  const haloWide = isCavityLit && resolvedLabelGlow > 0 ? `color-mix(in srgb,${activeLightColor},transparent 52%)` : "transparent";
+  const engravedTextShadow = `0 ${fmtPx(-resolvedEngraveDepth)} ${fmtPx(resolvedEngraveDepth * 0.65)} ${engraveCutColor}, 0 ${fmtPx(resolvedEngraveDepth)} ${fmtPx(resolvedEngraveDepth * 0.4)} ${engraveLipColor}, 0 0 ${fmtPx(resolvedLabelGlow * 0.3)} ${haloTight}, 0 0 ${fmtPx(resolvedLabelGlow)} ${haloWide}`;
 
   const customScopedCss = useMemo(() => {
     const rules: string[] = [];
-    if (hasCustomGlowShadowColor) {
+    if (!resolvedEdgeGlowEnabled) {
+      rules.push(`[data-ecmd-steel-btn="${btnUid}"]::before { opacity: 0 !important; display: none !important; }`);
+    } else if (resolvedGlowShadowColor.toUpperCase() !== "#54E9EA") {
       const c1 = hexToRgba(resolvedGlowShadowColor, 0.8);
       const c2 = hexToRgba(resolvedGlowShadowColor, 0.6);
       const c3 = hexToRgba(resolvedGlowShadowColor, 0.34);
@@ -390,7 +656,6 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
       );
     }
     if (isLinearGrain) {
-      // Override .steel-face radial CSS background & ::before/::after pseudo-layers cleanly when Linear grain is selected
       rules.push(`
 [data-ecmd-steel-btn="${btnUid}"] .steel-face {
   background-color: ${resolvedTint} !important;
@@ -427,7 +692,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     return rules.join("\n");
   }, [
     btnUid,
-    hasCustomGlowShadowColor,
+    resolvedEdgeGlowEnabled,
     resolvedGlowShadowColor,
     isLinearGrain,
     resolvedTint,
@@ -440,10 +705,10 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const resolvedGlowSize = clampNum(behCfg.glowSize ?? props.glowSize ?? grpCfg?.glowSize, 260, 80, 3840);
   const resolvedGlowColor = String(behCfg.glowColor ?? props.glowColor ?? grpCfg?.glowColor ?? "#a3ad87").trim() || "#a3ad87";
 
-  const defaultOutOpacity = isLinearGrain ? 18 : 0;
+  const defaultOutOpacity = isLinearGrain && !hasEngraveOrCavityGlow ? 18 : 0;
   const inOpacity = clampNum(lblCfg.textInnerShadowOpacity ?? props.textInnerShadowOpacity ?? grpCfg?.textInnerShadowOpacity, 0, 0, 100) / 100;
   const outOpacity = clampNum(lblCfg.textOuterShadowOpacity ?? props.textOuterShadowOpacity ?? grpCfg?.textOuterShadowOpacity, defaultOutOpacity, 0, 100) / 100;
-  const useCustomTextShadows = inOpacity > 0 || outOpacity > 0;
+  const useCustomTextShadows = !hasEngraveOrCavityGlow && (inOpacity > 0 || outOpacity > 0);
   const inDx = clampNum(lblCfg.textInnerShadowX ?? props.textInnerShadowX ?? grpCfg?.textInnerShadowX, 0, -50, 50);
   const inDy = clampNum(lblCfg.textInnerShadowY ?? props.textInnerShadowY ?? grpCfg?.textInnerShadowY, isLinearGrain ? 1 : 0.65, -50, 50);
   const inBlur = Math.max(0.01, clampNum(lblCfg.textInnerShadowBlur ?? props.textInnerShadowBlur ?? grpCfg?.textInnerShadowBlur, isLinearGrain ? 0.8 : 0.5, 0, 40));
@@ -454,7 +719,6 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const outBlur = Math.max(0.01, clampNum(lblCfg.textOuterShadowBlur ?? props.textOuterShadowBlur ?? grpCfg?.textOuterShadowBlur, isLinearGrain ? 0.8 : 0.5, 0, 40));
   const outColor = String(lblCfg.textOuterShadowColor ?? props.textOuterShadowColor ?? grpCfg?.textOuterShadowColor ?? "#ffffff").trim() || "#ffffff";
 
-  const rawLabelColor = String(lblCfg.labelColor ?? props.labelColor ?? props.labelColorOverride ?? grpCfg?.labelColor ?? "").trim();
   const resolvedLabelColor = useMemo(() => {
     if (rawLabelColor) return rawLabelColor;
     if (isLinearGrain || hasCustomTint) {
@@ -463,7 +727,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     return undefined;
   }, [rawLabelColor, isLinearGrain, hasCustomTint, resolvedTint, resolvedHighlight]);
 
-  const resolvedFont = lblCfg.font ?? props.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
+  const rawFont = lblCfg.font ?? props.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
+  const resolvedFont = rawFont && String(rawFont).trim() === "inherit" ? "inherit" : rawFont;
   const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? grpCfg?.fontSize ?? (isLinearGrain ? 19 : undefined);
   const resolvedFontWeight = lblCfg.fontWeight ?? props.fontWeight ?? grpCfg?.fontWeight;
   const resolvedLineHeight = lblCfg.lineHeight ?? props.lineHeight ?? grpCfg?.lineHeight;
@@ -473,7 +738,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     zIndex: 2,
     ...(resolvedFont && String(resolvedFont).trim() ? { fontFamily: String(resolvedFont).trim() } : {}),
     ...(typeof resolvedFontSize === "number" && Number.isFinite(resolvedFontSize) && resolvedFontSize > 0
-      ? { fontSize: `${clampNum(resolvedFontSize, 19, 8, 160)}px` }
+      ? { fontSize: `${clampNum(resolvedFontSize, 8, 8, 160)}px` }
       : {}),
     ...(resolvedFontWeight !== undefined && String(resolvedFontWeight).trim() !== ""
       ? { fontWeight: resolvedFontWeight as CSSProperties["fontWeight"] }
@@ -481,21 +746,33 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     ...(resolvedLineHeight !== undefined && String(resolvedLineHeight).trim() !== ""
       ? { lineHeight: resolvedLineHeight }
       : {}),
-    ...(resolvedLabelColor ? { color: resolvedLabelColor } : {}),
-    ...(isLinearGrain
+    ...(hasEngraveOrCavityGlow
       ? {
+          backgroundImage: engravedLabelFill,
+          backgroundClip: "text",
+          WebkitBackgroundClip: "text",
+          color: "transparent",
+          WebkitTextFillColor: "transparent",
           WebkitTextStroke: "0px transparent",
-          letterSpacing: "-0.025em",
-          textShadow: useCustomTextShadows ? "none" : "0 1px 1px #ffffff30",
+          textShadow: engravedTextShadow,
         }
-      : {}),
-    ...(useCustomTextShadows
-      ? {
-          textShadow: "none",
-          WebkitTextStroke: "0px transparent",
-          filter: `url(#${uid})`,
-        }
-      : {}),
+      : {
+          ...(resolvedLabelColor ? { color: resolvedLabelColor } : {}),
+          ...(isLinearGrain
+            ? {
+                WebkitTextStroke: "0px transparent",
+                letterSpacing: "-0.025em",
+                textShadow: useCustomTextShadows ? "none" : "0 1px 1px #ffffff30",
+              }
+            : {}),
+          ...(useCustomTextShadows
+            ? {
+                textShadow: "none",
+                WebkitTextStroke: "0px transparent",
+                filter: `url(#${uid})`,
+              }
+            : {}),
+        }),
   };
 
   const rootVars: Record<string, string | number | undefined> = {
@@ -503,20 +780,117 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     "--button-width": "100%",
     "--button-height": outerHeight,
     ...(typeof resolvedRadius === "number" && Number.isFinite(resolvedRadius) && resolvedRadius >= 0
-      ? { "--ecmd-custom-radius": `${clampNum(resolvedRadius, 4, 0, 300)}px`, "--button-radius": `${clampNum(resolvedRadius, 4, 0, 300)}px` }
+      ? {
+          "--ecmd-custom-radius": `${clampNum(resolvedRadius, 4, 0, 999)}px`,
+          "--button-radius": `${clampNum(resolvedRadius, 4, 0, 999)}px`,
+        }
       : {}),
   };
 
   const resolvedLabelText = typeof label === "string" && label.length > 0 ? label : "Exterior";
+  const activeVbHeight = parsedCustomSvg ? parsedCustomSvg.vbHeight : 24;
+  const vbScale = activeVbHeight / Math.max(1, resolvedIconSize);
+  const engraveDy = Number((resolvedEngraveDepth * vbScale).toFixed(3));
+  const innerGlowBlur = Number(Math.max(0.15, resolvedLabelGlow * 0.22 * vbScale).toFixed(3));
+  const outerHaloBlur = Number(Math.max(0.2, resolvedLabelGlow * 0.52 * vbScale).toFixed(3));
+  const iconInkColor = isCavityLit ? `color-mix(in srgb,${activeLightColor} 82%,#fff)` : cavityInk;
+
+  const iconElement = props.iconSlot ? (
+    <span
+      style={{
+        width: `${resolvedIconSize}px`,
+        height: `${resolvedIconSize}px`,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+        color: iconInkColor,
+      }}
+    >
+      {props.iconSlot}
+    </span>
+  ) : (
+    <svg
+      viewBox={parsedCustomSvg ? parsedCustomSvg.viewBox : "0 0 24 24"}
+      width={resolvedIconSize}
+      height={resolvedIconSize}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      style={{
+        width: `${resolvedIconSize}px`,
+        height: `${resolvedIconSize}px`,
+        flexShrink: 0,
+        color: iconInkColor,
+        overflow: "visible",
+      }}
+    >
+      <defs>
+        <filter id={iconFilterId} x="-75%" y="-75%" width="250%" height="250%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation={outerHaloBlur} result="haloBlur" />
+          <feFlood floodColor={activeLightColor} floodOpacity={isCavityLit && resolvedLabelGlow > 0 ? 0.72 : 0} result="haloColor" />
+          <feComposite in="haloColor" in2="haloBlur" operator="in" result="outerHalo" />
+
+          <feOffset in="SourceAlpha" dx="0" dy={engraveDy} result="lipOffset" />
+          <feComposite in="lipOffset" in2="SourceAlpha" operator="out" result="lipMask" />
+          <feFlood floodColor="#ffffff" floodOpacity={resolvedEngraveDepth > 0 ? 0.68 : 0} result="lipColor" />
+          <feComposite in="lipColor" in2="lipMask" operator="in" result="bottomLip" />
+
+          <feGaussianBlur in="SourceAlpha" stdDeviation={innerGlowBlur} result="coreBlur" />
+          <feComposite in="coreBlur" in2="SourceAlpha" operator="in" result="coreMask" />
+          <feFlood floodColor="#ffffff" floodOpacity={isCavityLit ? 0.78 : 0} result="coreColor" />
+          <feComposite in="coreColor" in2="coreMask" operator="in" result="innerGlow" />
+
+          <feOffset in="SourceAlpha" dx="0" dy={engraveDy} result="cutOffset" />
+          <feComposite in="SourceAlpha" in2="cutOffset" operator="out" result="cutMask" />
+          <feFlood floodColor="#000000" floodOpacity={resolvedEngraveDepth > 0 ? 0.76 : 0} result="cutColor" />
+          <feComposite in="cutColor" in2="cutMask" operator="in" result="topCut" />
+
+          <feMerge>
+            <feMergeNode in="outerHalo" />
+            <feMergeNode in="bottomLip" />
+            <feMergeNode in="SourceGraphic" />
+            <feMergeNode in="innerGlow" />
+            <feMergeNode in="topCut" />
+          </feMerge>
+        </filter>
+      </defs>
+      {parsedCustomSvg ? (
+        <g
+          filter={`url(#${iconFilterId})`}
+          fill={parsedCustomSvg.fill}
+          stroke={parsedCustomSvg.stroke}
+          {...(parsedCustomSvg.strokeWidth ? { strokeWidth: parsedCustomSvg.strokeWidth } : {})}
+          {...(parsedCustomSvg.strokeLinecap ? { strokeLinecap: parsedCustomSvg.strokeLinecap } : {})}
+          {...(parsedCustomSvg.strokeLinejoin ? { strokeLinejoin: parsedCustomSvg.strokeLinejoin } : {})}
+          dangerouslySetInnerHTML={{ __html: parsedCustomSvg.innerHtml }}
+        />
+      ) : (
+        <g filter={`url(#${iconFilterId})`}>{BUILTIN_ICON_PATHS[resolvedIconName] || BUILTIN_ICON_PATHS["Plus"]}</g>
+      )}
+    </svg>
+  );
+
+  const activeTransitionMs = active ? resolvedSelectSpeed : hovered ? resolvedHoverSpeed : resolvedSelectSpeed;
+  const faceInset = isSeamless ? "0px" : "0.25px";
 
   return (
-    <div data-ecmd-lock-selected={resolvedLockPosition ? "true" : undefined}
+    <div
       ref={rootRef}
       id={resolvedId}
+      {...(resolvedLockPosition ? { "data-ecmd-lock-selected": "true" } : {})}
+      data-ecmd-alloy-motion="true"
       data-ecmd-btn-mode={effectiveMomentary ? "momentary" : resolvedMode}
       data-ecmd-selected={active ? "true" : "false"}
       data-ecmd-finish={activeFinish}
       data-ecmd-grain={resolvedGrainStyle}
+      data-ecmd-mounting={resolvedMounting}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       className={`ecmd-steel-button-root button-mount ${className}`.trim()}
       style={
         {
@@ -588,21 +962,26 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
           position: "relative",
           zIndex: 1,
           borderWidth: 0,
-          boxShadow: computedButtonShadow,
+          ...(rimBackgroundOverride ? { background: rimBackgroundOverride } : {}),
+          transform: resolvedLockPosition ? "none" : `translateY(${fmtPx(motionOffset)}) translateZ(0)`,
+          backfaceVisibility: "hidden",
+          boxShadow: rig.combinedButtonShadow,
+          transition: `transform ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1), box-shadow ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1)`,
         }}
         type="button"
         data-ecmd-selected={active ? "true" : "false"}
-        aria-pressed={effectiveMomentary ? undefined : active}
+        {...(effectiveMomentary ? {} : { "aria-pressed": active })}
         aria-label={resolvedLabelText}
         onClick={handleClick}
       >
         <span
           className="steel-face"
           style={{
-            inset: "0.25px",
-            borderRadius: "calc(var(--button-radius) - 0.25px)",
+            inset: faceInset,
+            borderRadius: isSeamless ? "var(--button-radius)" : "max(0px, calc(var(--button-radius) - 0.25px))",
             boxShadow: computedFaceBevel,
             overflow: "hidden",
+            transition: `box-shadow ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1)`,
           }}
         >
           {hasCustomRadialOverlay && (
@@ -654,8 +1033,27 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
           {useCustomSlot && children ? (
             <span style={{ position: "relative", zIndex: 2 }}>{children}</span>
           ) : (
-            <span className="button-label" style={labelStyle}>
-              {resolvedLabelText}
+            <span
+              className="alloy-content"
+              style={{
+                position: "relative",
+                zIndex: 2,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexDirection: resolvedIconPosition === "Right" ? "row-reverse" : "row",
+                gap: `${resolvedIconGap}px`,
+                maxWidth: "100%",
+                maxHeight: "100%",
+                padding: resolvedContentMode === "Icon only" ? "0px" : "2px 8px",
+              }}
+            >
+              {resolvedContentMode !== "Text only" && iconElement}
+              {resolvedContentMode !== "Icon only" && (
+                <span className="button-label" style={labelStyle}>
+                  {resolvedLabelText}
+                </span>
+              )}
             </span>
           )}
         </span>
