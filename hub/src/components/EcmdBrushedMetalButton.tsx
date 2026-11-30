@@ -10,8 +10,8 @@ export interface EcmdBrushedMetalButtonProps {
   angle?: number;
   grain?: number;
   bevel?: number;
-  width?: number;
-  height?: number;
+  width?: string | number;
+  height?: string | number;
   radius?: number;
   depth?: number;
   glowColor?: string;
@@ -65,6 +65,21 @@ function clampNum(val: unknown, fallback: number, min: number, max: number): num
   return Math.max(min, Math.min(max, n));
 }
 
+function resolveFlexibleCssSize(val: string | number | undefined, fallback: string): string {
+  if (typeof val === "number") {
+    return Number.isFinite(val) && val > 0 ? `${val}px` : fallback;
+  }
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed) return fallback;
+    const lower = trimmed.toLowerCase();
+    if (lower === "stretch" || lower === "fill") return "100%";
+    if (/^\d+(\.\d+)?$/.test(trimmed)) return `${trimmed}px`;
+    return trimmed;
+  }
+  return fallback;
+}
+
 function computeLabelColor(tintHex: string, highlightPct: number): string {
   const matches = (tintHex || "#a8adb2").match(/[a-fA-F\d]{2}/g);
   if (!matches || matches.length < 3) return "#101613";
@@ -105,13 +120,13 @@ export function EcmdBrushedMetalButton({
   angle,
   grain,
   bevel,
-  width = 220,
-  height = 35,
+  width = "100%",
+  height = "35px",
   radius = 4,
   depth = 3,
   glowColor = "#a3ad87",
-  glowIntensity = 6.3,
-  glowSize = 580,
+  glowIntensity = 0,
+  glowSize = 260,
   font = '"DM Sans", sans-serif',
   fontSize = 19,
   fontWeight = "700",
@@ -186,12 +201,22 @@ export function EcmdBrushedMetalButton({
       ? clampNum(bevel, preset.bevel, 0, 100)
       : preset.bevel;
 
-  const resolvedWidth = clampNum(width, 220, 40, 3840);
-  const resolvedHeight = clampNum(height, 35, 24, 2160);
+  const propOuterWidth = resolveFlexibleCssSize(width, "100%");
+  const propOuterHeight = resolveFlexibleCssSize(height, "35px");
+  const hasExplicitNonDefaultWidth =
+    propOuterWidth !== "220px" && propOuterWidth !== "100%";
+
+  // If Plasmic sets Size -> Width (e.g. Stretch -> width: 100% or a px value in style), honor style.width unless user explicitly overrode the Width prop
+  const rootWidth = hasExplicitNonDefaultWidth
+    ? propOuterWidth
+    : style?.width !== undefined
+      ? style.width
+      : propOuterWidth;
+
   const resolvedRadius = clampNum(radius, 4, 0, 180);
   const resolvedDepth = clampNum(depth, 3, 0, 24);
-  const resolvedGlowIntensity = clampNum(glowIntensity, 6.3, 0, 100);
-  const resolvedGlowSize = clampNum(glowSize, 580, 120, 3840);
+  const resolvedGlowIntensity = clampNum(glowIntensity, 0, 0, 100);
+  const resolvedGlowSize = clampNum(glowSize, 260, 80, 3840);
   const resolvedFontSize = clampNum(fontSize, 19, 8, 160);
   const resolvedFontWeight = String(fontWeight ?? "700").trim() || "700";
   const resolvedShadowX = clampNum(shadowX, 0, -100, 100);
@@ -235,8 +260,7 @@ export function EcmdBrushedMetalButton({
   --sheen-angle: ${resolvedAngle}deg;
   --grain-opacity: ${resolvedGrain / 100};
   --bevel-highlight: ${resolvedBevel / 100};
-  --button-width: ${resolvedWidth}px;
-  --button-height: ${resolvedHeight}px;
+  --button-height: ${propOuterHeight};
   --button-radius: ${resolvedRadius}px;
   --button-depth: ${resolvedDepth}px;
   --edge-top: ${edgeTop}px;
@@ -257,14 +281,17 @@ export function EcmdBrushedMetalButton({
   --label-color: ${resolvedTextColor};
 
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: min(var(--button-width), 100%);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: var(--button-height);
   min-height: 28px;
   padding: 0;
   border: 0;
+  box-sizing: border-box;
   border-radius: var(--button-radius);
   background: conic-gradient(
     from 30deg,
@@ -374,10 +401,11 @@ export function EcmdBrushedMetalButton({
   letter-spacing: -.025em;
   color: var(--label-color);
   text-shadow: none;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   max-width: 100%;
-  padding: 2px 7px;
+  padding: 2px 8px;
   ${hasTextFilter ? `filter: url(#${filterId});` : ""}
 }
 
@@ -401,8 +429,7 @@ export function EcmdBrushedMetalButton({
     resolvedAngle,
     resolvedGrain,
     resolvedBevel,
-    resolvedWidth,
-    resolvedHeight,
+    propOuterHeight,
     resolvedRadius,
     resolvedDepth,
     edgeTop,
@@ -431,7 +458,20 @@ export function EcmdBrushedMetalButton({
   };
 
   return (
-    <div style={{ position: "relative", display: "inline-flex", maxWidth: "100%" }}>
+    <div
+      className={`ecmd-brushed-metal-button-root ${className}`.trim()}
+      style={{
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        boxSizing: "border-box",
+        maxWidth: "100%",
+        minWidth: 0,
+        ...style,
+        width: rootWidth,
+      }}
+    >
       {hasTextFilter && (
         <svg
           width="0"
@@ -472,7 +512,7 @@ export function EcmdBrushedMetalButton({
             position: "absolute",
             left: "50%",
             top: "50%",
-            width: `${resolvedGlowSize}px`,
+            width: `min(${resolvedGlowSize}px, 100%)`,
             height: `${Math.round(resolvedGlowSize / 2.9)}px`,
             transform: "translate(-50%, -50%)",
             background: `radial-gradient(ellipse, ${resolvedGlowColor}, transparent 65%)`,
@@ -490,8 +530,8 @@ export function EcmdBrushedMetalButton({
         aria-pressed={isPressed}
         aria-label={resolvedLabel}
         onClick={handlePress}
-        className={`ecmd-brushed-metal-button ${className}`.trim()}
-        style={{ position: "relative", zIndex: 1, ...style }}
+        className="ecmd-brushed-metal-button"
+        style={{ position: "relative", zIndex: 1 }}
       >
         <style dangerouslySetInnerHTML={{ __html: cssBlock }} />
         <span className="ecmd-metal-btn-face">

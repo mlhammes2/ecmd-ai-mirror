@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-11-30T04:04:54.549Z",
-  "totalActive": 28,
+  "updatedAt": "2026-11-30T04:19:18.468Z",
+  "totalActive": 19,
   "totalDismissed": 0,
   "dismissedIds": [],
   "removedEntries": {
-    "EcmdSideMenuController::desktop-1440": "2026-11-30T03:47:43.398Z",
-    "EcmdThemeGroupController::desktop-1440": "2026-11-30T03:47:43.414Z",
-    "EcmdAuthModalController::desktop-1440": "2026-11-30T03:47:43.429Z",
-    "EcmdBrushedSteelButton::desktop-1440": "2026-11-30T03:47:43.483Z",
-    "EcmdVehicleDropdown::desktop-1440": "2026-11-30T03:47:43.494Z",
+    "EcmdSideMenuController::desktop-1440": "2026-11-30T04:16:19.886Z",
+    "EcmdThemeGroupController::desktop-1440": "2026-11-30T04:16:19.903Z",
+    "EcmdAuthModalController::desktop-1440": "2026-11-30T04:16:19.918Z",
+    "EcmdBrushedSteelButton::desktop-1440": "2026-11-30T04:16:19.967Z",
+    "EcmdVehicleDropdown::desktop-1440": "2026-11-30T04:16:19.978Z",
     "EcmdAuthModalController::desktop-1602": "2026-11-28T21:54:21.142Z",
     "EcmdBrushedSteelButton::desktop-1602": "2026-11-28T21:54:21.161Z",
     "EcmdSideMenuController::desktop-1602": "2026-11-28T21:54:21.123Z",
@@ -4764,7 +4764,7 @@
     "EcmdStickTo::desktop-1440": "2026-11-29T20:17:21.043Z",
     "EcmdStickTo::tablet-1023": "2026-11-29T20:17:21.329Z",
     "EcmdStickTo::mobile-430": "2026-11-29T20:17:21.481Z",
-    "EcmdModalShell::desktop-1440": "2026-11-30T03:47:43.472Z",
+    "EcmdModalShell::desktop-1440": "2026-11-30T04:16:19.955Z",
     "EcmdModalShell::tablet-1023": "2026-11-30T00:55:37.711Z",
     "EcmdModalShell::mobile-430": "2026-11-29T23:32:30.679Z",
     "EcmdSideMenuController::tablet-1024": "2026-11-30T00:55:32.666Z",
@@ -4774,8 +4774,8 @@
     "EcmdBrushedSteelButton::tablet-1024": "2026-11-30T00:55:32.701Z",
     "EcmdVehicleDropdown::tablet-1024": "2026-11-30T00:55:32.710Z",
     "Brushed Metal Surface::desktop-1440": "2026-11-30T03:27:01.698Z",
-    "BrushedMetalSurface::desktop-1440": "2026-11-30T03:47:43.461Z",
-    "BrushedMetalButton::desktop-1440": "2026-11-30T03:47:43.445Z"
+    "BrushedMetalSurface::desktop-1440": "2026-11-30T04:16:19.943Z",
+    "BrushedMetalButton::desktop-1440": "2026-11-30T04:16:19.930Z"
   },
   "removedComponents": {},
   "rescanResetAt": "2026-11-28T03:20:29.831Z",
@@ -4918,63 +4918,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.444Z"
-    },
-    {
-      "id": "ecmdmodalshell::tablet-1024::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.444Z"
-    },
-    {
-      "id": "ecmdmodalshell::tablet-1024::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.444Z"
-    },
-    {
-      "id": "brushedmetalsurface::tablet-1024::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.426Z"
-    },
-    {
-      "id": "brushedmetalsurface::tablet-1024::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.426Z"
+      "detectedAt": "2026-11-30T04:19:18.443Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-ecmd-brushed-metal-surface-__wab_instance-data-ecmd-metal-id-ecmd-metal-r3-",
@@ -5089,48 +5033,6 @@
       "detectedAt": "2026-11-30T04:04:54.413Z"
     },
     {
-      "id": "brushedmetalbutton::desktop-1440::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "BrushedMetalButton",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:53.663Z"
-    },
-    {
-      "id": "brushedmetalsurface::desktop-1440::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.496Z"
-    },
-    {
-      "id": "brushedmetalsurface::desktop-1440::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.496Z"
-    },
-    {
       "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
@@ -5142,35 +5044,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.544Z"
-    },
-    {
-      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.544Z"
-    },
-    {
-      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.544Z"
+      "detectedAt": "2026-11-30T04:19:16.894Z"
     }
   ],
   "activeDiagnostics": [
@@ -5312,63 +5186,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.444Z"
-    },
-    {
-      "id": "ecmdmodalshell::tablet-1024::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.444Z"
-    },
-    {
-      "id": "ecmdmodalshell::tablet-1024::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.444Z"
-    },
-    {
-      "id": "brushedmetalsurface::tablet-1024::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.426Z"
-    },
-    {
-      "id": "brushedmetalsurface::tablet-1024::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "tablet",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "tablet-1024",
-      "viewportMode": "tablet",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-11-30T04:04:54.426Z"
+      "detectedAt": "2026-11-30T04:19:18.443Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-ecmd-brushed-metal-surface-__wab_instance-data-ecmd-metal-id-ecmd-metal-r3-",
@@ -5483,48 +5301,6 @@
       "detectedAt": "2026-11-30T04:04:54.413Z"
     },
     {
-      "id": "brushedmetalbutton::desktop-1440::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "BrushedMetalButton",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:53.663Z"
-    },
-    {
-      "id": "brushedmetalsurface::desktop-1440::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.496Z"
-    },
-    {
-      "id": "brushedmetalsurface::desktop-1440::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "BrushedMetalSurface",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.496Z"
-    },
-    {
       "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
@@ -5536,35 +5312,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.544Z"
-    },
-    {
-      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_defaults__all-uid-3008056---exterior--exterior-data-ecmd-meta-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\")",
-      "message": "Horizontal overflow detected (+170px: scrollWidth=410px > clientWidth=240px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008056 (\"- Exterior -Exterior [data-ecmd-meta\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.544Z"
-    },
-    {
-      "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-data-ecmd-metal-btn-ecmd-metal-btn-",
-      "code": "HORIZONTAL_OVERFLOW",
-      "severity": "warning",
-      "severityTier": "layout",
-      "breakpoint": "desktop",
-      "componentName": "EcmdModalShell",
-      "artboardTag": "desktop-1440",
-      "viewportMode": "desktop",
-      "element": "div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\")",
-      "message": "Horizontal overflow detected (+249px: scrollWidth=331px > clientWidth=82px, overflowX=\"visible\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"[data-ecmd-metal-btn=\"ecmd-metal-btn\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-11-30T04:04:54.544Z"
+      "detectedAt": "2026-11-30T04:19:16.894Z"
     }
   ]
 }

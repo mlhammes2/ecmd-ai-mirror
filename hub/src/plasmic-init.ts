@@ -1173,14 +1173,14 @@ registerEcmdComponent(EcmdBrushedMetalButton, {
       displayName: "Button Label",
     },
     width: {
-      type: "number",
-      defaultValue: 220,
-      displayName: "Width (px)",
+      type: "string",
+      defaultValue: "100%",
+      displayName: "Width (px, %, or stretch)",
     },
     height: {
-      type: "number",
-      defaultValue: 35,
-      displayName: "Height (px)",
+      type: "string",
+      defaultValue: "35px",
+      displayName: "Height (px or %)",
     },
     font: {
       type: "choice",

@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-085",
+  "refCode": "TURN-086",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-11-30T04:05:01.915Z",
+  "updatedAt": "2026-11-30T04:19:24.006Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-085 (Add Full Props & Label Inner/Outer Text Shadows to Both Metal Buttons)",
+  "errorsSummary": "0 final compiler errors | TURN-086 (Fix Brushed Metal Button Stretch Sizing & Overflow)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
