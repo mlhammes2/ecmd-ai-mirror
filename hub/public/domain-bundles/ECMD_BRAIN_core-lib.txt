@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-11-30T18:40:49.615Z
+Updated: 2026-11-30T18:54:17.131Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -8442,6 +8442,11 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
   displayName: "Button: Brushed Steel",
   importPath: "./src/components/EcmdBrushedSteelButton",
   props: {
+      lockPositionWhenSelected: {
+        type: "boolean",
+        displayName: "Lock Position When Selected",
+        defaultValue: false,
+      },
     label: {
       type: "string",
       defaultValue: "Exterior",

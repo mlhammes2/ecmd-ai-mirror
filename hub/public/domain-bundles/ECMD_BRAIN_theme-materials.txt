@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-11-30T18:40:49.565Z
+Updated: 2026-11-30T18:54:17.091Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (870L) ====================
@@ -23423,7 +23423,7 @@ export function copyImageGroupAttributes(
 }
 
 
-==================== FILE: src/styles/ecmd-brushed-steel-button.css (229L) ====================
+==================== FILE: src/styles/ecmd-brushed-steel-button.css (247L) ====================
 ﻿.ecmd-steel-button-root.button-mount {
   padding: 4px 0;
   width: min(var(--button-width, 220px), 100%);
