@@ -1,3 +1,4 @@
+import { EcmdBrushedMetalButton } from "./components/EcmdBrushedMetalButton";
 import { EcmdBrushedMetalSurface } from "./components/EcmdBrushedMetalSurface";
 ﻿import "./lib/ecmdRuntimeBoot";
 import { initPlasmicLoader } from "@plasmicapp/loader-react";
@@ -1008,6 +1009,140 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
     children: {
       type: "slot",
       displayName: "Content",
+    },
+  },
+});
+
+
+registerEcmdComponent(EcmdBrushedMetalButton, {
+  name: "BrushedMetalButton",
+  displayName: "Brushed Metal Button",
+  importPath: "./src/components/EcmdBrushedMetalButton",
+  props: {
+    finish: {
+      type: "choice",
+      options: ["Steel", "Aluminum", "Graphite"],
+      defaultValue: "Steel",
+      displayName: "Finish Preset",
+    },
+    tint: {
+      type: "string",
+      defaultValue: "#a8adb2",
+      displayName: "Base Metal Tint",
+    },
+    highlight: {
+      type: "number",
+      defaultValue: 65,
+      displayName: "Highlight Intensity (%)",
+    },
+    angle: {
+      type: "number",
+      defaultValue: 110,
+      displayName: "Sheen Angle (deg)",
+    },
+    grain: {
+      type: "number",
+      defaultValue: 18,
+      displayName: "Grain Opacity (%)",
+    },
+    bevel: {
+      type: "number",
+      defaultValue: 60,
+      displayName: "Bevel Highlight (%)",
+    },
+    width: {
+      type: "number",
+      defaultValue: 220,
+      displayName: "Width (px)",
+    },
+    height: {
+      type: "number",
+      defaultValue: 35,
+      displayName: "Height (px)",
+    },
+    radius: {
+      type: "number",
+      defaultValue: 4,
+      displayName: "Corner Radius (px)",
+    },
+    depth: {
+      type: "number",
+      defaultValue: 3,
+      displayName: "Edge & Shadow Depth (px)",
+    },
+    glowColor: {
+      type: "string",
+      defaultValue: "#a3ad87",
+      displayName: "Glow Color",
+    },
+    glowIntensity: {
+      type: "number",
+      defaultValue: 6.3,
+      displayName: "Glow Intensity (%)",
+    },
+    glowSize: {
+      type: "number",
+      defaultValue: 580,
+      displayName: "Glow Spread (px)",
+    },
+    label: {
+      type: "string",
+      defaultValue: "Exterior",
+      displayName: "Button Label",
+    },
+    font: {
+      type: "choice",
+      options: [
+        '"DM Sans", sans-serif',
+        "Arial, sans-serif",
+        '"IBM Plex Mono", monospace',
+        "Georgia, serif",
+        "system-ui, sans-serif",
+      ],
+      defaultValue: '"DM Sans", sans-serif',
+      displayName: "Font Family",
+    },
+    fontSize: {
+      type: "number",
+      defaultValue: 19,
+      displayName: "Font Size (px)",
+    },
+    labelColorOverride: {
+      type: "string",
+      displayName: "Label Color Override",
+    },
+    shadowX: {
+      type: "number",
+      defaultValue: 0,
+      displayName: "Shadow X Offset (px)",
+    },
+    shadowY: {
+      type: "number",
+      defaultValue: 14,
+      displayName: "Shadow Y Offset (px)",
+    },
+    shadowBlur: {
+      type: "number",
+      defaultValue: 22,
+      displayName: "Shadow Blur (px)",
+    },
+    shadowSpread: {
+      type: "number",
+      defaultValue: -8,
+      displayName: "Shadow Spread (px)",
+    },
+    shadowColor: {
+      type: "string",
+      defaultValue: "#000000",
+      displayName: "Shadow Color",
+    },
+    pressed: {
+      type: "boolean",
+      displayName: "Pressed State",
+    },
+    children: {
+      type: "slot",
+      displayName: "Custom Content Slot",
     },
   },
 });
