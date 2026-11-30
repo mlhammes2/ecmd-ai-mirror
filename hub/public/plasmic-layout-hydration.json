@@ -1,7 +1,7 @@
 {
   "projectId": "mrkoQykvpZZfVbEc1yjabw",
   "tokenConfigured": true,
-  "componentsCount": 12,
+  "componentsCount": 13,
   "registeredComponents": [
     {
       "symbol": "EcmdModalShell",
@@ -114,6 +114,15 @@
       "displayName": "Brushed Metal Button (Legacy Alias)",
       "importPath": "./src/components/EcmdBrushedMetalButton",
       "slots": []
+    },
+    {
+      "symbol": "EcmdAutomotivePaintSurface",
+      "name": "AutomotivePaintSurface",
+      "displayName": "Automotive Paint Surface (Clear-Coat & Chrome)",
+      "importPath": "./src/components/EcmdAutomotivePaintSurface",
+      "slots": [
+        "children"
+      ]
     }
   ],
   "imageGroupClassTokens": {
@@ -124,5 +133,5 @@
   },
   "livePages": [],
   "liveComponents": [],
-  "updatedAt": "2026-11-30T22:39:59.063Z"
+  "updatedAt": "2026-11-30T23:10:56.614Z"
 }
