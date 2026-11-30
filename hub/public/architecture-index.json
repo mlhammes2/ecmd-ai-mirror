@@ -1,12 +1,12 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-11-30T05:56:33.931Z",
+  "generatedAt": "2026-11-30T06:06:50.913Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 154,
     "registeredPlasmicComponents": 12,
     "mappedSupabaseTables": 30,
-    "keyScriptsCount": 15
+    "keyScriptsCount": 16
   },
   "routes": [],
   "plasmicComponents": [
@@ -96,6 +96,7 @@
     "scripts/run-ps-logged.ps1",
     "scripts/sync-4way.mjs",
     "scripts/sync-csv-catalog.mjs",
+    "scripts/sync-drive-bundles.mjs",
     "scripts/sync-plasmic-hydration.mjs",
     "scripts/sync-wix-vault.mjs",
     "scripts/update-pen-runner.mjs"
