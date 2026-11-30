@@ -960,7 +960,6 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
     },
     baseMetalTint: {
       type: "string",
-      defaultValue: "#A8ADB2",
       displayName: "Base Metal Tint",
     },
     highlightIntensity: {

@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type MetalFinishPreset = "steel" | "aluminum" | "graphite";
 
@@ -97,10 +97,10 @@ function toCssSize(val: string | number | undefined, fallback: string): string {
 export function EcmdBrushedMetalSurface({
   finishPreset = "steel",
   baseMetalTint,
-  highlightIntensity = 65,
-  sheenAngle = 110,
-  grainOpacity = 18,
-  bevelHighlight = 60,
+  highlightIntensity,
+  sheenAngle,
+  grainOpacity,
+  bevelHighlight,
   textColor,
   autoContrastText = true,
   borderRadius = 12,
@@ -111,13 +111,49 @@ export function EcmdBrushedMetalSurface({
   style,
 }: EcmdBrushedMetalSurfaceProps) {
   const uid = "ecmd-metal-" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const preset = METAL_FINISH_PRESETS[finishPreset] || METAL_FINISH_PRESETS.steel;
+  const activePresetKey: MetalFinishPreset =
+    finishPreset === "aluminum" || finishPreset === "graphite" ? finishPreset : "steel";
+  const preset = METAL_FINISH_PRESETS[activePresetKey];
+  const prevPresetRef = useRef<MetalFinishPreset>(activePresetKey);
 
-  const resolvedTint = (baseMetalTint && baseMetalTint.trim()) || preset.tint;
-  const resolvedHighlight = clampNum(highlightIntensity, preset.highlightIntensity, 0, 100) / 100;
-  const resolvedAngle = clampNum(sheenAngle, preset.sheenAngle, 0, 360);
-  const resolvedGrain = clampNum(grainOpacity, preset.grainOpacity, 0, 100) / 100;
-  const resolvedBevel = clampNum(bevelHighlight, preset.bevelHighlight, 0, 100) / 100;
+  // When finishPreset changes, use the new preset's values unless the user explicitly overrides a prop afterwards
+  const presetChanged = prevPresetRef.current !== activePresetKey;
+  useEffect(() => {
+    prevPresetRef.current = activePresetKey;
+  }, [activePresetKey]);
+
+  const rawTint = typeof baseMetalTint === "string" ? baseMetalTint.trim() : "";
+  const isLegacyDefaultTint = !rawTint || rawTint.toUpperCase() === "#A8ADB2";
+  const resolvedTint =
+    activePresetKey === "steel"
+      ? rawTint || preset.tint
+      : presetChanged || isLegacyDefaultTint
+        ? preset.tint
+        : rawTint;
+
+  const resolvedHighlightPct =
+    highlightIntensity !== undefined && !(presetChanged && highlightIntensity === 65)
+      ? clampNum(highlightIntensity, preset.highlightIntensity, 0, 100)
+      : preset.highlightIntensity;
+
+  const resolvedAngle =
+    sheenAngle !== undefined && !(presetChanged && sheenAngle === 110)
+      ? clampNum(sheenAngle, preset.sheenAngle, 0, 360)
+      : preset.sheenAngle;
+
+  const resolvedGrainPct =
+    grainOpacity !== undefined && !(presetChanged && grainOpacity === 18)
+      ? clampNum(grainOpacity, preset.grainOpacity, 0, 100)
+      : preset.grainOpacity;
+
+  const resolvedBevelPct =
+    bevelHighlight !== undefined && !(presetChanged && bevelHighlight === 60)
+      ? clampNum(bevelHighlight, preset.bevelHighlight, 0, 100)
+      : preset.bevelHighlight;
+
+  const resolvedHighlight = resolvedHighlightPct / 100;
+  const resolvedGrain = resolvedGrainPct / 100;
+  const resolvedBevel = resolvedBevelPct / 100;
 
   const resolvedText = useMemo(() => {
     if (textColor && textColor.trim()) return textColor.trim();
@@ -128,10 +164,13 @@ export function EcmdBrushedMetalSurface({
   }, [textColor, autoContrastText, resolvedTint, preset.text]);
 
   const cssBlock = useMemo(() => {
-    const bevelTop = `inset 0 1px 0 rgb(255 255 255 / ${resolvedBevel})`;
-    const bevelLeft = `inset 1px 0 0 rgb(255 255 255 / ${(resolvedBevel * 0.55).toFixed(3)})`;
-    const bevelBottom = "inset 0 -1px 0 #00000024";
-    const dropShadow = "0 3px 8px #00000018";
+    const topAlpha = Math.min(1, Number((resolvedBevel * 1.15).toFixed(3)));
+    const leftAlpha = Math.min(1, Number((resolvedBevel * 0.75).toFixed(3)));
+    const innerTopGlow = `inset 0 2px 3px rgba(255, 255, 255, ${(topAlpha * 0.55).toFixed(3)})`;
+    const bevelTop = `inset 0 1px 0 rgba(255, 255, 255, ${topAlpha})`;
+    const bevelLeft = `inset 1px 0 0 rgba(255, 255, 255, ${leftAlpha})`;
+    const bevelBottom = "inset 0 -1px 0 rgba(0, 0, 0, 0.24)";
+    const dropShadow = "0 4px 10px rgba(0, 0, 0, 0.16)";
 
     return `
 [data-ecmd-metal-id="${uid}"] {
@@ -147,8 +186,8 @@ export function EcmdBrushedMetalSurface({
   background-image:
     linear-gradient(0deg, #0000000c, #ffffff26 46%, #0000000a),
     linear-gradient(90deg, #00000030, transparent 22%, #ffffff36 35%, #00000026 55%, #ffffff28 76%, #00000026);
-  border: 1px solid #00000026;
-  box-shadow: ${bevelTop}, ${bevelLeft}, ${bevelBottom}, ${dropShadow};
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  box-shadow: ${bevelTop}, ${bevelLeft}, ${innerTopGlow}, ${bevelBottom}, ${dropShadow};
 }
 [data-ecmd-metal-id="${uid}"]::before,
 [data-ecmd-metal-id="${uid}"]::after {
@@ -185,7 +224,7 @@ export function EcmdBrushedMetalSurface({
   return (
     <div
       data-ecmd-metal-id={uid}
-      data-ecmd-finish={finishPreset}
+      data-ecmd-finish={activePresetKey}
       className={`ecmd-brushed-metal-surface ${className}`.trim()}
       style={rootStyle}
     >
