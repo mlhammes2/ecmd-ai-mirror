@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T00:19:06.833Z",
+  "updatedAt": "2026-12-01T00:21:12.554Z",
   "entries": {
     "EcmdBrushedSteelButton::tablet-1024": {
       "componentName": "EcmdBrushedSteelButton",
@@ -24728,7 +24728,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-12-01T00:19:06.812Z",
+      "updatedAt": "2026-12-01T00:21:12.531Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -26927,7 +26927,7 @@
                                       "borderRadius": "0px",
                                       "boxShadow": "none",
                                       "fontSize": "19px",
-                                      "fontWeight": "500",
+                                      "fontWeight": "400",
                                       "lineHeight": "28.5px",
                                       "textAlign": "left",
                                       "opacity": "1"
@@ -26991,7 +26991,7 @@
                                           "borderRadius": "0px",
                                           "boxShadow": "none",
                                           "fontSize": "19px",
-                                          "fontWeight": "500",
+                                          "fontWeight": "400",
                                           "lineHeight": "28.5px",
                                           "textAlign": "left",
                                           "opacity": "1"
@@ -27007,7 +27007,7 @@
                                             "disabled": false,
                                             "matchedThemeGroups": [],
                                             "rect": {
-                                              "width": 419,
+                                              "width": 415,
                                               "height": 80,
                                               "x": 486,
                                               "y": 1133
@@ -27055,7 +27055,7 @@
                                               "borderRadius": "0px",
                                               "boxShadow": "none",
                                               "fontSize": "19px",
-                                              "fontWeight": "500",
+                                              "fontWeight": "400",
                                               "lineHeight": "28.5px",
                                               "textAlign": "left",
                                               "opacity": "1"
@@ -27697,7 +27697,7 @@
       "artboardTag": "desktop-1440",
       "viewportMode": "desktop",
       "viewportWidthPx": 1440,
-      "updatedAt": "2026-12-01T00:19:06.817Z",
+      "updatedAt": "2026-12-01T00:21:12.536Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -29469,7 +29469,7 @@
                                                       "borderRadius": "0px",
                                                       "boxShadow": "none",
                                                       "fontSize": "19px",
-                                                      "fontWeight": "500",
+                                                      "fontWeight": "400",
                                                       "lineHeight": "28.5px",
                                                       "textAlign": "left",
                                                       "opacity": "1"
@@ -29533,7 +29533,7 @@
                                                           "borderRadius": "0px",
                                                           "boxShadow": "none",
                                                           "fontSize": "19px",
-                                                          "fontWeight": "500",
+                                                          "fontWeight": "400",
                                                           "lineHeight": "28.5px",
                                                           "textAlign": "left",
                                                           "opacity": "1"
@@ -29921,7 +29921,7 @@
           "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
           "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-          "detectedAt": "2026-12-01T00:19:06.815Z"
+          "detectedAt": "2026-12-01T00:21:12.535Z"
         }
       ],
       "key": "EcmdModalShell::desktop-1440"
