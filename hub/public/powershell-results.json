@@ -1,7 +1,7 @@
 {
-  "summary": "Command failed with exit code 1. See PowerShell output box.",
-  "updatedAt": "2026-11-30T16:25:49.1453722-07:00",
-  "exitCode": 1,
-  "output": "",
-  "source": "Upgrade Automotive Paint Surface v2 (Lamborghini Chalk Physics + Inline Hex & HSL Sliders)"
+  "updatedAt": "2026-11-30T17:19:07.6776117-07:00",
+  "summary": "Command failed with exit code 2. See PowerShell output box.",
+  "exitCode": 2,
+  "source": "Cascade Automotive Paint Text Attributes Into Child Containers",
+  "output": "Updated EcmdAutomotivePaintSurface.tsx with scoped child container text cascade\nsrc/components/EcmdAutomotivePaintSurface.tsx(666,51): error TS2339: Property 'font' does not exist on type 'EcmdAutomotivePaintSurfaceProps'."
 }

@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: checkout-payments — Cart, Checkout, Promo Codes, Discounts & Apple/Google Pay
-Updated: 2026-11-30T23:10:19.659Z
+Updated: 2026-12-01T00:20:46.102Z
 Mapped Supabase Tables: ecmd_wix_discounts, ecmd_wix_promo_codes
 
 ==================== FILE: src/components/EcmdDeviceGlobalContext.tsx (283L) ====================

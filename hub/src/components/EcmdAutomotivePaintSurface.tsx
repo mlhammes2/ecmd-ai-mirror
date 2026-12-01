@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { syncDeclarativeStickToAttributes } from "../lib/ecmdStickTo";
 import {
   AUTO_PAINT_PRESETS,
@@ -28,6 +28,12 @@ export interface EcmdAutomotivePaintSurfaceProps {
   minHeight?: string | number | undefined;
   textColor?: string | undefined;
   autoContrastText?: boolean | undefined;
+  cascadeTextToChildren?: boolean | undefined;
+  fontFamily?: string | undefined;
+  font?: string | undefined;
+  fontSize?: string | number | undefined;
+  fontWeight?: string | number | undefined;
+  lineHeight?: string | number | undefined;
   interactiveTiltGlare?: boolean | undefined;
   finishSettings?: AutoPaintFinishPopupConfig | string | undefined;
   bezelSettings?: AutoPaintBezelPopupConfig | string | undefined;
@@ -450,11 +456,17 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
     minHeight = 140,
     textColor,
     autoContrastText = true,
+    cascadeTextToChildren = true,
+    fontFamily,
+    fontSize,
+    fontWeight,
+    lineHeight,
     children,
     className = "",
     style,
   } = props;
 
+  const uid = "ecmd-autopaint-" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 420, h: 220 });
@@ -650,6 +662,80 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
     return "#F8FAFC";
   }, [textColor, autoContrastText, baseRgb]);
 
+  
+  const resolvedCascadeText = props.cascadeTextToChildren !== false;
+  const resolvedFontFamily = (fontFamily ?? props.font ?? "").trim();
+  const resolvedFontSizeCss =
+    fontSize !== undefined && String(fontSize).trim() !== ""
+      ? toCssMeasure(fontSize, "")
+      : "";
+  const resolvedFontWeightVal =
+    fontWeight !== undefined && String(fontWeight).trim() !== "" ? fontWeight : undefined;
+  const resolvedLineHeightVal =
+    lineHeight !== undefined && String(lineHeight).trim() !== "" ? lineHeight : undefined;
+
+  const cascadeContentStyle: CSSProperties = {
+    position: "relative",
+    zIndex: 1,
+    width: "100%",
+    height: "100%",
+    ...(resolvedCascadeText
+      ? {
+          color: "inherit",
+          ...(resolvedFontFamily && resolvedFontFamily !== "inherit" ? { fontFamily: resolvedFontFamily } : {}),
+          ...(resolvedFontSizeCss ? { fontSize: resolvedFontSizeCss } : {}),
+          ...(resolvedFontWeightVal !== undefined
+            ? { fontWeight: resolvedFontWeightVal as CSSProperties["fontWeight"] }
+            : {}),
+          ...(resolvedLineHeightVal !== undefined ? { lineHeight: resolvedLineHeightVal } : {}),
+        }
+      : {
+          color: "initial",
+        }),
+  };
+
+  const cascadeRulesCss = useMemo(() => {
+    if (!resolvedCascadeText) return "";
+    const declarations: string[] = [`color: ${resolvedTextColor} !important;`];
+    if (resolvedFontFamily && resolvedFontFamily !== "inherit") {
+      declarations.push(`font-family: ${resolvedFontFamily} !important;`);
+    }
+    if (resolvedFontSizeCss) {
+      declarations.push(`font-size: ${resolvedFontSizeCss} !important;`);
+    }
+    if (resolvedFontWeightVal !== undefined) {
+      declarations.push(`font-weight: ${String(resolvedFontWeightVal)} !important;`);
+    }
+    if (resolvedLineHeightVal !== undefined) {
+      declarations.push(`line-height: ${String(resolvedLineHeightVal)} !important;`);
+    }
+    const declText = declarations.join(" ");
+    return `
+/* ECMD_PAINT_TEXT_CASCADE_STYLE */
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"],
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > div,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > span,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > p,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > h1,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > h2,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > h3,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] > h4,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] .__wab_rich_text,
+[data-ecmd-autopaint-id="${uid}"] [data-ecmd-cascade-text="true"] .__wab_text {
+  ${declText}
+}
+`;
+  }, [
+    uid,
+    resolvedCascadeText,
+    resolvedTextColor,
+    resolvedFontFamily,
+    resolvedFontSizeCss,
+    resolvedFontWeightVal,
+    resolvedLineHeightVal,
+  ]);
+
+
   const shadowDepth = resolvedTransparent ? 0 : (bezCfg.dropShadowDepth ?? 26);
   const showFloorGlow = !resolvedTransparent && Boolean(bezCfg.floorReflection);
   const cssRadius = toCssMeasure(borderRadius, "28px");
@@ -667,6 +753,7 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
       {...(resolvedStickTo ? { "data-ecmd-stick-to": resolvedStickTo } : {})}
       data-ecmd-auto-paint-preset={activePresetKey}
       data-ecmd-bezel-mode={resolvedBezelMode}
+      data-ecmd-autopaint-id={uid}
       data-ecmd-transparent={resolvedTransparent ? "true" : "false"}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -725,7 +812,8 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
         />
       )}
 
-      <div style={{ position: "relative", zIndex: 1, width: "100%", height: "100%" }}>{children}</div>
+      {cascadeRulesCss && <style dangerouslySetInnerHTML={{ __html: cascadeRulesCss }} />}
+      <div data-ecmd-cascade-text={resolvedCascadeText ? "true" : "false"} style={cascadeContentStyle}>{children}</div>
     </div>
   );
 }

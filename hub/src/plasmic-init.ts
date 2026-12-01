@@ -1153,6 +1153,28 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
       defaultValue: true,
       displayName: "Auto Contrast Text",
     },
+    cascadeTextToChildren: {
+      type: "boolean",
+      defaultValue: true,
+      displayName: "Cascade Text Attributes to Children",
+    },
+    fontFamily: {
+      type: "string",
+      displayName: "Cascade Font Family",
+      placeholder: 'e.g. "DM Sans", sans-serif',
+    },
+    fontSize: {
+      type: "string",
+      displayName: "Cascade Font Size (px/rem)",
+    },
+    fontWeight: {
+      type: "string",
+      displayName: "Cascade Font Weight (400-800)",
+    },
+    lineHeight: {
+      type: "string",
+      displayName: "Cascade Line Height",
+    },
     lockPositionWhenSelected: {
       type: "boolean",
       defaultValue: false,
