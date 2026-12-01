@@ -1,4 +1,5 @@
 param(
+  [switch]$SyncCloud = $false,
   [Parameter(Mandatory = $true)]
   [string]$Command,
   [string]$Source = "PowerShell Runner",
@@ -64,6 +65,6 @@ $payload = @{
 } | ConvertTo-Json -Depth 4
 Set-Content -Path $outJson -Value $payload -Encoding UTF8 -Force
 exit $exitCode
-
+# [DISABLED FOR SPEED - C:\ ONLY] 
 if ($LASTEXITCODE -eq 0 -and (Test-Path 'scripts\sync-drive-bundles.mjs')) { node scripts/sync-drive-bundles.mjs | Out-Host }
 

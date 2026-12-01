@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T23:26:21.077Z",
-  "latestTurn": "TURN-163",
+  "generatedAt": "2026-12-01T23:47:21.701Z",
+  "latestTurn": "TURN-164",
   "counts": {
-    "totalFiles": 716,
-    "hubFiles": 570,
+    "totalFiles": 724,
+    "hubFiles": 578,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T23:26:06.578Z",
+    "exportedAt": "2026-12-01T23:47:08.294Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 148,
+        "row_count": 149,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -689,6 +689,12 @@
       "purpose": "Text/config file"
     },
     {
+      "path": "hub/public/wix-element-index.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-element-index.json",
+      "sizeBytes": 39208,
+      "purpose": "JSON data / config"
+    },
+    {
       "path": "hub/public/wix-legacy-vault/table__ecmd_brain.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_brain.json",
       "sizeBytes": 690955,
@@ -697,7 +703,7 @@
     {
       "path": "hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
-      "sizeBytes": 525597,
+      "sizeBytes": 526086,
       "purpose": "JSON data / config"
     },
     {
@@ -1259,6 +1265,12 @@
       "purpose": "exports: runSql, escapeSql, getCategory, getDescription, main"
     },
     {
+      "path": "hub/scripts/scan-wix-elements.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/scan-wix-elements.mjs",
+      "sizeBytes": 3682,
+      "purpose": "exports: regFile, addHit, scanSourceText, walkDir"
+    },
+    {
       "path": "hub/scripts/sync-wix-vault.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-wix-vault.mjs",
       "sizeBytes": 13172,
@@ -1579,16 +1591,23 @@
     },
     {
       "section": "hub",
+      "path": "hub/public/ai-pinned-focus.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-pinned-focus.json",
+      "sizeBytes": 51,
+      "purpose": "JSON data / config"
+    },
+    {
+      "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2359,
+      "sizeBytes": 2344,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 48783,
+      "sizeBytes": 49000,
       "purpose": "JSON data / config"
     },
     {
@@ -1910,7 +1929,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2881,
+      "sizeBytes": 2228,
       "purpose": "JSON data / config"
     },
     {
@@ -1938,7 +1957,14 @@
       "section": "hub",
       "path": "hub/public/supabase-micro-vault.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-micro-vault.json",
-      "sizeBytes": 525882,
+      "sizeBytes": 329254,
+      "purpose": "JSON data / config"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-element-index.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-element-index.json",
+      "sizeBytes": 39208,
       "purpose": "JSON data / config"
     },
     {
@@ -1952,7 +1978,7 @@
       "section": "hub",
       "path": "hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
-      "sizeBytes": 525597,
+      "sizeBytes": 526086,
       "purpose": "JSON data / config"
     },
     {
@@ -3154,6 +3180,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_errors_ts4111_and_schema.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_errors_ts4111_and_schema.mjs",
+      "sizeBytes": 3106,
+      "purpose": "exports: Errors"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_exact_3_lines.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_exact_3_lines.mjs",
       "sizeBytes": 3432,
@@ -3686,6 +3719,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_overhaul_fast_ai_errors_and_index.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_overhaul_fast_ai_errors_and_index.mjs",
+      "sizeBytes": 40280,
+      "purpose": "exports: regFile, addHit, scanSourceText, walkDir, findMatchingFilesInDir"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_polish_tests_and_supabase_snap.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_polish_tests_and_supabase_snap.mjs",
       "sizeBytes": 4766,
@@ -4155,6 +4195,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/ai-pin.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/ai-pin.mjs",
+      "sizeBytes": 3124,
+      "purpose": "exports: findMatchingFilesInDir"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/archive-wix-vault.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/archive-wix-vault.mjs",
       "sizeBytes": 10101,
@@ -4164,7 +4211,7 @@
       "section": "hub",
       "path": "hub/scripts/build-supabase-micro-vault.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/build-supabase-micro-vault.mjs",
-      "sizeBytes": 5612,
+      "sizeBytes": 5469,
       "purpose": "exports: slimRow, walkRunner"
     },
     {
@@ -4246,10 +4293,24 @@
     },
     {
       "section": "hub",
-      "path": "hub/scripts/run-ps-logged.ps1",
-      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/run-ps-logged.ps1",
+      "path": "hub/scripts/run-ps-logged.backup.ps1",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/run-ps-logged.backup.ps1",
       "sizeBytes": 2201,
       "purpose": "PowerShell automation script"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/run-ps-logged.ps1",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/run-ps-logged.ps1",
+      "sizeBytes": 2266,
+      "purpose": "PowerShell automation script"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/scan-wix-elements.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/scan-wix-elements.mjs",
+      "sizeBytes": 3682,
+      "purpose": "exports: regFile, addHit, scanSourceText, walkDir"
     },
     {
       "section": "hub",
@@ -4257,6 +4318,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-4way.mjs",
       "sizeBytes": 5104,
       "purpose": "exports: escapeSql, runSqlSafe, computeNextTurnCode, main"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/sync-cloud-now.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/sync-cloud-now.mjs",
+      "sizeBytes": 1640,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -4507,7 +4575,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdSupabaseMicroBoxes.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdSupabaseMicroBoxes.tsx",
-      "sizeBytes": 8697,
+      "sizeBytes": 12131,
       "purpose": "exports: EcmdSupabaseMicroBoxes"
     },
     {
@@ -5130,8 +5198,8 @@
       "section": "hub",
       "path": "hub/src/pages/Errors.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Errors.tsx",
-      "sizeBytes": 50175,
-      "purpose": "exports: UnifiedErrorsPayload, Errors"
+      "sizeBytes": 11724,
+      "purpose": "exports: Errors"
     },
     {
       "section": "hub",
@@ -6383,7 +6451,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 526086,
+      "sizeBytes": 526559,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

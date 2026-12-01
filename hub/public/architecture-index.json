@@ -1,12 +1,12 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T23:13:57.610Z",
+  "generatedAt": "2026-12-01T23:44:19.106Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 166,
     "registeredPlasmicComponents": 14,
     "mappedSupabaseTables": 30,
-    "keyScriptsCount": 18
+    "keyScriptsCount": 23
   },
   "routes": [],
   "plasmicComponents": [
@@ -96,7 +96,9 @@
     }
   ],
   "keyScripts": [
+    "scripts/ai-pin.mjs",
     "scripts/archive-wix-vault.mjs",
+    "scripts/build-supabase-micro-vault.mjs",
     "scripts/cms-dev-api.mjs",
     "scripts/diagnose-preview.ps1",
     "scripts/ecmd-caution-audit.mjs",
@@ -107,8 +109,11 @@
     "scripts/inspect-repeater-and-root.ps1",
     "scripts/inspect-repeater-impl.ps1",
     "scripts/ps-scout.ps1",
+    "scripts/run-ps-logged.backup.ps1",
     "scripts/run-ps-logged.ps1",
+    "scripts/scan-wix-elements.mjs",
     "scripts/sync-4way.mjs",
+    "scripts/sync-cloud-now.mjs",
     "scripts/sync-csv-catalog.mjs",
     "scripts/sync-drive-bundles.mjs",
     "scripts/sync-plasmic-hydration.mjs",
@@ -990,17 +995,15 @@
         },
         {
           "path": "src/pages/Errors.tsx",
-          "lines": 1178,
+          "lines": 278,
           "exports": [
             "Errors"
           ],
           "domIds": [
-            "#ecmd-errors-bar-copy-ps-btn",
-            "#ecmd-compiler-status",
-            "#ecmd-canvas-diagnostics",
-            "#ecmd-runtime-errors",
             "#ecmd-unified-errors-json",
-            "#ecmd-wix-router-map-json"
+            "#ecmd-wix-router-map-json",
+            "#ecmd-architecture-index-json",
+            "#ecmd-bootup-reminder-json"
           ]
         },
         {
@@ -1125,12 +1128,15 @@
         },
         {
           "path": "src/components/EcmdSupabaseMicroBoxes.tsx",
-          "lines": 128,
+          "lines": 340,
           "exports": [
             "EcmdSupabaseMicroBoxes"
           ],
           "domIds": [
-            "#ecmd-supabase-micro-scroll-vault",
+            "#ecmd-ai-vault-root",
+            "#ecmd-pinned-focus-box",
+            "#ecmd-active-brain-source",
+            "#ecmd-element-index-json",
             "#ecmd-micro-box-schema"
           ]
         },

@@ -24,27 +24,23 @@ const compactSchema = {};
 if (fs.existsSync(mirrorSchemaPath)) {
   try {
     const raw = JSON.parse(fs.readFileSync(mirrorSchemaPath, "utf8"));
-    if (Array.isArray(raw)) {
-      for (const r of raw) {
-        const t = r.table_name || r.table;
-        const c = r.column_name || r.column;
-        if (t && c) {
-          if (!compactSchema[t]) compactSchema[t] = [];
-          compactSchema[t].push(c);
+    const tableList = Array.isArray(raw) ? raw : Array.isArray(raw?.tables) ? raw.tables : null;
+    if (tableList) {
+      for (const tbl of tableList) {
+        const obj = typeof tbl === "string" ? JSON.parse(tbl) : tbl;
+        const tName = obj?.table_name || obj?.table;
+        if (!tName) continue;
+        if (Array.isArray(obj.columns)) {
+          compactSchema[tName] = obj.columns.map((c) => c.column_name || c.name || String(c));
+        } else if (obj.column_name) {
+          if (!compactSchema[tName]) compactSchema[tName] = [];
+          compactSchema[tName].push(obj.column_name);
         }
       }
     } else if (raw && typeof raw === "object") {
-      // Handle { tables: { tableName: { columns: [...] } } } or { tableName: [...] }
-      const rootObj = raw.tables && typeof raw.tables === "object" && !Array.isArray(raw.tables) ? raw.tables : raw;
-      for (const [k, v] of Object.entries(rootObj)) {
+      for (const [k, v] of Object.entries(raw)) {
         if (Array.isArray(v)) {
-          compactSchema[k] = v.map((col) =>
-            typeof col === "string" ? col : col.column_name || col.name || JSON.stringify(col)
-          );
-        } else if (v && typeof v === "object" && Array.isArray(v.columns)) {
-          compactSchema[k] = v.columns.map((col) =>
-            typeof col === "string" ? col : col.column_name || col.name || JSON.stringify(col)
-          );
+          compactSchema[k] = v.map((col) => (typeof col === "string" ? col : col.column_name || col.name || ""));
         }
       }
     }

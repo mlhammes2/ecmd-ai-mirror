@@ -5,6 +5,12 @@ interface OnDemandItem {
   url: string;
 }
 
+interface PinnedItem {
+  ref: string;
+  chars: number;
+  content: string;
+}
+
 interface MicroVaultPayload {
   generatedAt: string;
   schemaTableCount?: number;
@@ -14,35 +20,69 @@ interface MicroVaultPayload {
 }
 
 const BRAIN_BUNDLES: OnDemandItem[] = [
-  { label: "[Brain] packages-catalog (Packages, Vehicle, What's Included)", url: "/domain-bundles/ECMD_BRAIN_packages-catalog.txt" },
-  { label: "[Brain] navigation-layout (Header, Modals, Side Menu, StickTo)", url: "/domain-bundles/ECMD_BRAIN_navigation-layout.txt" },
-  { label: "[Brain] theme-materials (Site Themes, Steel, Auto Paint)", url: "/domain-bundles/ECMD_BRAIN_theme-materials.txt" },
-  { label: "[Brain] calendar-booking (Booking HQ & Calendar)", url: "/domain-bundles/ECMD_BRAIN_calendar-booking.txt" },
-  { label: "[Brain] checkout-payments (Cart, Promo, Discounts, Wallet)", url: "/domain-bundles/ECMD_BRAIN_checkout-payments.txt" },
-  { label: "[Brain] auth-crm (Auth Modal, Security, Profiles)", url: "/domain-bundles/ECMD_BRAIN_auth-crm.txt" },
-  { label: "[Brain] payroll-contractors (Detailers, Jobs, Dispatch)", url: "/domain-bundles/ECMD_BRAIN_payroll-contractors.txt" },
-  { label: "[Brain] ai-diagnostics (Workflow, Errors, Telemetry)", url: "/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt" },
-  { label: "[Brain] core-lib (Plasmic Init, MSB Variants, CmsStudio)", url: "/domain-bundles/ECMD_BRAIN_core-lib.txt" },
+  { label: "[Brain] packages-catalog", url: "/domain-bundles/ECMD_BRAIN_packages-catalog.txt" },
+  { label: "[Brain] navigation-layout", url: "/domain-bundles/ECMD_BRAIN_navigation-layout.txt" },
+  { label: "[Brain] theme-materials", url: "/domain-bundles/ECMD_BRAIN_theme-materials.txt" },
+  { label: "[Brain] calendar-booking", url: "/domain-bundles/ECMD_BRAIN_calendar-booking.txt" },
+  { label: "[Brain] checkout-payments", url: "/domain-bundles/ECMD_BRAIN_checkout-payments.txt" },
+  { label: "[Brain] auth-crm", url: "/domain-bundles/ECMD_BRAIN_auth-crm.txt" },
+  { label: "[Brain] payroll-contractors", url: "/domain-bundles/ECMD_BRAIN_payroll-contractors.txt" },
+  { label: "[Brain] ai-diagnostics", url: "/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt" },
+  { label: "[Brain] core-lib", url: "/domain-bundles/ECMD_BRAIN_core-lib.txt" },
 ];
 
 export function EcmdSupabaseMicroBoxes() {
   const [vault, setVault] = useState<MicroVaultPayload | null>(null);
+  const [elIndexJson, setElIndexJson] = useState<string>("{}");
+  const [elStats, setElStats] = useState<{ els: number; states: number; files: number }>({ els: 0, states: 0, files: 0 });
+  const [pinned, setPinned] = useState<PinnedItem[]>([]);
+  const [pinInput, setPinInput] = useState<string>("");
+  const [pinBusy, setPinBusy] = useState<boolean>(false);
   const [feederUrl, setFeederUrl] = useState<string>("");
   const [feederText, setFeederText] = useState<string>("");
   const [feederFilter, setFeederFilter] = useState<string>("");
 
-  const loadVault = () => {
-    fetch("/supabase-micro-vault.json?t=" + Date.now())
+  const refreshAll = () => {
+    const t = Date.now();
+    fetch("/supabase-micro-vault.json?t=" + t)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setVault(d))
+      .catch(() => {});
+
+    fetch("/wix-element-index.json?t=" + t)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d && typeof d === "object") setVault(d);
+        if (d) {
+          setElStats({ els: d.totalElements || 0, states: d.totalStates || 0, files: d.totalFilesIndexed || 0 });
+          setElIndexJson(JSON.stringify(d));
+        }
+      })
+      .catch(() => {});
+
+    fetch("/ai-pinned-focus.json?t=" + t)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.items)) setPinned(d.items);
       })
       .catch(() => {});
   };
 
   useEffect(() => {
-    loadVault();
+    refreshAll();
   }, []);
+
+  const triggerPin = async (terms: string[]) => {
+    setPinBusy(true);
+    try {
+      await fetch("/__ecmd_cms_api?action=pin_files", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ terms }),
+      });
+      refreshAll();
+    } catch {}
+    setPinBusy(false);
+  };
 
   const loadFeederTarget = (url: string) => {
     setFeederUrl(url);
@@ -50,120 +90,178 @@ export function EcmdSupabaseMicroBoxes() {
       setFeederText("");
       return;
     }
-    setFeederText("Loading " + url + "...");
     fetch(url + "?t=" + Date.now())
       .then((r) => (r.ok ? r.text() : "Failed to load " + url))
       .then((txt) => setFeederText(txt))
-      .catch((e) => setFeederText("Error: " + String(e)));
+      .catch((e) => setFeederText(String(e)));
   };
 
-  if (!vault) return null;
-  const tableEntries = Object.entries(vault.tables || {});
-  const allOnDemand = [...BRAIN_BUNDLES, ...(vault.onDemandFiles || [])];
+  const tableEntries = Object.entries(vault?.tables || {});
+  const allOnDemand = [...BRAIN_BUNDLES, ...(vault?.onDemandFiles || [])];
   const filteredOptions = feederFilter.trim()
     ? allOnDemand.filter((o) => o.label.toLowerCase().includes(feederFilter.trim().toLowerCase()))
     : allOnDemand;
 
   return (
-    <section
-      id="ecmd-supabase-micro-scroll-vault"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 10,
-      }}
-    >
-      {/* 1-Click On-Demand File / Brain / Wix Legacy Feeder */}
+    <section id="ecmd-ai-vault-root" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {/* POSITION #1: Priority Pinned Files + On-Demand Wix/Brain/Element Feeder */}
       <div
         style={{
-          padding: "10px 12px",
-          borderRadius: 10,
+          padding: "8px 10px",
+          borderRadius: 8,
           background: "#0B1520",
           border: "1px solid #14B8A6",
           display: "flex",
           flexDirection: "column",
-          gap: 8,
+          gap: 6,
         }}
       >
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-          <div style={{ fontSize: 11.5, fontWeight: 800, color: "#5EEAD4", letterSpacing: "0.04em" }}>
-            ⚡ ON-DEMAND AI SOURCE FEEDER (9 HUB BRAINS · 106 WIX LEGACY .JS FILES · HEAVY DB TABLES)
-          </div>
-          {feederUrl && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+          <span style={{ fontSize: 10.5, fontWeight: 800, color: "#5EEAD4" }}>
+            📌 PRIORITY PINNER (Element ID or Filename):
+          </span>
+          <input
+            type="text"
+            value={pinInput}
+            onChange={(e) => setPinInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && pinInput.trim()) {
+                void triggerPin(pinInput.trim().split(/[\s,]+/));
+              }
+            }}
+            placeholder="e.g. packageEditsLightboxState, cartEngine, fileSummary..."
+            style={{
+              flex: 1,
+              minWidth: 210,
+              background: "#060D14",
+              color: "#F8FAFC",
+              border: "1px solid #334155",
+              borderRadius: 5,
+              padding: "4px 8px",
+              fontSize: 11.5,
+            }}
+          />
+          <button
+            type="button"
+            disabled={pinBusy || !pinInput.trim()}
+            onClick={() => void triggerPin(pinInput.trim().split(/[\s,]+/))}
+            style={{
+              background: "#0D9488",
+              color: "#FFFFFF",
+              border: "none",
+              borderRadius: 5,
+              padding: "4px 10px",
+              fontSize: 11,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {pinBusy ? "Pinning..." : "Pin to Top"}
+          </button>
+          {pinned.length > 0 && (
             <button
               type="button"
-              onClick={() => loadFeederTarget("")}
+              onClick={() => {
+                setPinInput("");
+                void triggerPin([]);
+              }}
               style={{
                 background: "#7F1D1D",
                 color: "#FECACA",
                 border: "none",
                 borderRadius: 5,
-                padding: "3px 9px",
+                padding: "4px 8px",
                 fontSize: 11,
-                fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              ✕ Clear Loaded File
+              Clear ({pinned.length})
             </button>
           )}
-        </div>
-
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <input
             type="search"
             value={feederFilter}
             onChange={(e) => setFeederFilter(e.target.value)}
-            placeholder="Filter file/brain (e.g. fileWhatsIncluded, cartEngine, packages)..."
+            placeholder="Filter dropdown..."
             style={{
+              width: 130,
               background: "#060D14",
               color: "#F8FAFC",
               border: "1px solid #334155",
-              borderRadius: 6,
-              padding: "5px 9px",
-              fontSize: 12,
-              minWidth: 250,
+              borderRadius: 5,
+              padding: "4px 7px",
+              fontSize: 11,
             }}
           />
           <select
             value={feederUrl}
             onChange={(e) => loadFeederTarget(e.target.value)}
             style={{
-              flex: 1,
-              minWidth: 260,
+              maxWidth: 260,
               background: "#060D14",
               color: "#F8FAFC",
               border: "1px solid #334155",
-              borderRadius: 6,
-              padding: "5px 9px",
-              fontSize: 12,
+              borderRadius: 5,
+              padding: "4px 7px",
+              fontSize: 11,
             }}
           >
-            <option value="">-- Select any Brain, Wix .js file, or Heavy DB Table when AI asks ({filteredOptions.length}) --</option>
+            <option value="">Quick Load File ({filteredOptions.length})...</option>
             {filteredOptions.map((item) => (
               <option key={item.url} value={item.url}>
                 {item.label}
               </option>
             ))}
           </select>
+          {feederUrl && (
+            <button
+              type="button"
+              onClick={() => loadFeederTarget("")}
+              style={{ background: "#334155", color: "#F8FAFC", border: "none", borderRadius: 5, padding: "4px 7px", fontSize: 10.5, cursor: "pointer" }}
+            >
+              ✕
+            </button>
+          )}
         </div>
+
+        {pinned.length > 0 && (
+          <pre
+            id="ecmd-pinned-focus-box"
+            style={{
+              margin: 0,
+              maxHeight: 54,
+              overflow: "auto",
+              padding: 4,
+              borderRadius: 4,
+              background: "#04080F",
+              border: "1px solid #10B981",
+              fontSize: 7.5,
+              lineHeight: 1.15,
+              color: "#6EE7B7",
+              whiteSpace: "pre-wrap",
+              wordBreak: "break-all",
+            }}
+          >
+            {pinned.map((p) => `=== PINNED FILE: ${p.ref} (${p.chars} chars) ===\n${p.content}`).join("\n\n")}
+          </pre>
+        )}
 
         {feederText && (
           <pre
             id="ecmd-active-brain-source"
             style={{
               margin: 0,
-              maxHeight: 90,
+              maxHeight: 54,
               overflow: "auto",
-              padding: 6,
-              borderRadius: 6,
+              padding: 4,
+              borderRadius: 4,
               background: "#04080F",
-              border: "1px solid #1E293B",
-              fontSize: 8.5,
-              lineHeight: 1.2,
-              color: "#94A3B8",
+              border: "1px solid #38BDF8",
+              fontSize: 7.5,
+              lineHeight: 1.15,
+              color: "#7DD3FC",
               whiteSpace: "pre-wrap",
-              wordBreak: "break-word",
+              wordBreak: "break-all",
             }}
           >
             {feederText}
@@ -171,64 +269,64 @@ export function EcmdSupabaseMicroBoxes() {
         )}
       </div>
 
-      {/* Tiny 28px Micro-Scroll Boxes for ALL Live Supabase Tables + 57-Table Schema */}
+      {/* ALL MICRO-SCROLL BOXES (Site-Wide Element Index + 57-Table Schema + Live Supabase Tables) */}
       <div
         style={{
-          padding: "8px 10px",
-          borderRadius: 10,
+          padding: "6px 8px",
+          borderRadius: 8,
           background: "#070D17",
           border: "1px solid #1E293B",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-          <span style={{ fontSize: 10.5, fontWeight: 800, color: "#14B8A6", letterSpacing: "0.05em" }}>
-            0ms SUPABASE MICRO-BOXES ({tableEntries.length} LIVE TABLES + {vault.schemaTableCount ?? Object.keys(vault.schema || {}).length}-TABLE SCHEMA)
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+          <span style={{ fontSize: 10, fontWeight: 800, color: "#14B8A6" }}>
+            0ms AI MICRO-VAULT: {elStats.els} WIX/HUB ELEMENTS ({elStats.files} FILES) · {tableEntries.length} SUPABASE TABLES · {vault?.schemaTableCount ?? 57}-TABLE SCHEMA
           </span>
           <button
             type="button"
-            onClick={loadVault}
-            style={{
-              background: "#0F172A",
-              color: "#94A3B8",
-              border: "1px solid #334155",
-              borderRadius: 4,
-              padding: "2px 7px",
-              fontSize: 10,
-              cursor: "pointer",
-            }}
+            onClick={refreshAll}
+            style={{ background: "#0F172A", color: "#94A3B8", border: "1px solid #334155", borderRadius: 4, padding: "1px 6px", fontSize: 9.5, cursor: "pointer" }}
           >
-            ↻ Reload Vault
+            ↻ Reload Boxes
           </button>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(145px, 1fr))",
-            gap: 4,
-          }}
-        >
-          <div style={{ background: "#04080F", border: "1px solid #1E293B", borderRadius: 4, padding: 3 }}>
-            <div style={{ fontSize: 8.5, fontWeight: 700, color: "#5EEAD4" }}>schema (57 tables)</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(135px, 1fr))", gap: 4 }}>
+          {/* Box 0: Site-Wide Wix + Hub Element-to-File Index */}
+          <div style={{ background: "#04080F", border: "1px solid #0D9488", borderRadius: 4, padding: 3 }}>
+            <div style={{ fontSize: 8, fontWeight: 700, color: "#5EEAD4" }}>
+              wix+hub elements ({elStats.els})
+            </div>
             <pre
-              id="ecmd-micro-box-schema"
-              style={{ margin: 0, height: 24, overflow: "auto", fontSize: 7, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
+              id="ecmd-element-index-json"
+              style={{ margin: 0, height: 22, overflow: "auto", fontSize: 6.5, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
             >
-              {JSON.stringify(vault.schema)}
+              {elIndexJson}
             </pre>
           </div>
 
+          {/* Box 1: Compact 57-Table Schema */}
+          <div style={{ background: "#04080F", border: "1px solid #1E293B", borderRadius: 4, padding: 3 }}>
+            <div style={{ fontSize: 8, fontWeight: 700, color: "#5EEAD4" }}>
+              db_schema ({vault?.schemaTableCount ?? 57} tables)
+            </div>
+            <pre
+              id="ecmd-micro-box-schema"
+              style={{ margin: 0, height: 22, overflow: "auto", fontSize: 6.5, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
+            >
+              {JSON.stringify(vault?.schema || {})}
+            </pre>
+          </div>
+
+          {/* Boxes 2..N: Every Safe Supabase Table */}
           {tableEntries.map(([tName, rows]) => (
             <div key={tName} style={{ background: "#04080F", border: "1px solid #1E293B", borderRadius: 4, padding: 3 }}>
-              <div
-                style={{ fontSize: 8.5, fontWeight: 700, color: "#94A3B8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-                title={tName}
-              >
+              <div style={{ fontSize: 8, fontWeight: 700, color: "#94A3B8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={tName}>
                 {tName}
               </div>
               <pre
                 id={`ecmd-micro-table-${tName}`}
-                style={{ margin: 0, height: 24, overflow: "auto", fontSize: 7, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
+                style={{ margin: 0, height: 22, overflow: "auto", fontSize: 6.5, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
               >
                 {JSON.stringify(rows)}
               </pre>
