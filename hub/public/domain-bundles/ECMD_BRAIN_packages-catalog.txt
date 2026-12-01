@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
-Updated: 2026-12-01T22:12:44.982Z
+Updated: 2026-12-01T22:14:21.206Z
 Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
 
 ==================== FILE: src/components/EcmdPackagesRepeater.tsx (1051L) ====================
@@ -3300,23 +3300,6 @@ export function mergeSupabaseAndCsvPackages(
 
 
 ==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (803L) ====================
-
-function isStaticPlasmicDesignCanvas(doc: Document): boolean {
-  try {
-    const win = doc.defaultView || window;
-    const topHref = win.top?.location?.href || "";
-    if (topHref.includes("studio.plasmic.app")) {
-      // Allow clicks when Plasmic Studio's Interactive mode is toggled ON, block only if static canvas
-      const playActive = win.top?.document?.querySelector('[data-test-id="interactive-switch"][aria-checked="true"], button[title*="Stop interactive"]');
-      if (!playActive && doc.querySelector(".__wab_placeholder__tag")) {
-        return false; // Click handlers only fire in Interactive mode anyway; safe to allow click-triggered opens
-      }
-    }
-  } catch {
-    // cross-originstudio frame
-  }
-  return false;
-}
 export interface WhatsIncludedRow {
   _id: string;
   title: string;
@@ -3335,6 +3318,12 @@ export interface ActiveWhatsIncludedPayload {
   packageLevel: string;
   detailType: "Interior" | "Exterior" | "Full";
   title?: string;
+}
+
+export interface WhatsIncludedStepItem {
+  _id: string;
+  title: string;
+  description: string;
 }
 
 const CSV_URL = "/data/wix-cms-exports/What_s+Included+(Auto).csv";
@@ -3400,10 +3389,25 @@ function parseCsvRows(csvText: string): WhatsIncludedRow[] {
       for (const k of keys) {
         if (rec[k] !== undefined && rec[k] !== "") return rec[k]!;
       }
+      // Case-insensitive fallback for Overview01..07 / OverviewT01..07
+      const lowerMap = new Map(Object.entries(rec).map(([rk, rv]) => [rk.toLowerCase(), rv]));
+      for (const k of keys) {
+        const hit = lowerMap.get(k.toLowerCase());
+        if (hit !== undefined && hit !== "") return hit;
+      }
       return "";
     };
+
+    const normalizedSteps: Record<string, string> = {};
+    for (let i = 1; i <= 7; i++) {
+      const numKey = String(i).padStart(2, "0");
+      normalizedSteps[`overviewT${numKey}`] = pick(`overviewT${numKey}`, `OverviewT${numKey}`);
+      normalizedSteps[`overview${numKey}`] = pick(`overview${numKey}`, `Overview${numKey}`);
+    }
+
     rows.push({
       ...rec,
+      ...normalizedSteps,
       _id: pick("_id", "ID", "id") || `wi_${r}`,
       title: pick("title", "Title"),
       buttonTitle: pick("buttonTitle", "Button Title", "title", "Title"),
@@ -3438,23 +3442,116 @@ export async function loadWhatsIncludedData(): Promise<WhatsIncludedRow[]> {
   return inflightLoad;
 }
 
-let lastTrackedDetailType: "Interior" | "Exterior" | "Full" = "Full";
-let lastTrackedIsClassic = true;
+/**
+ * Resolves Wix video URIs like:
+ * wix:video://v1/694137_c6e8dc5da39a4882ac6e7d038a0d4d72/08-15-26%20muted%20ceramic.mp4#posterUri=694137_...f000.jpg
+ * into playable static MP4 & poster URLs.
+ */
+export function resolveWixVideoUrls(raw?: string | null): { src: string; poster: string } {
+  const s = String(raw || "").trim();
+  if (!s) return { src: "", poster: "" };
+  if (s.startsWith("http://") || s.startsWith("https://") || s.startsWith("/")) {
+    return { src: s, poster: "" };
+  }
+  if (s.toLowerCase().startsWith("wix:video://v1/")) {
+    const [pathPart = "", hashPart = ""] = s.slice("wix:video://v1/".length).split("#");
+    const videoId = pathPart.split("/")[0]?.trim() || "";
+    let poster = "";
+    const posterMatch = hashPart.match(/posterUri=([^&]+)/i);
+    if (posterMatch?.[1]) {
+      poster = `https://static.wixstatic.com/media/${decodeURIComponent(posterMatch[1])}`;
+    }
+    const src = videoId ? `https://video.wixstatic.com/video/${videoId}/720p/mp4/file.mp4` : "";
+    return { src, poster };
+  }
+  return { src: "", poster: "" };
+}
+
+function stripHtmlTags(raw?: string): string {
+  if (!raw) return "";
+  return raw
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>|<\/div>|<\/li>/gi, "\n")
+    .replace(/<[^>]*>?/gm, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&ndash;/gi, "–")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function formatTextToBulletsHtml(rawText?: string): string {
+  const pureText = stripHtmlTags(rawText);
+  if (!pureText) return "";
+  const cleanLines = pureText
+    .split("\n")
+    .map((line) => line.replace(/^[•\-*]\s*/, "").trim())
+    .filter(Boolean);
+  if (cleanLines.length === 0) return "";
+  const listItems = cleanLines
+    .map((line) => {
+      const escaped = line
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return `<li style="margin-bottom: 10px;">${escaped}</li>`;
+    })
+    .join("");
+  return `<ul style="margin: 0; padding-left: 18px; list-style-type: disc;">${listItems}</ul>`;
+}
+
+function dispatchMsbState(
+  doc: Document,
+  stateName: string,
+  direction: "auto" | "forward" | "backward" = "auto",
+  msbId = "mainLightboxMsb"
+): void {
+  const ev = new CustomEvent("ecmd-msb-set-state", {
+    detail: { msbId, state: stateName, direction },
+  });
+  doc.defaultView?.dispatchEvent(ev);
+  if (typeof window !== "undefined" && window !== doc.defaultView) {
+    window.dispatchEvent(ev);
+  }
+}
+
+function setNodeExpanded(el: HTMLElement | null, expanded: boolean): void {
+  if (!el) return;
+  if (expanded) {
+    el.style.removeProperty("display");
+    el.removeAttribute("hidden");
+    el.setAttribute("data-ecmd-collapsed", "false");
+  } else {
+    el.style.setProperty("display", "none", "important");
+    el.setAttribute("hidden", "true");
+    el.setAttribute("data-ecmd-collapsed", "true");
+  }
+}
 
 function setNodesExpanded(doc: Document, selectors: string, expanded: boolean): void {
-  const nodes = Array.from(doc.querySelectorAll<HTMLElement>(selectors));
-  nodes.forEach((el) => {
-    if (expanded) {
-      el.style.removeProperty("display");
-      el.removeAttribute("hidden");
-      el.setAttribute("data-ecmd-collapsed", "false");
-    } else {
-      el.style.setProperty("display", "none", "important");
-      el.setAttribute("hidden", "true");
-      el.setAttribute("data-ecmd-collapsed", "true");
-    }
-  });
+  Array.from(doc.querySelectorAll<HTMLElement>(selectors)).forEach((el) =>
+    setNodeExpanded(el, expanded)
+  );
 }
+
+function setLeafTextContent(el: HTMLElement, text: string): void {
+  const leaves = Array.from(el.querySelectorAll<HTMLElement>("span, p, div, h1, h2, h3, h4, h5, h6")).filter(
+    (n) => n.children.length === 0
+  );
+  if (leaves.length > 0) {
+    leaves[0]!.textContent = text;
+  } else {
+    el.textContent = text;
+  }
+}
+
+let lastTrackedDetailType: "Interior" | "Exterior" | "Full" = "Full";
+let lastTrackedIsClassic = true;
+let activeDetailedWiItem: WhatsIncludedRow | null = null;
 
 function resolveSideColumnTargets(
   doc: Document,
@@ -3465,7 +3562,6 @@ function resolveSideColumnTargets(
   const explicit = Array.from(doc.querySelectorAll<HTMLElement>(explicitSelector));
   const targets = new Set<HTMLElement>();
 
-  // If explicit #interiorFlexItem / #exteriorFlexItem exists, also check if it's wrapped inside a Plasmic Responsive Column cell that doesn't contain the other repeater
   explicit.forEach((el) => {
     targets.add(el);
     const parent = el.parentElement;
@@ -3476,7 +3572,6 @@ function resolveSideColumnTargets(
 
   if (targets.size > 0) return Array.from(targets);
 
-  // Automatic fallback: walk up from #repInterior / #repFullInterior until right below the shared row container that holds BOTH repeaters!
   const reps = Array.from(doc.querySelectorAll<HTMLElement>(repSelector));
   reps.forEach((rep) => {
     let cur: HTMLElement | null = rep;
@@ -3527,18 +3622,8 @@ export function syncWhatsIncludedFlexAndNotice(
   const intRepSel = '[id="repInterior"], [id="repFullInterior"], .repInterior, .repFullInterior';
   const extRepSel = '[id="repExterior"], [id="repFullExterior"], .repExterior, .repFullExterior';
 
-  const intCols = resolveSideColumnTargets(
-    doc,
-    '[id="interiorFlexItem"], .interiorFlexItem',
-    intRepSel,
-    extRepSel
-  );
-  const extCols = resolveSideColumnTargets(
-    doc,
-    '[id="exteriorFlexItem"], .exteriorFlexItem',
-    extRepSel,
-    intRepSel
-  );
+  const intCols = resolveSideColumnTargets(doc, '[id="interiorFlexItem"], .interiorFlexItem', intRepSel, extRepSel);
+  const extCols = resolveSideColumnTargets(doc, '[id="exteriorFlexItem"], .exteriorFlexItem', extRepSel, intRepSel);
 
   applyColumnVisibilityAndStretch(intCols, showInterior, showInterior && !showExterior);
   applyColumnVisibilityAndStretch(extCols, showExterior, showExterior && !showInterior);
@@ -3555,7 +3640,8 @@ const templateCache = new WeakMap<HTMLElement, HTMLElement>();
 function renderRepeaterItems<T>(
   container: HTMLElement,
   items: T[],
-  populate: (itemEl: HTMLElement, data: T, index: number) => void
+  populate: (itemEl: HTMLElement, data: T, index: number) => void,
+  fallbackTag: "button" | "div" = "button"
 ): void {
   let template = templateCache.get(container);
   if (!template) {
@@ -3573,6 +3659,16 @@ function renderRepeaterItems<T>(
       node = template.cloneNode(true) as HTMLElement;
       node.removeAttribute("id");
       node.setAttribute("data-ecmd-rep-item", String(idx));
+    } else if (fallbackTag === "div") {
+      node = container.ownerDocument.createElement("div");
+      node.style.cssText = "display:flex;flex-direction:column;gap:6px;padding:8px 0;";
+      const t = container.ownerDocument.createElement("div");
+      t.id = "overviewTitle";
+      t.style.fontWeight = "700";
+      const d = container.ownerDocument.createElement("div");
+      d.id = "overviewDescription";
+      node.appendChild(t);
+      node.appendChild(d);
     } else {
       node = container.ownerDocument.createElement("button");
       node.setAttribute("type", "button");
@@ -3600,6 +3696,177 @@ function setRepeaterButtonLabel(root: HTMLElement, selector: string, label: stri
   return btn;
 }
 
+/**
+ * Hydrates the inclusionInfo (State 2) DOM inside mainLightboxMsb — 1:1 parity with Wix fileWhatsIncludedG.js
+ */
+export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): boolean {
+  const titleNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="titleWiG"], .titleWiG'));
+  const introNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="introWiG"], .introWiG'));
+  const stepsReps = Array.from(
+    doc.querySelectorAll<HTMLElement>('[id="whatsIncludedStepsRep"], .whatsIncludedStepsRep')
+  );
+  const videoBoxes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiGBox"], .videoWiGBox'));
+  const videoNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiG"], .videoWiG'));
+
+  if (
+    titleNodes.length === 0 &&
+    introNodes.length === 0 &&
+    stepsReps.length === 0 &&
+    videoNodes.length === 0
+  ) {
+    return false;
+  }
+
+  const resolvedTitle = itemData.title || itemData.buttonTitle || "Details";
+  titleNodes.forEach((n) => setLeafTextContent(n, resolvedTitle));
+
+  const cleanIntro = stripHtmlTags(itemData.intro || "");
+  introNodes.forEach((n) => {
+    setLeafTextContent(n, cleanIntro);
+    setNodeExpanded(n, Boolean(cleanIntro));
+  });
+
+  // Extract up to 7 overview steps (OverviewT01..07 + Overview01..07)
+  const extractedSteps: WhatsIncludedStepItem[] = [];
+  for (let i = 1; i <= 7; i++) {
+    const numKey = String(i).padStart(2, "0");
+    const titleVal = String(itemData[`overviewT${numKey}`] || itemData[`OverviewT${numKey}`] || "").trim();
+    const descVal = String(itemData[`overview${numKey}`] || itemData[`Overview${numKey}`] || "").trim();
+    if (titleVal !== "" || descVal !== "") {
+      extractedSteps.push({
+        _id: `step_${itemData._id}_${numKey}`,
+        title: stripHtmlTags(titleVal),
+        description: descVal,
+      });
+    }
+  }
+
+  stepsReps.forEach((rep) => {
+    if (extractedSteps.length > 0) {
+      setNodeExpanded(rep, true);
+      renderRepeaterItems(
+        rep,
+        extractedSteps,
+        (rowEl, step) => {
+          const tEl = rowEl.querySelector<HTMLElement>('[id="overviewTitle"], .overviewTitle');
+          if (tEl) {
+            if (step.title) {
+              setLeafTextContent(tEl, step.title);
+              setNodeExpanded(tEl, true);
+            } else {
+              setLeafTextContent(tEl, "");
+              setNodeExpanded(tEl, false);
+            }
+          }
+          const dEl = rowEl.querySelector<HTMLElement>('[id="overviewDescription"], .overviewDescription');
+          if (dEl) {
+            const bulletsHtml = formatTextToBulletsHtml(step.description);
+            if (bulletsHtml) {
+              dEl.innerHTML = bulletsHtml;
+              setNodeExpanded(dEl, true);
+            } else {
+              dEl.innerHTML = "";
+              setNodeExpanded(dEl, false);
+            }
+          }
+        },
+        "div"
+      );
+    } else {
+      setNodeExpanded(rep, false);
+    }
+  });
+
+  // Video handling (wix:video://v1/... or direct MP4 URL)
+  const { src: videoUrl, poster } = resolveWixVideoUrls(itemData.video);
+  if (videoUrl) {
+    videoBoxes.forEach((box) => setNodeExpanded(box, true));
+    videoNodes.forEach((vNode) => {
+      setNodeExpanded(vNode, true);
+      let vidEl: HTMLVideoElement | null =
+        vNode instanceof HTMLVideoElement ? vNode : vNode.querySelector("video");
+      if (!vidEl) {
+        vidEl = doc.createElement("video");
+        vidEl.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;";
+        vNode.innerHTML = "";
+        vNode.appendChild(vidEl);
+      }
+      vidEl.muted = true;
+      vidEl.defaultMuted = true;
+      vidEl.playsInline = true;
+      vidEl.loop = true;
+      vidEl.controls = true;
+      if (poster) vidEl.poster = poster;
+      if (vidEl.src !== videoUrl) {
+        vidEl.src = videoUrl;
+      }
+      vidEl.play().catch(() => {});
+    });
+  } else {
+    videoNodes.forEach((vNode) => {
+      const vidEl = vNode instanceof HTMLVideoElement ? vNode : vNode.querySelector("video");
+      if (vidEl) {
+        try {
+          vidEl.pause();
+        } catch {}
+      }
+      setNodeExpanded(vNode, false);
+    });
+    videoBoxes.forEach((box) => setNodeExpanded(box, false));
+  }
+
+  // Reset scrollboxWiG to top just like Wix
+  const scrollBoxes = Array.from(doc.querySelectorAll<HTMLElement>('[id="scrollboxWiG"], .scrollboxWiG'));
+  scrollBoxes.forEach((sb) => {
+    sb.scrollTop = 0;
+  });
+
+  return true;
+}
+
+/**
+ * Universal openDetailedWiPopup (1:1 Wix fileWhatsIncludedG.js parity):
+ * Saves returnBreadcrumb ("whatsIncludeState"), switches mainLightboxMsb -> "inclusionInfo",
+ * and hydrates #titleWiG, #introWiG, #whatsIncludedStepsRep, #videoWiG as soon as State 2 mounts.
+ */
+export function openDetailedWiPopup(
+  doc: Document,
+  itemData: WhatsIncludedRow,
+  breadcrumb = "whatsIncludeState"
+): void {
+  activeDetailedWiItem = itemData;
+  try {
+    window.sessionStorage.setItem("returnBreadcrumb", breadcrumb);
+  } catch {}
+
+  // Switch Container: Variants (mainLightboxMsb) to inclusionInfo (State 2)
+  dispatchMsbState(doc, "inclusionInfo", "forward", "mainLightboxMsb");
+
+  // Paint immediately if already mounted, plus retry across transition frames (halfDuration ~120-260ms)
+  if (!paintDetailedWiDom(doc, itemData)) {
+    const delays = [40, 140, 270, 420];
+    delays.forEach((ms) => {
+      setTimeout(() => {
+        if (activeDetailedWiItem === itemData) {
+          paintDetailedWiDom(doc, itemData);
+        }
+      }, ms);
+    });
+  }
+}
+
+export function returnFromDetailedWiPopup(doc: Document): void {
+  let targetState = "whatsIncludeState";
+  try {
+    targetState = window.sessionStorage.getItem("returnBreadcrumb") || "whatsIncludeState";
+  } catch {}
+  activeDetailedWiItem = null;
+  dispatchMsbState(doc, targetState, "backward", "mainLightboxMsb");
+  setTimeout(() => {
+    applyPendingWhatsIncludedDom(doc);
+  }, 160);
+}
+
 function paintWhatsIncludedDom(
   doc: Document,
   safeType: "Interior" | "Exterior" | "Full",
@@ -3619,13 +3886,35 @@ function paintWhatsIncludedDom(
 
   repInteriors.forEach((repInterior) => {
     renderRepeaterItems(repInterior, interiorItems, (el, item) => {
-      setRepeaterButtonLabel(el, '#buttonInterior, #buttonFullInterior, .buttonInterior, .buttonFullInterior', item.buttonTitle || item.title);
+      el.setAttribute("data-ecmd-wi-item-id", item._id);
+      const btn = setRepeaterButtonLabel(
+        el,
+        "#buttonInterior, #buttonFullInterior, .buttonInterior, .buttonFullInterior",
+        item.buttonTitle || item.title
+      );
+      btn.setAttribute("data-ecmd-wi-item-id", item._id);
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openDetailedWiPopup(doc, item, "whatsIncludeState");
+      });
     });
   });
 
   repExteriors.forEach((repExterior) => {
     renderRepeaterItems(repExterior, exteriorItems, (el, item) => {
-      setRepeaterButtonLabel(el, '#buttonExterior, #buttonFullExterior, .buttonExterior, .buttonFullExterior', item.buttonTitle || item.title);
+      el.setAttribute("data-ecmd-wi-item-id", item._id);
+      const btn = setRepeaterButtonLabel(
+        el,
+        "#buttonExterior, #buttonFullExterior, .buttonExterior, .buttonFullExterior",
+        item.buttonTitle || item.title
+      );
+      btn.setAttribute("data-ecmd-wi-item-id", item._id);
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openDetailedWiPopup(doc, item, "whatsIncludeState");
+      });
     });
   });
 
@@ -3642,7 +3931,11 @@ interface PendingWiPaint {
 let pendingWiPaint: PendingWiPaint | null = null;
 
 export function applyPendingWhatsIncludedDom(doc?: Document | null): boolean {
-  if (!doc || !pendingWiPaint) return false;
+  if (!doc) return false;
+  if (activeDetailedWiItem) {
+    paintDetailedWiDom(doc, activeDetailedWiItem);
+  }
+  if (!pendingWiPaint) return false;
   const { safeType, isClassic, interiorItems, exteriorItems } = pendingWiPaint;
   return paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
 }
@@ -3659,6 +3952,7 @@ export async function openWhatsIncludedModal(
 
   lastTrackedDetailType = safeType;
   lastTrackedIsClassic = isClassic;
+  activeDetailedWiItem = null;
 
   const inclusions = allData.filter((item) =>
     String(item.whatsIncluded || "").toLowerCase().includes(safeLevel)
@@ -3673,6 +3967,9 @@ export async function openWhatsIncludedModal(
     .sort((a, b) => String(a.sort || "").localeCompare(String(b.sort || "")));
 
   pendingWiPaint = { safeType, isClassic, interiorItems, exteriorItems };
+
+  // Ensure Container: Variants resets to whatsIncludeState (State 1) whenever modal opens fresh
+  dispatchMsbState(doc, "whatsIncludeState", "backward", "mainLightboxMsb");
 
   const ev = new CustomEvent("ecmd-open-whats-included-modal", {
     detail: {
@@ -3691,15 +3988,11 @@ export async function openWhatsIncludedModal(
 
   const painted = paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
   if (!painted) {
-    const retry = () => {
-      if (!paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems)) {
-        setTimeout(() => {
-          paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
-        }, 80);
-      }
-    };
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(retry);
-    else setTimeout(retry, 30);
+    [35, 120, 260].forEach((ms) => {
+      setTimeout(() => {
+        paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
+      }, ms);
+    });
   }
 }
 
@@ -3752,6 +4045,33 @@ export function startWhatsIncludedDomEngine(doc?: Document | null): () => void {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
 
+    // Back button inside inclusionInfo -> return to whatsIncludeState
+    if (
+      target.closest(
+        '[id="backButtonWiG"], .backButtonWiG, [id="wiBackBtn"], .wiBackBtn, [data-ecmd-wi-back]'
+      )
+    ) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      returnFromDetailedWiPopup(doc);
+      return;
+    }
+
+    // Delegated fallback if an inclusion or add-on button with data-ecmd-wi-item-id was clicked
+    const itemBtn = target.closest<HTMLElement>("[data-ecmd-wi-item-id]");
+    if (itemBtn) {
+      const itemId = itemBtn.getAttribute("data-ecmd-wi-item-id");
+      if (itemId && cachedRows) {
+        const hit = cachedRows.find((r) => r._id === itemId);
+        if (hit) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openDetailedWiPopup(doc, hit, "whatsIncludeState");
+          return;
+        }
+      }
+    }
+
     if (target.closest('[id="packageRepExteriorButton"], .packageRepExteriorButton, [id="scopeExteriorBtn"]')) {
       lastTrackedDetailType = "Exterior";
       if (pendingWiPaint) pendingWiPaint.safeType = "Exterior";
@@ -3771,7 +4091,9 @@ export function startWhatsIncludedDomEngine(doc?: Document | null): () => void {
       return;
     }
 
-    const trigger = target.closest('[id="packageRepWhatsIncluded"], .packageRepWhatsIncluded, [id="whatsIncludedBtn"], [data-ecmd-whats-included-trigger]') as HTMLElement | null;
+    const trigger = target.closest(
+      '[id="packageRepWhatsIncluded"], .packageRepWhatsIncluded, [id="whatsIncludedBtn"], [data-ecmd-whats-included-trigger]'
+    ) as HTMLElement | null;
     if (!trigger) return;
     const pkg = detectPackageFromCardOrTrigger(trigger);
     void openWhatsIncludedModal(doc, pkg);

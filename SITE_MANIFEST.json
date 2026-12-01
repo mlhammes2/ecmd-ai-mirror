@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T22:13:41.897Z",
+  "generatedAt": "2026-12-01T22:14:37.357Z",
   "latestTurn": "TURN-155",
   "counts": {
-    "totalFiles": 614,
-    "hubFiles": 468,
+    "totalFiles": 615,
+    "hubFiles": 469,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T22:13:28.875Z",
+    "exportedAt": "2026-12-01T22:14:23.055Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -547,7 +547,7 @@
     {
       "path": "hub/public/data/wix-cms-exports/AI+Capabilities+&+Rules.csv",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/AI%2BCapabilities%2B%26%2BRules.csv",
-      "sizeBytes": 11066,
+      "sizeBytes": 11425,
       "purpose": "Text/config file"
     },
     {
@@ -973,7 +973,7 @@
       "section": "hub",
       "path": "hub/AGENTS.md",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/AGENTS.md",
-      "sizeBytes": 30333,
+      "sizeBytes": 30494,
       "purpose": "Markdown documentation"
     },
     {
@@ -1064,7 +1064,7 @@
       "section": "hub",
       "path": "hub/public/data/wix-cms-exports/AI+Capabilities+&+Rules.csv",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/AI%2BCapabilities%2B%26%2BRules.csv",
-      "sizeBytes": 11066,
+      "sizeBytes": 11425,
       "purpose": "Text/config file"
     },
     {
@@ -1253,7 +1253,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 650203,
+      "sizeBytes": 650559,
       "purpose": "Text/config file"
     },
     {
@@ -1267,7 +1267,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 159521,
+      "sizeBytes": 170376,
       "purpose": "Text/config file"
     },
     {
@@ -1337,7 +1337,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 11384,
+      "sizeBytes": 13082,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1351,14 +1351,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1583343,
+      "sizeBytes": 2230373,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2734,
+      "sizeBytes": 3005,
       "purpose": "JSON data / config"
     },
     {
@@ -1386,7 +1386,7 @@
       "section": "hub",
       "path": "hub/README.md",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/README.md",
-      "sizeBytes": 2202,
+      "sizeBytes": 2363,
       "purpose": "Markdown documentation"
     },
     {
@@ -2746,6 +2746,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_update_workflow_bootup.mjs",
       "sizeBytes": 8136,
       "purpose": "exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_update_wpm_bootup_rule.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_update_wpm_bootup_rule.mjs",
+      "sizeBytes": 4283,
+      "purpose": "Code module"
     },
     {
       "section": "hub",

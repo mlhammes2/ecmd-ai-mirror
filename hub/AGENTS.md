@@ -79,8 +79,8 @@ use the editor.
 
 ## Named Workflow Term: `Wix Parity Migration` (`WPM`)
 
-Whenever the user invokes **`Wix Parity Migration`** (or **`WPM`**) and names a feature, legacy Wix JS file (e.g., `fileWhatsIncludedG.js`, `fileSummary.js`), or Wix `$w("#...")` element IDs, execute this exact 3-step workflow:
+Whenever the user invokes **`Wix Parity Migration`** (or **`WPM`**) and provides a function description, legacy Wix JS file (e.g., `fileWhatsIncludedG.js`, `fileSummary.js`), or Wix `$w("#...")` element names, execute this exact 3-step workflow:
 
-1. **Plasmic Element IDs Table:** Extract and list every exact HTML `id` the user needs to assign on Plasmic elements/slots, paired with its expand/collapse and data role.
+1. **Copy-Paste Plasmic Element IDs List (Mandatory First Output):** Immediately provide a clean, ready-to-paste list of exact HTML `id` strings (stripped of `#` prefixes) so the user can paste them straight into Plasmic's **HTML attributes → ID** field, paired with each element's role and expand/collapse rule.
 2. **1:1 Behavior & State Engine:** Port the exact Wix click handlers, `Container: Variants` (`ecmd-msb-set-state`) transitions, `returnBreadcrumb` navigation, bullet/HTML formatting, and conditional expand/collapse logic into TypeScript.
 3. **CMS / Media Data Wiring:** Bind the matching CSV / Supabase columns in `/data/wix-cms-exports/` (automatically resolving `wix:image://v1/...` and `wix:video://v1/...` URIs).
