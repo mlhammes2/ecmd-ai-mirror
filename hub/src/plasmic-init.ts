@@ -1161,12 +1161,12 @@ registerEcmdComponent(EcmdBrushedMetalSurface, {
     },
     autoContrastText: {
       type: "boolean",
-      defaultValue: true,
+      defaultValue: false,
       displayName: "Auto Contrast Text",
     },
     cascadeTextToChildren: {
       type: "boolean",
-      defaultValue: true,
+      defaultValue: false,
       displayName: "Cascade Text Attributes to Children",
     },
     fontFamily: {
@@ -1359,7 +1359,20 @@ registerEcmdComponent(EcmdAutomotivePaintSurface, {
 registerEcmdComponent(EcmdMsbContainer, {
   name: "EcmdMsbContainer",
   displayName: "Container: Variants",
-  styleSections: true,
+  styleSections: [
+    "visibility",
+    "sizing",
+    "spacing",
+    "position",
+    "layout",
+    "overflow",
+    "background",
+    "border",
+    "shadows",
+    "effects",
+    "transitions",
+    "transform",
+  ] as any,
   defaultStyles: {
     display: "flex",
     flexDirection: "column",

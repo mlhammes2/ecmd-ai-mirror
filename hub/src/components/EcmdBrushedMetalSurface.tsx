@@ -185,7 +185,7 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
     grainOpacity,
     bevelHighlight,
     textColor,
-    autoContrastText = true,
+    autoContrastText = false,
     borderRadius,
     padding = 24,
     minHeight,

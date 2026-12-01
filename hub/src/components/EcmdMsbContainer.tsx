@@ -407,6 +407,16 @@ export function EcmdMsbContainer({
 
   const activeDef = cfg.states.find((s) => s.id === currentState) || cfg.states[0]!;
   const resolvedThemeGroup = themeGroup && themeGroup !== "none" ? themeGroup : undefined;
+  const cleanContainerStyle: React.CSSProperties = { ...(style || {}) };
+  delete cleanContainerStyle.color;
+  delete cleanContainerStyle.fontFamily;
+  delete cleanContainerStyle.fontSize;
+  delete cleanContainerStyle.fontWeight;
+  delete cleanContainerStyle.fontStyle;
+  delete cleanContainerStyle.lineHeight;
+  delete cleanContainerStyle.letterSpacing;
+  delete cleanContainerStyle.textAlign;
+  delete cleanContainerStyle.textDecoration;
 
   return (
     <div
@@ -421,9 +431,10 @@ export function EcmdMsbContainer({
         ...(fixedHeight && fixedHeight !== "auto" ? { height: fixedHeight } : {}),
         ...(clipOverflow ? { overflow: "hidden" } : {}),
         ...(transitionType === "coverflow-3d" ? { perspective: "1100px" } : {}),
-        ...style,
+        ...cleanContainerStyle,
       }}
     >
+      <style>{`.ecmd-msb-container { color: initial; font-family: inherit; }`}</style>
       <div
         className="ecmd-msb-stage"
         style={{

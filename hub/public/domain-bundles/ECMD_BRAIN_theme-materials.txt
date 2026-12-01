@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T20:25:53.493Z
+Updated: 2026-12-01T20:45:20.107Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (898L) ====================
@@ -926,7 +926,6 @@ export interface AutoPaintPaletteSlice {
   flakeScale?: number | undefined;
   transparentSurface?: boolean | undefined;
   chromeTint?: string | undefined;
-  textColor?: string | undefined;
 }
 
 export interface AutoPaintGroupConfig extends AutoPaintPaletteSlice {
@@ -953,21 +952,9 @@ export interface AutoPaintGroupConfig extends AutoPaintPaletteSlice {
   softboxIntensity?: number | undefined;
   softboxSharpness?: number | undefined;
   edgeWarpStrength?: number | undefined;
-  interactiveTiltGlare?: boolean | undefined;
-  interactiveStrength?: number | undefined;
-  enableWebglTubes?: boolean | undefined;
-  tubeCount?: number | undefined;
-  tubeAngle?: number | undefined;
-  tubeIntensity?: number | undefined;
   // Box & Typography
   borderRadius?: string | undefined;
   padding?: string | undefined;
-  autoContrastText?: boolean | undefined;
-  cascadeTextToChildren?: boolean | undefined;
-  fontFamily?: string | undefined;
-  fontSize?: string | undefined;
-  fontWeight?: string | undefined;
-  lineHeight?: string | undefined;
 }
 
 export interface ActiveAutoPaintThemeGroupEntry {
@@ -1451,7 +1438,7 @@ export function EcmdAutomotivePaintThemeGroupSection({
             { id: "paint", label: "Paint" },
             { id: "bezel", label: "Chrome" },
             { id: "lighting", label: "Light" },
-            { id: "text", label: "Text/Box" },
+            { id: "text", label: "Box" },
           ] as const
         ).map((t) => (
           <button
@@ -1722,7 +1709,7 @@ export function EcmdAutomotivePaintThemeGroupSection({
 
       {tab === "lighting" && (
         <div style={boxStyle}>
-          <span style={secTitle}>Studio Softbox &amp; WebGL2 Showroom Light-Tubes</span>
+          <span style={secTitle}>Studio Softbox &amp; Edge Refraction</span>
           <CompactSlider
             label="Light Source Angle"
             value={cfg.lightAngle ?? 132}
@@ -1771,63 +1758,12 @@ export function EcmdAutomotivePaintThemeGroupSection({
             unit="%"
             onChange={(n) => patchShared({ edgeWarpStrength: n })}
           />
-          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={cfg.interactiveTiltGlare !== false}
-              onChange={(e) => patchShared({ interactiveTiltGlare: e.target.checked })}
-              style={{ accentColor: "#0D9488" }}
-            />
-            Interactive Cursor Glare Motion
-          </label>
-          <CompactSlider
-            label="Cursor Motion Sensitivity"
-            value={cfg.interactiveStrength ?? 55}
-            min={0}
-            max={100}
-            unit="%"
-            onChange={(n) => patchShared({ interactiveStrength: n })}
-          />
-          <div style={{ borderTop: "1px dashed #CBD5E1", paddingTop: 6, display: "flex", flexDirection: "column", gap: 6 }}>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 700, color: "#0F766E", cursor: "pointer" }}>
-              <input
-                type="checkbox"
-                checked={cfg.enableWebglTubes !== false}
-                onChange={(e) => patchShared({ enableWebglTubes: e.target.checked })}
-                style={{ accentColor: "#0D9488" }}
-              />
-              WebGL2 60fps Showroom Light-Tubes
-            </label>
-            <CompactSlider
-              label="Showroom Tube Count"
-              value={cfg.tubeCount ?? 3}
-              min={1}
-              max={8}
-              onChange={(n) => patchShared({ tubeCount: n })}
-            />
-            <CompactSlider
-              label="Showroom Tube Angle"
-              value={cfg.tubeAngle ?? 125}
-              min={0}
-              max={360}
-              unit="°"
-              onChange={(n) => patchShared({ tubeAngle: n })}
-            />
-            <CompactSlider
-              label="Showroom Tube Intensity"
-              value={cfg.tubeIntensity ?? 75}
-              min={0}
-              max={100}
-              unit="%"
-              onChange={(n) => patchShared({ tubeIntensity: n })}
-            />
-          </div>
         </div>
       )}
 
       {tab === "text" && (
         <div style={boxStyle}>
-          <span style={secTitle}>Container Box &amp; Text Cascade</span>
+          <span style={secTitle}>Container Box Geometry</span>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
             <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
               Corner Radius
@@ -1847,80 +1783,6 @@ export function EcmdAutomotivePaintThemeGroupSection({
                 value={cfg.padding ?? ""}
                 placeholder="28px"
                 onChange={(e) => patchShared({ padding: e.target.value })}
-                onKeyDown={(e) => e.stopPropagation()}
-                style={inpStyle}
-              />
-            </label>
-          </div>
-
-          <PaintColorPopupPicker
-            label="Text Color Override"
-            value={pal.textColor ?? cfg.textColor}
-            fallback={isMs ? "#F8FAFC" : "#0F172A"}
-            onChange={(hex) => patchPalette({ textColor: hex })}
-          />
-
-          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={cfg.autoContrastText !== false}
-              onChange={(e) => patchShared({ autoContrastText: e.target.checked })}
-              style={{ accentColor: "#0D9488" }}
-            />
-            Auto Contrast Text
-          </label>
-          <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5, fontWeight: 600, color: "#334155", cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={cfg.cascadeTextToChildren !== false}
-              onChange={(e) => patchShared({ cascadeTextToChildren: e.target.checked })}
-              style={{ accentColor: "#0D9488" }}
-            />
-            Cascade Text Attributes to Children
-          </label>
-
-          <label style={{ display: "grid", gap: 2, fontSize: 10.5, fontWeight: 600, color: "#334155" }}>
-            Cascade Font Family
-            <input
-              type="text"
-              value={cfg.fontFamily ?? ""}
-              placeholder='e.g. "DM Sans", sans-serif'
-              onChange={(e) => patchShared({ fontFamily: e.target.value })}
-              onKeyDown={(e) => e.stopPropagation()}
-              style={inpStyle}
-            />
-          </label>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
-            <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-              Font Size
-              <input
-                type="text"
-                value={cfg.fontSize ?? ""}
-                placeholder="16px"
-                onChange={(e) => patchShared({ fontSize: e.target.value })}
-                onKeyDown={(e) => e.stopPropagation()}
-                style={inpStyle}
-              />
-            </label>
-            <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-              Weight
-              <input
-                type="text"
-                value={cfg.fontWeight ?? ""}
-                placeholder="600"
-                onChange={(e) => patchShared({ fontWeight: e.target.value })}
-                onKeyDown={(e) => e.stopPropagation()}
-                style={inpStyle}
-              />
-            </label>
-            <label style={{ display: "grid", gap: 2, fontSize: 10, fontWeight: 600, color: "#334155" }}>
-              Line Ht
-              <input
-                type="text"
-                value={cfg.lineHeight ?? ""}
-                placeholder="1.4"
-                onChange={(e) => patchShared({ lineHeight: e.target.value })}
                 onKeyDown={(e) => e.stopPropagation()}
                 style={inpStyle}
               />
