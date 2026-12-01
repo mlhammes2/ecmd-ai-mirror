@@ -264,23 +264,7 @@ export function EcmdModalShell({
   const showCloseButton = bdCfg.showCloseButton ?? true;
 
   const [internalOpen, setInternalOpen] = useState<boolean>(defaultOpen);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onOpenWi = (e: Event) => {
-      const ce = e as CustomEvent;
-      const targetId = String(ce.detail?.modalId || "whatsIncludedModal").trim();
-      const myId = String(id || modalId || "").trim();
-      const isMatch =
-        myId === targetId ||
-        Boolean(document.getElementById(targetId) && !myId);
-      if (isMatch) {
-        setInternalOpen(true);
-      }
-    };
-    window.addEventListener("ecmd-open-whats-included-modal", onOpenWi);
-    return () => window.removeEventListener("ecmd-open-whats-included-modal", onOpenWi);
-  }, []);
+  const [eventForcedOpen, setEventForcedOpen] = useState<boolean>(false);
   const [triggerPayload, setTriggerPayload] = useState<any>(null);
   const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
 
@@ -288,11 +272,38 @@ export function EcmdModalShell({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const activeAnchorElRef = useRef<HTMLElement | null>(null);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onOpenWi = (e: Event) => {
+      const ce = e as CustomEvent;
+      const targetId = String(ce.detail?.modalId || "whatsIncludedModal").trim().toLowerCase();
+      const myId = String(id || "").trim().toLowerCase();
+      const myModalId = String(modalId || "").trim().toLowerCase();
+      const hostEl = triggerHostRef.current;
+      const hostId = String(hostEl?.id || "").trim().toLowerCase();
+      const hasMatchingAncestor = Boolean(hostEl && hostEl.closest(`#${ce.detail?.modalId || "whatsIncludedModal"}`));
+      const isMatch =
+        myId === targetId ||
+        myModalId === targetId ||
+        hostId === targetId ||
+        hasMatchingAncestor;
+
+      if (isMatch) {
+        setTriggerPayload(ce.detail ?? null);
+        setInternalOpen(true);
+        setEventForcedOpen(true);
+      }
+    };
+    window.addEventListener("ecmd-open-whats-included-modal", onOpenWi);
+    return () => window.removeEventListener("ecmd-open-whats-included-modal", onOpenWi);
+  }, [id, modalId]);
+
   const isControlled = typeof open === "boolean";
   const studioPreviewActive = Boolean(previewOpen && isStudioDesignCanvas());
-  const isOpen = studioPreviewActive || (isControlled ? Boolean(open) : internalOpen);
+  const isOpen = studioPreviewActive || eventForcedOpen || (isControlled ? Boolean(open) : internalOpen);
 
   const setModalOpenState = (nextOpen: boolean) => {
+    if (!nextOpen) setEventForcedOpen(false);
     if (!isControlled) setInternalOpen(nextOpen);
     onOpenChange?.(nextOpen);
   };

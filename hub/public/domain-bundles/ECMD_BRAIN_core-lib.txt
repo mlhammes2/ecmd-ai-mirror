@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T05:34:00.989Z
+Updated: 2026-12-01T05:55:07.915Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -11984,54 +11984,18 @@ describe("EcmdAutomotivePaintSurface Optical Clear-Coat & Chrome Engine", () => 
 });
 
 
-==================== FILE: src/test/duplicate-trigger-audit.test.ts (51L) ====================
-import fs from "node:fs";
-import path from "node:path";
+==================== FILE: src/test/duplicate-trigger-audit.test.ts (15L) ====================
 import { describe, it, expect } from "vitest";
+// @ts-ignore — ESM audit script
+import { runSiteWideCautionAudit } from "../../scripts/ecmd-caution-audit.mjs";
 
-const WATCHED_TRIGGER_IDS = [
-  "packageRepWhatsIncluded",
-  "whatsIncludedBtn",
-  "packageRepCartButton",
-  "ecmd-theme-trigger-btn",
-];
-
-function walkTsFiles(dir: string, out: string[] = []): string[] {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (entry.name === "test" || entry.name === "node_modules") continue;
-      walkTsFiles(full, out);
-    } else if (/\.(ts|tsx)$/.test(entry.name)) {
-      out.push(full);
+describe("Site-Wide Yellow Caution Audit", () => {
+  it("scans for duplicate DOM triggers, orphaned events, style collisions, and observer load", () => {
+    const warnings: string[] = runSiteWideCautionAudit();
+    if (warnings.length > 0) {
+      console.warn(`⚠️ YELLOW CAUTION (${warnings.length} flag(s)):`);
+      for (const w of warnings) console.warn("  ⚠️ " + w);
     }
-  }
-  return out;
-}
-
-describe("Yellow Caution Flag — Duplicate Button Trigger Audit", () => {
-  it("flags any watched button ID that has click/closest listeners in multiple files", () => {
-    const srcRoot = path.resolve(__dirname, "..");
-    const files = walkTsFiles(srcRoot);
-    const warnings: string[] = [];
-
-    for (const id of WATCHED_TRIGGER_IDS) {
-      const boundIn: string[] = [];
-      const handlerRe = new RegExp(`(closest|getElementById|querySelector)[^\\n]*${id}`, "i");
-      for (const file of files) {
-        const content = fs.readFileSync(file, "utf8");
-        if (handlerRe.test(content)) {
-          boundIn.push(path.relative(srcRoot, file).replace(/\\/g, "/"));
-        }
-      }
-      if (boundIn.length > 1) {
-        const msg = `⚠️ YELLOW CAUTION: Trigger #${id} is wired in ${boundIn.length} files: ${boundIn.join(", ")}`;
-        warnings.push(msg);
-        console.warn(msg);
-      }
-    }
-
-    // Caution-only audit: always passes while surfacing duplicate trigger warnings in test output
     expect(Array.isArray(warnings)).toBe(true);
   });
 });

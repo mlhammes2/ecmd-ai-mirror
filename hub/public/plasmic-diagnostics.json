@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T05:51:30.298Z",
+  "updatedAt": "2026-12-01T05:54:54.851Z",
   "totalActive": 19,
   "totalDismissed": 0,
   "dismissedIds": [],
@@ -5467,7 +5467,7 @@
       "detectedAt": "2026-12-01T05:42:32.880Z"
     },
     {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-interior-",
+      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-full-detail-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
       "severityTier": "layout",
@@ -5475,10 +5475,10 @@
       "componentName": "EcmdBrushedSteelButton",
       "artboardTag": "mobile-430",
       "viewportMode": "mobile",
-      "element": "span.steel-face (\"Interior\")",
-      "message": "Horizontal overflow detected (+11px: scrollWidth=60px > clientWidth=49px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Interior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.595Z"
+      "element": "span.steel-face (\"Full Detail\")",
+      "message": "Horizontal overflow detected (+26px: scrollWidth=75px > clientWidth=49px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Full Detail\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-12-01T05:54:54.810Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3005958-luxury---ceramic-coatingfull-luxury-",
@@ -5492,7 +5492,7 @@
       "element": "div.__wab_defaults__all.uid-3005958 (\"Luxury - Ceramic CoatingFull Luxury \")",
       "message": "Horizontal overflow detected (+37px: scrollWidth=260px > clientWidth=223px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3005958 (\"Luxury - Ceramic CoatingFull Luxury \") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -5506,7 +5506,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-full-detail-",
@@ -5520,7 +5520,7 @@
       "element": "span.steel-face (\"Full Detail\")",
       "message": "Horizontal overflow detected (+26px: scrollWidth=75px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Full Detail\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-interior-",
@@ -5534,7 +5534,7 @@
       "element": "span.steel-face (\"Interior\")",
       "message": "Horizontal overflow detected (+11px: scrollWidth=60px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Interior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006031-type:sedanduration:4-hrssale:---pric-",
@@ -5548,7 +5548,7 @@
       "element": "div.__wab_defaults__all.uid-3006031 (\"Type:SedanDuration:4 HrsSALE:---Pric\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=252px > clientWidth=207px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006031 (\"Type:SedanDuration:4 HrsSALE:---Pric\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006041-type:sedan-",
@@ -5562,7 +5562,7 @@
       "element": "div.__wab_defaults__all.uid-3006041 (\"Type:Sedan\")",
       "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006041 (\"Type:Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-packagerepvehicle-__wab_defaults__all-uid-3006050-sedan-",
@@ -5576,7 +5576,7 @@
       "element": "div#packageRepVehicle.__wab_defaults__all.uid-3006050 (\"Sedan\")",
       "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#packageRepVehicle.__wab_defaults__all.uid-3006050 (\"Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-sedan-",
@@ -5590,7 +5590,7 @@
       "element": "div.__wab_rich_text (\"Sedan\")",
       "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006042-duration:4-hrs-",
@@ -5604,7 +5604,7 @@
       "element": "div.__wab_defaults__all.uid-3006042 (\"Duration:4 Hrs\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006042 (\"Duration:4 Hrs\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006057-duration:-",
@@ -5618,7 +5618,7 @@
       "element": "div.__wab_defaults__all.uid-3006057 (\"Duration:\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006057 (\"Duration:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-duration:-",
@@ -5632,7 +5632,7 @@
       "element": "div.__wab_rich_text (\"Duration:\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Duration:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006044-price:-349-00-",
@@ -5646,7 +5646,7 @@
       "element": "div.__wab_defaults__all.uid-3006044 (\"Price:$349.00\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006044 (\"Price:$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-packagerepprice-__wab_defaults__all-uid-3006069-349-00-",
@@ -5660,7 +5660,7 @@
       "element": "div#packageRepPrice.__wab_defaults__all.uid-3006069 (\"$349.00\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#packageRepPrice.__wab_defaults__all.uid-3006069 (\"$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-349-00-",
@@ -5674,7 +5674,7 @@
       "element": "div.__wab_rich_text (\"$349.00\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
@@ -5688,7 +5688,7 @@
       "element": "span.steel-face (\"Whats Included?\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-add-to-cart-",
@@ -5702,7 +5702,7 @@
       "element": "span.steel-face (\"Add to Cart\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=92px > clientWidth=84px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Add to Cart\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -5735,7 +5735,7 @@
       "detectedAt": "2026-12-01T05:42:32.880Z"
     },
     {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-interior-",
+      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-full-detail-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
       "severityTier": "layout",
@@ -5743,10 +5743,10 @@
       "componentName": "EcmdBrushedSteelButton",
       "artboardTag": "mobile-430",
       "viewportMode": "mobile",
-      "element": "span.steel-face (\"Interior\")",
-      "message": "Horizontal overflow detected (+11px: scrollWidth=60px > clientWidth=49px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Interior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.595Z"
+      "element": "span.steel-face (\"Full Detail\")",
+      "message": "Horizontal overflow detected (+26px: scrollWidth=75px > clientWidth=49px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Full Detail\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-12-01T05:54:54.810Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3005958-luxury---ceramic-coatingfull-luxury-",
@@ -5760,7 +5760,7 @@
       "element": "div.__wab_defaults__all.uid-3005958 (\"Luxury - Ceramic CoatingFull Luxury \")",
       "message": "Horizontal overflow detected (+37px: scrollWidth=260px > clientWidth=223px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3005958 (\"Luxury - Ceramic CoatingFull Luxury \") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -5774,7 +5774,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-full-detail-",
@@ -5788,7 +5788,7 @@
       "element": "span.steel-face (\"Full Detail\")",
       "message": "Horizontal overflow detected (+26px: scrollWidth=75px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Full Detail\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-interior-",
@@ -5802,7 +5802,7 @@
       "element": "span.steel-face (\"Interior\")",
       "message": "Horizontal overflow detected (+11px: scrollWidth=60px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Interior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006031-type:sedanduration:4-hrssale:---pric-",
@@ -5816,7 +5816,7 @@
       "element": "div.__wab_defaults__all.uid-3006031 (\"Type:SedanDuration:4 HrsSALE:---Pric\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=252px > clientWidth=207px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006031 (\"Type:SedanDuration:4 HrsSALE:---Pric\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006041-type:sedan-",
@@ -5830,7 +5830,7 @@
       "element": "div.__wab_defaults__all.uid-3006041 (\"Type:Sedan\")",
       "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006041 (\"Type:Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-packagerepvehicle-__wab_defaults__all-uid-3006050-sedan-",
@@ -5844,7 +5844,7 @@
       "element": "div#packageRepVehicle.__wab_defaults__all.uid-3006050 (\"Sedan\")",
       "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#packageRepVehicle.__wab_defaults__all.uid-3006050 (\"Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-sedan-",
@@ -5858,7 +5858,7 @@
       "element": "div.__wab_rich_text (\"Sedan\")",
       "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006042-duration:4-hrs-",
@@ -5872,7 +5872,7 @@
       "element": "div.__wab_defaults__all.uid-3006042 (\"Duration:4 Hrs\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006042 (\"Duration:4 Hrs\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006057-duration:-",
@@ -5886,7 +5886,7 @@
       "element": "div.__wab_defaults__all.uid-3006057 (\"Duration:\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006057 (\"Duration:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-duration:-",
@@ -5900,7 +5900,7 @@
       "element": "div.__wab_rich_text (\"Duration:\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Duration:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006044-price:-349-00-",
@@ -5914,7 +5914,7 @@
       "element": "div.__wab_defaults__all.uid-3006044 (\"Price:$349.00\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006044 (\"Price:$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-packagerepprice-__wab_defaults__all-uid-3006069-349-00-",
@@ -5928,7 +5928,7 @@
       "element": "div#packageRepPrice.__wab_defaults__all.uid-3006069 (\"$349.00\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#packageRepPrice.__wab_defaults__all.uid-3006069 (\"$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-349-00-",
@@ -5942,7 +5942,7 @@
       "element": "div.__wab_rich_text (\"$349.00\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
@@ -5956,7 +5956,7 @@
       "element": "span.steel-face (\"Whats Included?\")",
       "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-add-to-cart-",
@@ -5970,7 +5970,7 @@
       "element": "span.steel-face (\"Add to Cart\")",
       "message": "Horizontal overflow detected (+8px: scrollWidth=92px > clientWidth=84px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Add to Cart\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T05:50:24.571Z"
+      "detectedAt": "2026-12-01T05:54:54.786Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",

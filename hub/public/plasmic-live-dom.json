@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T05:51:30.298Z",
+  "updatedAt": "2026-12-01T05:54:54.851Z",
   "entries": {
     "EcmdBrushedSteelButton::tablet-1024": {
       "componentName": "EcmdBrushedSteelButton",
@@ -7,16 +7,16 @@
       "artboardTag": "tablet-1024",
       "viewportMode": "tablet",
       "viewportWidthPx": 1024,
-      "updatedAt": "2026-12-01T05:50:23.830Z",
+      "updatedAt": "2026-12-01T05:54:54.698Z",
       "snapshot": {
         "tag": "div",
-        "id": "packageRepInteriorButton",
-        "className": "ecmd-steel-button-root button-mount __wab_instance uid-3019281",
-        "textPreview": "Interior",
+        "id": "packageRepFullButton",
+        "className": "ecmd-steel-button-root button-mount __wab_instance uid-3018720",
+        "textPreview": "Full Detail",
         "ecmdAttrs": {
           "data-ecmd-alloy-motion": "true",
           "data-ecmd-btn-mode": "auto",
-          "data-ecmd-selected": "false",
+          "data-ecmd-selected": "true",
           "data-ecmd-finish": "Steel",
           "data-ecmd-grain": "radial",
           "data-ecmd-mounting": "Raised / Extruded",
@@ -30,7 +30,7 @@
         "rect": {
           "width": 116,
           "height": 43,
-          "x": 325,
+          "x": 189,
           "y": 1792
         },
         "scrollWidth": 116,
@@ -98,7 +98,7 @@
             "rect": {
               "width": 104,
               "height": 39,
-              "x": 331,
+              "x": 195,
               "y": 1796
             },
             "scrollWidth": 104,
@@ -154,22 +154,22 @@
           {
             "tag": "button",
             "id": null,
-            "className": "steel-button",
-            "textPreview": "Interior",
+            "className": "steel-button active is-pressed",
+            "textPreview": "Full Detail",
             "ecmdAttrs": {
-              "data-ecmd-steel-btn": "ecmd-steel-fx-r14-btn",
-              "data-ecmd-selected": "false"
+              "data-ecmd-steel-btn": "ecmd-steel-fx-ru-btn",
+              "data-ecmd-selected": "true"
             },
             "ariaAttrs": {
-              "aria-pressed": "false",
-              "aria-label": "Interior"
+              "aria-pressed": "true",
+              "aria-label": "Full Detail"
             },
             "disabled": false,
             "matchedThemeGroups": [],
             "rect": {
               "width": 116,
               "height": 35,
-              "x": 325,
+              "x": 189,
               "y": 1796
             },
             "scrollWidth": 116,
@@ -225,7 +225,7 @@
                 "tag": "span",
                 "id": null,
                 "className": "steel-face",
-                "textPreview": "Interior",
+                "textPreview": "Full Detail",
                 "ecmdAttrs": {},
                 "ariaAttrs": {},
                 "disabled": false,
@@ -233,7 +233,7 @@
                 "rect": {
                   "width": 116,
                   "height": 35,
-                  "x": 325,
+                  "x": 189,
                   "y": 1796
                 },
                 "scrollWidth": 116,
@@ -289,23 +289,23 @@
                     "tag": "span",
                     "id": null,
                     "className": "alloy-content",
-                    "textPreview": "Interior",
+                    "textPreview": "Full Detail",
                     "ecmdAttrs": {},
                     "ariaAttrs": {},
                     "disabled": false,
                     "matchedThemeGroups": [],
                     "rect": {
-                      "width": 79,
+                      "width": 100,
                       "height": 23,
-                      "x": 343,
+                      "x": 197,
                       "y": 1801
                     },
-                    "scrollWidth": 79,
-                    "clientWidth": 79,
+                    "scrollWidth": 100,
+                    "clientWidth": 100,
                     "scrollHeight": 23,
                     "clientHeight": 23,
                     "boxModel": {
-                      "width": "78.8715px",
+                      "width": "100px",
                       "height": "23.2465px",
                       "minWidth": "auto",
                       "maxWidth": "100%",
@@ -353,23 +353,23 @@
                         "tag": "span",
                         "id": null,
                         "className": "button-label",
-                        "textPreview": "Interior",
+                        "textPreview": "Full Detail",
                         "ecmdAttrs": {},
                         "ariaAttrs": {},
                         "disabled": false,
                         "matchedThemeGroups": [],
                         "rect": {
-                          "width": 63,
+                          "width": 84,
                           "height": 19,
-                          "x": 351,
+                          "x": 205,
                           "y": 1803
                         },
-                        "scrollWidth": 63,
-                        "clientWidth": 63,
+                        "scrollWidth": 84,
+                        "clientWidth": 84,
                         "scrollHeight": 21,
                         "clientHeight": 19,
                         "boxModel": {
-                          "width": "62.8993px",
+                          "width": "84.0278px",
                           "height": "19.2535px",
                           "minWidth": "auto",
                           "maxWidth": "none",
@@ -431,7 +431,7 @@
       "artboardTag": "tablet-1024",
       "viewportMode": "tablet",
       "viewportWidthPx": 1024,
-      "updatedAt": "2026-12-01T05:50:23.249Z",
+      "updatedAt": "2026-12-01T05:54:54.684Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -3739,7 +3739,7 @@
                                 "ecmdAttrs": {
                                   "data-ecmd-alloy-motion": "true",
                                   "data-ecmd-btn-mode": "auto",
-                                  "data-ecmd-selected": "false",
+                                  "data-ecmd-selected": "true",
                                   "data-ecmd-finish": "Steel",
                                   "data-ecmd-grain": "radial",
                                   "data-ecmd-mounting": "Raised / Extruded",
@@ -3877,14 +3877,14 @@
                                   {
                                     "tag": "button",
                                     "id": null,
-                                    "className": "steel-button",
+                                    "className": "steel-button active is-pressed",
                                     "textPreview": "Full Detail",
                                     "ecmdAttrs": {
                                       "data-ecmd-steel-btn": "ecmd-steel-fx-ru-btn",
-                                      "data-ecmd-selected": "false"
+                                      "data-ecmd-selected": "true"
                                     },
                                     "ariaAttrs": {
-                                      "aria-pressed": "false",
+                                      "aria-pressed": "true",
                                       "aria-label": "Full Detail"
                                     },
                                     "disabled": false,
@@ -21182,16 +21182,16 @@
       "artboardTag": "mobile-430",
       "viewportMode": "mobile",
       "viewportWidthPx": 430,
-      "updatedAt": "2026-12-01T05:50:24.595Z",
+      "updatedAt": "2026-12-01T05:54:54.810Z",
       "snapshot": {
         "tag": "div",
-        "id": "packageRepInteriorButton",
-        "className": "ecmd-steel-button-root button-mount __wab_instance uid-3019281",
-        "textPreview": "Interior",
+        "id": "packageRepFullButton",
+        "className": "ecmd-steel-button-root button-mount __wab_instance uid-3018720",
+        "textPreview": "Full Detail",
         "ecmdAttrs": {
           "data-ecmd-alloy-motion": "true",
           "data-ecmd-btn-mode": "auto",
-          "data-ecmd-selected": "false",
+          "data-ecmd-selected": "true",
           "data-ecmd-finish": "Steel",
           "data-ecmd-grain": "radial",
           "data-ecmd-mounting": "Raised / Extruded",
@@ -21205,7 +21205,7 @@
         "rect": {
           "width": 49,
           "height": 43,
-          "x": 123,
+          "x": 54,
           "y": 2548
         },
         "scrollWidth": 49,
@@ -21273,7 +21273,7 @@
             "rect": {
               "width": 37,
               "height": 39,
-              "x": 129,
+              "x": 60,
               "y": 2552
             },
             "scrollWidth": 37,
@@ -21329,22 +21329,22 @@
           {
             "tag": "button",
             "id": null,
-            "className": "steel-button",
-            "textPreview": "Interior",
+            "className": "steel-button active is-pressed",
+            "textPreview": "Full Detail",
             "ecmdAttrs": {
-              "data-ecmd-steel-btn": "ecmd-steel-fx-r14-btn",
-              "data-ecmd-selected": "false"
+              "data-ecmd-steel-btn": "ecmd-steel-fx-ru-btn",
+              "data-ecmd-selected": "true"
             },
             "ariaAttrs": {
-              "aria-pressed": "false",
-              "aria-label": "Interior"
+              "aria-pressed": "true",
+              "aria-label": "Full Detail"
             },
             "disabled": false,
             "matchedThemeGroups": [],
             "rect": {
               "width": 49,
               "height": 35,
-              "x": 123,
+              "x": 54,
               "y": 2552
             },
             "scrollWidth": 49,
@@ -21400,7 +21400,7 @@
                 "tag": "span",
                 "id": null,
                 "className": "steel-face",
-                "textPreview": "Interior",
+                "textPreview": "Full Detail",
                 "ecmdAttrs": {},
                 "ariaAttrs": {},
                 "disabled": false,
@@ -21408,10 +21408,10 @@
                 "rect": {
                   "width": 49,
                   "height": 35,
-                  "x": 123,
+                  "x": 54,
                   "y": 2552
                 },
-                "scrollWidth": 60,
+                "scrollWidth": 75,
                 "clientWidth": 49,
                 "scrollHeight": 35,
                 "clientHeight": 35,
@@ -21443,7 +21443,7 @@
                   "flexBasis": "auto",
                   "alignItems": "center",
                   "justifyContent": "normal",
-                  "gridTemplateColumns": "60.2083px",
+                  "gridTemplateColumns": "75px",
                   "position": "absolute",
                   "overflowX": "hidden",
                   "overflowY": "hidden",
@@ -21464,23 +21464,23 @@
                     "tag": "span",
                     "id": null,
                     "className": "alloy-content",
-                    "textPreview": "Interior",
+                    "textPreview": "Full Detail",
                     "ecmdAttrs": {},
                     "ariaAttrs": {},
                     "disabled": false,
                     "matchedThemeGroups": [],
                     "rect": {
-                      "width": 60,
+                      "width": 75,
                       "height": 18,
-                      "x": 123,
+                      "x": 54,
                       "y": 2561
                     },
-                    "scrollWidth": 60,
-                    "clientWidth": 60,
+                    "scrollWidth": 75,
+                    "clientWidth": 75,
                     "scrollHeight": 18,
                     "clientHeight": 18,
                     "boxModel": {
-                      "width": "60.2083px",
+                      "width": "75px",
                       "height": "17.9861px",
                       "minWidth": "auto",
                       "maxWidth": "100%",
@@ -21528,23 +21528,23 @@
                         "tag": "span",
                         "id": null,
                         "className": "button-label",
-                        "textPreview": "Interior",
+                        "textPreview": "Full Detail",
                         "ecmdAttrs": {},
                         "ariaAttrs": {},
                         "disabled": false,
                         "matchedThemeGroups": [],
                         "rect": {
-                          "width": 44,
+                          "width": 59,
                           "height": 14,
-                          "x": 131,
+                          "x": 62,
                           "y": 2563
                         },
-                        "scrollWidth": 44,
-                        "clientWidth": 44,
+                        "scrollWidth": 59,
+                        "clientWidth": 59,
                         "scrollHeight": 14,
                         "clientHeight": 14,
                         "boxModel": {
-                          "width": "44.2361px",
+                          "width": "59.0278px",
                           "height": "13.9931px",
                           "minWidth": "auto",
                           "maxWidth": "none",
@@ -21599,7 +21599,7 @@
       },
       "diagnostics": [
         {
-          "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-interior-",
+          "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-full-detail-",
           "code": "HORIZONTAL_OVERFLOW",
           "severity": "warning",
           "severityTier": "layout",
@@ -21607,10 +21607,10 @@
           "componentName": "EcmdBrushedSteelButton",
           "artboardTag": "mobile-430",
           "viewportMode": "mobile",
-          "element": "span.steel-face (\"Interior\")",
-          "message": "Horizontal overflow detected (+11px: scrollWidth=60px > clientWidth=49px, overflowX=\"hidden\").",
-          "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Interior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.595Z"
+          "element": "span.steel-face (\"Full Detail\")",
+          "message": "Horizontal overflow detected (+26px: scrollWidth=75px > clientWidth=49px, overflowX=\"hidden\").",
+          "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Full Detail\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+          "detectedAt": "2026-12-01T05:54:54.810Z"
         }
       ],
       "key": "EcmdBrushedSteelButton::mobile-430"
@@ -22504,7 +22504,7 @@
       "artboardTag": "mobile-430",
       "viewportMode": "mobile",
       "viewportWidthPx": 430,
-      "updatedAt": "2026-12-01T05:50:24.576Z",
+      "updatedAt": "2026-12-01T05:54:54.789Z",
       "snapshot": {
         "tag": "div",
         "id": null,
@@ -25812,7 +25812,7 @@
                                 "ecmdAttrs": {
                                   "data-ecmd-alloy-motion": "true",
                                   "data-ecmd-btn-mode": "auto",
-                                  "data-ecmd-selected": "false",
+                                  "data-ecmd-selected": "true",
                                   "data-ecmd-finish": "Steel",
                                   "data-ecmd-grain": "radial",
                                   "data-ecmd-mounting": "Raised / Extruded",
@@ -25950,14 +25950,14 @@
                                   {
                                     "tag": "button",
                                     "id": null,
-                                    "className": "steel-button",
+                                    "className": "steel-button active is-pressed",
                                     "textPreview": "Full Detail",
                                     "ecmdAttrs": {
                                       "data-ecmd-steel-btn": "ecmd-steel-fx-ru-btn",
-                                      "data-ecmd-selected": "false"
+                                      "data-ecmd-selected": "true"
                                     },
                                     "ariaAttrs": {
-                                      "aria-pressed": "false",
+                                      "aria-pressed": "true",
                                       "aria-label": "Full Detail"
                                     },
                                     "disabled": false,
@@ -31236,7 +31236,7 @@
           "element": "div.__wab_defaults__all.uid-3005958 (\"Luxury - Ceramic CoatingFull Luxury \")",
           "message": "Horizontal overflow detected (+37px: scrollWidth=260px > clientWidth=223px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3005958 (\"Luxury - Ceramic CoatingFull Luxury \") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -31250,7 +31250,7 @@
           "element": "span.steel-face (\"Exterior\")",
           "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-full-detail-",
@@ -31264,7 +31264,7 @@
           "element": "span.steel-face (\"Full Detail\")",
           "message": "Horizontal overflow detected (+26px: scrollWidth=75px > clientWidth=49px, overflowX=\"hidden\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Full Detail\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-interior-",
@@ -31278,7 +31278,7 @@
           "element": "span.steel-face (\"Interior\")",
           "message": "Horizontal overflow detected (+11px: scrollWidth=60px > clientWidth=49px, overflowX=\"hidden\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Interior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006031-type:sedanduration:4-hrssale:---pric-",
@@ -31292,7 +31292,7 @@
           "element": "div.__wab_defaults__all.uid-3006031 (\"Type:SedanDuration:4 HrsSALE:---Pric\")",
           "message": "Horizontal overflow detected (+45px: scrollWidth=252px > clientWidth=207px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006031 (\"Type:SedanDuration:4 HrsSALE:---Pric\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006041-type:sedan-",
@@ -31306,7 +31306,7 @@
           "element": "div.__wab_defaults__all.uid-3006041 (\"Type:Sedan\")",
           "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006041 (\"Type:Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-packagerepvehicle-__wab_defaults__all-uid-3006050-sedan-",
@@ -31320,7 +31320,7 @@
           "element": "div#packageRepVehicle.__wab_defaults__all.uid-3006050 (\"Sedan\")",
           "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#packageRepVehicle.__wab_defaults__all.uid-3006050 (\"Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-sedan-",
@@ -31334,7 +31334,7 @@
           "element": "div.__wab_rich_text (\"Sedan\")",
           "message": "Horizontal overflow detected (+20px: scrollWidth=72px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Sedan\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006042-duration:4-hrs-",
@@ -31348,7 +31348,7 @@
           "element": "div.__wab_defaults__all.uid-3006042 (\"Duration:4 Hrs\")",
           "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006042 (\"Duration:4 Hrs\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006057-duration:-",
@@ -31362,7 +31362,7 @@
           "element": "div.__wab_defaults__all.uid-3006057 (\"Duration:\")",
           "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006057 (\"Duration:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-duration:-",
@@ -31376,7 +31376,7 @@
           "element": "div.__wab_rich_text (\"Duration:\")",
           "message": "Horizontal overflow detected (+8px: scrollWidth=60px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Duration:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3006044-price:-349-00-",
@@ -31390,7 +31390,7 @@
           "element": "div.__wab_defaults__all.uid-3006044 (\"Price:$349.00\")",
           "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3006044 (\"Price:$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-packagerepprice-__wab_defaults__all-uid-3006069-349-00-",
@@ -31404,7 +31404,7 @@
           "element": "div#packageRepPrice.__wab_defaults__all.uid-3006069 (\"$349.00\")",
           "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div#packageRepPrice.__wab_defaults__all.uid-3006069 (\"$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-349-00-",
@@ -31418,7 +31418,7 @@
           "element": "div.__wab_rich_text (\"$349.00\")",
           "message": "Horizontal overflow detected (+45px: scrollWidth=97px > clientWidth=52px, overflowX=\"visible\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"$349.00\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
@@ -31432,7 +31432,7 @@
           "element": "span.steel-face (\"Whats Included?\")",
           "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         },
         {
           "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-add-to-cart-",
@@ -31446,7 +31446,7 @@
           "element": "span.steel-face (\"Add to Cart\")",
           "message": "Horizontal overflow detected (+8px: scrollWidth=92px > clientWidth=84px, overflowX=\"hidden\").",
           "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Add to Cart\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-          "detectedAt": "2026-12-01T05:50:24.571Z"
+          "detectedAt": "2026-12-01T05:54:54.786Z"
         }
       ],
       "key": "BrushedMetalSurface::mobile-430"
