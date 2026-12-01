@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-134",
+  "refCode": "TURN-135",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T05:38:31.764Z",
+  "updatedAt": "2026-12-01T05:51:57.571Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-134 (Add Site-Wide Yellow Caution Audit to Bootup (predev & prebuild))",
+  "errorsSummary": "0 final compiler errors | TURN-135 (Inspect EcmdModalShell Open State Logic)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
