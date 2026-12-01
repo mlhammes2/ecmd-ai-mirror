@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-137",
+  "refCode": "TURN-138",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T06:02:25.075Z",
+  "updatedAt": "2026-12-01T15:37:21.061Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-137 (Keep Custom Text in noticeWhatsIncluded (Toggle Visibility Only))",
+  "errorsSummary": "0 final compiler errors | TURN-138 (Pre-Load What's Included CSV & Populate Repeaters Before Paint)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
