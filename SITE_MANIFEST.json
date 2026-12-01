@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T16:22:16.413Z",
+  "generatedAt": "2026-12-01T16:26:54.291Z",
   "latestTurn": "TURN-139",
   "counts": {
-    "totalFiles": 595,
-    "hubFiles": 449,
+    "totalFiles": 597,
+    "hubFiles": 451,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T16:22:03.853Z",
+    "exportedAt": "2026-12-01T16:26:40.025Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1030,14 +1030,14 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 47320,
+      "sizeBytes": 47502,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 6990,
+      "sizeBytes": 13272,
       "purpose": "JSON data / config"
     },
     {
@@ -1247,7 +1247,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 573049,
+      "sizeBytes": 583237,
       "purpose": "Text/config file"
     },
     {
@@ -1331,7 +1331,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 399009,
+      "sizeBytes": 400669,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1345,14 +1345,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 2533160,
+      "sizeBytes": 2917545,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2568,
+      "sizeBytes": 2699,
       "purpose": "JSON data / config"
     },
     {
@@ -2332,7 +2332,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 6990,
+      "sizeBytes": 13272,
       "purpose": "JSON data / config"
     },
     {
@@ -2467,6 +2467,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_read_remaining_engine.mjs",
       "sizeBytes": 375,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_refactor_groups_multi_window.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_refactor_groups_multi_window.mjs",
+      "sizeBytes": 29326,
+      "purpose": "exports: EcmdFloatingGroupWindowProps, EcmdFloatingGroupWindow"
     },
     {
       "section": "hub",
@@ -3018,8 +3025,15 @@
       "section": "hub",
       "path": "hub/src/components/EcmdDynamicGroupManager.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDynamicGroupManager.tsx",
-      "sizeBytes": 288414,
+      "sizeBytes": 296273,
       "purpose": "exports: GroupStateKey, SubGroupStateKey, GROUP_STATE_TABS, GroupStateThemeValues, GroupStateOverride, ThemeGroupBreakpointTarget"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdFloatingGroupWindow.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdFloatingGroupWindow.tsx",
+      "sizeBytes": 8583,
+      "purpose": "exports: EcmdFloatingGroupWindowProps, EcmdFloatingGroupWindow"
     },
     {
       "section": "hub",

@@ -1,6 +1,7 @@
 import { EcmdMetalButtonThemeGroupSection, METAL_BUTTON_PROFILE_ID, type MetalButtonGroupConfig } from "./EcmdMetalButtonThemeGroupSection";
 import { EcmdAutomotivePaintThemeGroupSection, AUTO_PAINT_PROFILE_ID, type AutoPaintGroupConfig } from "./EcmdAutomotivePaintThemeGroupSection";
 ﻿import { EcmdPlasmicColorRow, EcmdPlasmicShadowRow } from "./EcmdPlasmicColorRow";
+import { EcmdFloatingGroupWindow } from "./EcmdFloatingGroupWindow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EcmdPaddingBoxControl, EcmdMarginBoxControl, EcmdGapControl, EcmdRadiusBoxControl } from "./EcmdSpacingBoxControl";
@@ -1173,6 +1174,30 @@ export function EcmdDynamicGroupManagerControl(props: any) {
     return typeof initSel === "number" && initSel > 0 ? new Set([initSel]) : new Set();
   });
   const [allCollapsed, setAllCollapsed] = useState<boolean>(false);
+  const [openGroupWindowIds, setOpenGroupWindowIds] = useState<number[]>([]);
+  const [windowZOrder, setWindowZOrder] = useState<number[]>([]);
+  const [groupsDropdownOpen, setGroupsDropdownOpen] = useState<boolean>(true);
+
+  const openFloatingGroupWindow = (groupId: number) => {
+    setOpenGroupWindowIds((prev) => (prev.includes(groupId) ? prev : [...prev, groupId]));
+    setWindowZOrder((prev) => [...prev.filter((x) => x !== groupId), groupId]);
+    if (state.selectedId !== groupId) {
+      commitState({ ...state, selectedId: groupId });
+      setMultiPickerOpen(false);
+    }
+  };
+
+  const closeFloatingGroupWindow = (groupId: number) => {
+    setOpenGroupWindowIds((prev) => prev.filter((x) => x !== groupId));
+    setWindowZOrder((prev) => prev.filter((x) => x !== groupId));
+  };
+
+  const focusFloatingGroupWindow = (groupId: number) => {
+    setWindowZOrder((prev) => [...prev.filter((x) => x !== groupId), groupId]);
+    if (state.selectedId !== groupId) {
+      commitState({ ...state, selectedId: groupId });
+    }
+  };
   const [copyMenuTargetId, setCopyMenuTargetId] = useState<number | null>(null);
   const [copyScope, setCopyScope] = useState<ThemeGroupCopyScope>("activeThemeAllStates");
   const [copySearch, setCopySearch] = useState<string>("");
@@ -1719,6 +1744,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
         return next;
       });
       pendingFocusGroupIdRef.current = slotId;
+      setOpenGroupWindowIds((prev) => (prev.includes(slotId) ? prev : [...prev, slotId]));
+      setWindowZOrder((prev) => [...prev.filter((x) => x !== slotId), slotId]);
       commitState({ ...state, selectedId: slotId, groups: { ...state.groups, [String(slotId)]: created } });
       setActiveState("default");
       setMultiPickerOpen(false);
@@ -1741,6 +1768,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
         next.add(num);
         return next;
       });
+      setOpenGroupWindowIds((prev) => (prev.includes(num) ? prev : [...prev, num]));
+      setWindowZOrder((prev) => [...prev.filter((x) => x !== num), num]);
       commitState({ ...state, selectedId: num });
       setMultiPickerOpen(false);
       setPanelOpen(true);
@@ -3935,188 +3964,107 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           )}
         </div>
 
-        {/* Sort Pills (A Z Default / Z A / Custom) + Collapse All / Expand All */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "4px", flexWrap: "wrap" }}>
-          <div
-            data-ecmd-groups-sort-bar="true"
-            style={{ display: "inline-flex", alignItems: "center", gap: "2px", background: "#F1F5F9", padding: "2px", borderRadius: "6px", border: "1px solid #E2E8F0" }}
-          >
-            {(
-              [
-                { id: "az", label: "A Z", title: "Natural alphabetical order (A to Z)" },
-                { id: "za", label: "Z A", title: "Reverse natural alphabetical order (Z to A)" },
-                { id: "custom", label: "Custom", title: "Custom / Recent creation order" }
-              ] as const
-            ).map((opt) => {
-              const active = groupSortBy === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  data-ecmd-groups-sort-btn={opt.id}
-                  aria-pressed={active}
-                  title={opt.title}
-                  onClick={() => {
+        {/* Compact Sort & Category Dropdowns (replaces outer pills/bubbles) */}
+        {(() => {
+          const catCounts = new Map<string, { label: string; count: number }>();
+          let uncatCount = 0;
+          enabledGroups.forEach((g: any) => {
+            const c = String(g?.category || "").trim();
+            if (!c) {
+              uncatCount += 1;
+            } else {
+              const k = c.toLowerCase();
+              const prev = catCounts.get(k);
+              if (prev) prev.count += 1;
+              else catCounts.set(k, { label: c, count: 1 });
+            }
+          });
+          const catList = Array.from(catCounts.values()).sort((a, b) => a.label.localeCompare(b.label));
+          return (
+            <>
+              <datalist id="ecmd-group-category-suggestions">
+                {catList.map((c) => (
+                  <option key={c.label} value={c.label} />
+                ))}
+              </datalist>
+              <div
+                data-ecmd-groups-filter-dropdowns="true"
+                style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5px" }}
+              >
+                <select
+                  aria-label="Sort Groups"
+                  data-ecmd-groups-sort-select="true"
+                  value={groupSortBy}
+                  onChange={(e) => {
                     setFocusedRenameId(null);
                     setFrozenOrderIds(null);
-                    setGroupSortBy(opt.id);
+                    setGroupSortBy(e.target.value as ThemeListSortMode);
                   }}
                   style={{
-                    padding: "2px 6px",
-                    fontSize: "9.5px",
-                    fontWeight: 700,
-                    borderRadius: "4px",
-                    border: "none",
-                    background: active ? "#FFFFFF" : "transparent",
-                    color: active ? "#0F766E" : "#475569",
-                    boxShadow: active ? "0 1px 2px rgba(15,23,42,0.10)" : "none",
+                    width: "100%",
+                    padding: "4px 6px",
+                    fontSize: "10.5px",
+                    fontWeight: 600,
+                    borderRadius: "6px",
+                    border: "1px solid #CBD5E1",
+                    background: "#F8FAFC",
+                    color: "#334155",
                     cursor: "pointer",
-                    whiteSpace: "nowrap"
+                    outline: "none",
                   }}
                 >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-          {(() => {
-            const catCounts = new Map<string, { label: string; count: number }>();
-            let uncatCount = 0;
-            enabledGroups.forEach((g: any) => {
-              const c = String(g?.category || "").trim();
-              if (!c) {
-                uncatCount += 1;
-              } else {
-                const k = c.toLowerCase();
-                const prev = catCounts.get(k);
-                if (prev) prev.count += 1;
-                else catCounts.set(k, { label: c, count: 1 });
-              }
-            });
-            const catList = Array.from(catCounts.values()).sort((a, b) => a.label.localeCompare(b.label));
-            return (
-              <>
-                <datalist id="ecmd-group-category-suggestions">
-                  {catList.map((c) => (
-                    <option key={c.label} value={c.label} />
-                  ))}
-                </datalist>
-                <div
-                  data-ecmd-category-filter-bar="true"
+                  <option value="az">Sort: A → Z</option>
+                  <option value="za">Sort: Z → A</option>
+                  <option value="custom">Sort: Custom</option>
+                </select>
+
+                <select
+                  aria-label="Filter by Category"
+                  data-ecmd-category-filter-select="true"
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
                   style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    alignItems: "center",
-                    gap: "4px",
-                    paddingTop: "2px",
+                    width: "100%",
+                    padding: "4px 6px",
+                    fontSize: "10.5px",
+                    fontWeight: 600,
+                    borderRadius: "6px",
+                    border: categoryFilter !== "__all__" ? "1px solid #0D9488" : "1px solid #CBD5E1",
+                    background: categoryFilter !== "__all__" ? "rgba(13, 148, 136, 0.08)" : "#F8FAFC",
+                    color: categoryFilter !== "__all__" ? "#0F766E" : "#334155",
+                    cursor: "pointer",
+                    outline: "none",
                   }}
                 >
-                  <button
-                    type="button"
-                    data-ecmd-category-pill="__all__"
-                    onClick={() => setCategoryFilter("__all__")}
-                    style={{
-                      padding: "2px 7px",
-                      borderRadius: "999px",
-                      fontSize: "10px",
-                      fontWeight: categoryFilter === "__all__" ? 700 : 600,
-                      border: categoryFilter === "__all__" ? "1px solid #0D9488" : "1px solid #CBD5E1",
-                      background: categoryFilter === "__all__" ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
-                      color: categoryFilter === "__all__" ? "#0F766E" : "#475569",
-                      cursor: "pointer",
-                    }}
-                  >
-                    All ({enabledGroups.length})
-                  </button>
-                  {catList.map((c) => {
-                    const isAct = categoryFilter.toLowerCase() === c.label.toLowerCase();
-                    return (
-                      <button
-                        key={c.label}
-                        type="button"
-                        data-ecmd-category-pill={c.label}
-                        onClick={() => setCategoryFilter(isAct ? "__all__" : c.label)}
-                        style={{
-                          padding: "2px 7px",
-                          borderRadius: "999px",
-                          fontSize: "10px",
-                          fontWeight: isAct ? 700 : 600,
-                          border: isAct ? "1px solid #0D9488" : "1px solid #CBD5E1",
-                          background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
-                          color: isAct ? "#0F766E" : "#475569",
-                          cursor: "pointer",
-                        }}
-                      >
-                        {c.label} ({c.count})
-                      </button>
-                    );
-                  })}
+                  <option value="__all__">Category: All ({enabledGroups.length})</option>
+                  {catList.map((c) => (
+                    <option key={c.label} value={c.label}>
+                      {c.label} ({c.count})
+                    </option>
+                  ))}
                   {catList.length > 0 && uncatCount > 0 && (
-                    <button
-                      type="button"
-                      data-ecmd-category-pill="__uncategorized__"
-                      onClick={() => setCategoryFilter(categoryFilter === "__uncategorized__" ? "__all__" : "__uncategorized__")}
-                      style={{
-                        padding: "2px 7px",
-                        borderRadius: "999px",
-                        fontSize: "10px",
-                        fontWeight: categoryFilter === "__uncategorized__" ? 700 : 600,
-                        border: categoryFilter === "__uncategorized__" ? "1px solid #0D9488" : "1px solid #CBD5E1",
-                        background: categoryFilter === "__uncategorized__" ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
-                        color: categoryFilter === "__uncategorized__" ? "#0F766E" : "#64748B",
-                        cursor: "pointer",
-                      }}
-                    >
-                      Uncategorized ({uncatCount})
-                    </button>
+                    <option value="__uncategorized__">Uncategorized ({uncatCount})</option>
                   )}
-                </div>
-              </>
-            );
-          })()}
-          {!isMultiMode && enabledGroups.length > 0 && (
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
-              <button
-                type="button"
-                data-ecmd-groups-collapse-all="true"
-                onClick={handleCollapseAllGroups}
-                title="Collapse all group cards to 1-line headers"
-                style={{
-                  padding: "2px 6px",
-                  fontSize: "9.5px",
-                  fontWeight: 700,
-                  borderRadius: "5px",
-                  border: "1px solid #CBD5E1",
-                  background: allCollapsed ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC",
-                  color: allCollapsed ? "#0F766E" : "#334155",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                Collapse All
-              </button>
-              <button
-                type="button"
-                data-ecmd-groups-expand-all="true"
-                onClick={handleExpandAllGroups}
-                title="Expand all visible group cards"
-                style={{
-                  padding: "2px 6px",
-                  fontSize: "9.5px",
-                  fontWeight: 700,
-                  borderRadius: "5px",
-                  border: "1px solid #CBD5E1",
-                  background: !allCollapsed && visibleGroups.length > 1 && expandedGroupIds.size >= visibleGroups.length ? "rgba(13, 148, 136, 0.12)" : "#F8FAFC",
-                  color: !allCollapsed && visibleGroups.length > 1 && expandedGroupIds.size >= visibleGroups.length ? "#0F766E" : "#334155",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap"
-                }}
-              >
-                Expand All
-              </button>
-            </div>
-          )}
-        </div>
+                </select>
+              </div>
+            </>
+          );
+        })()}
+
+        {openGroupWindowIds.length > 0 && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", padding: "3px 7px", borderRadius: "6px", background: "rgba(13, 148, 136, 0.08)", border: "1px solid rgba(13, 148, 136, 0.25)" }}>
+            <span style={{ fontSize: "10px", fontWeight: 700, color: "#0F766E" }}>
+              {openGroupWindowIds.length} Floating Group Window{openGroupWindowIds.length === 1 ? "" : "s"} Open
+            </span>
+            <button
+              type="button"
+              onClick={() => { setOpenGroupWindowIds([]); setWindowZOrder([]); }}
+              style={{ border: "none", background: "transparent", color: "#DC2626", fontSize: "10px", fontWeight: 700, cursor: "pointer", padding: 0 }}
+            >
+              Close All
+            </button>
+          </div>
+        )}
 
         <select
           value={String(state.selectedId)}
@@ -5026,7 +4974,31 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               </button>
             </div>
           ) : (
-            <div data-ecmd-groups-accordion-list="true" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <div data-ecmd-groups-dropdown-wrapper="true" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <button
+                type="button"
+                data-ecmd-groups-dropdown-toggle="true"
+                onClick={() => setGroupsDropdownOpen((v) => !v)}
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "6px 9px",
+                  borderRadius: "7px",
+                  border: "1px solid #CBD5E1",
+                  background: "#F8FAFC",
+                  color: "#0F172A",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                <span>Groups List ({visibleGroups.length} of {enabledGroups.length}) — Click to Pop Out</span>
+                <span>{groupsDropdownOpen ? "▴" : "▾"}</span>
+              </button>
+              {groupsDropdownOpen && (
+              <div data-ecmd-groups-accordion-list="true" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
               {visibleGroups.map((grp) => {
                 const isSelected = singleGroup?.id === grp.id;
                 const isExpanded = !allCollapsed && expandedGroupIds.has(grp.id);
@@ -5053,7 +5025,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                     {/* Compact 1-Line Scannable Group Accordion Header */}
                     <div
                       data-ecmd-group-header={grp.id}
-                      onClick={() => handleToggleGroupAccordion(grp.id)}
+                      onClick={() => openFloatingGroupWindow(grp.id)}
                       style={{
                         display: "flex",
                         alignItems: "center",
@@ -5954,6 +5926,8 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   </div>
                 );
               })}
+              </div>
+              )}
             </div>
           )
         ) : (
@@ -6119,6 +6093,151 @@ export function EcmdDynamicGroupManagerControl(props: any) {
       </button>
 
       {panelOpen && (portalTarget ? createPortal(studioModal, portalTarget) : studioModal)}
+      {openGroupWindowIds.map((gid, idx) => {
+        const gObj = state.groups[String(gid)];
+        if (!gObj || !gObj.enabled) return null;
+        const zOffset = Math.max(0, windowZOrder.indexOf(gid));
+        const cascadeX = Math.max(16, (winBox.left > 400 ? winBox.left - 384 : winBox.left + winBox.width + 16) + (idx % 4) * 26);
+        const cascadeY = Math.max(16, winBox.top + (idx % 4) * 26);
+        const primarySel = ((gObj.selector || (".gm-group-" + gObj.id)).split(",")[0] || "").trim();
+        return (
+          <EcmdFloatingGroupWindow
+            key={gid}
+            groupId={gid}
+            title={gObj.name || ("Group " + gObj.id)}
+            subtitle={primarySel}
+            swatchBg={isMs ? gObj.msBg : gObj.clBg}
+            swatchText={isMs ? gObj.msText : gObj.clText}
+            initialLeft={cascadeX}
+            initialTop={cascadeY}
+            zIndex={2147483560 + zOffset}
+            portalTarget={portalTarget}
+            onFocus={() => focusFloatingGroupWindow(gid)}
+            onClose={() => closeFloatingGroupWindow(gid)}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", paddingBottom: "6px", borderBottom: "1px solid #F1F5F9" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: 700, color: "#0F172A", cursor: "pointer" }}>
+                <input type="checkbox" checked={gObj.enabled} onChange={(e) => updateSingleGroup(gObj.id, { enabled: e.target.checked })} />
+                <span>Enabled (#{gObj.id})</span>
+              </label>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                {renderCopyAttributesTrigger(gObj)}
+                <button type="button" onClick={() => setConfirmDeleteId(gObj.id)} style={{ border: "1px solid rgba(220,38,38,0.25)", background: "rgba(239,68,68,0.10)", color: "#DC2626", borderRadius: "5px", padding: "2px 8px", fontSize: "10px", fontWeight: 700, cursor: "pointer" }}>Delete</button>
+              </div>
+            </div>
+            {renderCopyAttributesDropdownAndNotice(gObj)}
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Name</span>
+              <input
+                type="text"
+                value={gObj.name}
+                placeholder={"Group " + gObj.id}
+                onChange={(e) => updateSingleGroup(gObj.id, { name: e.target.value })}
+                onKeyDown={(e) => e.stopPropagation()}
+                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>CSS Selector</span>
+              <input
+                type="text"
+                value={gObj.selector}
+                placeholder={".group-" + gObj.id}
+                onChange={(e) => updateSingleGroup(gObj.id, { selector: e.target.value })}
+                onKeyDown={(e) => e.stopPropagation()}
+                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Category</span>
+              <input
+                type="text"
+                list="ecmd-group-category-suggestions"
+                value={String(gObj.category || "")}
+                placeholder="e.g. Buttons, Text, Modals..."
+                onChange={(e) => updateSingleGroup(gObj.id, { category: e.target.value })}
+                onKeyDown={(e) => e.stopPropagation()}
+                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Attr Profile</span>
+              <select
+                value={gObj.attributeProfileId && attrStore.profiles.some((p) => p.id === gObj.attributeProfileId) ? gObj.attributeProfileId : ""}
+                onChange={(e) => { if (e.target.value) applyProfileToSingleGroup(gObj.id, e.target.value); }}
+                style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#0F766E", cursor: "pointer", outline: "none" }}
+              >
+                <option value="">Apply Attribute Profile...</option>
+                {attrStore.profiles.map((p) => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </select>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Breakpoint</span>
+              <select
+                value={gObj.breakpointTarget || "all"}
+                onChange={(e) => updateSingleGroup(gObj.id, { breakpointTarget: e.target.value as ThemeGroupBreakpointTarget })}
+                style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#334155", cursor: "pointer", outline: "none" }}
+              >
+                {THEME_GROUP_BREAKPOINT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+            <EcmdPlasmicColorRow
+              propKey="bg"
+              label="Background"
+              value={isMs ? gObj.msBg : gObj.clBg}
+              enabled={isPropEnabled(gObj, "bg")}
+              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "bg", en)}
+              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msBg: v } : { clBg: v })}
+            />
+            <EcmdPlasmicColorRow
+              propKey="text"
+              label="Text"
+              value={isMs ? gObj.msText : gObj.clText}
+              enabled={isPropEnabled(gObj, "text")}
+              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "text", en)}
+              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msText: v } : { clText: v })}
+            />
+            <EcmdPlasmicColorRow
+              propKey="border"
+              label="Border"
+              value={isMs ? gObj.msBorder : gObj.clBorder}
+              enabled={isPropEnabled(gObj, "border")}
+              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "border", en)}
+              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msBorder: v } : { clBorder: v })}
+            />
+            <EcmdPlasmicColorRow
+              propKey="icon"
+              label="Icon Color"
+              value={isMs ? gObj.msIcon : gObj.clIcon}
+              enabled={isPropEnabled(gObj, "icon")}
+              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "icon", en)}
+              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msIcon: v } : { clIcon: v })}
+            />
+            <EcmdPlasmicShadowRow
+              mode="outer"
+              propKey="outerShadow"
+              label="Outer Shadow"
+              value={(isMs ? (gObj.msOuterShadow ?? gObj.msShadow) : (gObj.clOuterShadow ?? gObj.clShadow)) || ""}
+              enabled={isPropEnabled(gObj, "outerShadow")}
+              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "outerShadow", en)}
+              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msOuterShadow: v, msShadow: v } : { clOuterShadow: v, clShadow: v })}
+            />
+            <EcmdPlasmicShadowRow
+              mode="inner"
+              propKey="innerShadow"
+              label="Inner Shadow"
+              value={(isMs ? gObj.msInnerShadow : gObj.clInnerShadow) || ""}
+              enabled={isPropEnabled(gObj, "innerShadow")}
+              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "innerShadow", en)}
+              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msInnerShadow: v } : { clInnerShadow: v })}
+            />
+          </EcmdFloatingGroupWindow>
+        );
+      })}
       <EcmdAttributeProfilesModal
         open={attrProfilesOpen}
         onClose={() => setAttrProfilesOpen(false)}

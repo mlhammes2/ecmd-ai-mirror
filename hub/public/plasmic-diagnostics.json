@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-01T16:01:15.503Z",
-  "totalActive": 4,
+  "updatedAt": "2026-12-01T16:25:06.143Z",
+  "totalActive": 5,
   "totalDismissed": 0,
   "dismissedIds": [],
   "removedEntries": {
-    "EcmdSideMenuController::desktop-1440": "2026-12-01T15:43:46.097Z",
-    "EcmdThemeGroupController::desktop-1440": "2026-12-01T15:43:46.106Z",
-    "EcmdAuthModalController::desktop-1440": "2026-12-01T15:43:46.116Z",
-    "EcmdBrushedSteelButton::desktop-1440": "2026-12-01T16:01:13.445Z",
-    "EcmdVehicleDropdown::desktop-1440": "2026-12-01T15:43:46.163Z",
+    "EcmdSideMenuController::desktop-1440": "2026-12-01T16:24:44.389Z",
+    "EcmdThemeGroupController::desktop-1440": "2026-12-01T16:24:44.412Z",
+    "EcmdAuthModalController::desktop-1440": "2026-12-01T16:24:44.432Z",
+    "EcmdBrushedSteelButton::desktop-1440": "2026-12-01T16:24:44.452Z",
+    "EcmdVehicleDropdown::desktop-1440": "2026-12-01T16:24:44.541Z",
     "EcmdAuthModalController::desktop-1602": "2026-11-28T21:54:21.142Z",
     "EcmdBrushedSteelButton::desktop-1602": "2026-11-28T21:54:21.161Z",
     "EcmdSideMenuController::desktop-1602": "2026-11-28T21:54:21.123Z",
@@ -4764,7 +4764,7 @@
     "EcmdStickTo::desktop-1440": "2026-11-29T20:17:21.043Z",
     "EcmdStickTo::tablet-1023": "2026-11-29T20:17:21.329Z",
     "EcmdStickTo::mobile-430": "2026-11-29T20:17:21.481Z",
-    "EcmdModalShell::desktop-1440": "2026-12-01T15:46:16.822Z",
+    "EcmdModalShell::desktop-1440": "2026-12-01T16:24:44.518Z",
     "EcmdModalShell::tablet-1023": "2026-12-01T00:47:59.580Z",
     "EcmdModalShell::mobile-430": "2026-12-01T00:36:42.236Z",
     "EcmdSideMenuController::tablet-1024": "2026-12-01T00:47:57.448Z",
@@ -4774,7 +4774,7 @@
     "EcmdBrushedSteelButton::tablet-1024": "2026-12-01T00:47:57.534Z",
     "EcmdVehicleDropdown::tablet-1024": "2026-12-01T00:47:57.565Z",
     "Brushed Metal Surface::desktop-1440": "2026-11-30T03:27:01.698Z",
-    "BrushedMetalSurface::desktop-1440": "2026-12-01T16:01:13.479Z",
+    "BrushedMetalSurface::desktop-1440": "2026-12-01T16:24:44.498Z",
     "BrushedMetalButton::desktop-1440": "2026-11-30T04:52:37.825Z",
     "BrushedMetalButton::tablet-1024": "2026-11-30T04:55:07.368Z",
     "BrushedMetalSurface::tablet-1024": "2026-12-01T00:47:57.548Z",
@@ -4805,7 +4805,7 @@
     "EcmdBrushedSteelButton::desktop-2532": "2026-11-30T22:29:18.571Z",
     "BrushedMetalSurface::desktop-2532": "2026-11-30T22:29:18.579Z",
     "EcmdVehicleDropdown::desktop-2532": "2026-11-30T22:29:18.587Z",
-    "AutomotivePaintSurface::desktop-1440": "2026-12-01T16:01:13.462Z",
+    "AutomotivePaintSurface::desktop-1440": "2026-12-01T16:24:44.473Z",
     "AutomotivePaintSurface::tablet-1024": "2026-12-01T15:57:06.383Z",
     "AutomotivePaintSurface::mobile-430": "2026-12-01T15:57:07.385Z",
     "EcmdSideMenuController::desktop-1544": "2026-12-01T00:42:25.568Z",
@@ -5509,7 +5509,8 @@
     "EcmdVehicleDropdown::desktop-2780": "2026-12-01T15:43:04.604Z",
     "EcmdModalShell::desktop-2093": "2026-12-01T15:43:46.037Z",
     "AutomotivePaintSurface::desktop-2093": "2026-12-01T15:43:46.052Z",
-    "BrushedMetalSurface::desktop-2093": "2026-12-01T15:43:46.075Z"
+    "BrushedMetalSurface::desktop-2093": "2026-12-01T15:43:46.075Z",
+    "EcmdMsbContainer::desktop-1440": "2026-12-01T16:25:04.324Z"
   },
   "removedComponents": {},
   "rescanResetAt": "2026-11-28T03:20:29.831Z",
@@ -5526,7 +5527,21 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T16:01:14.194Z"
+      "detectedAt": "2026-12-01T16:25:04.849Z"
+    },
+    {
+      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "mobile",
+      "componentName": "EcmdBrushedSteelButton",
+      "artboardTag": "mobile-430",
+      "viewportMode": "mobile",
+      "element": "span.steel-face (\"Whats Included?\")",
+      "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-12-01T16:24:45.578Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -5540,7 +5555,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T16:01:15.428Z"
+      "detectedAt": "2026-12-01T16:24:45.428Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1632::collapsed_zero_size::div-ecmd-modal-shell-root-__wab_instance-:where-data-ecmd-metal-id-ecmd-met-",
@@ -5568,7 +5583,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-12-01T16:01:13.443Z"
+      "detectedAt": "2026-12-01T16:25:04.247Z"
     }
   ],
   "activeDiagnostics": [
@@ -5584,7 +5599,21 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T16:01:14.194Z"
+      "detectedAt": "2026-12-01T16:25:04.849Z"
+    },
+    {
+      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
+      "code": "HORIZONTAL_OVERFLOW",
+      "severity": "warning",
+      "severityTier": "layout",
+      "breakpoint": "mobile",
+      "componentName": "EcmdBrushedSteelButton",
+      "artboardTag": "mobile-430",
+      "viewportMode": "mobile",
+      "element": "span.steel-face (\"Whats Included?\")",
+      "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-12-01T16:24:45.578Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -5598,7 +5627,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T16:01:15.428Z"
+      "detectedAt": "2026-12-01T16:24:45.428Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1632::collapsed_zero_size::div-ecmd-modal-shell-root-__wab_instance-:where-data-ecmd-metal-id-ecmd-met-",
@@ -5626,7 +5655,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-12-01T16:01:13.443Z"
+      "detectedAt": "2026-12-01T16:25:04.247Z"
     }
   ]
 }

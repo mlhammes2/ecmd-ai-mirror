@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: ai-diagnostics — Workflow, 0ms Errors, Carbon Bridge, Scout & PEN Telemetry
-Updated: 2026-12-01T16:21:22.804Z
+Updated: 2026-12-01T16:26:38.462Z
 Mapped Supabase Tables: ecmd_advanced_suggestions, ecmd_ai_registry, ecmd_brain, ecmd_diagnostic_runs, ecmd_external_ai_cms, ecmd_pen_turns, ecmd_plasmic_hydration, ecmd_wix_ai_brain_master_index, ecmd_wix_ai_capabilities_rules, ecmd_wix_ai_persona_response_rules, ecmd_wix_code_and_blueprints, ecmd_wix_legacy_vault
 
 ==================== FILE: src/components/EcmdArchitectureIndexPanel.tsx (379L) ====================
