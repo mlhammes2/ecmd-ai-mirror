@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-123",
+  "refCode": "TURN-124",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T01:30:58.268Z",
+  "updatedAt": "2026-12-01T01:32:41.123Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-123 (Fix TS1507 Regex in EcmdFontFamilyPickerControl & Sync)",
+  "errorsSummary": "0 final compiler errors | TURN-124 (Add Hex Picker, Color Sliders & Opacity Slider Popups to Modal: Shell)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",

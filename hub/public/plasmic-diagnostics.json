@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T01:25:49.069Z",
+  "updatedAt": "2026-12-01T01:32:21.866Z",
   "totalActive": 7,
   "totalDismissed": 0,
   "dismissedIds": [],
@@ -5520,7 +5520,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T01:22:26.401Z"
+      "detectedAt": "2026-12-01T01:32:21.863Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1587::collapsed_zero_size::div-ecmd-modal-shell-root-__wab_instance-data-ecmd-metal-id-ecmd-metal-r1p-",
@@ -5620,7 +5620,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T01:22:26.401Z"
+      "detectedAt": "2026-12-01T01:32:21.863Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1587::collapsed_zero_size::div-ecmd-modal-shell-root-__wab_instance-data-ecmd-metal-id-ecmd-metal-r1p-",
