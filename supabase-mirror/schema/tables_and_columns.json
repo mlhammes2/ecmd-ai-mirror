@@ -1,6 +1,6 @@
 {
   "projectRef": "lvynkeuceiqxafgpgdvs",
-  "exportedAt": "2026-12-01T23:09:34.861Z",
+  "exportedAt": "2026-12-01T23:10:13.999Z",
   "tableCount": 57,
   "tables": [
     {
@@ -2795,7 +2795,7 @@
     },
     {
       "table_name": "ecmd_pen_turns",
-      "row_count": 145,
+      "row_count": 146,
       "rls_enabled": false,
       "mirrored": true,
       "columns": [
