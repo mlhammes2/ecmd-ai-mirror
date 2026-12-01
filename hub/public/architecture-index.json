@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T00:20:46.013Z",
+  "generatedAt": "2026-12-01T00:36:55.292Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 159,
@@ -1051,7 +1051,7 @@
         },
         {
           "path": "src/components/EcmdAutomotivePaintSurface.tsx",
-          "lines": 822,
+          "lines": 962,
           "exports": [
             "hexToRgbTuple",
             "sdRoundBoxWithGrad",
@@ -1387,7 +1387,7 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1361,
+          "lines": 1387,
           "exports": [
             "PLASMIC"
           ],

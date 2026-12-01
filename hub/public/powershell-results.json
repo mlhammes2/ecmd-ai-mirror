@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-30T17:19:07.6776117-07:00",
   "summary": "Command failed with exit code 2. See PowerShell output box.",
   "exitCode": 2,
-  "source": "Cascade Automotive Paint Text Attributes Into Child Containers",
-  "output": "Updated EcmdAutomotivePaintSurface.tsx with scoped child container text cascade\nsrc/components/EcmdAutomotivePaintSurface.tsx(666,51): error TS2339: Property 'font' does not exist on type 'EcmdAutomotivePaintSurfaceProps'."
+  "output": "Fixed closing `)}` after `</>` in src/components/EcmdAutomotivePaintSurface.tsx\nsrc/components/EcmdAutomotivePaintSurface.tsx(840,9): error TS2552: Cannot find name 'resolvedFontLineHeight'. Did you mean 'resolvedLineHeightVal'?\nsrc/components/EcmdAutomotivePaintSurface.tsx(841,48): error TS2552: Cannot find name 'resolvedFontLineHeight'. Did you mean 'resolvedLineHeightVal'?\nsrc/components/EcmdAutomotivePaintSurface.tsx(857,5): error TS2552: Cannot find name 'resolvedFontLineHeight'. Did you mean 'resolvedLineHeightVal'?",
+  "updatedAt": "2026-11-30T17:35:58.1718862-07:00",
+  "source": "Restore Closing Parenthesis on EcmdAutomotivePaintSurface.tsx & Sync"
 }

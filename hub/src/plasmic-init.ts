@@ -1299,6 +1299,32 @@ registerEcmdComponent(EcmdAutomotivePaintSurface, {
       defaultValue: true,
       displayName: "Interactive Cursor Glare Motion",
     },
+    enableWebglTubes: {
+      type: "boolean",
+      defaultValue: true,
+      displayName: "WebGL2 Showroom Light-Tubes",
+    },
+    tubeCount: {
+      type: "number",
+      defaultValue: 3,
+      min: 1,
+      max: 8,
+      displayName: "Showroom Tube Count",
+    },
+    tubeAngle: {
+      type: "number",
+      defaultValue: 125,
+      min: 0,
+      max: 360,
+      displayName: "Showroom Tube Angle (deg)",
+    },
+    tubeIntensity: {
+      type: "number",
+      defaultValue: 75,
+      min: 0,
+      max: 100,
+      displayName: "Showroom Tube Intensity (%)",
+    },
     transparentSurface: {
       type: "boolean",
       defaultValue: false,
