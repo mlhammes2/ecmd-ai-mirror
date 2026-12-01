@@ -56,10 +56,7 @@ export function parseVariantsConfig(raw?: string): VariantsConfigPayload {
   }
   return {
     activeId: "state1",
-    states: [
-      { id: "state1", label: "State 1" },
-      { id: "state2", label: "State 2" },
-    ],
+    states: [{ id: "state1", label: "State 1" }],
   };
 }
 

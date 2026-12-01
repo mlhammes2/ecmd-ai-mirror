@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T17:51:03.679Z
+Updated: 2026-12-01T17:53:28.639Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -2348,7 +2348,7 @@ export function EcmdFloatingGroupWindow({
 }
 
 
-==================== FILE: src/components/EcmdMsbContainer.tsx (450L) ====================
+==================== FILE: src/components/EcmdMsbContainer.tsx (447L) ====================
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 export type MsbTransitionType = "none" | "fade" | "inner-slide" | "coverflow-3d";
@@ -2749,7 +2749,7 @@ export function EcmdMsbContainer({
   };
 
   const slotMap: Record<VariantSlotId, React.ReactNode> = {
-    state1: state1 ?? children ?? null,
+    state1: <>{children}{state1}</>,
     state2: state2 ?? null,
     state3: state3 ?? null,
     state4: state4 ?? null,
