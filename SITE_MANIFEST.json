@@ -3,8 +3,8 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T19:42:41.889Z",
-  "latestTurn": "TURN-146",
+  "generatedAt": "2026-12-01T19:43:16.153Z",
+  "latestTurn": "TURN-147",
   "counts": {
     "totalFiles": 606,
     "hubFiles": 460,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T19:42:26.882Z",
+    "exportedAt": "2026-12-01T19:43:03.653Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 131,
+        "row_count": 132,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1029,7 +1029,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2346,
+      "sizeBytes": 2360,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -5061,7 +5061,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 517784,
+      "sizeBytes": 518274,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
