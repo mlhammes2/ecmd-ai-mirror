@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T01:32:58.120Z",
+  "generatedAt": "2026-12-01T01:51:38.945Z",
   "latestTurn": "TURN-124",
   "counts": {
-    "totalFiles": 563,
-    "hubFiles": 417,
+    "totalFiles": 567,
+    "hubFiles": 421,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T01:32:43.279Z",
+    "exportedAt": "2026-12-01T01:51:23.784Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1018,7 +1018,7 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 45900,
+      "sizeBytes": 45948,
       "purpose": "JSON data / config"
     },
     {
@@ -1242,7 +1242,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
-      "sizeBytes": 133217,
+      "sizeBytes": 143417,
       "purpose": "Text/config file"
     },
     {
@@ -1333,14 +1333,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 2822864,
+      "sizeBytes": 3367325,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 3798,
+      "sizeBytes": 252,
       "purpose": "JSON data / config"
     },
     {
@@ -1398,6 +1398,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_done_rule.mjs",
       "sizeBytes": 1594,
       "purpose": "exports: ECMD_SIDEBAR_BOOT_PROMPT"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_group_custom_category_filter.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_group_custom_category_filter.mjs",
+      "sizeBytes": 10850,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -1835,6 +1842,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_enabled_groups_category.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_enabled_groups_category.mjs",
+      "sizeBytes": 1411,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_exact_3_lines.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_exact_3_lines.mjs",
       "sizeBytes": 3432,
@@ -1866,6 +1880,20 @@
       "path": "hub/scripts/_fix_font_picker_regex.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_font_picker_regex.mjs",
       "sizeBytes": 445,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_group_category_jsx.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_group_category_jsx.mjs",
+      "sizeBytes": 3240,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_groups_var_name.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_groups_var_name.mjs",
+      "sizeBytes": 3012,
       "purpose": "Code module"
     },
     {
@@ -2803,7 +2831,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdDynamicGroupManager.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdDynamicGroupManager.tsx",
-      "sizeBytes": 280598,
+      "sizeBytes": 286664,
       "purpose": "exports: GroupStateKey, SubGroupStateKey, GROUP_STATE_TABS, GroupStateThemeValues, GroupStateOverride, ThemeGroupBreakpointTarget"
     },
     {

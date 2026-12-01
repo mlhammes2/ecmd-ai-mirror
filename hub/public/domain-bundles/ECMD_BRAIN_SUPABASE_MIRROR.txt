@@ -1,9 +1,9 @@
-ECMD SUPABASE SCHEMA & MIRRORED TABLE SNAPSHOTS (2026-12-01T01:32:08.682Z)
+ECMD SUPABASE SCHEMA & MIRRORED TABLE SNAPSHOTS (2026-12-01T01:51:22.140Z)
 
 === SCHEMA: schema_overview.sql ===
 -- ============================================================================
 -- ECMD Supabase Schema Overview (lvynkeuceiqxafgpgdvs)
--- Generated: 2026-12-01T01:31:03.621Z
+-- Generated: 2026-12-01T01:32:46.314Z
 -- Public schema tables, columns, constraints, triggers, RLS policies & custom SQL functions
 -- ============================================================================
 
@@ -393,7 +393,7 @@ CREATE TABLE IF NOT EXISTS public.ecmd_packages (
 --   CONSTRAINT ecmd_packages_pkey (PRIMARY KEY): PRIMARY KEY (id)
 --   CONSTRAINT ecmd_packages_slug_key (UNIQUE): UNIQUE (slug)
 
--- Table: public.ecmd_pen_turns (rows: 109, rls: OFF)
+-- Table: public.ecmd_pen_turns (rows: 110, rls: OFF)
 CREATE TABLE IF NOT EXISTS public.ecmd_pen_turns (
   ref_code text NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
@@ -1373,7 +1373,7 @@ $function$
 === SCHEMA: tables_and_columns.json ===
 {
   "projectRef": "lvynkeuceiqxafgpgdvs",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "tableCount": 57,
   "tables": [
     {
@@ -3394,7 +3394,7 @@ $function$
 === TABLE: ecmd_advanced_suggestions ===
 {
   "table": "ecmd_advanced_suggestions",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 31,
   "exportedRowCount": 31,
   "rows": [
@@ -3668,7 +3668,7 @@ $function$
 === TABLE: ecmd_ai_registry ===
 {
   "table": "ecmd_ai_registry",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 31,
   "exportedRowCount": 31,
   "rows": [
@@ -4171,7 +4171,7 @@ $function$
 === TABLE: ecmd_brain ===
 {
   "table": "ecmd_brain",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 78,
   "exportedRowCount": 78,
   "rows": [
@@ -4218,7 +4218,7 @@ $function$
 === TABLE: ecmd_diagnostic_runs ===
 {
   "table": "ecmd_diagnostic_runs",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -4240,7 +4240,7 @@ $function$
 === TABLE: ecmd_external_ai_cms ===
 {
   "table": "ecmd_external_ai_cms",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 41,
   "exportedRowCount": 41,
   "rows": [
@@ -4267,7 +4267,7 @@ $function$
 === TABLE: ecmd_packages ===
 {
   "table": "ecmd_packages",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -4381,10 +4381,25 @@ $function$
 === TABLE: ecmd_pen_turns ===
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
-  "totalRowsInDb": 109,
-  "exportedRowCount": 109,
+  "exportedAt": "2026-12-01T01:32:43.279Z",
+  "totalRowsInDb": 110,
+  "exportedRowCount": 110,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-124",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T01:32:41.396425+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-124: Add Hex Picker, Color Sliders & Opacity Slider Popups to Modal: Shell",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-123",
@@ -5162,27 +5177,11 @@ $function$
       "task_prompt": null,
       "files_changed": null,
       "human_bullets": null,
-      "errors_summary": null,
-      "raw_cli_output": null
-    },
-    {
-      "status": "COMPLETE_CLEAN",
-      "ref_code": "TURN-058",
-      "tsc_clean": true,
-      "created_at": "2026-11-29T18:42:14.07005+00:00",
-      "date_label": null,
-      "time_label": null,
-      "tsc_output": null,
-      "short_title": "TURN-058: Enforce Mandatory 4-Way Parity Law in Bootup & Skill",
-      "task_prompt": null,
-      "files_changed": null,
-      "human_bullets": null,
-      "errors_sum
 
 === TABLE: ecmd_plasmic_hydration ===
 {
   "table": "ecmd_plasmic_hydration",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -5511,7 +5510,7 @@ $function$
 === TABLE: ecmd_service_packages ===
 {
   "table": "ecmd_service_packages",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 36,
   "exportedRowCount": 36,
   "rows": [
@@ -5919,7 +5918,7 @@ $function$
 === TABLE: ecmd_site_blueprints ===
 {
   "table": "ecmd_site_blueprints",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 106,
   "exportedRowCount": 106,
   "rows": [
@@ -5946,7 +5945,7 @@ $function$
 === TABLE: ecmd_site_menu_buttons ===
 {
   "table": "ecmd_site_menu_buttons",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 17,
   "exportedRowCount": 17,
   "rows": [
@@ -6228,7 +6227,7 @@ $function$
 === TABLE: ecmd_whats_included ===
 {
   "table": "ecmd_whats_included",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 30,
   "exportedRowCount": 30,
   "rows": [
@@ -6409,7 +6408,7 @@ $function$
 === TABLE: ecmd_wix_ai_brain_master_index ===
 {
   "table": "ecmd_wix_ai_brain_master_index",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 7,
   "exportedRowCount": 7,
   "rows": [
@@ -6622,7 +6621,7 @@ $function$
 === TABLE: ecmd_wix_ai_capabilities_rules ===
 {
   "table": "ecmd_wix_ai_capabilities_rules",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 15,
   "exportedRowCount": 15,
   "rows": [
@@ -7014,7 +7013,7 @@ $function$
 === TABLE: ecmd_wix_ai_persona_response_rules ===
 {
   "table": "ecmd_wix_ai_persona_response_rules",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -7164,7 +7163,7 @@ $function$
 === TABLE: ecmd_wix_availability_rules ===
 {
   "table": "ecmd_wix_availability_rules",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 4,
   "exportedRowCount": 4,
   "rows": [
@@ -7310,7 +7309,7 @@ $function$
 === TABLE: ecmd_wix_calendar_time_slots ===
 {
   "table": "ecmd_wix_calendar_time_slots",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 3,
   "exportedRowCount": 3,
   "rows": [
@@ -7398,7 +7397,7 @@ $function$
 === TABLE: ecmd_wix_code_and_blueprints ===
 {
   "table": "ecmd_wix_code_and_blueprints",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 80,
   "exportedRowCount": 80,
   "rows": [
@@ -7447,7 +7446,7 @@ $function$
 === TABLE: ecmd_wix_discounts ===
 {
   "table": "ecmd_wix_discounts",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -7476,7 +7475,7 @@ $function$
 === TABLE: ecmd_wix_global_settings ===
 {
   "table": "ecmd_wix_global_settings",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 1,
   "exportedRowCount": 1,
   "rows": [
@@ -7503,7 +7502,7 @@ $function$
 === TABLE: ecmd_wix_legacy_vault ===
 {
   "table": "ecmd_wix_legacy_vault",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 106,
   "exportedRowCount": 106,
   "rows": [
@@ -7554,7 +7553,7 @@ $function$
 === TABLE: ecmd_wix_profile_buttons ===
 {
   "table": "ecmd_wix_profile_buttons",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 0,
   "exportedRowCount": 0,
   "rows": []
@@ -7563,7 +7562,7 @@ $function$
 === TABLE: ecmd_wix_promo_codes ===
 {
   "table": "ecmd_wix_promo_codes",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 0,
   "exportedRowCount": 0,
   "rows": []
@@ -7572,7 +7571,7 @@ $function$
 === TABLE: ecmd_wix_site_buttons ===
 {
   "table": "ecmd_wix_site_buttons",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 81,
   "exportedRowCount": 81,
   "rows": [
@@ -8308,7 +8307,7 @@ $function$
 === TABLE: ecmd_wix_vehicle_categories ===
 {
   "table": "ecmd_wix_vehicle_categories",
-  "exportedAt": "2026-12-01T01:31:00.942Z",
+  "exportedAt": "2026-12-01T01:32:43.279Z",
   "totalRowsInDb": 14,
   "exportedRowCount": 14,
   "rows": [

@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T01:32:08.565Z
+Updated: 2026-12-01T01:51:22.036Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (871L) ====================
@@ -2890,7 +2890,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
 export default EcmdBrushedSteelButton;
 
 
-==================== FILE: src/components/EcmdDynamicGroupManager.tsx (6079L) ====================
+==================== FILE: src/components/EcmdDynamicGroupManager.tsx (6206L) ====================
 import { EcmdMetalButtonThemeGroupSection, METAL_BUTTON_PROFILE_ID, type MetalButtonGroupConfig } from "./EcmdMetalButtonThemeGroupSection";
 ﻿import { EcmdPlasmicColorRow, EcmdPlasmicShadowRow } from "./EcmdPlasmicColorRow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
