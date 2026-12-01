@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T05:34:54.395Z",
-  "latestTurn": "TURN-132",
+  "generatedAt": "2026-12-01T05:37:45.463Z",
+  "latestTurn": "TURN-133",
   "counts": {
-    "totalFiles": 584,
-    "hubFiles": 438,
+    "totalFiles": 586,
+    "hubFiles": 440,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T05:34:41.869Z",
+    "exportedAt": "2026-12-01T05:37:32.894Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 117,
+        "row_count": 118,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1010,14 +1010,14 @@
       "section": "hub",
       "path": "hub/package.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/package.json",
-      "sizeBytes": 3300,
+      "sizeBytes": 3256,
       "purpose": "Package manifest & scripts"
     },
     {
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2362,
+      "sizeBytes": 2329,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1339,14 +1339,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1335305,
+      "sizeBytes": 1335301,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1543,
+      "sizeBytes": 4008,
       "purpose": "JSON data / config"
     },
     {
@@ -2506,6 +2506,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_setup_sitewide_caution_audit.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_setup_sitewide_caution_audit.mjs",
+      "sizeBytes": 7464,
+      "purpose": "exports: runSiteWideCautionAudit"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_show_3_assertions.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_show_3_assertions.mjs",
       "sizeBytes": 689,
@@ -2734,6 +2741,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/diagnose-preview.ps1",
       "sizeBytes": 3039,
       "purpose": "PowerShell automation script"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/ecmd-caution-audit.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/ecmd-caution-audit.mjs",
+      "sizeBytes": 5179,
+      "purpose": "exports: runSiteWideCautionAudit"
     },
     {
       "section": "hub",
@@ -3824,8 +3838,8 @@
       "section": "hub",
       "path": "hub/src/test/duplicate-trigger-audit.test.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/duplicate-trigger-audit.test.ts",
-      "sizeBytes": 1730,
-      "purpose": "exports: walkTsFiles"
+      "sizeBytes": 608,
+      "purpose": "Vitest automated test suite"
     },
     {
       "section": "hub",
@@ -4895,7 +4909,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 511096,
+      "sizeBytes": 511555,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
