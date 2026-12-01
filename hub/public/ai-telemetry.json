@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-158",
+  "refCode": "TURN-159",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T22:41:44.505Z",
+  "updatedAt": "2026-12-01T22:51:20.224Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-158 (Auto-Detect Plasmic HTML Video Without ID in inclusionInfo State)",
+  "errorsSummary": "0 final compiler errors | TURN-159 (Scout EcmdMsbContainer State Listener & CSV Video URIs)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
