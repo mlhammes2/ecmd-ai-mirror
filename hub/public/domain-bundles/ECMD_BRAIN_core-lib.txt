@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T01:09:28.213Z
+Updated: 2026-12-01T01:20:58.756Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -9524,7 +9524,7 @@ export function PlasmicHostPage() {
 export default PlasmicHostPage;
 
 
-==================== FILE: src/plasmic-init.ts (1391L) ====================
+==================== FILE: src/plasmic-init.ts (1396L) ====================
 import {
   EcmdMetalButtonLabelPopupControl,
   EcmdMetalButtonFinishPopupControl,

@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: payroll-contractors — Contractors, Dispatch, Payouts/Payroll & Service Locations
-Updated: 2026-12-01T01:09:28.158Z
+Updated: 2026-12-01T01:20:58.706Z
 Mapped Supabase Tables: None
 
 ==================== FILE: src/engines/profileEngine.ts (31L) ====================

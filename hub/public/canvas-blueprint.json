@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-01T00:59:07.123Z",
+  "capturedAt": "2026-12-01T01:11:03.333Z",
   "url": "http://localhost:8080/plasmic-host#live=true&origin=https%3A%2F%2Fstudio.plasmic.app&staticBaseUrl=https%3A%2F%2Fstudio-static.plasmic.app%2Fstatic",
   "viewport": {
-    "width": 1587,
+    "width": 1440,
     "height": 921
   },
   "focusedTarget": null,
@@ -12,7 +12,7 @@
       "rect": {
         "width": 184.29,
         "height": 39.46,
-        "x": 1376.82,
+        "x": 1229.05,
         "y": 81.93
       },
       "styles": {
@@ -39,7 +39,7 @@
           "rect": {
             "width": 184.29,
             "height": 39.46,
-            "x": 1376.82,
+            "x": 1229.05,
             "y": 81.93
           },
           "styles": {
@@ -65,7 +65,7 @@
               "rect": {
                 "width": 184.29,
                 "height": 39.46,
-                "x": 1376.82,
+                "x": 1229.05,
                 "y": 81.93
               },
               "styles": {
@@ -97,7 +97,7 @@
                   "rect": {
                     "width": 110.38,
                     "height": 23.49,
-                    "x": 1376.82,
+                    "x": 1229.05,
                     "y": 89.91
                   },
                   "styles": {
@@ -135,7 +135,7 @@
                   "rect": {
                     "width": 68.91,
                     "height": 23.49,
-                    "x": 1492.2,
+                    "x": 1344.43,
                     "y": 89.91
                   },
                   "styles": {

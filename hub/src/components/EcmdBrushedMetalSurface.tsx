@@ -438,6 +438,9 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
     const grainSize = isRadialGrain ? "160px 160px" : "180px 180px";
 
     return `
+:where([data-ecmd-metal-id="${uid}"]) {
+  border-radius: 12px;
+}
 [data-ecmd-metal-id="${uid}"] {
   --metal-tint: ${resolvedTint};
   --highlight-intensity: ${resolvedHighlight};
@@ -499,16 +502,21 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
     isRadialGrain,
   ]);
 
-  const rawRadiusVal =
-    geoCfg.radius !== undefined
-      ? geoCfg.radius
-      : props.radius !== undefined
-        ? props.radius
-        : borderRadius !== undefined && String(borderRadius) !== "12px" && borderRadius !== 12
-          ? borderRadius
-          : grpCfg?.radius !== undefined
-            ? grpCfg.radius
-            : (borderRadius ?? 12);
+  const hasExplicitBorderRadius =
+    borderRadius !== undefined &&
+    String(borderRadius).trim() !== "" &&
+    String(borderRadius).trim() !== "12px" &&
+    borderRadius !== 12;
+
+  const rawRadiusVal = hasExplicitBorderRadius
+    ? borderRadius
+    : props.radius !== undefined
+      ? props.radius
+      : geoCfg.radius !== undefined
+        ? geoCfg.radius
+        : grpCfg?.radius !== undefined
+          ? grpCfg.radius
+          : undefined;
 
   const resolvedFont = lblCfg.font ?? props.font ?? grpCfg?.font;
   const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? grpCfg?.fontSize;
@@ -517,7 +525,7 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
   const resolvedEngraveDepth = clampNum(lblCfg.engraveDepth ?? props.engraveDepth ?? grpCfg?.engraveDepth, 0, 0, 3);
 
   const rootStyle: CSSProperties = {
-    borderRadius: toCssSize(rawRadiusVal, "12px"),
+    ...(rawRadiusVal !== undefined ? { borderRadius: toCssSize(rawRadiusVal, "12px") } : {}),
     padding: toCssSize(padding, "24px"),
     ...(minHeight !== undefined ? { minHeight: toCssSize(minHeight, "auto") } : {}),
     ...(resolvedFont && String(resolvedFont).trim() && String(resolvedFont).trim() !== "inherit"

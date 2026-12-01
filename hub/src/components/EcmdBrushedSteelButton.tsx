@@ -763,7 +763,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     return undefined;
   }, [rawLabelColor, isLinearGrain, hasCustomTint, resolvedTint, resolvedHighlight]);
 
-  const rawFont = lblCfg.font ?? props.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
+  const topFont = typeof props.font === "string" && props.font.trim() ? props.font.trim() : undefined;
+  const rawFont = topFont ?? lblCfg.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
   const resolvedFont = rawFont && String(rawFont).trim() === "inherit" ? "inherit" : rawFont;
   const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? grpCfg?.fontSize ?? (isLinearGrain ? 19 : undefined);
   const resolvedFontWeight = lblCfg.fontWeight ?? props.fontWeight ?? grpCfg?.fontWeight;

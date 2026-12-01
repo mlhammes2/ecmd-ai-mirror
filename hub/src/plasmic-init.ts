@@ -859,6 +859,11 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
       defaultValue: "Exterior",
       displayName: "Button Label",
     },
+    font: {
+      type: "string",
+      displayName: "Font Family",
+      placeholder: 'e.g. "DM Sans", sans-serif or inherit',
+    },
     width: {
       type: "string",
       defaultValue: "220px",
