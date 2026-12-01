@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: navigation-layout — Header, Side Menu, Dock, Modals & Stick-To Layout
-Updated: 2026-12-01T19:35:17.709Z
+Updated: 2026-12-01T19:42:25.119Z
 Mapped Supabase Tables: ecmd_site_menu_buttons, ecmd_wix_global_settings
 
 ==================== FILE: src/components/dock/HqDockPrimitives.tsx (271L) ====================
@@ -437,7 +437,7 @@ export function EcmdHoverTooltip({
 }
 
 
-==================== FILE: src/components/EcmdModalShell.tsx (548L) ====================
+==================== FILE: src/components/EcmdModalShell.tsx (557L) ====================
 import { applyPendingWhatsIncludedDom } from "../lib/ecmdWhatsIncludedEngine";
 import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode , useLayoutEffect } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";

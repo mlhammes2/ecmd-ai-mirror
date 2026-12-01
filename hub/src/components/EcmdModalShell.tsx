@@ -1,4 +1,5 @@
 import { applyPendingWhatsIncludedDom } from "../lib/ecmdWhatsIncludedEngine";
+import { createPortal } from "react-dom";
 import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode , useLayoutEffect } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";
 
@@ -270,6 +271,7 @@ export function EcmdModalShell({
   const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
 
   const triggerHostRef = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const activeAnchorElRef = useRef<HTMLElement | null>(null);
 
@@ -305,7 +307,8 @@ export function EcmdModalShell({
 
   useLayoutEffect(() => {
     if (!isOpen || typeof document === "undefined") return;
-    applyPendingWhatsIncludedDom(document);
+    const ownerDoc = cardRef.current?.ownerDocument || rootRef.current?.ownerDocument || document;
+    applyPendingWhatsIncludedDom(ownerDoc);
   }, [isOpen, triggerPayload]);
 
   const setModalOpenState = (nextOpen: boolean) => {
@@ -470,6 +473,8 @@ export function EcmdModalShell({
   return (
     <DataProvider name="ecmdModalShell" data={shellContextPayload}>
       <div
+        ref={rootRef}
+        id={id}
         data-ecmd-modal-id={modalId}
         className={`ecmd-modal-shell-root ${className}`.trim()}
         style={{ display: "inline-flex", alignItems: "center", maxWidth: "100%", minWidth: 0, overflow: "hidden", ...style }}
@@ -493,8 +498,9 @@ export function EcmdModalShell({
           </div>
         )}
 
-        {isOpen && (
-          <div
+        {isOpen && (() => {
+          const dialogNode = (
+            <div
             role="dialog"
             aria-modal={resolvedPlacement === "centered" ? "true" : undefined}
             data-ecmd-modal-open-id={modalId}
@@ -538,7 +544,10 @@ export function EcmdModalShell({
               </div>
             </div>
           </div>
-        )}
+          );
+          const portalBody = rootRef.current?.ownerDocument?.body || (typeof document !== "undefined" ? document.body : null);
+          return portalBody ? createPortal(dialogNode, portalBody) : dialogNode;
+        })()}
       </div>
     </DataProvider>
   );

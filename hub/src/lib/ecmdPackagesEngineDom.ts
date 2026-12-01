@@ -675,14 +675,8 @@ export function useEcmdPackagesEngineDom() {
 
       if (target.closest('[id="packageRepWhatsIncluded"], .packageRepWhatsIncluded, [id="whatsIncludedBtn"]')) {
         setWhatsIncludedModal(null);
-        const _wiDoc = target.ownerDocument || (typeof document !== "undefined" ? document : null);
-        if (_wiDoc) {
-          const _card = target.closest(".ecmd-package-card, [data-ecmd-package-level]") as HTMLElement | null;
-          const _lvl = String(_card?.getAttribute("data-ecmd-package-level") || _card?.querySelector("#packageRepTitle")?.textContent?.split("-")[0] || "Classic").trim();
-          const _rawScope = String(_card?.getAttribute("data-ecmd-active-scope") || _card?.querySelector('[data-ecmd-scope][data-ecmd-selected="true"], [data-ecmd-scope][aria-pressed="true"]')?.getAttribute("data-ecmd-scope") || "Full");
-          const _scope = /interior/i.test(_rawScope) ? "Interior" : /exterior/i.test(_rawScope) ? "Exterior" : "Full";
-          void openWhatsIncludedModal(_wiDoc, { packageLevel: _lvl, detailType: _scope });
-        }
+        const wiDoc = target.ownerDocument || doc;
+        void openWhatsIncludedModal(wiDoc, { packageLevel: level, detailType: activeType });
         return;
       }
 

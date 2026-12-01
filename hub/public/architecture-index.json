@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T19:35:17.599Z",
+  "generatedAt": "2026-12-01T19:42:25.004Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 164,
@@ -221,7 +221,7 @@
         },
         {
           "path": "src/lib/ecmdPackagesEngineDom.ts",
-          "lines": 808,
+          "lines": 802,
           "exports": [
             "resolveWixMediaUrl",
             "useEcmdPackagesEngineDom"
@@ -259,21 +259,22 @@
         },
         {
           "path": "src/lib/ecmdWhatsIncludedEngine.ts",
-          "lines": 410,
+          "lines": 388,
           "exports": [
             "loadWhatsIncludedData",
             "syncWhatsIncludedFlexAndNotice",
             "applyPendingWhatsIncludedDom",
             "openWhatsIncludedModal",
+            "detectPackageFromCardOrTrigger",
             "startWhatsIncludedDomEngine"
           ],
           "domIds": [
-            "#repFullInterior",
-            "#repFullExterior",
+            "#interiorFlexItem",
+            "#exteriorFlexItem",
             "#noticeWhatsIncluded",
-            "#whatsIncludedModal",
-            "#packageRepTitle",
-            "#packageRepExteriorButton"
+            "#noticeWhatsIncluded02",
+            "#repInterior",
+            "#repFullInterior"
           ]
         },
         {
@@ -767,7 +768,7 @@
         },
         {
           "path": "src/components/EcmdModalShell.tsx",
-          "lines": 548,
+          "lines": 557,
           "exports": [
             "normalizeModalCssSize",
             "EcmdModalShell"
