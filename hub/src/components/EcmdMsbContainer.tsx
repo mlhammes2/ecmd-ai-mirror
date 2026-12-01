@@ -1,3 +1,4 @@
+import { applyPendingWhatsIncludedDom } from "../lib/ecmdWhatsIncludedEngine";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 export type MsbTransitionType = "none" | "fade" | "inner-slide" | "coverflow-3d";
@@ -406,6 +407,11 @@ export function EcmdMsbContainer({
   };
 
   const activeDef = cfg.states.find((s) => s.id === currentState) || cfg.states[0]!;
+  const rootDomRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const doc = rootDomRef.current?.ownerDocument || (typeof document !== "undefined" ? document : null);
+    if (doc) applyPendingWhatsIncludedDom(doc);
+  }, [activeDef.id]);
   const resolvedThemeGroup = themeGroup && themeGroup !== "none" ? themeGroup : undefined;
   const cleanContainerStyle: React.CSSProperties = { ...(style || {}) };
   delete cleanContainerStyle.color;
@@ -420,6 +426,7 @@ export function EcmdMsbContainer({
 
   return (
     <div
+      ref={rootDomRef}
       id={id?.trim() || undefined}
       data-ecmd-msb-id={msbId?.trim() || undefined}
       data-ecmd-msb-state={activeDef.id}

@@ -76,3 +76,11 @@ use the editor.
 ## 0ms Architecture Index & 2-Window Scout
 - Read `#ecmd-architecture-index-json` on `/workflow` or `/errors` in 0ms to map every domain brain, component, and DB table without GitHub raw fetch blocks.
 - Use `pwsh -File .\scripts\ps-scout.ps1 -Files "<path>"` or `-SupabaseTable "<table>"` in Window 1 to stream exact file/table contents to `/errors` (`/powershell-results.json`) without triggering 4-Way Sync.
+
+## Named Workflow Term: `Wix Parity Migration` (`WPM`)
+
+Whenever the user invokes **`Wix Parity Migration`** (or **`WPM`**) and names a feature, legacy Wix JS file (e.g., `fileWhatsIncludedG.js`, `fileSummary.js`), or Wix `$w("#...")` element IDs, execute this exact 3-step workflow:
+
+1. **Plasmic Element IDs Table:** Extract and list every exact HTML `id` the user needs to assign on Plasmic elements/slots, paired with its expand/collapse and data role.
+2. **1:1 Behavior & State Engine:** Port the exact Wix click handlers, `Container: Variants` (`ecmd-msb-set-state`) transitions, `returnBreadcrumb` navigation, bullet/HTML formatting, and conditional expand/collapse logic into TypeScript.
+3. **CMS / Media Data Wiring:** Bind the matching CSV / Supabase columns in `/data/wix-cms-exports/` (automatically resolving `wix:image://v1/...` and `wix:video://v1/...` URIs).
