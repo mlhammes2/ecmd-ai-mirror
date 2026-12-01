@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-130",
+  "refCode": "TURN-131",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T03:56:49.664Z",
+  "updatedAt": "2026-12-01T04:01:39.906Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-130 (Fix EcmdAutomotivePaintSurface.tsx Line 845 & Sync)",
+  "errorsSummary": "0 final compiler errors | TURN-131 (Add Top-Level Background Dim Toggle & Opacity Slider to Modal: Shell)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
