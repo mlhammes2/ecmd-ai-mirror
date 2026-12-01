@@ -435,7 +435,18 @@ export function EcmdMsbContainer({
   const activeDef = cfg.states.find((s) => s.id === currentState) || cfg.states[0]!;
   const rootDomRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const doc = rootDomRef.current?.ownerDocument || (typeof document !== "undefined" ? document : null);
+    const el = rootDomRef.current;
+    const doc = el?.ownerDocument || (typeof document !== "undefined" ? document : null);
+    if (el && doc?.defaultView) {
+      // Heal transparent color if Plasmic saved Color: transparent on Container: Variants class
+      const healTransparentMsbText = () => {
+        const comp = doc.defaultView!.getComputedStyle(el);
+        if (comp.color === "rgba(0, 0, 0, 0)" || comp.color === "transparent") {
+          el.style.color = "#F8FAFC";
+        }
+      };
+      healTransparentMsbText();
+    }
     if (doc) applyPendingWhatsIncludedDom(doc);
   }, [activeDef.id]);
   const resolvedThemeGroup = themeGroup && themeGroup !== "none" ? themeGroup : undefined;
@@ -467,7 +478,7 @@ export function EcmdMsbContainer({
         ...cleanContainerStyle,
       }}
     >
-      <style>{`.ecmd-msb-container { color: initial; font-family: inherit; }`}</style>
+      <style>{`.ecmd-msb-container { font-family: inherit; }`}</style>
       <div
         className="ecmd-msb-stage"
         style={{

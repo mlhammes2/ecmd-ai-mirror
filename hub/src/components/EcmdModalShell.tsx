@@ -442,6 +442,7 @@ export function EcmdModalShell({
     borderWidth: resolvedBorderWidth,
     borderColor: cardBorderColor,
     boxShadow: cardShadow,
+    color: "#F8FAFC",
     boxSizing: "border-box",
     pointerEvents: "auto",
   };

@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T22:58:26.140Z",
+  "generatedAt": "2026-12-01T23:09:51.021Z",
   "latestTurn": "TURN-160",
   "counts": {
-    "totalFiles": 619,
-    "hubFiles": 473,
+    "totalFiles": 622,
+    "hubFiles": 476,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T22:58:12.549Z",
+    "exportedAt": "2026-12-01T23:09:34.861Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1042,7 +1042,7 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 48482,
+      "sizeBytes": 48783,
       "purpose": "JSON data / config"
     },
     {
@@ -1231,7 +1231,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
-      "sizeBytes": 149908,
+      "sizeBytes": 150250,
       "purpose": "Text/config file"
     },
     {
@@ -1259,7 +1259,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 658633,
+      "sizeBytes": 663473,
       "purpose": "Text/config file"
     },
     {
@@ -1273,7 +1273,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 170987,
+      "sizeBytes": 171829,
       "purpose": "Text/config file"
     },
     {
@@ -1343,7 +1343,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 48549,
+      "sizeBytes": 13220,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1357,14 +1357,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1902620,
+      "sizeBytes": 2140168,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 3187,
+      "sizeBytes": 2998,
       "purpose": "JSON data / config"
     },
     {
@@ -1386,6 +1386,13 @@
       "path": "hub/public/supabase-live-snapshot.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-live-snapshot.json",
       "sizeBytes": 448,
+      "purpose": "JSON data / config"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/supabase-micro-vault.json",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-micro-vault.json",
+      "sizeBytes": 355308,
       "purpose": "JSON data / config"
     },
     {
@@ -2150,6 +2157,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_preview_images_and_percent_btn.mjs",
       "sizeBytes": 36707,
       "purpose": "exports: EcmdBrushedSteelButton, WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_preview_text_and_micro_boxes.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_preview_text_and_micro_boxes.mjs",
+      "sizeBytes": 11036,
+      "purpose": "exports: EcmdSupabaseMicroBoxes"
     },
     {
       "section": "hub",
@@ -3219,7 +3233,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdModalShell.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShell.tsx",
-      "sizeBytes": 21852,
+      "sizeBytes": 21874,
       "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellGradientMode, ShellPositionConfig, ShellCardFrameConfig"
     },
     {
@@ -3233,7 +3247,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdMsbContainer.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMsbContainer.tsx",
-      "sizeBytes": 16203,
+      "sizeBytes": 16618,
       "purpose": "exports: setRememberedMsbState, MsbTransitionType, MsbTransitionDirection, VariantSlotId, ALL_VARIANT_SLOT_IDS, VariantStateDef"
     },
     {
@@ -3284,6 +3298,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdStickToHelperModal.tsx",
       "sizeBytes": 9425,
       "purpose": "exports: EcmdStickToHelperModal"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/components/EcmdSupabaseMicroBoxes.tsx",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdSupabaseMicroBoxes.tsx",
+      "sizeBytes": 3777,
+      "purpose": "exports: EcmdSupabaseMicroBoxes"
     },
     {
       "section": "hub",
@@ -3905,7 +3926,7 @@
       "section": "hub",
       "path": "hub/src/pages/Errors.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Errors.tsx",
-      "sizeBytes": 50063,
+      "sizeBytes": 50142,
       "purpose": "exports: UnifiedErrorsPayload, Errors"
     },
     {

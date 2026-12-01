@@ -1,3 +1,4 @@
+import { EcmdSupabaseMicroBoxes } from "../components/EcmdSupabaseMicroBoxes";
 import { ECMD_WIX_ROUTE_MAP, ECMD_WIX_MSB_CONTAINERS, ECMD_WIX_GLOBAL_BUTTON_CONVENTIONS } from "../lib/ecmdWixRouterMap";
 import { EcmdArchitectureIndexPanel } from "../components/EcmdArchitectureIndexPanel";
 import { EcmdWorkflowTwoWindowCard } from "../components/EcmdWorkflowTwoWindowCard";
