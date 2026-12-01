@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T21:00:52.805Z",
+  "generatedAt": "2026-12-01T21:13:17.278Z",
   "latestTurn": "TURN-152",
   "counts": {
-    "totalFiles": 610,
-    "hubFiles": 464,
+    "totalFiles": 612,
+    "hubFiles": 466,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T21:00:36.645Z",
+    "exportedAt": "2026-12-01T21:13:00.349Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1036,7 +1036,7 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 47686,
+      "sizeBytes": 47761,
       "purpose": "JSON data / config"
     },
     {
@@ -1253,7 +1253,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 574091,
+      "sizeBytes": 574834,
       "purpose": "Text/config file"
     },
     {
@@ -1288,7 +1288,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1194097,
+      "sizeBytes": 1194098,
       "purpose": "Text/config file"
     },
     {
@@ -1358,7 +1358,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1340,
+      "sizeBytes": 81101,
       "purpose": "JSON data / config"
     },
     {
@@ -1689,6 +1689,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_2_test_blocks.mjs",
       "sizeBytes": 778,
       "purpose": "exports: dumpAround"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_dump_cms_to_errors.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_dump_cms_to_errors.mjs",
+      "sizeBytes": 1429,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -2756,6 +2763,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_upgrade_cms_excel_studio.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_cms_excel_studio.mjs",
+      "sizeBytes": 98253,
+      "purpose": "exports: CmsStudio"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_upgrade_container_variants_wix_msb.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_container_variants_wix_msb.mjs",
       "sizeBytes": 18240,
@@ -3815,7 +3829,7 @@
       "section": "hub",
       "path": "hub/src/pages/CmsStudio.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/CmsStudio.tsx",
-      "sizeBytes": 25318,
+      "sizeBytes": 97799,
       "purpose": "exports: CmsStudio"
     },
     {
