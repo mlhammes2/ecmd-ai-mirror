@@ -398,7 +398,7 @@ export function EcmdMsbContainer({
   };
 
   const slotMap: Record<VariantSlotId, React.ReactNode> = {
-    state1: state1 ?? children ?? null,
+    state1: <>{children}{state1}</>,
     state2: state2 ?? null,
     state3: state3 ?? null,
     state4: state4 ?? null,
