@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-143",
+  "refCode": "TURN-144",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T17:45:45.020Z",
+  "updatedAt": "2026-12-01T17:51:39.741Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-143 (Upgrade Container: Variants to Wix-Style Dropdown + 8 Dedicated State Slots)",
+  "errorsSummary": "0 final compiler errors | TURN-144 (Restore children Slot on Container: Variants to Recover Existing Elements)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
