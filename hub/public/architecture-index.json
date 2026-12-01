@@ -1,10 +1,10 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T15:36:39.229Z",
+  "generatedAt": "2026-12-01T16:21:22.685Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
-    "totalHubFiles": 162,
-    "registeredPlasmicComponents": 13,
+    "totalHubFiles": 163,
+    "registeredPlasmicComponents": 14,
     "mappedSupabaseTables": 30,
     "keyScriptsCount": 18
   },
@@ -86,6 +86,12 @@
       "symbol": "EcmdAutomotivePaintSurface",
       "name": "AutomotivePaintSurface",
       "displayName": "AutomotivePaintSurface",
+      "importPath": ""
+    },
+    {
+      "symbol": "EcmdMsbContainer",
+      "name": "EcmdMsbContainer",
+      "displayName": "EcmdMsbContainer",
       "importPath": ""
     }
   ],
@@ -1092,6 +1098,13 @@
           ]
         },
         {
+          "path": "src/components/EcmdMsbContainer.tsx",
+          "lines": 230,
+          "exports": [
+            "EcmdMsbContainer"
+          ]
+        },
+        {
           "path": "src/components/ui/accordion.tsx",
           "lines": 52
         },
@@ -1419,7 +1432,7 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1397,
+          "lines": 1432,
           "exports": [
             "PLASMIC"
           ],

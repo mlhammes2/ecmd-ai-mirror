@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: navigation-layout — Header, Side Menu, Dock, Modals & Stick-To Layout
-Updated: 2026-12-01T15:36:39.360Z
+Updated: 2026-12-01T16:21:22.792Z
 Mapped Supabase Tables: ecmd_site_menu_buttons, ecmd_wix_global_settings
 
 ==================== FILE: src/components/dock/HqDockPrimitives.tsx (271L) ====================
@@ -438,7 +438,8 @@ export function EcmdHoverTooltip({
 
 
 ==================== FILE: src/components/EcmdModalShell.tsx (548L) ====================
-import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { applyPendingWhatsIncludedDom } from "../lib/ecmdWhatsIncludedEngine";
+import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode , useLayoutEffect } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";
 
 export type ShellPlacementMode = "centered" | "near-trigger";
@@ -741,6 +742,11 @@ export function EcmdModalShell({
   const isControlled = typeof open === "boolean";
   const studioPreviewActive = Boolean(previewOpen && isStudioDesignCanvas());
   const isOpen = studioPreviewActive || eventForcedOpen || (isControlled ? Boolean(open) : internalOpen);
+
+  useLayoutEffect(() => {
+    if (!isOpen || typeof document === "undefined") return;
+    applyPendingWhatsIncludedDom(document);
+  }, [isOpen, triggerPayload]);
 
   const setModalOpenState = (nextOpen: boolean) => {
     if (!nextOpen) setEventForcedOpen(false);

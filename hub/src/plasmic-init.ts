@@ -25,6 +25,7 @@ import { EcmdThemeImage } from "./components/EcmdThemeImage";
 import { EcmdAuthModalController, ECMD_AUTH_LOGO_DATA_URI } from "./components/EcmdAuthModalController";
 import { EcmdSideMenuController } from "./components/EcmdSideMenuController";
 import { EcmdModalShell } from "./components/EcmdModalShell";
+import { EcmdMsbContainer } from "./components/EcmdMsbContainer";
 import {
   EcmdShellPositionPopupControl,
   EcmdShellCardFramePopupControl,
@@ -1394,3 +1395,37 @@ registerEcmdComponent(EcmdAutomotivePaintSurface, {
   } as any,
 });
 // === ECMD_AUTOMOTIVE_PAINT_SURFACE_END ===
+
+registerEcmdComponent(EcmdMsbContainer, {
+  name: "EcmdMsbContainer",
+  displayName: "Container: Variants",
+  description: "Animated Variants container with built-in 3D Coverflow, Inner-Slide, and Fade transitions + Variants Site Theme Group.",
+  props: {
+    id: { type: "string", displayName: "HTML ID" },
+    msbId: { type: "string", displayName: "Container ID", defaultValue: "mainLightboxMsb" },
+    activeState: { type: "string", displayName: "Active Variant", defaultValue: "state1" },
+    studioShowAll: { type: "boolean", displayName: "Studio: Show All Variants", defaultValue: false },
+    transitionType: {
+      type: "choice",
+      displayName: "Transition Type",
+      options: ["inner-slide", "coverflow-3d", "fade", "none"],
+      defaultValue: "inner-slide",
+    },
+    transitionDurationMs: { type: "number", displayName: "Transition Duration (ms)", defaultValue: 240 },
+    transitionDirection: {
+      type: "choice",
+      displayName: "Transition Direction",
+      options: ["auto", "forward", "backward"],
+      defaultValue: "auto",
+    },
+    clipOverflow: { type: "boolean", displayName: "Clip Overflow", defaultValue: true },
+    fixedHeight: { type: "string", displayName: "Fixed Height", defaultValue: "auto" },
+    themeGroup: {
+      type: "choice",
+      displayName: "Site Theme Group",
+      options: ["variants", "none"],
+      defaultValue: "variants",
+    },
+    children: { type: "slot" },
+  },
+});
