@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T01:31:15.158Z",
+  "generatedAt": "2026-12-01T01:32:24.178Z",
   "latestTurn": "TURN-123",
   "counts": {
-    "totalFiles": 562,
-    "hubFiles": 416,
+    "totalFiles": 563,
+    "hubFiles": 417,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T01:31:00.942Z",
+    "exportedAt": "2026-12-01T01:32:10.143Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1235,7 +1235,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 560080,
+      "sizeBytes": 560102,
       "purpose": "Text/config file"
     },
     {
@@ -1270,7 +1270,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1153141,
+      "sizeBytes": 1163601,
       "purpose": "Text/config file"
     },
     {
@@ -1340,7 +1340,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 533,
+      "sizeBytes": 3798,
       "purpose": "JSON data / config"
     },
     {
@@ -1426,6 +1426,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_metal_button_theme_group.mjs",
       "sizeBytes": 62032,
       "purpose": "exports: METAL_BUTTON_PROFILE_ID, METAL_THEME_SYNC_EVENT, MetalButtonPaletteSlice, MetalButtonGroupConfig, ActiveMetalThemeGroupEntry, ActiveMetalThemeRegistry"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_modal_shell_color_popups.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_modal_shell_color_popups.mjs",
+      "sizeBytes": 14654,
+      "purpose": "exports: EcmdShellPositionPopupControl"
     },
     {
       "section": "hub",
@@ -2831,8 +2838,8 @@
       "section": "hub",
       "path": "hub/src/components/EcmdModalShellPopupControls.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShellPopupControls.tsx",
-      "sizeBytes": 34570,
-      "purpose": "exports: EcmdShellPositionPopupControl"
+      "sizeBytes": 44770,
+      "purpose": "exports: emitPopupValue, clampPopupBox, loadPopupUI, savePopupUI, useGroupsStyleWindow"
     },
     {
       "section": "hub",
