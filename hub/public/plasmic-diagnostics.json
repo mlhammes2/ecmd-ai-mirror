@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T20:39:44.658Z",
+  "updatedAt": "2026-12-01T20:45:54.559Z",
   "totalActive": 4,
   "totalDismissed": 0,
   "dismissedIds": [],
@@ -144,7 +144,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T20:39:44.640Z"
+      "detectedAt": "2026-12-01T20:45:54.533Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -158,7 +158,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T20:28:34.412Z"
+      "detectedAt": "2026-12-01T20:45:54.469Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -172,7 +172,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-12-01T20:39:42.545Z"
+      "detectedAt": "2026-12-01T20:45:54.391Z"
     }
   ],
   "activeDiagnostics": [
@@ -202,7 +202,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T20:39:44.640Z"
+      "detectedAt": "2026-12-01T20:45:54.533Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -216,7 +216,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T20:28:34.412Z"
+      "detectedAt": "2026-12-01T20:45:54.469Z"
     },
     {
       "id": "ecmdmodalshell::desktop-1440::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -230,7 +230,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-12-01T20:39:42.545Z"
+      "detectedAt": "2026-12-01T20:45:54.391Z"
     }
   ]
 }

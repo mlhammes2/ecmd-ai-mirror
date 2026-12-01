@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-150",
+  "refCode": "TURN-151",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T20:26:30.253Z",
+  "updatedAt": "2026-12-01T20:45:58.398Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-150 (Remove AutoPaint Glare/WebGL2/AutoText & Raise /errors PS Output Cap to 2.5M Chars)",
+  "errorsSummary": "0 final compiler errors | TURN-151 (Remove Auto Typography & Transparent Text Inheritance from Container: Variants & BrushedMetalSurface)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
