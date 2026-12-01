@@ -175,6 +175,50 @@ function setRepeaterButtonLabel(root: HTMLElement, buttonId: string, label: stri
   return btn;
 }
 
+
+// ECMD_WI_FLEX_AND_CLASSIC_NOTICE_SYNC
+let lastTrackedDetailType: "Interior" | "Exterior" | "Full" = "Full";
+let lastTrackedIsClassic = false;
+
+function setElExpanded(el: HTMLElement | null, expanded: boolean) {
+  if (!el) return;
+  if (expanded) {
+    el.style.removeProperty("display");
+    el.removeAttribute("hidden");
+    el.setAttribute("data-ecmd-collapsed", "false");
+  } else {
+    el.style.setProperty("display", "none", "important");
+    el.setAttribute("hidden", "true");
+    el.setAttribute("data-ecmd-collapsed", "true");
+  }
+}
+
+export function syncWhatsIncludedFlexAndNotice(
+  doc: Document | null | undefined,
+  detailType: "Interior" | "Exterior" | "Full",
+  isClassic: boolean
+) {
+  if (!doc) return;
+  const intFlex = doc.getElementById("interiorFlexItem");
+  const extFlex = doc.getElementById("exteriorFlexItem");
+  const noticeEl = doc.getElementById("noticeWhatsIncluded");
+
+  if (detailType === "Exterior") {
+    setElExpanded(intFlex, false);
+    setElExpanded(extFlex, true);
+  } else if (detailType === "Interior") {
+    setElExpanded(intFlex, true);
+    setElExpanded(extFlex, false);
+  } else {
+    setElExpanded(intFlex, true);
+    setElExpanded(extFlex, true);
+  }
+
+  if (noticeEl) {
+    setElExpanded(noticeEl, isClassic);
+  }
+}
+
 function paintWhatsIncludedDom(
   doc: Document,
   safeType: "Interior" | "Exterior" | "Full",
@@ -182,10 +226,10 @@ function paintWhatsIncludedDom(
   exteriorItems: WhatsIncludedRow[],
   combinedNotices: string
 ): boolean {
-  const repInterior = doc.getElementById("repFullInterior");
-  const repExterior = doc.getElementById("repFullExterior");
-  const noticeEl = doc.getElementById("noticeWhatsIncluded");
-  if (!repInterior && !repExterior && !noticeEl) return false;
+  syncWhatsIncludedFlexAndNotice(doc, safeType, lastTrackedIsClassic);
+  const repInterior = (doc.getElementById("repInterior") || doc.getElementById("repFullInterior"));
+  const repExterior = (doc.getElementById("repExterior") || doc.getElementById("repFullExterior"));
+    if (!repInterior && !repExterior) return false;
 
   const interiorFlex = doc.getElementById("interiorFlexItem");
   const exteriorFlex = doc.getElementById("exteriorFlexItem");
@@ -213,10 +257,7 @@ function paintWhatsIncludedDom(
     });
   }
 
-  if (noticeEl) {
-    setVisible(noticeEl, Boolean(combinedNotices));
-  }
-  return true;
+    return true;
 }
 
 interface PendingWiPaint {
@@ -335,6 +376,22 @@ export function startWhatsIncludedDomEngine(doc?: Document | null): () => void {
 
   // Pre-load What's Included CSV quietly in the background on boot
   void loadWhatsIncludedData();
+
+  const onTabClick = (ev: Event) => {
+    const target = ev.target as HTMLElement | null;
+    if (!target) return;
+    if (target.closest("#packageRepExteriorButton")) {
+      lastTrackedDetailType = "Exterior";
+      syncWhatsIncludedFlexAndNotice(doc, "Exterior", lastTrackedIsClassic);
+    } else if (target.closest("#packageRepInteriorButton")) {
+      lastTrackedDetailType = "Interior";
+      syncWhatsIncludedFlexAndNotice(doc, "Interior", lastTrackedIsClassic);
+    } else if (target.closest("#packageRepFullButton")) {
+      lastTrackedDetailType = "Full";
+      syncWhatsIncludedFlexAndNotice(doc, "Full", lastTrackedIsClassic);
+    }
+  };
+  doc.addEventListener("click", onTabClick, true);
 
   const onClick = (ev: MouseEvent) => {
     const target = ev.target as HTMLElement | null;

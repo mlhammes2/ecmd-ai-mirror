@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: navigation-layout — Header, Side Menu, Dock, Modals & Stick-To Layout
-Updated: 2026-12-01T17:53:28.620Z
+Updated: 2026-12-01T19:35:17.709Z
 Mapped Supabase Tables: ecmd_site_menu_buttons, ecmd_wix_global_settings
 
 ==================== FILE: src/components/dock/HqDockPrimitives.tsx (271L) ====================

@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T17:53:28.639Z
+Updated: 2026-12-01T19:35:17.733Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -2407,10 +2407,7 @@ export function parseVariantsConfig(raw?: string): VariantsConfigPayload {
   }
   return {
     activeId: "state1",
-    states: [
-      { id: "state1", label: "State 1" },
-      { id: "state2", label: "State 2" },
-    ],
+    states: [{ id: "state1", label: "State 1" }],
   };
 }
 
@@ -10329,7 +10326,7 @@ import { EcmdThemeImage } from "./components/EcmdThemeImage";
 import { EcmdAuthModalController, ECMD_AUTH_LOGO_DATA_URI } from "./components/EcmdAuthModalController";
 import { EcmdSideMenuController } from "./components/EcmdSideMenuController";
 import { EcmdModalShell } from "./components/EcmdModalShell";
-import { EcmdMsbContainer, EcmdVariantsManagerControl } from "./components/EcmdMsbContainer";
+import { EcmdMsbContainer, EcmdVariantsManagerControl, parseVariantsConfig } from "./components/EcmdMsbContainer";
 import {
   EcmdShellPositionPopupControl,
   EcmdShellCardFramePopupControl,
@@ -11743,13 +11740,13 @@ registerEcmdComponent(EcmdMsbContainer, {
     },
     id: { type: "string", displayName: "HTML ID" },
     state1: { type: "slot", displayName: "State 1" },
-    state2: { type: "slot", displayName: "State 2" },
-    state3: { type: "slot", displayName: "State 3" },
-    state4: { type: "slot", displayName: "State 4" },
-    state5: { type: "slot", displayName: "State 5" },
-    state6: { type: "slot", displayName: "State 6" },
-    state7: { type: "slot", displayName: "State 7" },
-    state8: { type: "slot", displayName: "State 8" },
+    state2: { type: "slot", displayName: "State 2", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state2") },
+    state3: { type: "slot", displayName: "State 3", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state3") },
+    state4: { type: "slot", displayName: "State 4", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state4") },
+    state5: { type: "slot", displayName: "State 5", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state5") },
+    state6: { type: "slot", displayName: "State 6", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state6") },
+    state7: { type: "slot", displayName: "State 7", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state7") },
+    state8: { type: "slot", displayName: "State 8", hidden: (ps: any) => !parseVariantsConfig(ps?.variantsConfigJson).states.some((s) => s.id === "state8") },
   },
 });
 
