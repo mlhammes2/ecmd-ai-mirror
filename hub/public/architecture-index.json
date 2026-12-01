@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T22:38:11.813Z",
+  "generatedAt": "2026-12-01T22:41:09.787Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 164,
@@ -259,7 +259,7 @@
         },
         {
           "path": "src/lib/ecmdWhatsIncludedEngine.ts",
-          "lines": 803,
+          "lines": 812,
           "exports": [
             "loadWhatsIncludedData",
             "resolveWixVideoUrls",

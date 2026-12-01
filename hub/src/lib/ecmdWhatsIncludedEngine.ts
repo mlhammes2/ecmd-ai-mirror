@@ -404,7 +404,13 @@ export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): b
     doc.querySelectorAll<HTMLElement>('[id="whatsIncludedStepsRep"], .whatsIncludedStepsRep')
   );
   const videoBoxes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiGBox"], .videoWiGBox'));
-  const videoNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiG"], .videoWiG'));
+  const explicitVideoNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiG"], .videoWiG'));
+  const scopedFallbackVideos = Array.from(
+    doc.querySelectorAll<HTMLElement>(
+      '[id="videoWiGBox"] video, .videoWiGBox video, [id="scrollboxWiG"] video, .scrollboxWiG video, [id="mainLightboxMsb"] video, [data-ecmd-modal-open-id="whatsIncludedModal"] video, [id="whatsIncludedModal"] video'
+    )
+  );
+  const videoNodes = Array.from(new Set<HTMLElement>([...explicitVideoNodes, ...scopedFallbackVideos]));
 
   if (
     titleNodes.length === 0 &&
@@ -495,8 +501,11 @@ export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): b
       vidEl.loop = true;
       vidEl.controls = true;
       if (poster) vidEl.poster = poster;
-      if (vidEl.src !== videoUrl) {
+      Array.from(vidEl.querySelectorAll("source")).forEach((sNode) => sNode.remove());
+      if (vidEl.getAttribute("src") !== videoUrl) {
+        vidEl.setAttribute("src", videoUrl);
         vidEl.src = videoUrl;
+        try { vidEl.load(); } catch {}
       }
       vidEl.play().catch(() => {});
     });

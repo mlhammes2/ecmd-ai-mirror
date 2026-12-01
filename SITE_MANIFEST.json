@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T22:39:05.477Z",
+  "generatedAt": "2026-12-01T22:41:25.802Z",
   "latestTurn": "TURN-157",
   "counts": {
-    "totalFiles": 615,
-    "hubFiles": 469,
+    "totalFiles": 616,
+    "hubFiles": 470,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T22:38:52.672Z",
+    "exportedAt": "2026-12-01T22:41:11.647Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -769,7 +769,7 @@
     {
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 27211,
+      "sizeBytes": 27822,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, WhatsIncludedStepItem, loadWhatsIncludedData, resolveWixVideoUrls, syncWhatsIncludedFlexAndNotice"
     },
     {
@@ -1358,7 +1358,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2860,
+      "sizeBytes": 2782,
       "purpose": "JSON data / config"
     },
     {
@@ -2010,6 +2010,13 @@
       "path": "hub/scripts/_fix_groups_var_name.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_groups_var_name.mjs",
       "sizeBytes": 3012,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_html_video_lookup.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_html_video_lookup.mjs",
+      "sizeBytes": 2451,
       "purpose": "Code module"
     },
     {
@@ -3801,7 +3808,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 27211,
+      "sizeBytes": 27822,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, WhatsIncludedStepItem, loadWhatsIncludedData, resolveWixVideoUrls, syncWhatsIncludedFlexAndNotice"
     },
     {
