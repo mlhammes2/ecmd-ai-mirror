@@ -3,7 +3,7 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T22:15:14.272Z",
+  "generatedAt": "2026-12-01T22:38:31.559Z",
   "latestTurn": "TURN-156",
   "counts": {
     "totalFiles": 615,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T22:14:58.311Z",
+    "exportedAt": "2026-12-01T22:38:13.496Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1337,7 +1337,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 13082,
+      "sizeBytes": 21280,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1351,14 +1351,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 2230373,
+      "sizeBytes": 1805799,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 3005,
+      "sizeBytes": 2860,
       "purpose": "JSON data / config"
     },
     {
