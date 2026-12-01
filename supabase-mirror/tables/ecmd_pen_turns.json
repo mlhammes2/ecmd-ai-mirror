@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T17:53:30.203Z",
-  "totalRowsInDb": 129,
-  "exportedRowCount": 129,
+  "exportedAt": "2026-12-01T17:54:05.220Z",
+  "totalRowsInDb": 130,
+  "exportedRowCount": 130,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-145",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T17:54:03.480877+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-145: Start Container: Variants with 1 State & Reveal Additional Slots on + Add",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-144",
