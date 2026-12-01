@@ -1,4 +1,29 @@
 import { applyPendingWhatsIncludedDom } from "../lib/ecmdWhatsIncludedEngine";
+
+const rememberedMsbStateMap = new Map<string, string>();
+
+export function setRememberedMsbState(msbId: string, stateNameOrId: string): void {
+  if (!msbId || !stateNameOrId) return;
+  rememberedMsbStateMap.set(msbId.trim().toLowerCase(), stateNameOrId.trim());
+}
+
+function isStaticStudioEditorCanvas(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const href = window.location.href || "";
+    if (href.includes("/preview") || href.includes("preview=true")) return false;
+    const topHref = window.top?.location?.href || "";
+    if (topHref.includes("studio.plasmic.app")) {
+      const playActive = window.top?.document?.querySelector(
+        '[data-test-id="interactive-switch"][aria-checked="true"], button[title*="Stop interactive"]'
+      );
+      if (!playActive) return true;
+    }
+  } catch {
+    // Cross-origin Studio frame without interactive flag
+  }
+  return false;
+}
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 export type MsbTransitionType = "none" | "fade" | "inner-slide" | "coverflow-3d";
@@ -334,6 +359,7 @@ export function EcmdMsbContainer({
       if (!targetMsb || targetMsb !== myMsb) return;
       const nextState = String(ce.detail?.state || "").trim();
       if (nextState) {
+        rememberedMsbStateMap.set(myMsb, nextState);
         transitionTo(nextState, ce.detail?.direction || "auto");
       }
     };

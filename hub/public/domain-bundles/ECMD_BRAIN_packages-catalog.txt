@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
-Updated: 2026-12-01T22:41:09.855Z
+Updated: 2026-12-01T22:57:33.882Z
 Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
 
 ==================== FILE: src/components/EcmdPackagesRepeater.tsx (1051L) ====================
@@ -3299,7 +3299,7 @@ export function mergeSupabaseAndCsvPackages(
 }
 
 
-==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (812L) ====================
+==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (828L) ====================
 export interface WhatsIncludedRow {
   _id: string;
   title: string;
@@ -3706,7 +3706,13 @@ export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): b
     doc.querySelectorAll<HTMLElement>('[id="whatsIncludedStepsRep"], .whatsIncludedStepsRep')
   );
   const videoBoxes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiGBox"], .videoWiGBox'));
-  const videoNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiG"], .videoWiG'));
+  const explicitVideoNodes = Array.from(doc.querySelectorAll<HTMLElement>('[id="videoWiG"], .videoWiG'));
+  const scopedFallbackVideos = Array.from(
+    doc.querySelectorAll<HTMLElement>(
+      '[id="videoWiGBox"] video, .videoWiGBox video, [id="scrollboxWiG"] video, .scrollboxWiG video, [id="mainLightboxMsb"] video, [data-ecmd-modal-open-id="whatsIncludedModal"] video, [id="whatsIncludedModal"] video'
+    )
+  );
+  const videoNodes = Array.from(new Set<HTMLElement>([...explicitVideoNodes, ...scopedFallbackVideos]));
 
   if (
     titleNodes.length === 0 &&
@@ -3797,8 +3803,11 @@ export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): b
       vidEl.loop = true;
       vidEl.controls = true;
       if (poster) vidEl.poster = poster;
-      if (vidEl.src !== videoUrl) {
+      Array.from(vidEl.querySelectorAll("source")).forEach((sNode) => sNode.remove());
+      if (vidEl.getAttribute("src") !== videoUrl) {
+        vidEl.setAttribute("src", videoUrl);
         vidEl.src = videoUrl;
+        try { vidEl.load(); } catch {}
       }
       vidEl.play().catch(() => {});
     });

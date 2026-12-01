@@ -84,3 +84,5 @@ Whenever the user invokes **`Wix Parity Migration`** (or **`WPM`**) and provides
 1. **Copy-Paste Plasmic Element IDs List (Mandatory First Output):** Immediately provide a clean, ready-to-paste list of exact HTML `id` strings (stripped of `#` prefixes) so the user can paste them straight into Plasmic's **HTML attributes → ID** field, paired with each element's role and expand/collapse rule.
 2. **1:1 Behavior & State Engine:** Port the exact Wix click handlers, `Container: Variants` (`ecmd-msb-set-state`) transitions, `returnBreadcrumb` navigation, bullet/HTML formatting, and conditional expand/collapse logic into TypeScript.
 3. **CMS / Media Data Wiring:** Bind the matching CSV / Supabase columns in `/data/wix-cms-exports/` (automatically resolving `wix:image://v1/...` and `wix:video://v1/...` URIs).
+
+- **Master Wix Router & MSB Map:** `src/lib/ecmdWixRouterMap.ts` (and `#ecmd-wix-router-map-json` on `/errors`) lists all 35+ Wix routes, pages, Multi-State Boxes (`#msbProfile`, `#msbLightbox`, `#mainLightboxMsb`, `#msbPopUp`, `#msbPrompts`, `#msbMessages`, `#msbFooter`), and button prefix rules (`backButton*`, `closeLB*`, `closePopup*`).

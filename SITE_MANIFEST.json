@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T22:51:38.976Z",
+  "generatedAt": "2026-12-01T22:57:50.115Z",
   "latestTurn": "TURN-159",
   "counts": {
-    "totalFiles": 617,
-    "hubFiles": 471,
+    "totalFiles": 619,
+    "hubFiles": 473,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T22:51:23.001Z",
+    "exportedAt": "2026-12-01T22:57:35.869Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -769,8 +769,14 @@
     {
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 27822,
+      "sizeBytes": 28664,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, WhatsIncludedStepItem, loadWhatsIncludedData, resolveWixVideoUrls, syncWhatsIncludedFlexAndNotice"
+    },
+    {
+      "path": "hub/src/lib/ecmdWixRouterMap.ts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWixRouterMap.ts",
+      "sizeBytes": 7989,
+      "purpose": "exports: ECMD_WIX_MSB_CONTAINERS, ECMD_WIX_OVERLAY_BOXES, ECMD_WIX_PAGES, WixRouteDefinition, ECMD_WIX_ROUTE_MAP, ECMD_WIX_GLOBAL_BUTTON_CONVENTIONS"
     },
     {
       "path": "hub/src/test/wix-vault.test.ts",
@@ -973,7 +979,7 @@
       "section": "hub",
       "path": "hub/AGENTS.md",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/AGENTS.md",
-      "sizeBytes": 30494,
+      "sizeBytes": 30837,
       "purpose": "Markdown documentation"
     },
     {
@@ -1036,7 +1042,7 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 47815,
+      "sizeBytes": 48482,
       "purpose": "JSON data / config"
     },
     {
@@ -1253,7 +1259,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 650559,
+      "sizeBytes": 658633,
       "purpose": "Text/config file"
     },
     {
@@ -1267,7 +1273,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 170376,
+      "sizeBytes": 170987,
       "purpose": "Text/config file"
     },
     {
@@ -1358,7 +1364,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2778,
+      "sizeBytes": 3187,
       "purpose": "JSON data / config"
     },
     {
@@ -2630,6 +2636,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_save_router_map_and_fix_msb_video.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_save_router_map_and_fix_msb_video.mjs",
+      "sizeBytes": 17987,
+      "purpose": "exports: ECMD_WIX_MSB_CONTAINERS, ECMD_WIX_OVERLAY_BOXES, ECMD_WIX_PAGES, WixRouteDefinition, ECMD_WIX_ROUTE_MAP, ECMD_WIX_GLOBAL_BUTTON_CONVENTIONS"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_scaffold_packages_route.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_scaffold_packages_route.mjs",
       "sizeBytes": 15256,
@@ -3220,8 +3233,8 @@
       "section": "hub",
       "path": "hub/src/components/EcmdMsbContainer.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMsbContainer.tsx",
-      "sizeBytes": 15239,
-      "purpose": "exports: MsbTransitionType, MsbTransitionDirection, VariantSlotId, ALL_VARIANT_SLOT_IDS, VariantStateDef, VariantsConfigPayload"
+      "sizeBytes": 16203,
+      "purpose": "exports: setRememberedMsbState, MsbTransitionType, MsbTransitionDirection, VariantSlotId, ALL_VARIANT_SLOT_IDS, VariantStateDef"
     },
     {
       "section": "hub",
@@ -3815,8 +3828,15 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 27822,
+      "sizeBytes": 28664,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, WhatsIncludedStepItem, loadWhatsIncludedData, resolveWixVideoUrls, syncWhatsIncludedFlexAndNotice"
+    },
+    {
+      "section": "hub",
+      "path": "hub/src/lib/ecmdWixRouterMap.ts",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWixRouterMap.ts",
+      "sizeBytes": 7989,
+      "purpose": "exports: ECMD_WIX_MSB_CONTAINERS, ECMD_WIX_OVERLAY_BOXES, ECMD_WIX_PAGES, WixRouteDefinition, ECMD_WIX_ROUTE_MAP, ECMD_WIX_GLOBAL_BUTTON_CONVENTIONS"
     },
     {
       "section": "hub",
@@ -3885,7 +3905,7 @@
       "section": "hub",
       "path": "hub/src/pages/Errors.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Errors.tsx",
-      "sizeBytes": 49721,
+      "sizeBytes": 50063,
       "purpose": "exports: UnifiedErrorsPayload, Errors"
     },
     {

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T22:41:09.787Z",
+  "generatedAt": "2026-12-01T22:57:33.821Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
-    "totalHubFiles": 164,
+    "totalHubFiles": 165,
     "registeredPlasmicComponents": 14,
     "mappedSupabaseTables": 30,
     "keyScriptsCount": 18
@@ -259,7 +259,7 @@
         },
         {
           "path": "src/lib/ecmdWhatsIncludedEngine.ts",
-          "lines": 812,
+          "lines": 828,
           "exports": [
             "loadWhatsIncludedData",
             "resolveWixVideoUrls",
@@ -990,7 +990,7 @@
         },
         {
           "path": "src/pages/Errors.tsx",
-          "lines": 1174,
+          "lines": 1176,
           "exports": [
             "Errors"
           ],
@@ -999,7 +999,8 @@
             "#ecmd-compiler-status",
             "#ecmd-canvas-diagnostics",
             "#ecmd-runtime-errors",
-            "#ecmd-unified-errors-json"
+            "#ecmd-unified-errors-json",
+            "#ecmd-wix-router-map-json"
           ]
         },
         {
@@ -1110,12 +1111,16 @@
         },
         {
           "path": "src/components/EcmdMsbContainer.tsx",
-          "lines": 465,
+          "lines": 491,
           "exports": [
+            "setRememberedMsbState",
             "ALL_VARIANT_SLOT_IDS",
             "parseVariantsConfig",
             "EcmdVariantsManagerControl",
             "EcmdMsbContainer"
+          ],
+          "domIds": [
+            "#interactive-switch"
           ]
         },
         {
@@ -1373,6 +1378,25 @@
           "lines": 44,
           "exports": [
             "installPlasmicHostTsrRouterGuard"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdWixRouterMap.ts",
+          "lines": 126,
+          "exports": [
+            "ECMD_WIX_MSB_CONTAINERS",
+            "ECMD_WIX_OVERLAY_BOXES",
+            "ECMD_WIX_PAGES",
+            "ECMD_WIX_ROUTE_MAP",
+            "ECMD_WIX_GLOBAL_BUTTON_CONVENTIONS"
+          ],
+          "domIds": [
+            "#msbProfile",
+            "#msbLightbox",
+            "#mainLightboxMsb",
+            "#msbPrompts",
+            "#msbPopUp",
+            "#msbMessages"
           ]
         },
         {

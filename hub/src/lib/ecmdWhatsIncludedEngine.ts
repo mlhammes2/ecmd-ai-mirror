@@ -1,3 +1,4 @@
+import { setRememberedMsbState } from "../components/EcmdMsbContainer";
 export interface WhatsIncludedRow {
   _id: string;
   title: string;
@@ -208,6 +209,7 @@ function dispatchMsbState(
   direction: "auto" | "forward" | "backward" = "auto",
   msbId = "mainLightboxMsb"
 ): void {
+  setRememberedMsbState(msbId, stateName);
   const ev = new CustomEvent("ecmd-msb-set-state", {
     detail: { msbId, state: stateName, direction },
   });
@@ -487,6 +489,9 @@ export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): b
     videoBoxes.forEach((box) => setNodeExpanded(box, true));
     videoNodes.forEach((vNode) => {
       setNodeExpanded(vNode, true);
+      if (vNode.parentElement && vNode.parentElement.getAttribute("data-ecmd-collapsed") === "true") {
+        setNodeExpanded(vNode.parentElement, true);
+      }
       let vidEl: HTMLVideoElement | null =
         vNode instanceof HTMLVideoElement ? vNode : vNode.querySelector("video");
       if (!vidEl) {
@@ -515,7 +520,17 @@ export function paintDetailedWiDom(doc: Document, itemData: WhatsIncludedRow): b
       if (vidEl) {
         try {
           vidEl.pause();
+          vidEl.removeAttribute("src");
         } catch {}
+        // If Plasmic wrapped <video> inside a single-child wrapper div, collapse that wrapper too so flower.webm space disappears!
+        if (
+          vidEl.parentElement &&
+          vidEl.parentElement.children.length === 1 &&
+          vidEl.parentElement.id !== "scrollboxWiG" &&
+          vidEl.parentElement.id !== "mainLightboxMsb"
+        ) {
+          setNodeExpanded(vidEl.parentElement, false);
+        }
       }
       setNodeExpanded(vNode, false);
     });
@@ -551,7 +566,7 @@ export function openDetailedWiPopup(
 
   // Paint immediately if already mounted, plus retry across transition frames (halfDuration ~120-260ms)
   if (!paintDetailedWiDom(doc, itemData)) {
-    const delays = [40, 140, 270, 420];
+    const delays = [30, 150, 320, 560, 750];
     delays.forEach((ms) => {
       setTimeout(() => {
         if (activeDetailedWiItem === itemData) {
@@ -693,6 +708,7 @@ export async function openWhatsIncludedModal(
     window.dispatchEvent(ev);
   }
 
+  setTimeout(() => dispatchMsbState(doc, "whatsIncludeState", "backward", "mainLightboxMsb"), 20);
   const painted = paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
   if (!painted) {
     [35, 120, 260].forEach((ms) => {
