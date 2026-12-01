@@ -1,4 +1,5 @@
 import { autoHealPackageScopeButtons } from "../components/EcmdPackagesRepeater";
+import { startWhatsIncludedDomEngine } from "./ecmdWhatsIncludedEngine";
 
 /**
  * Lightweight DOM observer that keeps Plasmic package scope/CTA hooks synchronized
@@ -24,7 +25,11 @@ export function startPackagesDomEngine(doc?: Document | null): () => void {
   if (typeof MutationObserver === "undefined" || !doc.body) {
     return () => {};
   }
+  const stopWi = startWhatsIncludedDomEngine(doc);
   const obs = new MutationObserver(() => heal());
   obs.observe(doc.body, { childList: true, subtree: true });
-  return () => obs.disconnect();
+  return () => {
+    stopWi();
+    obs.disconnect();
+  };
 }

@@ -1,3 +1,4 @@
+import { openWhatsIncludedModal } from "../lib/ecmdWhatsIncludedEngine";
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";
 import { carbonQuery } from "../integrations/supabase/client";

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T04:01:06.348Z",
+  "generatedAt": "2026-12-01T05:34:00.885Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
-    "totalHubFiles": 160,
+    "totalHubFiles": 162,
     "registeredPlasmicComponents": 13,
     "mappedSupabaseTables": 30,
     "keyScriptsCount": 17
@@ -114,7 +114,7 @@
       "hubFiles": [
         {
           "path": "src/components/EcmdPackagesRepeater.tsx",
-          "lines": 1050,
+          "lines": 1051,
           "exports": [
             "SCOPE_BUTTON_TEXT_PATTERNS",
             "autoHealPackageScopeButtons",
@@ -207,14 +207,14 @@
         },
         {
           "path": "src/lib/ecmdPackagesEngine.ts",
-          "lines": 31,
+          "lines": 36,
           "exports": [
             "startPackagesDomEngine"
           ]
         },
         {
           "path": "src/lib/ecmdPackagesEngineDom.ts",
-          "lines": 804,
+          "lines": 808,
           "exports": [
             "resolveWixMediaUrl",
             "useEcmdPackagesEngineDom"
@@ -248,6 +248,20 @@
           ],
           "tables": [
             "ecmd_cms_last_sync_ts"
+          ]
+        },
+        {
+          "path": "src/lib/ecmdWhatsIncludedEngine.ts",
+          "lines": 337,
+          "exports": [
+            "loadWhatsIncludedData",
+            "openWhatsIncludedModal",
+            "startWhatsIncludedDomEngine"
+          ],
+          "domIds": [
+            "#whatsIncludedModal",
+            "#packageRepTitle",
+            "#packageRepWhatsIncluded"
           ]
         },
         {
@@ -741,7 +755,7 @@
         },
         {
           "path": "src/components/EcmdModalShell.tsx",
-          "lines": 512,
+          "lines": 531,
           "exports": [
             "normalizeModalCssSize",
             "EcmdModalShell"
@@ -1492,6 +1506,10 @@
           "domIds": [
             "#siteFooter"
           ]
+        },
+        {
+          "path": "src/test/duplicate-trigger-audit.test.ts",
+          "lines": 51
         },
         {
           "path": "src/test/ecmd-telemetry-breakpoint.test.tsx",

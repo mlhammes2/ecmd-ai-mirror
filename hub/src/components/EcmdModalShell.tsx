@@ -64,6 +64,7 @@ export interface ShellPaddingMapConfig {
 }
 
 export interface EcmdModalShellProps {
+  id?: string | undefined;
   modalId?: string;
   previewOpen?: boolean;
   open?: boolean;
@@ -199,6 +200,7 @@ export function EcmdModalShell({
   children,
   onOpenChange,
   className = "",
+  id,
   style,
 }: EcmdModalShellProps) {
   const posCfg = useMemo(() => parseJsonOrObject<ShellPositionConfig>(positionSettings), [positionSettings]);
@@ -262,6 +264,23 @@ export function EcmdModalShell({
   const showCloseButton = bdCfg.showCloseButton ?? true;
 
   const [internalOpen, setInternalOpen] = useState<boolean>(defaultOpen);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onOpenWi = (e: Event) => {
+      const ce = e as CustomEvent;
+      const targetId = String(ce.detail?.modalId || "whatsIncludedModal").trim();
+      const myId = String(id || modalId || "").trim();
+      const isMatch =
+        myId === targetId ||
+        Boolean(document.getElementById(targetId) && !myId);
+      if (isMatch) {
+        setInternalOpen(true);
+      }
+    };
+    window.addEventListener("ecmd-open-whats-included-modal", onOpenWi);
+    return () => window.removeEventListener("ecmd-open-whats-included-modal", onOpenWi);
+  }, []);
   const [triggerPayload, setTriggerPayload] = useState<any>(null);
   const [anchorPos, setAnchorPos] = useState<{ top: number; left: number } | null>(null);
 
