@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-139",
+  "refCode": "TURN-140",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T16:22:01.596Z",
+  "updatedAt": "2026-12-01T16:27:14.429Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-139 (Fix TS4111 Index Signature Access in EcmdMsbContainer.tsx)",
+  "errorsSummary": "0 final compiler errors | TURN-140 (Refactor Groups Manager: Dropdowns + Multi-Window Floating Group Popups)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
