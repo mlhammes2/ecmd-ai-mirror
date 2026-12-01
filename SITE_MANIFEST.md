@@ -4,11 +4,11 @@
 > Chrome Gemini Sidebar & external architects: fetch this manifest first, then fetch any exact raw GitHub URL below on demand.
 
 ## Summary
-- **Generated At:** `2026-12-01T06:02:41.319Z`
+- **Generated At:** `2026-12-01T15:36:58.946Z`
 - **Latest Turn:** `TURN-137`
 - **Manifest Raw URL:** https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md
 - **JSON Manifest Raw URL:** https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json
-- **Mirrored Files:** **590** total (`hub/`: 444, `runner/`: 117, `supabase-mirror/`: 29)
+- **Mirrored Files:** **591** total (`hub/`: 445, `runner/`: 117, `supabase-mirror/`: 29)
 - **Secrets Scrubbed:** 84 redaction(s) applied (zero `.env*`, zero auth/PII tables exported)
 
 ## Supabase Summary (`lvynkeuceiqxafgpgdvs`)
@@ -133,7 +133,7 @@
 - `hub/src/lib/ecmdPackageMatcher.ts` (19.1 KB) — exports: PackageLevelName, PackageDetailType, PackageScopeKey, PackageSubCategory, EcmdVehicleKey, EcmdServicePackageRow — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackageMatcher.ts
 - `hub/src/lib/ecmdPackagesEngine.ts` (1.1 KB) — exports: startPackagesDomEngine — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngine.ts
 - `hub/src/lib/ecmdPackagesEngineDom.ts` (29.8 KB) — exports: WixVehicleSizeId, WixDetailType, WhatsIncludedRow, resolveWixMediaUrl — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdPackagesEngineDom.ts
-- `hub/src/lib/ecmdWhatsIncludedEngine.ts` (10.1 KB) — exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, openWhatsIncludedModal, startWhatsIncludedDomEngine — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts
+- `hub/src/lib/ecmdWhatsIncludedEngine.ts` (11.0 KB) — exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, applyPendingWhatsIncludedDom, openWhatsIncludedModal, startWhatsIncludedDomEngine — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts
 - `hub/src/test/wix-vault.test.ts` (1.6 KB) — Vitest automated test suite — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/wix-vault.test.ts
 - `runner/.github/workflows/wix-publish.yml` (1.1 KB) — GitHub Actions / YAML workflow — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/runner/.github/workflows/wix-publish.yml
 - `runner/scripts/import-wix-csvs.mjs` (29.7 KB) — exports: parseCsv — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/runner/scripts/import-wix-csvs.mjs
@@ -164,7 +164,7 @@
 - `supabase-mirror/tables/ecmd_wix_site_buttons.json` (89.3 KB) — Supabase public.ecmd_wix_site_buttons table snapshot (scrubbed) — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_wix_site_buttons.json
 - `supabase-mirror/tables/ecmd_wix_vehicle_categories.json` (10.7 KB) — Supabase public.ecmd_wix_vehicle_categories table snapshot (scrubbed) — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_wix_vehicle_categories.json
 
-## Files: `hub/` (444)
+## Files: `hub/` (445)
 | Path | Size | Exports / Purpose | Raw GitHub URL |
 |---|---:|---|---|
 | `hub/.gitignore` | 385 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/.gitignore |
@@ -179,8 +179,8 @@
 | `hub/GEMINI.md` | 5.4 KB | Markdown documentation | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/GEMINI.md |
 | `hub/package.json` | 3.3 KB | Package manifest & scripts | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/package.json |
 | `hub/public/ai-telemetry.json` | 2.3 KB | ECMD PEN live turn telemetry | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json |
-| `hub/public/architecture-index.json` | 45.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json |
-| `hub/public/canvas-blueprint.json` | 6.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json |
+| `hub/public/architecture-index.json` | 45.9 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json |
+| `hub/public/canvas-blueprint.json` | 13.0 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json |
 | `hub/public/data/wix-cms-exports/Active+Subscriptions.csv` | 54 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/Active%2BSubscriptions.csv |
 | `hub/public/data/wix-cms-exports/AI+Brain+Master+Index.csv` | 4.6 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/AI%2BBrain%2BMaster%2BIndex.csv |
 | `hub/public/data/wix-cms-exports/AI+Capabilities+&+Rules.csv` | 10.8 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/data/wix-cms-exports/AI%2BCapabilities%2B%26%2BRules.csv |
@@ -211,8 +211,8 @@
 | `hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt` | 9.7 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt |
 | `hub/public/domain-bundles/ECMD_BRAIN_checkout-payments.txt` | 10.8 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_checkout-payments.txt |
 | `hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt` | 551.9 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt |
-| `hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt` | 141.2 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt |
-| `hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt` | 150.9 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt |
+| `hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt` | 141.7 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt |
+| `hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt` | 150.6 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt |
 | `hub/public/domain-bundles/ECMD_BRAIN_payroll-contractors.txt` | 29.0 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_payroll-contractors.txt |
 | `hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt` | 474.7 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_SUPABASE_MIRROR.txt |
 | `hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt` | 1.15 MB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt |
@@ -222,10 +222,10 @@
 | `hub/public/ecmd-live-readout.txt` | 112.1 KB | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ecmd-live-readout.txt |
 | `hub/public/logo-black.svg` | 39.9 KB | SVG vector asset | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/logo-black.svg |
 | `hub/public/logo.svg` | 39.9 KB | SVG vector asset | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/logo.svg |
-| `hub/public/plasmic-diagnostics.json` | 412.7 KB | Plasmic Canvas live diagnostics store | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json |
+| `hub/public/plasmic-diagnostics.json` | 383.6 KB | Plasmic Canvas live diagnostics store | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json |
 | `hub/public/plasmic-layout-hydration.json` | 3.6 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-layout-hydration.json |
-| `hub/public/plasmic-live-dom.json` | 2.40 MB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json |
-| `hub/public/powershell-results.json` | 5.2 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json |
+| `hub/public/plasmic-live-dom.json` | 1.43 MB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json |
+| `hub/public/powershell-results.json` | 3.3 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json |
 | `hub/public/robots.txt` | 174 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/robots.txt |
 | `hub/public/runtime-errors.json` | 80 B | DEV browser runtime errors store | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/runtime-errors.json |
 | `hub/public/supabase-live-snapshot.json` | 448 B | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-live-snapshot.json |
@@ -363,7 +363,7 @@
 | `hub/scripts/_install_4way_sync.mjs` | 17.3 KB | exports: escapeSql, run, runSqlSafe, computeNextTurnCode, main | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_install_4way_sync.mjs |
 | `hub/scripts/_install_arch_index.mjs` | 16.8 KB | exports: EcmdArchitectureIndexPanel | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_install_arch_index.mjs |
 | `hub/scripts/_keep_notice_text.mjs` | 706 B | Code module | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_keep_notice_text.mjs |
-| `hub/scripts/_latest_canvas_blueprint.json` | 6.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json |
+| `hub/scripts/_latest_canvas_blueprint.json` | 13.0 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json |
 | `hub/scripts/_lock_hover_lift_brushed_steel.mjs` | 2.0 KB | Code module | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_lock_hover_lift_brushed_steel.mjs |
 | `hub/scripts/_match_dark_theme_security.mjs` | 28.2 KB | exports: SecurityPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_match_dark_theme_security.mjs |
 | `hub/scripts/_match_groups_window_in_shell.mjs` | 23.4 KB | exports: clampPopupBox, loadPopupUI, savePopupUI, useGroupsStyleWindow, renderGroupsFloatingWindow | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_match_groups_window_in_shell.mjs |
@@ -413,6 +413,7 @@
 | `hub/scripts/_upgrade_dynamic_csv_repeater.mjs` | 29.2 KB | exports: parseRfc4180Csv, fetchLocalServicePackagesCsv, mergeSupabaseAndCsvPackages, parsePackageLevelOrder | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_dynamic_csv_repeater.mjs |
 | `hub/scripts/_upgrade_shell_draggable_popups.mjs` | 16.5 KB | exports: EcmdShellPositionPopupControl, EcmdShellCardFramePopupControl | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_shell_draggable_popups.mjs |
 | `hub/scripts/_upgrade_steel_and_metal_buttons.mjs` | 43.6 KB | exports: EcmdButtonMode, SteelFinishPreset, EcmdBrushedSteelButtonProps, EcmdBrushedSteelButton | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_steel_and_metal_buttons.mjs |
+| `hub/scripts/_upgrade_wi_preload_before_paint.mjs` | 4.3 KB | exports: applyPendingWhatsIncludedDom, startWhatsIncludedDomEngine | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_wi_preload_before_paint.mjs |
 | `hub/scripts/_upgrade_zero_wait_bundles.mjs` | 20.8 KB | exports: TWO_WINDOW_BOOTUP_PROTOCOL, EcmdWorkflowTwoWindowCard, EcmdArchitectureIndexPanel | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_zero_wait_bundles.mjs |
 | `hub/scripts/_wire_all_auto_paint_group_attrs.mjs` | 11.0 KB | Code module | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_all_auto_paint_group_attrs.mjs |
 | `hub/scripts/_wire_alloy_into_metal_group_and_plasmic.mjs` | 59.8 KB | exports: METAL_BUTTON_PROFILE_ID, METAL_THEME_SYNC_EVENT, MetalButtonPaletteSlice, MetalButtonGroupConfig, ActiveMetalThemeGroupEntry, ActiveMetalThemeRegistry | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_alloy_into_metal_group_and_plasmic.mjs |
@@ -463,7 +464,7 @@
 | `hub/src/components/EcmdHoverTooltip.tsx` | 6.5 KB | exports: EcmdHoverTooltipProps, EcmdHoverTooltip | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdHoverTooltip.tsx |
 | `hub/src/components/EcmdMetalButtonPopupControls.tsx` | 69.4 KB | exports: ButtonClickSelectionMode, MetalButtonFinishPreset, MetalButtonGrainStyle, MetalButtonMountingMode, MetalButtonContentMode, MetalButtonHoverDirection | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonPopupControls.tsx |
 | `hub/src/components/EcmdMetalButtonThemeGroupSection.tsx` | 57.9 KB | exports: METAL_BUTTON_PROFILE_ID, METAL_THEME_SYNC_EVENT, MetalButtonPaletteSlice, MetalButtonGroupConfig, ActiveMetalThemeGroupEntry, ActiveMetalThemeRegistry | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonThemeGroupSection.tsx |
-| `hub/src/components/EcmdModalShell.tsx` | 20.5 KB | exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellGradientMode, ShellPositionConfig, ShellCardFrameConfig | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShell.tsx |
+| `hub/src/components/EcmdModalShell.tsx` | 20.8 KB | exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellGradientMode, ShellPositionConfig, ShellCardFrameConfig | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShell.tsx |
 | `hub/src/components/EcmdModalShellPopupControls.tsx` | 44.2 KB | exports: emitPopupValue, clampPopupBox, loadPopupUI, savePopupUI, useGroupsStyleWindow | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShellPopupControls.tsx |
 | `hub/src/components/EcmdPackagesRepeater.tsx` | 37.2 KB | exports: SCOPE_BUTTON_TEXT_PATTERNS, autoHealPackageScopeButtons, PackagesOrientation, ResponsivePackagesOrientation, MobilePackagesOrientation, TabletPackagesOrientation | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdPackagesRepeater.tsx |
 | `hub/src/components/EcmdPlasmicColorRow.tsx` | 97.7 KB | exports: PresetColorToken, GM3_COLOR_PRESETS, EcmdPlasmicColorRow | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdPlasmicColorRow.tsx |
@@ -549,7 +550,7 @@
 | `hub/src/lib/ecmdServicePackagesCsvLoader.ts` | 7.0 KB | exports: ECMD_CMS_SYNC_CHANNEL, ECMD_CMS_STORAGE_PING, broadcastEcmdCmsUpdate, subscribeToEcmdCmsUpdates, parseRfc4180Csv, fetchLocalServicePackagesCsv | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdServicePackagesCsvLoader.ts |
 | `hub/src/lib/ecmdStickTo.ts` | 12.4 KB | exports: StickToSide, StickToMode, StickToAlign, StickToConfig, normalizeStickSide, normalizeStickAlign | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdStickTo.ts |
 | `hub/src/lib/ecmdThemeEngine.ts` | 139.7 KB | exports: ECMD_THEME_ASSETS_BUCKET, ThemeImageObjectFit, ThemeImageVariantConfig, ThemeImageGroup, DEFAULT_THEME_PALETTE_KEYS, DEFAULT_THEME_IMAGE_CLASS_TOKENS | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdThemeEngine.ts |
-| `hub/src/lib/ecmdWhatsIncludedEngine.ts` | 10.1 KB | exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, openWhatsIncludedModal, startWhatsIncludedDomEngine | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts |
+| `hub/src/lib/ecmdWhatsIncludedEngine.ts` | 11.0 KB | exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, applyPendingWhatsIncludedDom, openWhatsIncludedModal, startWhatsIncludedDomEngine | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts |
 | `hub/src/lib/error-capture.ts` | 2.9 KB | exports: describeError, consumeLastCapturedError | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/error-capture.ts |
 | `hub/src/lib/error-page.ts` | 1.4 KB | exports: renderErrorPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/error-page.ts |
 | `hub/src/lib/lovable-error-reporting.ts` | 2.2 KB | exports: reportLovableError | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/lovable-error-reporting.ts |

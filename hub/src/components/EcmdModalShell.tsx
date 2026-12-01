@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { applyPendingWhatsIncludedDom } from "../lib/ecmdWhatsIncludedEngine";
+import React, { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode , useLayoutEffect } from "react";
 import { DataProvider } from "@plasmicapp/loader-react";
 
 export type ShellPlacementMode = "centered" | "near-trigger";
@@ -301,6 +302,11 @@ export function EcmdModalShell({
   const isControlled = typeof open === "boolean";
   const studioPreviewActive = Boolean(previewOpen && isStudioDesignCanvas());
   const isOpen = studioPreviewActive || eventForcedOpen || (isControlled ? Boolean(open) : internalOpen);
+
+  useLayoutEffect(() => {
+    if (!isOpen || typeof document === "undefined") return;
+    applyPendingWhatsIncludedDom(document);
+  }, [isOpen, triggerPayload]);
 
   const setModalOpenState = (nextOpen: boolean) => {
     if (!nextOpen) setEventForcedOpen(false);

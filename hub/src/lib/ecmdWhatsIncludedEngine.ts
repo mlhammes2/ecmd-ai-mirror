@@ -219,6 +219,25 @@ function paintWhatsIncludedDom(
   return true;
 }
 
+interface PendingWiPaint {
+  safeType: "Interior" | "Exterior" | "Full";
+  interiorItems: WhatsIncludedRow[];
+  exteriorItems: WhatsIncludedRow[];
+  combinedNotices: string;
+}
+
+let pendingWiPaint: PendingWiPaint | null = null;
+
+/**
+ * Synchronously populates #repFullInterior, #repFullExterior, and #noticeWhatsIncluded
+ * inside useLayoutEffect right as the modal mounts — before the browser paints.
+ */
+export function applyPendingWhatsIncludedDom(doc?: Document | null): boolean {
+  if (!doc || !pendingWiPaint) return false;
+  const { safeType, interiorItems, exteriorItems, combinedNotices } = pendingWiPaint;
+  return paintWhatsIncludedDom(doc, safeType, interiorItems, exteriorItems, combinedNotices);
+}
+
 export async function openWhatsIncludedModal(
   doc: Document,
   pkg: ActiveWhatsIncludedPayload
@@ -253,6 +272,8 @@ export async function openWhatsIncludedModal(
         .filter(Boolean)
     )
   ).join("\n\n");
+
+  pendingWiPaint = { safeType, interiorItems, exteriorItems, combinedNotices };
 
   // 1. Open #whatsIncludedModal first so its portal/children mount if currently closed
   const ev = new CustomEvent("ecmd-open-whats-included-modal", {
@@ -311,6 +332,9 @@ function detectPackageFromTrigger(triggerEl: HTMLElement): ActiveWhatsIncludedPa
 
 export function startWhatsIncludedDomEngine(doc?: Document | null): () => void {
   if (!doc) return () => {};
+
+  // Pre-load What's Included CSV quietly in the background on boot
+  void loadWhatsIncludedData();
 
   const onClick = (ev: MouseEvent) => {
     const target = ev.target as HTMLElement | null;
