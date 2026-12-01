@@ -194,11 +194,9 @@ export function EcmdMsbContainer({
       data-ecmd-theme-group={resolvedThemeGroup}
       className={`ecmd-msb-container ${className}`.trim()}
       style={{
-        position: "relative",
-        width: "100%",
-        height: fixedHeight || "auto",
-        overflow: clipOverflow ? "hidden" : "visible",
-        perspective: transitionType === "coverflow-3d" ? "1100px" : undefined,
+        ...(fixedHeight && fixedHeight !== "auto" ? { height: fixedHeight } : {}),
+        ...(clipOverflow ? { overflow: "hidden" } : {}),
+        ...(transitionType === "coverflow-3d" ? { perspective: "1100px" } : {}),
         ...style,
       }}
     >
@@ -214,8 +212,13 @@ export function EcmdMsbContainer({
         <div
           className="ecmd-msb-stage"
           style={{
+            display: "flex",
+            flexDirection: "inherit" as any,
+            alignItems: "inherit" as any,
+            justifyContent: "inherit" as any,
+            gap: "inherit" as any,
             width: "100%",
-            height: fixedHeight && fixedHeight !== "auto" ? "100%" : "auto",
+            flex: "1 1 auto",
             transformStyle: transitionType === "coverflow-3d" ? "preserve-3d" : undefined,
             willChange: "transform, opacity",
             ...stageTransform(),

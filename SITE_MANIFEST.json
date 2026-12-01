@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T16:54:30.090Z",
+  "generatedAt": "2026-12-01T17:00:16.390Z",
   "latestTurn": "TURN-141",
   "counts": {
-    "totalFiles": 598,
-    "hubFiles": 452,
+    "totalFiles": 599,
+    "hubFiles": 453,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T16:54:16.114Z",
+    "exportedAt": "2026-12-01T16:59:56.424Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1282,7 +1282,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1217617,
+      "sizeBytes": 1199877,
       "purpose": "Text/config file"
     },
     {
@@ -1331,7 +1331,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 425278,
+      "sizeBytes": 425184,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1345,14 +1345,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 2976141,
+      "sizeBytes": 2076551,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 4582,
+      "sizeBytes": 4756,
       "purpose": "JSON data / config"
     },
     {
@@ -2645,6 +2645,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_unlock_variants_design_tools.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_unlock_variants_design_tools.mjs",
+      "sizeBytes": 3561,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_update_security_57_and_pw.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_update_security_57_and_pw.mjs",
       "sizeBytes": 18750,
@@ -3081,7 +3088,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdMsbContainer.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMsbContainer.tsx",
-      "sizeBytes": 7771,
+      "sizeBytes": 7916,
       "purpose": "exports: MsbTransitionType, MsbTransitionDirection, EcmdMsbContainerProps, EcmdMsbContainer"
     },
     {
@@ -3781,7 +3788,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 76203,
+      "sizeBytes": 76370,
       "purpose": "exports: PLASMIC"
     },
     {

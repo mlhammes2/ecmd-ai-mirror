@@ -1399,6 +1399,14 @@ registerEcmdComponent(EcmdAutomotivePaintSurface, {
 registerEcmdComponent(EcmdMsbContainer, {
   name: "EcmdMsbContainer",
   displayName: "Container: Variants",
+  styleSections: true,
+  defaultStyles: {
+    display: "flex",
+    flexDirection: "column",
+    position: "relative",
+    width: "stretch",
+    maxWidth: "100%",
+  },
   description: "Animated Variants container with built-in 3D Coverflow, Inner-Slide, and Fade transitions + Variants Site Theme Group.",
   props: {
     id: { type: "string", displayName: "HTML ID" },
