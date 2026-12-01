@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T23:10:28.067Z",
+  "generatedAt": "2026-12-01T23:14:17.603Z",
   "latestTurn": "TURN-161",
   "counts": {
-    "totalFiles": 622,
-    "hubFiles": 476,
+    "totalFiles": 623,
+    "hubFiles": 477,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T23:10:13.999Z",
+    "exportedAt": "2026-12-01T23:13:59.320Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1231,7 +1231,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt",
-      "sizeBytes": 150250,
+      "sizeBytes": 150329,
       "purpose": "Text/config file"
     },
     {
@@ -1259,14 +1259,14 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 663473,
+      "sizeBytes": 663888,
       "purpose": "Text/config file"
     },
     {
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
-      "sizeBytes": 145976,
+      "sizeBytes": 145998,
       "purpose": "Text/config file"
     },
     {
@@ -1343,7 +1343,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 13220,
+      "sizeBytes": 41137,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1357,14 +1357,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 2140168,
+      "sizeBytes": 1248524,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2998,
+      "sizeBytes": 3225,
       "purpose": "JSON data / config"
     },
     {
@@ -1392,7 +1392,7 @@
       "section": "hub",
       "path": "hub/public/supabase-micro-vault.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-micro-vault.json",
-      "sizeBytes": 355308,
+      "sizeBytes": 55830,
       "purpose": "JSON data / config"
     },
     {
@@ -2454,6 +2454,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_mount_compact_micro_boxes.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_mount_compact_micro_boxes.mjs",
+      "sizeBytes": 5719,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_mount_errors_panels_safe.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_mount_errors_panels_safe.mjs",
       "sizeBytes": 5167,
@@ -3233,7 +3240,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdModalShell.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdModalShell.tsx",
-      "sizeBytes": 21874,
+      "sizeBytes": 22045,
       "purpose": "exports: ShellPlacementMode, ShellAnchorSide, ShellAnchorAlign, ShellGradientMode, ShellPositionConfig, ShellCardFrameConfig"
     },
     {
@@ -3926,7 +3933,7 @@
       "section": "hub",
       "path": "hub/src/pages/Errors.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/pages/Errors.tsx",
-      "sizeBytes": 50142,
+      "sizeBytes": 50175,
       "purpose": "exports: UnifiedErrorsPayload, Errors"
     },
     {

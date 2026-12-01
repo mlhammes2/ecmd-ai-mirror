@@ -480,6 +480,7 @@ export function EcmdModalShell({
         className={`ecmd-modal-shell-root ${className}`.trim()}
         style={{ display: "inline-flex", alignItems: "center", maxWidth: "100%", minWidth: 0, overflow: "hidden", ...style }}
       >
+        <style>{`.ecmd-modal-shell-root .__wab_placeholder__tag { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; }`}</style>
         {!hideTrigger && trigger && (
           <div
             ref={triggerHostRef}

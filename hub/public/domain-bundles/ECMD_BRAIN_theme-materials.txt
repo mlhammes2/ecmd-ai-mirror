@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T23:09:33.112Z
+Updated: 2026-12-01T23:13:57.686Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (898L) ====================

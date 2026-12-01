@@ -1165,6 +1165,7 @@ export function Errors() {
               {JSON.stringify(unifiedPayload, null, 2)}
             </pre>
       <pre id="ecmd-wix-router-map-json" style={{ display: "none" }}>{JSON.stringify({ msbContainers: ECMD_WIX_MSB_CONTAINERS, buttonConventions: ECMD_WIX_GLOBAL_BUTTON_CONVENTIONS, routes: ECMD_WIX_ROUTE_MAP })}</pre>
+      <EcmdSupabaseMicroBoxes />
           </div>
         </section>
       </div>
