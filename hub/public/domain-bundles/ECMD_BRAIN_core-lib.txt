@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T00:56:17.180Z
+Updated: 2026-12-01T01:09:28.213Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -9583,6 +9583,10 @@ registerEcmdComponent(EcmdModalShell, {
     hideTrigger: { type: "boolean", defaultValue: false, displayName: "Hide Trigger Slot" },
     cardWidth: { type: "string", defaultValue: "min(560px, 92vw)", displayName: "Card Width (px, %, vw, vh, rem, auto, stretch)" },
     cardHeight: { type: "string", defaultValue: "auto", displayName: "Card Height (px, %, vh, dvh, rem, auto, stretch)" },
+    cardMinWidth: { type: "string", defaultValue: "", displayName: "Card Min Width (px, %, vw, rem)" },
+    cardMaxWidth: { type: "string", defaultValue: "", displayName: "Card Max Width (px, %, vw, rem)" },
+    cardMinHeight: { type: "string", defaultValue: "", displayName: "Card Min Height (px, %, vh, dvh)" },
+    cardMaxHeight: { type: "string", defaultValue: "", displayName: "Card Max Height (px, %, vh, dvh)" },
     triggerWidth: { type: "string", defaultValue: "auto", displayName: "Trigger Width (px, %, vw, vh, rem, auto, stretch)" },
     triggerHeight: { type: "string", defaultValue: "auto", displayName: "Trigger Height (px, %, vw, vh, rem, auto, stretch)" },
     positionSettings: {

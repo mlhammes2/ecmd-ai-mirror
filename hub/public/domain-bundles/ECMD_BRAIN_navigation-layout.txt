@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: navigation-layout — Header, Side Menu, Dock, Modals & Stick-To Layout
-Updated: 2026-12-01T00:56:17.159Z
+Updated: 2026-12-01T01:09:28.192Z
 Mapped Supabase Tables: ecmd_site_menu_buttons, ecmd_wix_global_settings
 
 ==================== FILE: src/components/dock/HqDockPrimitives.tsx (271L) ====================
@@ -457,6 +457,8 @@ export interface ShellPositionConfig {
 }
 
 export interface ShellCardFrameConfig {
+  minWidth?: string | number | undefined;
+  minHeight?: string | number | undefined;
   maxWidth?: string | number;
   maxHeight?: string | number;
   padding?: string | number;
@@ -511,6 +513,10 @@ export interface EcmdModalShellProps {
   triggerHeight?: string | number;
   cardWidth?: string | number;
   cardHeight?: string | number;
+  cardMinWidth?: string | number | undefined;
+  cardMaxWidth?: string | number | undefined;
+  cardMinHeight?: string | number | undefined;
+  cardMaxHeight?: string | number | undefined;
   placementMode?: ShellPlacementMode;
   positionSettings?: ShellPositionConfig | string;
   cardFrameSettings?: ShellCardFrameConfig | string;
@@ -1350,6 +1356,10 @@ export function EcmdShellCardFramePopupControl(props: any) {
         startEdgeResize,
         children: (
           <>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Min Width<input type="text" value={String(cur.minWidth ?? "")} placeholder="e.g. 280px" onChange={(e) => update({ minWidth: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Min Height<input type="text" value={String(cur.minHeight ?? "")} placeholder="e.g. 160px" onChange={(e) => update({ minHeight: e.target.value })} style={inputStyle} /></label>
+            </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
               <label style={fieldLabelStyle}>Max Width<input type="text" value={String(cur.maxWidth ?? "94vw")} onChange={(e) => update({ maxWidth: e.target.value })} style={inputStyle} /></label>
               <label style={fieldLabelStyle}>Max Height<input type="text" value={String(cur.maxHeight ?? "86dvh")} onChange={(e) => update({ maxHeight: e.target.value })} style={inputStyle} /></label>

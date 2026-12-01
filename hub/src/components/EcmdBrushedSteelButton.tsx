@@ -557,7 +557,21 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
   const motionOffset =
     activeMotionDir === "Raise" ? -activeMotionDist : activeMotionDir.startsWith("Recess") ? activeMotionDist : 0;
 
-  const rig = computeAlloyRigShadows({
+  const restRig = computeAlloyRigShadows({
+    mounting: resolvedMounting,
+    matchSides: resolvedMatchSides,
+    tint: resolvedTint,
+    depth: resolvedDepth,
+    shadowX: resolvedShadowX,
+    shadowY: resolvedShadowY,
+    shadowBlur: resolvedShadowBlur,
+    shadowSpread: resolvedShadowSpread,
+    shadowColor: resolvedShadowColor,
+    isLinearGrain,
+    offset: 0,
+  });
+  const rig = motionOffset > 0
+    ? computeAlloyRigShadows({
     mounting: resolvedMounting,
     matchSides: resolvedMatchSides,
     tint: resolvedTint,
@@ -569,7 +583,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     shadowColor: resolvedShadowColor,
     isLinearGrain,
     offset: motionOffset,
-  });
+      })
+    : restRig;
 
   const machinedRim = resolvedMatchSides
     ? `conic-gradient(from 30deg,color-mix(in srgb,${resolvedTint},#fff 55%) 0deg,color-mix(in srgb,${resolvedTint},#000 32%) 32deg,color-mix(in srgb,${resolvedTint},#fff 42%) 65deg,color-mix(in srgb,${resolvedTint},#000 52%) 110deg,color-mix(in srgb,${resolvedTint},#fff 20%) 145deg,color-mix(in srgb,${resolvedTint},#fff 62%) 177deg,color-mix(in srgb,${resolvedTint},#000 38%) 210deg,color-mix(in srgb,${resolvedTint},#fff 36%) 248deg,color-mix(in srgb,${resolvedTint},#000 48%) 285deg,color-mix(in srgb,${resolvedTint},#fff 28%) 322deg,color-mix(in srgb,${resolvedTint},#fff 55%) 360deg)`
@@ -621,7 +636,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     [resolvedIconName, resolvedIconSvgRaw]
   );
 
-  const resolvedEngraveDepth = clampNum(lblCfg.engraveDepth ?? props.engraveDepth ?? grpAny["engraveDepth"], 0, 0, 3);
+  const resolvedEngraveDepth = clampNum(lblCfg.engraveDepth ?? props.engraveDepth ?? grpAny["engraveDepth"], 0.75, 0, 3);
   const resolvedContrast = clampNum(lblCfg.contrast ?? props.contrast ?? grpAny["contrast"], 85, 0, 100);
   const resolvedSelectedGlow = Boolean(lblCfg.selectedGlow ?? props.selectedGlow ?? grpAny["selectedGlow"] ?? false);
   const resolvedDeselectedGlow = Boolean(lblCfg.deselectedGlow ?? props.deselectedGlow ?? grpAny["deselectedGlow"] ?? false);
@@ -642,8 +657,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     ? `radial-gradient(ellipse at 50% 54%,#ffffffd9 0%,${activeLightColor} 54%,color-mix(in srgb,${activeLightColor} 58%,#000 42%) 100%)`
     : `linear-gradient(180deg,color-mix(in srgb,${cavityInk},#000 ${resolvedEngraveDepth > 0 ? 46 : 0}%) 0%,${cavityInk} 42%,color-mix(in srgb,${cavityInk},#000 ${resolvedEngraveDepth > 0 ? 16 : 0}%) 100%)`;
 
-  const engraveCutColor = resolvedEngraveDepth > 0 ? "rgb(0 0 0 / .34)" : "transparent";
-  const engraveLipColor = resolvedEngraveDepth > 0 ? "rgb(255 255 255 / .46)" : "transparent";
+  const engraveCutColor = resolvedEngraveDepth > 0 ? "rgb(0 0 0 / .48)" : "transparent";
+  const engraveLipColor = resolvedEngraveDepth > 0 ? "rgb(255 255 255 / .62)" : "transparent";
   const haloTight = isCavityLit && resolvedLabelGlow > 0 ? `color-mix(in srgb,${activeLightColor},transparent 28%)` : "transparent";
   const haloWide = isCavityLit && resolvedLabelGlow > 0 ? `color-mix(in srgb,${activeLightColor},transparent 52%)` : "transparent";
   const engravedTextShadow = `0 ${fmtPx(-resolvedEngraveDepth)} ${fmtPx(resolvedEngraveDepth * 0.65)} ${engraveCutColor}, 0 ${fmtPx(resolvedEngraveDepth)} ${fmtPx(resolvedEngraveDepth * 0.4)} ${engraveLipColor}, 0 0 ${fmtPx(resolvedLabelGlow * 0.3)} ${haloTight}, 0 0 ${fmtPx(resolvedLabelGlow)} ${haloWide}`;
@@ -796,10 +811,12 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
         }),
   };
 
+  const activeTransitionMs = active ? resolvedSelectSpeed : hovered ? resolvedHoverSpeed : resolvedSelectSpeed;
   const rootVars: Record<string, string | number | undefined> = {
     "--button-outer-width": effectiveRootWidth ? String(effectiveRootWidth) : outerWidth,
     "--button-width": "100%",
     "--button-height": outerHeight,
+    "--ecmd-motion-ms": `${activeTransitionMs}ms`,
     ...(typeof resolvedRadius === "number" && Number.isFinite(resolvedRadius) && resolvedRadius >= 0
       ? {
           "--ecmd-custom-radius": `${clampNum(resolvedRadius, 4, 0, 999)}px`,
@@ -896,8 +913,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     </svg>
   );
 
-  const activeTransitionMs = active ? resolvedSelectSpeed : hovered ? resolvedHoverSpeed : resolvedSelectSpeed;
-  const faceInset = isSeamless ? "0px" : "0.25px";
+    const faceInset = isSeamless ? "0px" : "0.25px";
 
   return (
     <div
@@ -978,6 +994,22 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
         />
       )}
 
+      {isRaised && !isSeamless && !resolvedLockPosition && (
+        <span
+          aria-hidden="true"
+          data-ecmd-hover-shadow="true"
+          style={{
+            position: "absolute",
+            inset: "4px 6px 0px 6px",
+            borderRadius: "var(--button-radius)",
+            boxShadow: `${fmtPx(resolvedShadowX)} ${fmtPx(resolvedShadowY + 6)} ${fmtPx(resolvedShadowBlur + 8)} ${fmtPx(resolvedShadowSpread)} ${resolvedShadowColor}`,
+            opacity: motionOffset < 0 ? 0.55 : 0,
+            transition: `opacity ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1)`,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
+      )}
       <button
         className="steel-button"
         data-ecmd-steel-btn={btnUid}
@@ -986,10 +1018,10 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
           zIndex: 1,
           borderWidth: 0,
           ...(rimBackgroundOverride ? { background: rimBackgroundOverride } : {}),
-          transform: resolvedLockPosition ? "none" : `translateY(${fmtPx(motionOffset)}) translateZ(0)`,
+          transform: resolvedLockPosition ? "none" : `translate3d(0, ${fmtPx(motionOffset)}, 0)`,
           backfaceVisibility: "hidden",
           boxShadow: rig.combinedButtonShadow,
-          transition: `transform ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1), box-shadow ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1)`,
+          transition: `transform ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1)`,
         }}
         type="button"
         data-ecmd-selected={active ? "true" : "false"}
@@ -1004,7 +1036,7 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
             borderRadius: isSeamless ? "var(--button-radius)" : "max(0px, calc(var(--button-radius) - 0.25px))",
             boxShadow: computedFaceBevel,
             overflow: "hidden",
-            transition: `box-shadow ${activeTransitionMs}ms cubic-bezier(.22,1,.36,1)`,
+            transition: "none",
           }}
         >
           {hasCustomRadialOverlay && (
