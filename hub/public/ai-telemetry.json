@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-140",
+  "refCode": "TURN-141",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T16:27:14.429Z",
+  "updatedAt": "2026-12-01T16:54:13.754Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-140 (Refactor Groups Manager: Dropdowns + Multi-Window Floating Group Popups)",
+  "errorsSummary": "0 final compiler errors | TURN-141 (Migrate Full Attr Profile Editor to Floating Group Popups & Remove Inline Tabs)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
