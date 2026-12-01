@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: calendar-booking — Booking HQ, Calendar, Time Slots & Availability Brain
-Updated: 2026-12-01T16:26:38.421Z
+Updated: 2026-12-01T16:53:34.399Z
 Mapped Supabase Tables: ecmd_wix_availability_rules, ecmd_wix_calendar_time_slots
 
 ==================== FILE: src/components/booking-hq/index.ts (2L) ====================

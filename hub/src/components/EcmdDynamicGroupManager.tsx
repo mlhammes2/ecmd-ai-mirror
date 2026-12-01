@@ -3687,6 +3687,745 @@ export function EcmdDynamicGroupManagerControl(props: any) {
     );
   };
 
+  const renderFullGroupEditorBody = (gObj: DynamicGroupItem) => (
+    <div style={{ padding: "10px 12px", background: "#FFFFFF", display: "flex", flexDirection: "column", gap: "7px" }}>
+            <div
+              data-ecmd-group-action-bar={gObj.id}
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "wrap", paddingBottom: "6px", borderBottom: "1px solid #F1F5F9" }}
+            >
+              <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: 700, color: "#0F172A", cursor: "pointer" }}>
+                <input type="checkbox" checked={gObj.enabled} onChange={(e) => updateSingleGroup(gObj.id, { enabled: e.target.checked })} />
+                <span>Enabled (#{gObj.id})</span>
+              </label>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "5px", flexWrap: "wrap" }}>
+                {renderCopyAttributesTrigger(gObj)}
+                <button type="button" onClick={() => setConfirmDeleteId(gObj.id)} style={{ border: "1px solid rgba(220,38,38,0.25)", background: "rgba(239,68,68,0.10)", color: "#DC2626", borderRadius: "5px", padding: "2px 8px", fontSize: "10px", fontWeight: 700, cursor: "pointer" }}>Delete</button>
+              </div>
+            </div>
+            {renderCopyAttributesDropdownAndNotice(gObj)}
+
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Name</span>
+              <input
+                type="text"
+                ref={(el) => { groupRenameInputRefs.current[gObj.id] = el; }}
+                data-ecmd-group-rename-input={gObj.id}
+                value={gObj.name}
+                placeholder={"Group " + gObj.id}
+                onFocus={() => handleRenameFocus(gObj.id)}
+                onBlur={() => handleRenameBlur(gObj.id)}
+                onChange={(e) => updateSingleGroup(gObj.id, { name: e.target.value })}
+                onKeyDown={(e) => {
+                  e.stopPropagation();
+                  if (e.key === "Enter") {
+                    (e.currentTarget as HTMLInputElement).blur();
+                  }
+                }}
+                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
+              />
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>CSS Selector</span>
+              <input type="text" value={gObj.selector} placeholder={".group-" + gObj.id} onChange={(e) => updateSingleGroup(gObj.id, { selector: e.target.value })} onKeyDown={(e) => e.stopPropagation()} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }} />
+            </div>
+
+            {/* Apply Attribute Profile... (Non-destructive ON/OFF rows toggle) + Quick-Delete Profile Icon */}
+            {(() => {
+              const selectedGroupProfileId =
+                gObj.attributeProfileId && attrStore.profiles.some((p) => p.id === gObj.attributeProfileId)
+                  ? gObj.attributeProfileId
+                  : "";
+              const canQuickDelGroupProfile = Boolean(selectedGroupProfileId) && attrStore.profiles.length > 1;
+              return (
+                <>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+                    <span style={{ fontSize: "10.5px", fontWeight: 600, color: "#475569", minWidth: "74px" }}>Category</span>
+                    <input
+                      type="text"
+                      list="ecmd-group-category-suggestions"
+                      data-ecmd-group-category-input={String(gObj.id)}
+                      value={String((gObj as any).category || "")}
+                      placeholder="e.g. Buttons, Text, Modals..."
+                      onChange={(e) => updateSingleGroup(gObj.id, { category: e.target.value } as any)}
+                      onKeyDown={(e) => e.stopPropagation()}
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        padding: "3px 7px",
+                        fontSize: "11px",
+                        borderRadius: "6px",
+                        border: "1px solid #CBD5E1",
+                        background: "#FFFFFF",
+                        color: "#0F172A",
+                        outline: "none",
+                      }}
+                    />
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+                  <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Attr Profile</span>
+                  <select
+                    aria-label="Apply Attribute Profile"
+                    data-ecmd-apply-attr-profile="true"
+                    value={selectedGroupProfileId}
+                    onChange={(e) => {
+                      if (e.target.value) applyProfileToSingleGroup(gObj.id, e.target.value);
+                    }}
+                    style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#0F766E", cursor: "pointer", outline: "none" }}
+                  >
+                    <option value="">Apply Attribute Profile...</option>
+                    {attrStore.profiles.map((p) => (
+                      <option key={p.id} value={p.id}>{p.name}</option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    aria-label="Quick delete selected Attribute Profile"
+                    data-ecmd-quick-delete-attr-profile="true"
+                    disabled={!canQuickDelGroupProfile}
+                    onClick={() => handleQuickDeleteAttributeProfile(selectedGroupProfileId)}
+                    title={
+                      attrStore.profiles.length <= 1
+                        ? "Keep at least 1 profile"
+                        : !selectedGroupProfileId
+                          ? "Select an Attribute Profile to delete"
+                          : "Delete selected Attribute Profile (keeps existing group styles untouched)"
+                    }
+                    style={{
+                      padding: "4px 6px",
+                      fontSize: "10.5px",
+                      fontWeight: 700,
+                      borderRadius: "6px",
+                      border: canQuickDelGroupProfile ? "1px solid rgba(220, 38, 38, 0.30)" : "1px solid #E2E8F0",
+                      background: canQuickDelGroupProfile ? "rgba(239, 68, 68, 0.10)" : "#F1F5F9",
+                      color: canQuickDelGroupProfile ? "#DC2626" : "#94A3B8",
+                      cursor: canQuickDelGroupProfile ? "pointer" : "not-allowed",
+                      opacity: canQuickDelGroupProfile ? 1 : 0.55,
+                      flexShrink: 0,
+                      lineHeight: 1
+                    }}
+                  >
+                    </button>
+                </div>
+                  </>
+              );
+            })()}
+
+            {/* Breakpoint Target Scope */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Breakpoint</span>
+              <select
+                aria-label="Breakpoint Target"
+                data-ecmd-breakpoint-target-select="true"
+                value={gObj.breakpointTarget || "all"}
+                onChange={(e) =>
+                  updateSingleGroup(gObj.id, {
+                    breakpointTarget: e.target.value as ThemeGroupBreakpointTarget
+                  })
+                }
+                style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#334155", cursor: "pointer", outline: "none" }}
+              >
+                {THEME_GROUP_BREAKPOINT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+
+            {gObj.attributeProfileId === METAL_BUTTON_PROFILE_ID ? (
+              <EcmdMetalButtonThemeGroupSection
+                config={gObj.metalButtonConfig}
+                isMs={isMs}
+                currentSelector={gObj.selector}
+                onQuickTargetAllButtons={() => {
+                  const existing = (gObj.selector || "").trim();
+                  const nextSel = existing
+                    ? ".ecmd-steel-button-root, " + existing
+                    : ".ecmd-steel-button-root, .ecmd-brushed-metal-surface";
+                  updateSingleGroup(gObj.id, { selector: nextSel });
+                }}
+                onChangeConfig={(nextCfg) =>
+                  updateSingleGroup(gObj.id, { metalButtonConfig: nextCfg })
+                }
+              />
+            ) : gObj.attributeProfileId === AUTO_PAINT_PROFILE_ID ? (
+              <EcmdAutomotivePaintThemeGroupSection
+                config={gObj.autoPaintConfig}
+                isMs={isMs}
+                currentSelector={gObj.selector}
+                onQuickTargetAllSurfaces={() => {
+                  const existing = (gObj.selector || "").trim();
+                  const nextSel = existing
+                    ? ".ecmd-automotive-paint-surface, " + existing
+                    : ".ecmd-automotive-paint-surface";
+                  updateSingleGroup(gObj.id, { selector: nextSel });
+                }}
+                onChangeConfig={(nextCfg) =>
+                  updateSingleGroup(gObj.id, { autoPaintConfig: nextCfg })
+                }
+              />
+            ) : (
+              <>
+            {/* 6-State Interactive Variant Bar + Live Canvas State Preview Toggle */}
+            {renderLiveStatePreviewRow()}
+            <div
+              data-ecmd-state-bar="true"
+              style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "4px", padding: "4px", borderRadius: "8px", background: "#F1F5F9", border: "1px solid #E2E8F0" }}
+            >
+              {GROUP_STATE_TABS.map((tab) => {
+                const isAct = activeState === tab.id;
+                const hasOv = hasStateOverrides(gObj, tab.id);
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    title={tab.hint}
+                    data-ecmd-state-tab={tab.id}
+                    aria-pressed={isAct}
+                    onClick={() => setActiveState(tab.id)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px",
+                      padding: "4px 5px",
+                      borderRadius: "6px",
+                      border: isAct ? "1px solid #0D9488" : "1px solid transparent",
+                      background: isAct ? "#FFFFFF" : "transparent",
+                      color: isAct ? "#0F766E" : "#475569",
+                      fontSize: "10px",
+                      fontWeight: isAct ? 700 : 600,
+                      cursor: "pointer",
+                      boxShadow: isAct ? "0 1px 2px rgba(15,23,42,0.08)" : "none"
+                    }}
+                  >
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{tab.shortLabel}</span>
+                    {hasOv && (
+                      <span
+                        data-ecmd-state-dot={tab.id}
+                        style={{ width: "5px", height: "5px", borderRadius: "999px", background: "#0D9488", flexShrink: 0 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeState === "default" ? (
+              <>
+                {(() => {
+                  const sRadTokId = getGroupStateTokenId(gObj, "default", "borderRadius");
+                  const sBgTokId = getGroupStateTokenId(gObj, "default", "background");
+                  const sTxtTokId = getGroupStateTokenId(gObj, "default", "text");
+                  const sBrdTokId = getGroupStateTokenId(gObj, "default", "border");
+                  const sOuterTokId = getGroupStateTokenId(gObj, "default", "boxShadow");
+                  const sInnerTokId = getGroupStateTokenId(gObj, "default", "innerShadow");
+                  const sTextShdTokId = getGroupStateTokenId(gObj, "default", "textShadow");
+                  const dispBg = resolveDisplayedStringWithToken(sBgTokId, isMs ? gObj.msBg : gObj.clBg);
+                  const dispTxt = resolveDisplayedStringWithToken(sTxtTokId, isMs ? gObj.msText : gObj.clText);
+                  const dispOuter = resolveDisplayedStringWithToken(
+                    sOuterTokId,
+                    (isMs ? (gObj.msOuterShadow ?? gObj.msShadow) : (gObj.clOuterShadow ?? gObj.clShadow)) || ""
+                  );
+                  const dispInner = resolveDisplayedStringWithToken(
+                    sInnerTokId,
+                    (isMs ? gObj.msInnerShadow : gObj.clInnerShadow) || ""
+                  );
+                  const dispTextShd = resolveDisplayedTextShadowWithToken(
+                    sTextShdTokId,
+                    resolveSingleDefaultTextShadow(gObj)
+                  );
+                  return (
+                    <>
+                {renderRadiusControlRow({
+                  stateTag: "default",
+                  enabled: isPropEnabled(gObj, "radius"),
+                  onToggleEnabled: (en) => toggleSingleGroupProp(gObj.id, "radius", en),
+                  value: gObj.radius,
+                  onChange: (v) => updateSingleGroup(gObj.id, { radius: v }),
+                  tokenBinding: makeTokenBindingForGroups({
+                    groupIds: [gObj.id],
+                    stateKey: "default",
+                    attr: "borderRadius",
+                    tokenType: "radius",
+                    linkedTokenId: sRadTokId,
+                    getCurrentValue: () => resolveDisplayedStringWithToken(sRadTokId, gObj.radius || "12px")
+                  })
+                })}
+
+                <div
+                  data-ecmd-prop-row="spacing"
+                  data-ecmd-prop-enabled={isPropEnabled(gObj, "spacing") ? "true" : "false"}
+                  style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", padding: "2px 0", opacity: isPropEnabled(gObj, "spacing") ? 1 : 0.45, transition: "opacity 0.15s ease" }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <input
+                      type="checkbox"
+                      checked={isPropEnabled(gObj, "spacing")}
+                      aria-label="Enable Spacing"
+                      data-ecmd-prop-toggle="spacing"
+                      title={isPropEnabled(gObj, "spacing") ? "Disable Spacing override (keeps saved Padding/Margin/Gap)" : "Enable Spacing override"}
+                      onChange={(e) => toggleSingleGroupProp(gObj.id, "spacing", e.target.checked)}
+                      style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
+                    />
+                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500 }}>Spacing</span>
+                  </div>
+                  <input type="checkbox" checked={Boolean(gObj.spacing)} onChange={(e) => updateSingleGroup(gObj.id, { spacing: e.target.checked })} style={{ cursor: "pointer" }} />
+                </div>
+
+                {gObj.spacing && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", paddingLeft: "8px", borderLeft: "2px solid #CBD5E1", opacity: isPropEnabled(gObj, "spacing") ? 1 : 0.45, transition: "opacity 0.15s ease" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "82px", flexShrink: 0 }}>Padding</span>
+                      <div style={{ flex: 1, minWidth: 0 }}><EcmdPaddingBoxControl value={gObj.padding} updateValue={(v: string) => updateSingleGroup(gObj.id, { padding: v })} /></div>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "82px", flexShrink: 0 }}>Margin</span>
+                      <div style={{ flex: 1, minWidth: 0 }}><EcmdMarginBoxControl value={gObj.margin} updateValue={(v: string) => updateSingleGroup(gObj.id, { margin: v })} /></div>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "82px", flexShrink: 0 }}>Gap</span>
+                      <div style={{ flex: 1, minWidth: 0 }}><EcmdGapControl value={gObj.gap} updateValue={(v: string) => updateSingleGroup(gObj.id, { gap: v })} /></div>
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ marginTop: "3px", paddingTop: "7px", borderTop: "1px solid #F1F5F9", display: "flex", flexDirection: "column", gap: "4px" }}>
+                  <EcmdPlasmicColorRow
+                    propKey="bg"
+                    label="Background"
+                    value={dispBg}
+                    enabled={isPropEnabled(gObj, "bg")}
+                    onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "bg", en)}
+                    onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msBg: v } : { clBg: v })}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "background",
+                      tokenType: "paint",
+                      linkedTokenId: sBgTokId,
+                      getCurrentValue: () => dispBg
+                    })}
+                  />
+                  <EcmdPlasmicColorRow
+                    propKey="text"
+                    label="Text"
+                    value={dispTxt}
+                    enabled={isPropEnabled(gObj, "text")}
+                    onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "text", en)}
+                    onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msText: v } : { clText: v })}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "text",
+                      tokenType: "paint",
+                      linkedTokenId: sTxtTokId,
+                      getCurrentValue: () => dispTxt
+                    })}
+                  />
+                  {renderBorderControlsBlock({
+                    stateTag: "default",
+                    colorValue: isMs ? gObj.msBorder : gObj.clBorder,
+                    borderEnabled: isPropEnabled(gObj, "border"),
+                    onToggleBorderEnabled: (en) => toggleSingleGroupProp(gObj.id, "border", en),
+                    onChangeColor: (v) => updateSingleGroup(gObj.id, isMs ? { msBorder: v } : { clBorder: v }),
+                    borderWidthEnabled: isPropEnabled(gObj, "borderWidth"),
+                    onToggleBorderWidthEnabled: (en) => toggleSingleGroupProp(gObj.id, "borderWidth", en),
+                    borderMode: gObj.borderMode,
+                    borderNone: gObj.borderNone,
+                    borderWidth: gObj.borderWidth,
+                    borderStyle: gObj.borderStyle,
+                    onPatchBorder: ({ color, ...rest }) =>
+                      updateSingleGroup(gObj.id, {
+                        ...rest,
+                        ...(color !== undefined ? (isMs ? { msBorder: color } : { clBorder: color }) : {})
+                      }),
+                    borderPaintTokenBinding: makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "border",
+                      tokenType: "paint",
+                      linkedTokenId: findDesignTokenById(designTokens, sBrdTokId)?.type === "paint" ? sBrdTokId : undefined,
+                      getCurrentValue: () => resolveDisplayedStringWithToken(sBrdTokId, isMs ? gObj.msBorder : gObj.clBorder)
+                    }),
+                    borderTokenBinding: makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "border",
+                      tokenType: "border",
+                      linkedTokenId: sBrdTokId,
+                      getCurrentValue: () => ({
+                        width: gObj.borderWidth || "1px",
+                        style: gObj.borderStyle || "solid",
+                        color: isMs ? gObj.msBorder : gObj.clBorder,
+                        radius: gObj.radius || undefined,
+                        borderMode: gObj.borderMode,
+                        borderNone: gObj.borderNone
+                      })
+                    })
+                  })}
+                  <EcmdPlasmicColorRow propKey="icon" label="Icon Color" value={isMs ? gObj.msIcon : gObj.clIcon} enabled={isPropEnabled(gObj, "icon")} onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "icon", en)} onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msIcon: v } : { clIcon: v })} />
+
+                  <div
+                    data-ecmd-prop-row="fontWeight"
+                    data-ecmd-prop-enabled={isPropEnabled(gObj, "fontWeight") ? "true" : "false"}
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", opacity: isPropEnabled(gObj, "fontWeight") ? 1 : 0.45, transition: "opacity 0.15s ease" }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isPropEnabled(gObj, "fontWeight")}
+                      aria-label="Enable Font Weight"
+                      data-ecmd-prop-toggle="fontWeight"
+                      title={isPropEnabled(gObj, "fontWeight") ? "Disable Font Weight override (keeps saved value)" : "Enable Font Weight override"}
+                      onChange={(e) => toggleSingleGroupProp(gObj.id, "fontWeight", e.target.checked)}
+                      style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
+                    />
+                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
+                    <select value={gObj.fontWeight || ""} onChange={(e) => updateSingleGroup(gObj.id, { fontWeight: e.target.value })} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
+                      <option value="">Unset (Inherit)</option>
+                      <option value="400">400 Regular</option>
+                      <option value="500">500 Google Medium</option>
+                      <option value="600">600 Semi-Bold</option>
+                      <option value="700">700 Bold</option>
+                    </select>
+                  </div>
+                  <EcmdPlasmicShadowRow
+                    mode="outer"
+                    propKey="outerShadow"
+                    label="Outer Shadow"
+                    value={dispOuter}
+                    enabled={isPropEnabled(gObj, "outerShadow")}
+                    onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "outerShadow", en)}
+                    onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msOuterShadow: v, msShadow: v } : { clOuterShadow: v, clShadow: v })}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "boxShadow",
+                      tokenType: "boxShadow",
+                      linkedTokenId: sOuterTokId,
+                      getCurrentValue: () => ({ css: dispOuter })
+                    })}
+                  />
+                  <EcmdPlasmicShadowRow
+                    mode="inner"
+                    propKey="innerShadow"
+                    label="Inner Shadow"
+                    value={dispInner}
+                    enabled={isPropEnabled(gObj, "innerShadow")}
+                    onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "innerShadow", en)}
+                    onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msInnerShadow: v } : { clInnerShadow: v })}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "innerShadow",
+                      tokenType: "boxShadow",
+                      linkedTokenId: sInnerTokId,
+                      getCurrentValue: () => ({ css: dispInner, inset: true })
+                    })}
+                  />
+                  <EcmdTextShadowControl
+                    value={dispTextShd}
+                    isDarkTheme={isMs}
+                    previewTextColor={dispTxt}
+                    onChange={(nextCfg) => updateSingleGroupTextShadow(gObj.id, nextCfg)}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: "default",
+                      attr: "textShadow",
+                      tokenType: "textShadow",
+                      linkedTokenId: sTextShdTokId,
+                      getCurrentValue: () => ({
+                        ...(dispTextShd || {}),
+                        textShadowEnabled: true
+                      })
+                    })}
+                  />
+                  {renderFluidAutoScaleSection({
+                    enabled: isPropEnabled(gObj, "fluidScale"),
+                    onToggleEnabled: (en) => toggleSingleGroupProp(gObj.id, "fluidScale", en),
+                    fluid: gObj.fluidScale,
+                    onPatchFluid: (patch) => updateSingleGroupFluidScale(gObj.id, patch)
+                  })}
+                </div>
+                    </>
+                  );
+                })()}
+              </>
+            ) : (() => {
+              const stKey = activeState as SubGroupStateKey;
+              const stOv = gObj.stateOverrides?.[stKey];
+              const tVals = isMs ? stOv?.ms : stOv?.cl;
+              const tabMeta = GROUP_STATE_TABS.find((t) => t.id === stKey);
+              const hasOv = hasStateOverrides(gObj, stKey);
+              const stBgTokId = getGroupStateTokenId(gObj, stKey, "background");
+              const stTxtTokId = getGroupStateTokenId(gObj, stKey, "text");
+              const stBrdTokId = getGroupStateTokenId(gObj, stKey, "border");
+              const stRadTokId = getGroupStateTokenId(gObj, stKey, "borderRadius");
+              const stOuterTokId = getGroupStateTokenId(gObj, stKey, "boxShadow");
+              const stInnerTokId = getGroupStateTokenId(gObj, stKey, "innerShadow");
+              const stTextShdTokId = getGroupStateTokenId(gObj, stKey, "textShadow");
+              const dispStBg = resolveDisplayedStringWithToken(stBgTokId, tVals?.bg || "");
+              const dispStTxt = resolveDisplayedStringWithToken(stTxtTokId, tVals?.text || "");
+              const dispStOuter = resolveDisplayedStringWithToken(stOuterTokId, tVals?.outerShadow || "");
+              const dispStInner = resolveDisplayedStringWithToken(stInnerTokId, tVals?.innerShadow || "");
+              const dispStTextShd = resolveDisplayedTextShadowWithToken(stTextShdTokId, resolveSingleStateTextShadow(stOv));
+              return (
+                <div data-ecmd-state-editor={stKey} style={{ display: "flex", flexDirection: "column", gap: "5px", paddingTop: "3px" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", background: "rgba(13, 148, 136, 0.08)", border: "1px solid rgba(13, 148, 136, 0.22)", borderRadius: "6px", padding: "5px 8px" }}>
+                    <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 600, lineHeight: 1.3 }}>
+                      <b>{tabMeta?.label}:</b> {tabMeta?.hint}
+                    </span>
+                    {hasOv && (
+                      <button
+                        type="button"
+                        data-ecmd-clear-state-btn={stKey}
+                        onClick={() => clearSingleGroupState(gObj.id, stKey)}
+                        style={{ border: "none", background: "transparent", color: "#DC2626", fontSize: "10px", fontWeight: 700, cursor: "pointer", flexShrink: 0, padding: 0 }}
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+
+                  <EcmdPlasmicColorRow
+                    propKey="bg"
+                    label="Background"
+                    value={dispStBg}
+                    enabled={isStatePropEnabled(gObj, stKey, "bg")}
+                    onToggleEnabled={(en) => toggleSingleGroupStateProp(gObj.id, stKey, "bg", en)}
+                    onChange={(v) => updateSingleGroupStateTheme(gObj.id, stKey, "bg", v)}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "background",
+                      tokenType: "paint",
+                      linkedTokenId: stBgTokId,
+                      getCurrentValue: () => dispStBg
+                    })}
+                  />
+                  <EcmdPlasmicColorRow
+                    propKey="text"
+                    label="Text"
+                    value={dispStTxt}
+                    enabled={isStatePropEnabled(gObj, stKey, "text")}
+                    onToggleEnabled={(en) => toggleSingleGroupStateProp(gObj.id, stKey, "text", en)}
+                    onChange={(v) => updateSingleGroupStateTheme(gObj.id, stKey, "text", v)}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "text",
+                      tokenType: "paint",
+                      linkedTokenId: stTxtTokId,
+                      getCurrentValue: () => dispStTxt
+                    })}
+                  />
+                  {renderBorderControlsBlock({
+                    stateTag: stKey,
+                    colorValue: tVals?.border || "",
+                    borderEnabled: isStatePropEnabled(gObj, stKey, "border"),
+                    onToggleBorderEnabled: (en) => toggleSingleGroupStateProp(gObj.id, stKey, "border", en),
+                    onChangeColor: (v) => updateSingleGroupStateTheme(gObj.id, stKey, "border", v),
+                    borderWidthEnabled: isStatePropEnabled(gObj, stKey, "borderWidth"),
+                    onToggleBorderWidthEnabled: (en) => toggleSingleGroupStateProp(gObj.id, stKey, "borderWidth", en),
+                    borderMode: stOv?.borderMode,
+                    borderNone: stOv?.borderNone,
+                    borderWidth: stOv?.borderWidth,
+                    borderStyle: stOv?.borderStyle,
+                    onPatchBorder: ({ color, ...rest }) => {
+                      const cur = state.groups[String(gObj.id)];
+                      if (!cur) return;
+                      const themeBucket: "cl" | "ms" = isMs ? "ms" : "cl";
+                      const prevOv = cur.stateOverrides?.[stKey] || {};
+                      const nextOv: GroupStateOverride = {
+                        ...prevOv,
+                        ...rest,
+                        ...(color !== undefined
+                          ? {
+                              [themeBucket]: {
+                                ...(prevOv[themeBucket] || {}),
+                                border: color
+                              }
+                            }
+                          : {})
+                      };
+                      const patch: Partial<DynamicGroupItem> = {
+                        stateOverrides: {
+                          ...(cur.stateOverrides || {}),
+                          [stKey]: nextOv
+                        }
+                      };
+                      if (color !== undefined && stKey === "focus") {
+                        if (isMs) patch.msFocusBorder = color;
+                        else patch.clFocusBorder = color;
+                      }
+                      updateSingleGroup(gObj.id, patch);
+                    },
+                    borderPaintTokenBinding: makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "border",
+                      tokenType: "paint",
+                      linkedTokenId: findDesignTokenById(designTokens, stBrdTokId)?.type === "paint" ? stBrdTokId : undefined,
+                      getCurrentValue: () => resolveDisplayedStringWithToken(stBrdTokId, tVals?.border || "")
+                    }),
+                    borderTokenBinding: makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "border",
+                      tokenType: "border",
+                      linkedTokenId: stBrdTokId,
+                      getCurrentValue: () => ({
+                        width: stOv?.borderWidth || "1px",
+                        style: stOv?.borderStyle || "solid",
+                        color: tVals?.border || "",
+                        radius: stOv?.radius || undefined,
+                        borderMode: stOv?.borderMode,
+                        borderNone: stOv?.borderNone
+                      })
+                    })
+                  })}
+                  <EcmdPlasmicColorRow propKey="icon" label="Icon Color" value={tVals?.icon || ""} enabled={isStatePropEnabled(gObj, stKey, "icon")} onToggleEnabled={(en) => toggleSingleGroupStateProp(gObj.id, stKey, "icon", en)} onChange={(v) => updateSingleGroupStateTheme(gObj.id, stKey, "icon", v)} />
+
+                  {renderRadiusControlRow({
+                    stateTag: stKey,
+                    borderTop: true,
+                    enabled: isStatePropEnabled(gObj, stKey, "radius"),
+                    onToggleEnabled: (en) => toggleSingleGroupStateProp(gObj.id, stKey, "radius", en),
+                    value: stOv?.radius || "",
+                    onChange: (v) => updateSingleGroupStateScalar(gObj.id, stKey, { radius: v }),
+                    tokenBinding: makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "borderRadius",
+                      tokenType: "radius",
+                      linkedTokenId: stRadTokId,
+                      getCurrentValue: () => resolveDisplayedStringWithToken(stRadTokId, stOv?.radius || "12px")
+                    })
+                  })}
+                  <div
+                    data-ecmd-prop-row="fontWeight"
+                    data-ecmd-prop-enabled={isStatePropEnabled(gObj, stKey, "fontWeight") ? "true" : "false"}
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", opacity: isStatePropEnabled(gObj, stKey, "fontWeight") ? 1 : 0.45 }}
+                  >
+                    <input type="checkbox" checked={isStatePropEnabled(gObj, stKey, "fontWeight")} aria-label="Enable State Font Weight" data-ecmd-prop-toggle="fontWeight" onChange={(e) => toggleSingleGroupStateProp(gObj.id, stKey, "fontWeight", e.target.checked)} style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }} />
+                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
+                    <select value={stOv?.fontWeight || ""} onChange={(e) => updateSingleGroupStateScalar(gObj.id, stKey, { fontWeight: e.target.value })} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
+                      <option value="">Inherit Default</option>
+                      <option value="400">400 Regular</option>
+                      <option value="500">500 Google Medium</option>
+                      <option value="600">600 Semi-Bold</option>
+                      <option value="700">700 Bold</option>
+                    </select>
+                  </div>
+                  <EcmdPlasmicShadowRow
+                    mode="outer"
+                    propKey="outerShadow"
+                    label="Outer Shadow"
+                    value={dispStOuter}
+                    enabled={isStatePropEnabled(gObj, stKey, "outerShadow")}
+                    onToggleEnabled={(en) => toggleSingleGroupStateProp(gObj.id, stKey, "outerShadow", en)}
+                    onChange={(v) => updateSingleGroupStateTheme(gObj.id, stKey, "outerShadow", v)}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "boxShadow",
+                      tokenType: "boxShadow",
+                      linkedTokenId: stOuterTokId,
+                      getCurrentValue: () => ({ css: dispStOuter })
+                    })}
+                  />
+                  <EcmdPlasmicShadowRow
+                    mode="inner"
+                    propKey="innerShadow"
+                    label="Inner Shadow"
+                    value={dispStInner}
+                    enabled={isStatePropEnabled(gObj, stKey, "innerShadow")}
+                    onToggleEnabled={(en) => toggleSingleGroupStateProp(gObj.id, stKey, "innerShadow", en)}
+                    onChange={(v) => updateSingleGroupStateTheme(gObj.id, stKey, "innerShadow", v)}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "innerShadow",
+                      tokenType: "boxShadow",
+                      linkedTokenId: stInnerTokId,
+                      getCurrentValue: () => ({ css: dispStInner, inset: true })
+                    })}
+                  />
+                  <EcmdTextShadowControl
+                    value={dispStTextShd}
+                    isDarkTheme={isMs}
+                    previewTextColor={dispStTxt || (isMs ? gObj.msText : gObj.clText)}
+                    onChange={(nextCfg) => updateSingleGroupStateTextShadow(gObj.id, stKey, nextCfg)}
+                    tokenBinding={makeTokenBindingForGroups({
+                      groupIds: [gObj.id],
+                      stateKey: stKey,
+                      attr: "textShadow",
+                      tokenType: "textShadow",
+                      linkedTokenId: stTextShdTokId,
+                      getCurrentValue: () => ({
+                        ...(dispStTextShd || {}),
+                        textShadowEnabled: true
+                      })
+                    })}
+                  />
+
+                  {stKey === "disabled" && (
+                    <div style={{ borderTop: "1px dashed #E2E8F0", paddingTop: "6px", marginTop: "2px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                      <div
+                        data-ecmd-prop-row="opacity"
+                        data-ecmd-prop-enabled={isStatePropEnabled(gObj, "disabled", "opacity") ? "true" : "false"}
+                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", opacity: isStatePropEnabled(gObj, "disabled", "opacity") ? 1 : 0.45 }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isStatePropEnabled(gObj, "disabled", "opacity")}
+                          aria-label="Enable Disabled Opacity"
+                          data-ecmd-prop-toggle="opacity"
+                          onChange={(e) => toggleSingleGroupStateProp(gObj.id, "disabled", "opacity", e.target.checked)}
+                          style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
+                        />
+                        <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Opacity (%)</span>
+                        <input
+                          type="range"
+                          min={0}
+                          max={100}
+                          value={(() => {
+                            const n = parseFloat(String(stOv?.opacity || "").replace("%", ""));
+                            if (!Number.isFinite(n)) return 50;
+                            return n <= 1 && !String(stOv?.opacity || "").includes("%") ? Math.round(n * 100) : Math.round(n);
+                          })()}
+                          onChange={(e) => updateSingleGroupStateScalar(gObj.id, "disabled", { opacity: `${e.target.value}%` })}
+                          style={{ flex: 1, minWidth: 0, accentColor: "#0D9488", cursor: "pointer" }}
+                        />
+                        <input
+                          type="text"
+                          data-ecmd-disabled-opacity-input="true"
+                          value={stOv?.opacity || ""}
+                          placeholder="50%"
+                          onChange={(e) => updateSingleGroupStateScalar(gObj.id, "disabled", { opacity: e.target.value })}
+                          onKeyDown={(e) => e.stopPropagation()}
+                          style={{ width: "48px", padding: "3px 5px", fontSize: "11px", fontFamily: "ui-monospace, monospace", textAlign: "right", borderRadius: "5px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
+                        />
+                      </div>
+                      <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", color: "#334155", fontWeight: 500, cursor: "pointer" }}>
+                        <input
+                          type="checkbox"
+                          data-ecmd-disabled-cursor-toggle="true"
+                          checked={Boolean(stOv?.cursorNotAllowed)}
+                          onChange={(e) => updateSingleGroupStateScalar(gObj.id, "disabled", { cursorNotAllowed: e.target.checked })}
+                          style={{ accentColor: "#0D9488" }}
+                        />
+                        <span>Apply <code>cursor: not-allowed</code> visual treatment</span>
+                      </label>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+            </>
+            )}
+                      </div>
+  );
+
   const studioModal = panelOpen ? (
     <div
       ref={modalRef}
@@ -4087,7 +4826,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
           {enabledGroups.length > 1 && <option value="multi">Edit Multiple...</option>}
           <option value="__SYNC_GOOGLE_M3__">Revert Google Default</option>
           {enabledGroups.length > 0 && <option disabled></option>}
-          {sortedEnabledGroups.map((g) => (
+          {visibleGroups.map((g) => (
             <option key={g.id} value={String(g.id)}>
               {g.pinned ? "" : ""}{g.name || ("Group " + g.id)} ({(g.selector || "").split(",")[0]})
             </option>
@@ -4974,959 +5713,68 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               </button>
             </div>
           ) : (
-            <div data-ecmd-groups-dropdown-wrapper="true" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-              <button
-                type="button"
-                data-ecmd-groups-dropdown-toggle="true"
-                onClick={() => setGroupsDropdownOpen((v) => !v)}
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "6px 9px",
-                  borderRadius: "7px",
-                  border: "1px solid #CBD5E1",
-                  background: "#F8FAFC",
-                  color: "#0F172A",
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
-              >
-                <span>Groups List ({visibleGroups.length} of {enabledGroups.length}) — Click to Pop Out</span>
-                <span>{groupsDropdownOpen ? "▴" : "▾"}</span>
-              </button>
-              {groupsDropdownOpen && (
-              <div data-ecmd-groups-accordion-list="true" style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-              {visibleGroups.map((grp) => {
-                const isSelected = singleGroup?.id === grp.id;
-                const isExpanded = !allCollapsed && expandedGroupIds.has(grp.id);
-                const swatchBg = isMs ? grp.msBg : grp.clBg;
-                const swatchTxt = isMs ? grp.msText : grp.clText;
-                const primarySel = ((grp.selector || (".gm-group-" + grp.id)).split(",")[0] || "").trim();
-
-                return (
-                  <div
-                    key={grp.id}
-                    ref={(el) => { groupCardRefs.current[grp.id] = el; }}
-                    data-ecmd-group-card={grp.id}
-                    data-ecmd-group-expanded={isExpanded ? "true" : "false"}
-                    data-ecmd-group-pinned={grp.pinned ? "true" : "false"}
-                    style={{
-                      border: isSelected ? "1px solid #0D9488" : grp.pinned ? "1px solid #F59E0B" : "1px solid #E2E8F0",
-                      borderRadius: "9px",
-                      background: "#FFFFFF",
-                      display: "flex",
-                      flexDirection: "column",
-                      overflow: "hidden"
-                    }}
-                  >
-                    {/* Compact 1-Line Scannable Group Accordion Header */}
-                    <div
-                      data-ecmd-group-header={grp.id}
-                      onClick={() => openFloatingGroupWindow(grp.id)}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "6px",
-                        padding: "6px 9px",
-                        background: isSelected ? "rgba(13, 148, 136, 0.08)" : grp.pinned ? "rgba(245, 158, 11, 0.06)" : "#F8FAFC",
-                        borderBottom: isExpanded ? "1px solid #E2E8F0" : "none",
-                        cursor: "pointer",
-                        userSelect: "none"
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: "5px", minWidth: 0, flex: 1 }}>
-                        <span style={{ fontSize: "10px", color: "#64748B", width: "10px", flexShrink: 0, textAlign: "center" }}>
-                          {isExpanded ? "" : ""}
-                        </span>
-                        <span
-                          title="Active theme background / text preview"
-                          style={{
-                            width: "12px",
-                            height: "12px",
-                            borderRadius: "3px",
-                            border: "1px solid #CBD5E1",
-                            background: swatchBg || "#FFFFFF",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: "7.5px",
-                            fontWeight: 800,
-                            color: swatchTxt || "#0F172A",
-                            flexShrink: 0
-                          }}
-                        >
-                          A
-                        </span>
-                        <span
-                          data-ecmd-group-header-name={grp.id}
-                          style={{
-                            fontSize: "11.5px",
-                            fontWeight: 700,
-                            color: "#0F172A",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            whiteSpace: "nowrap"
-                          }}
-                        >
-                          {grp.name || ("Group " + grp.id)}
-                        </span>
-                        {primarySel && (
-                          <code
-                            style={{
-                              fontSize: "9.5px",
-                              color: "#64748B",
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              whiteSpace: "nowrap",
-                              maxWidth: "110px"
-                            }}
-                          >
-                            {primarySel}
-                          </code>
-                        )}
-                      </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "4px", flexShrink: 0 }}>
+            <div
+              data-ecmd-open-windows-summary="true"
+              style={{
+                padding: "12px",
+                borderRadius: "9px",
+                background: "#F8FAFC",
+                border: "1px dashed #CBD5E1",
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "#0F172A" }}>
+                {openGroupWindowIds.length > 0
+                  ? `Open Group Editors (${openGroupWindowIds.length})`
+                  : "Select a Group Above to Open"}
+              </div>
+              <div style={{ fontSize: "10.5px", color: "#64748B", lineHeight: 1.4 }}>
+                {openGroupWindowIds.length > 0
+                  ? "Each group opens in its own movable, resizable popup window. Click a pill below to focus or close it."
+                  : "Use Search, Sort, and Category above to filter, then pick any group from the dropdown to pop out its editor."}
+              </div>
+              {openGroupWindowIds.length > 0 && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
+                  {openGroupWindowIds.map((gid) => {
+                    const gItem = state.groups[String(gid)];
+                    if (!gItem || !gItem.enabled) return null;
+                    return (
+                      <div
+                        key={gid}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "5px",
+                          padding: "3px 7px",
+                          borderRadius: "6px",
+                          background: "#FFFFFF",
+                          border: "1px solid #0D9488",
+                          fontSize: "10.5px",
+                          fontWeight: 600,
+                          color: "#0F766E",
+                        }}
+                      >
                         <button
                           type="button"
-                          aria-label={grp.pinned ? `Unpin ${grp.name || ("Group " + grp.id)}` : `Pin ${grp.name || ("Group " + grp.id)} to top`}
-                          aria-pressed={Boolean(grp.pinned)}
-                          data-ecmd-group-pin-btn={grp.id}
-                          title={grp.pinned ? "Pinned to top (click to unpin)" : "Pin favorite group to top"}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleToggleGroupPin(grp.id);
-                          }}
-                          style={{
-                            border: grp.pinned ? "1px solid #F59E0B" : "1px solid transparent",
-                            background: grp.pinned ? "#FEF3C7" : "transparent",
-                            color: grp.pinned ? "#B45309" : "#94A3B8",
-                            borderRadius: "4px",
-                            padding: "1px 4px",
-                            fontSize: "10px",
-                            lineHeight: 1.2,
-                            cursor: "pointer",
-                            opacity: grp.pinned ? 1 : 0.65
-                          }}
+                          onClick={() => focusFloatingGroupWindow(gid)}
+                          style={{ border: "none", background: "transparent", color: "inherit", fontWeight: 700, cursor: "pointer", padding: 0, fontSize: "10.5px" }}
                         >
-                          </button>
+                          {gItem.name || ("Group " + gid)}
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Close ${gItem.name || ("Group " + gid)}`}
+                          onClick={() => closeFloatingGroupWindow(gid)}
+                          style={{ border: "none", background: "transparent", color: "#DC2626", fontWeight: 700, cursor: "pointer", padding: 0, fontSize: "10px" }}
+                        >
+                          ✕
+                        </button>
                       </div>
-                    </div>
-
-                    {isExpanded && !isSelected && (
-                      <div
-                        data-ecmd-group-compact-body={grp.id}
-                        style={{ padding: "8px 10px", display: "flex", flexDirection: "column", gap: "6px", background: "#FFFFFF" }}
-                      >
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                          <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 600, width: "60px", flexShrink: 0 }}>Name</span>
-                          <input
-                            type="text"
-                            ref={(el) => { groupRenameInputRefs.current[grp.id] = el; }}
-                            data-ecmd-group-rename-input={grp.id}
-                            value={grp.name}
-                            placeholder={"Group " + grp.id}
-                            onFocus={() => handleRenameFocus(grp.id)}
-                            onBlur={() => handleRenameBlur(grp.id)}
-                            onChange={(e) => updateSingleGroup(grp.id, { name: e.target.value })}
-                            onKeyDown={(e) => {
-                              e.stopPropagation();
-                              if (e.key === "Enter") {
-                                (e.currentTarget as HTMLInputElement).blur();
-                              }
-                            }}
-                            style={{ flex: 1, minWidth: 0, padding: "3px 7px", fontSize: "11px", borderRadius: "5px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-                          />
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                          <span style={{ fontSize: "10.5px", color: "#475569", fontWeight: 600, width: "60px", flexShrink: 0 }}>Selector</span>
-                          <input
-                            type="text"
-                            value={grp.selector}
-                            placeholder={".group-" + grp.id}
-                            onChange={(e) => updateSingleGroup(grp.id, { selector: e.target.value })}
-                            onKeyDown={(e) => e.stopPropagation()}
-                            style={{ flex: 1, minWidth: 0, padding: "3px 7px", fontSize: "10.5px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", borderRadius: "5px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-                          />
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "wrap" }}>
-                          <span style={{ fontSize: "10px", color: "#64748B" }}>
-                            #{grp.id} {grp.breakpointTarget && grp.breakpointTarget !== "all" ? grp.breakpointTarget : "all breakpoints"}
-                          </span>
-                          <div style={{ display: "inline-flex", alignItems: "center", gap: "4px", flexWrap: "wrap" }}>
-                            {renderCopyAttributesTrigger(grp)}
-                            <button
-                              type="button"
-                              data-ecmd-group-open-inspector-btn={grp.id}
-                              onClick={() => {
-                                setAllCollapsed(false);
-                                setExpandedGroupIds((prev) => new Set([...prev, grp.id]));
-                                commitState({ ...state, selectedId: grp.id });
-                              }}
-                              style={{
-                                padding: "3px 8px",
-                                fontSize: "10px",
-                                fontWeight: 700,
-                                borderRadius: "5px",
-                                border: "1px solid rgba(13, 148, 136, 0.45)",
-                                background: "rgba(13, 148, 136, 0.12)",
-                                color: "#0F766E",
-                                cursor: "pointer"
-                              }}
-                            >
-                              Edit States &amp; Styles
-                            </button>
-                          </div>
-                        </div>
-                        {renderCopyAttributesDropdownAndNotice(grp)}
-                      </div>
-                    )}
-
-                    {isExpanded && isSelected && singleGroup && (
-                      <div style={{ padding: "10px 12px", background: "#FFFFFF", display: "flex", flexDirection: "column", gap: "7px" }}>
-            <div
-              data-ecmd-group-action-bar={singleGroup.id}
-              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "wrap", paddingBottom: "6px", borderBottom: "1px solid #F1F5F9" }}
-            >
-              <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: 700, color: "#0F172A", cursor: "pointer" }}>
-                <input type="checkbox" checked={singleGroup.enabled} onChange={(e) => updateSingleGroup(singleGroup.id, { enabled: e.target.checked })} />
-                <span>Enabled (#{singleGroup.id})</span>
-              </label>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "5px", flexWrap: "wrap" }}>
-                {renderCopyAttributesTrigger(singleGroup)}
-                <button type="button" onClick={() => setConfirmDeleteId(singleGroup.id)} style={{ border: "1px solid rgba(220,38,38,0.25)", background: "rgba(239,68,68,0.10)", color: "#DC2626", borderRadius: "5px", padding: "2px 8px", fontSize: "10px", fontWeight: 700, cursor: "pointer" }}>Delete</button>
-              </div>
-            </div>
-            {renderCopyAttributesDropdownAndNotice(singleGroup)}
-
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Name</span>
-              <input
-                type="text"
-                ref={(el) => { groupRenameInputRefs.current[singleGroup.id] = el; }}
-                data-ecmd-group-rename-input={singleGroup.id}
-                value={singleGroup.name}
-                placeholder={"Group " + singleGroup.id}
-                onFocus={() => handleRenameFocus(singleGroup.id)}
-                onBlur={() => handleRenameBlur(singleGroup.id)}
-                onChange={(e) => updateSingleGroup(singleGroup.id, { name: e.target.value })}
-                onKeyDown={(e) => {
-                  e.stopPropagation();
-                  if (e.key === "Enter") {
-                    (e.currentTarget as HTMLInputElement).blur();
-                  }
-                }}
-                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-              />
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>CSS Selector</span>
-              <input type="text" value={singleGroup.selector} placeholder={".group-" + singleGroup.id} onChange={(e) => updateSingleGroup(singleGroup.id, { selector: e.target.value })} onKeyDown={(e) => e.stopPropagation()} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }} />
-            </div>
-
-            {/* Apply Attribute Profile... (Non-destructive ON/OFF rows toggle) + Quick-Delete Profile Icon */}
-            {(() => {
-              const selectedGroupProfileId =
-                singleGroup.attributeProfileId && attrStore.profiles.some((p) => p.id === singleGroup.attributeProfileId)
-                  ? singleGroup.attributeProfileId
-                  : "";
-              const canQuickDelGroupProfile = Boolean(selectedGroupProfileId) && attrStore.profiles.length > 1;
-              return (
-                <>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-                    <span style={{ fontSize: "10.5px", fontWeight: 600, color: "#475569", minWidth: "74px" }}>Category</span>
-                    <input
-                      type="text"
-                      list="ecmd-group-category-suggestions"
-                      data-ecmd-group-category-input={String(singleGroup.id)}
-                      value={String((singleGroup as any).category || "")}
-                      placeholder="e.g. Buttons, Text, Modals..."
-                      onChange={(e) => updateSingleGroup(singleGroup.id, { category: e.target.value } as any)}
-                      onKeyDown={(e) => e.stopPropagation()}
-                      style={{
-                        flex: 1,
-                        minWidth: 0,
-                        padding: "3px 7px",
-                        fontSize: "11px",
-                        borderRadius: "6px",
-                        border: "1px solid #CBD5E1",
-                        background: "#FFFFFF",
-                        color: "#0F172A",
-                        outline: "none",
-                      }}
-                    />
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
-                  <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Attr Profile</span>
-                  <select
-                    aria-label="Apply Attribute Profile"
-                    data-ecmd-apply-attr-profile="true"
-                    value={selectedGroupProfileId}
-                    onChange={(e) => {
-                      if (e.target.value) applyProfileToSingleGroup(singleGroup.id, e.target.value);
-                    }}
-                    style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#0F766E", cursor: "pointer", outline: "none" }}
-                  >
-                    <option value="">Apply Attribute Profile...</option>
-                    {attrStore.profiles.map((p) => (
-                      <option key={p.id} value={p.id}>{p.name}</option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    aria-label="Quick delete selected Attribute Profile"
-                    data-ecmd-quick-delete-attr-profile="true"
-                    disabled={!canQuickDelGroupProfile}
-                    onClick={() => handleQuickDeleteAttributeProfile(selectedGroupProfileId)}
-                    title={
-                      attrStore.profiles.length <= 1
-                        ? "Keep at least 1 profile"
-                        : !selectedGroupProfileId
-                          ? "Select an Attribute Profile to delete"
-                          : "Delete selected Attribute Profile (keeps existing group styles untouched)"
-                    }
-                    style={{
-                      padding: "4px 6px",
-                      fontSize: "10.5px",
-                      fontWeight: 700,
-                      borderRadius: "6px",
-                      border: canQuickDelGroupProfile ? "1px solid rgba(220, 38, 38, 0.30)" : "1px solid #E2E8F0",
-                      background: canQuickDelGroupProfile ? "rgba(239, 68, 68, 0.10)" : "#F1F5F9",
-                      color: canQuickDelGroupProfile ? "#DC2626" : "#94A3B8",
-                      cursor: canQuickDelGroupProfile ? "pointer" : "not-allowed",
-                      opacity: canQuickDelGroupProfile ? 1 : 0.55,
-                      flexShrink: 0,
-                      lineHeight: 1
-                    }}
-                  >
-                    </button>
-                </div>
-                  </>
-              );
-            })()}
-
-            {/* Breakpoint Target Scope */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Breakpoint</span>
-              <select
-                aria-label="Breakpoint Target"
-                data-ecmd-breakpoint-target-select="true"
-                value={singleGroup.breakpointTarget || "all"}
-                onChange={(e) =>
-                  updateSingleGroup(singleGroup.id, {
-                    breakpointTarget: e.target.value as ThemeGroupBreakpointTarget
-                  })
-                }
-                style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#334155", cursor: "pointer", outline: "none" }}
-              >
-                {THEME_GROUP_BREAKPOINT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>{opt.label}</option>
-                ))}
-              </select>
-            </div>
-
-            {singleGroup.attributeProfileId === METAL_BUTTON_PROFILE_ID ? (
-              <EcmdMetalButtonThemeGroupSection
-                config={singleGroup.metalButtonConfig}
-                isMs={isMs}
-                currentSelector={singleGroup.selector}
-                onQuickTargetAllButtons={() => {
-                  const existing = (singleGroup.selector || "").trim();
-                  const nextSel = existing
-                    ? ".ecmd-steel-button-root, " + existing
-                    : ".ecmd-steel-button-root, .ecmd-brushed-metal-surface";
-                  updateSingleGroup(singleGroup.id, { selector: nextSel });
-                }}
-                onChangeConfig={(nextCfg) =>
-                  updateSingleGroup(singleGroup.id, { metalButtonConfig: nextCfg })
-                }
-              />
-            ) : singleGroup.attributeProfileId === AUTO_PAINT_PROFILE_ID ? (
-              <EcmdAutomotivePaintThemeGroupSection
-                config={singleGroup.autoPaintConfig}
-                isMs={isMs}
-                currentSelector={singleGroup.selector}
-                onQuickTargetAllSurfaces={() => {
-                  const existing = (singleGroup.selector || "").trim();
-                  const nextSel = existing
-                    ? ".ecmd-automotive-paint-surface, " + existing
-                    : ".ecmd-automotive-paint-surface";
-                  updateSingleGroup(singleGroup.id, { selector: nextSel });
-                }}
-                onChangeConfig={(nextCfg) =>
-                  updateSingleGroup(singleGroup.id, { autoPaintConfig: nextCfg })
-                }
-              />
-            ) : (
-              <>
-            {/* 6-State Interactive Variant Bar + Live Canvas State Preview Toggle */}
-            {renderLiveStatePreviewRow()}
-            <div
-              data-ecmd-state-bar="true"
-              style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "4px", padding: "4px", borderRadius: "8px", background: "#F1F5F9", border: "1px solid #E2E8F0" }}
-            >
-              {GROUP_STATE_TABS.map((tab) => {
-                const isAct = activeState === tab.id;
-                const hasOv = hasStateOverrides(singleGroup, tab.id);
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    title={tab.hint}
-                    data-ecmd-state-tab={tab.id}
-                    aria-pressed={isAct}
-                    onClick={() => setActiveState(tab.id)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "4px",
-                      padding: "4px 5px",
-                      borderRadius: "6px",
-                      border: isAct ? "1px solid #0D9488" : "1px solid transparent",
-                      background: isAct ? "#FFFFFF" : "transparent",
-                      color: isAct ? "#0F766E" : "#475569",
-                      fontSize: "10px",
-                      fontWeight: isAct ? 700 : 600,
-                      cursor: "pointer",
-                      boxShadow: isAct ? "0 1px 2px rgba(15,23,42,0.08)" : "none"
-                    }}
-                  >
-                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{tab.shortLabel}</span>
-                    {hasOv && (
-                      <span
-                        data-ecmd-state-dot={tab.id}
-                        style={{ width: "5px", height: "5px", borderRadius: "999px", background: "#0D9488", flexShrink: 0 }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {activeState === "default" ? (
-              <>
-                {(() => {
-                  const sRadTokId = getGroupStateTokenId(singleGroup, "default", "borderRadius");
-                  const sBgTokId = getGroupStateTokenId(singleGroup, "default", "background");
-                  const sTxtTokId = getGroupStateTokenId(singleGroup, "default", "text");
-                  const sBrdTokId = getGroupStateTokenId(singleGroup, "default", "border");
-                  const sOuterTokId = getGroupStateTokenId(singleGroup, "default", "boxShadow");
-                  const sInnerTokId = getGroupStateTokenId(singleGroup, "default", "innerShadow");
-                  const sTextShdTokId = getGroupStateTokenId(singleGroup, "default", "textShadow");
-                  const dispBg = resolveDisplayedStringWithToken(sBgTokId, isMs ? singleGroup.msBg : singleGroup.clBg);
-                  const dispTxt = resolveDisplayedStringWithToken(sTxtTokId, isMs ? singleGroup.msText : singleGroup.clText);
-                  const dispOuter = resolveDisplayedStringWithToken(
-                    sOuterTokId,
-                    (isMs ? (singleGroup.msOuterShadow ?? singleGroup.msShadow) : (singleGroup.clOuterShadow ?? singleGroup.clShadow)) || ""
-                  );
-                  const dispInner = resolveDisplayedStringWithToken(
-                    sInnerTokId,
-                    (isMs ? singleGroup.msInnerShadow : singleGroup.clInnerShadow) || ""
-                  );
-                  const dispTextShd = resolveDisplayedTextShadowWithToken(
-                    sTextShdTokId,
-                    resolveSingleDefaultTextShadow(singleGroup)
-                  );
-                  return (
-                    <>
-                {renderRadiusControlRow({
-                  stateTag: "default",
-                  enabled: isPropEnabled(singleGroup, "radius"),
-                  onToggleEnabled: (en) => toggleSingleGroupProp(singleGroup.id, "radius", en),
-                  value: singleGroup.radius,
-                  onChange: (v) => updateSingleGroup(singleGroup.id, { radius: v }),
-                  tokenBinding: makeTokenBindingForGroups({
-                    groupIds: [singleGroup.id],
-                    stateKey: "default",
-                    attr: "borderRadius",
-                    tokenType: "radius",
-                    linkedTokenId: sRadTokId,
-                    getCurrentValue: () => resolveDisplayedStringWithToken(sRadTokId, singleGroup.radius || "12px")
-                  })
-                })}
-
-                <div
-                  data-ecmd-prop-row="spacing"
-                  data-ecmd-prop-enabled={isPropEnabled(singleGroup, "spacing") ? "true" : "false"}
-                  style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", padding: "2px 0", opacity: isPropEnabled(singleGroup, "spacing") ? 1 : 0.45, transition: "opacity 0.15s ease" }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <input
-                      type="checkbox"
-                      checked={isPropEnabled(singleGroup, "spacing")}
-                      aria-label="Enable Spacing"
-                      data-ecmd-prop-toggle="spacing"
-                      title={isPropEnabled(singleGroup, "spacing") ? "Disable Spacing override (keeps saved Padding/Margin/Gap)" : "Enable Spacing override"}
-                      onChange={(e) => toggleSingleGroupProp(singleGroup.id, "spacing", e.target.checked)}
-                      style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
-                    />
-                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500 }}>Spacing</span>
-                  </div>
-                  <input type="checkbox" checked={Boolean(singleGroup.spacing)} onChange={(e) => updateSingleGroup(singleGroup.id, { spacing: e.target.checked })} style={{ cursor: "pointer" }} />
-                </div>
-
-                {singleGroup.spacing && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", paddingLeft: "8px", borderLeft: "2px solid #CBD5E1", opacity: isPropEnabled(singleGroup, "spacing") ? 1 : 0.45, transition: "opacity 0.15s ease" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "82px", flexShrink: 0 }}>Padding</span>
-                      <div style={{ flex: 1, minWidth: 0 }}><EcmdPaddingBoxControl value={singleGroup.padding} updateValue={(v: string) => updateSingleGroup(singleGroup.id, { padding: v })} /></div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "82px", flexShrink: 0 }}>Margin</span>
-                      <div style={{ flex: 1, minWidth: 0 }}><EcmdMarginBoxControl value={singleGroup.margin} updateValue={(v: string) => updateSingleGroup(singleGroup.id, { margin: v })} /></div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-                      <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "82px", flexShrink: 0 }}>Gap</span>
-                      <div style={{ flex: 1, minWidth: 0 }}><EcmdGapControl value={singleGroup.gap} updateValue={(v: string) => updateSingleGroup(singleGroup.id, { gap: v })} /></div>
-                    </div>
-                  </div>
-                )}
-
-                <div style={{ marginTop: "3px", paddingTop: "7px", borderTop: "1px solid #F1F5F9", display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <EcmdPlasmicColorRow
-                    propKey="bg"
-                    label="Background"
-                    value={dispBg}
-                    enabled={isPropEnabled(singleGroup, "bg")}
-                    onToggleEnabled={(en) => toggleSingleGroupProp(singleGroup.id, "bg", en)}
-                    onChange={(v) => updateSingleGroup(singleGroup.id, isMs ? { msBg: v } : { clBg: v })}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "background",
-                      tokenType: "paint",
-                      linkedTokenId: sBgTokId,
-                      getCurrentValue: () => dispBg
-                    })}
-                  />
-                  <EcmdPlasmicColorRow
-                    propKey="text"
-                    label="Text"
-                    value={dispTxt}
-                    enabled={isPropEnabled(singleGroup, "text")}
-                    onToggleEnabled={(en) => toggleSingleGroupProp(singleGroup.id, "text", en)}
-                    onChange={(v) => updateSingleGroup(singleGroup.id, isMs ? { msText: v } : { clText: v })}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "text",
-                      tokenType: "paint",
-                      linkedTokenId: sTxtTokId,
-                      getCurrentValue: () => dispTxt
-                    })}
-                  />
-                  {renderBorderControlsBlock({
-                    stateTag: "default",
-                    colorValue: isMs ? singleGroup.msBorder : singleGroup.clBorder,
-                    borderEnabled: isPropEnabled(singleGroup, "border"),
-                    onToggleBorderEnabled: (en) => toggleSingleGroupProp(singleGroup.id, "border", en),
-                    onChangeColor: (v) => updateSingleGroup(singleGroup.id, isMs ? { msBorder: v } : { clBorder: v }),
-                    borderWidthEnabled: isPropEnabled(singleGroup, "borderWidth"),
-                    onToggleBorderWidthEnabled: (en) => toggleSingleGroupProp(singleGroup.id, "borderWidth", en),
-                    borderMode: singleGroup.borderMode,
-                    borderNone: singleGroup.borderNone,
-                    borderWidth: singleGroup.borderWidth,
-                    borderStyle: singleGroup.borderStyle,
-                    onPatchBorder: ({ color, ...rest }) =>
-                      updateSingleGroup(singleGroup.id, {
-                        ...rest,
-                        ...(color !== undefined ? (isMs ? { msBorder: color } : { clBorder: color }) : {})
-                      }),
-                    borderPaintTokenBinding: makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "border",
-                      tokenType: "paint",
-                      linkedTokenId: findDesignTokenById(designTokens, sBrdTokId)?.type === "paint" ? sBrdTokId : undefined,
-                      getCurrentValue: () => resolveDisplayedStringWithToken(sBrdTokId, isMs ? singleGroup.msBorder : singleGroup.clBorder)
-                    }),
-                    borderTokenBinding: makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "border",
-                      tokenType: "border",
-                      linkedTokenId: sBrdTokId,
-                      getCurrentValue: () => ({
-                        width: singleGroup.borderWidth || "1px",
-                        style: singleGroup.borderStyle || "solid",
-                        color: isMs ? singleGroup.msBorder : singleGroup.clBorder,
-                        radius: singleGroup.radius || undefined,
-                        borderMode: singleGroup.borderMode,
-                        borderNone: singleGroup.borderNone
-                      })
-                    })
-                  })}
-                  <EcmdPlasmicColorRow propKey="icon" label="Icon Color" value={isMs ? singleGroup.msIcon : singleGroup.clIcon} enabled={isPropEnabled(singleGroup, "icon")} onToggleEnabled={(en) => toggleSingleGroupProp(singleGroup.id, "icon", en)} onChange={(v) => updateSingleGroup(singleGroup.id, isMs ? { msIcon: v } : { clIcon: v })} />
-
-                  <div
-                    data-ecmd-prop-row="fontWeight"
-                    data-ecmd-prop-enabled={isPropEnabled(singleGroup, "fontWeight") ? "true" : "false"}
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", opacity: isPropEnabled(singleGroup, "fontWeight") ? 1 : 0.45, transition: "opacity 0.15s ease" }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isPropEnabled(singleGroup, "fontWeight")}
-                      aria-label="Enable Font Weight"
-                      data-ecmd-prop-toggle="fontWeight"
-                      title={isPropEnabled(singleGroup, "fontWeight") ? "Disable Font Weight override (keeps saved value)" : "Enable Font Weight override"}
-                      onChange={(e) => toggleSingleGroupProp(singleGroup.id, "fontWeight", e.target.checked)}
-                      style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
-                    />
-                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
-                    <select value={singleGroup.fontWeight || ""} onChange={(e) => updateSingleGroup(singleGroup.id, { fontWeight: e.target.value })} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
-                      <option value="">Unset (Inherit)</option>
-                      <option value="400">400 Regular</option>
-                      <option value="500">500 Google Medium</option>
-                      <option value="600">600 Semi-Bold</option>
-                      <option value="700">700 Bold</option>
-                    </select>
-                  </div>
-                  <EcmdPlasmicShadowRow
-                    mode="outer"
-                    propKey="outerShadow"
-                    label="Outer Shadow"
-                    value={dispOuter}
-                    enabled={isPropEnabled(singleGroup, "outerShadow")}
-                    onToggleEnabled={(en) => toggleSingleGroupProp(singleGroup.id, "outerShadow", en)}
-                    onChange={(v) => updateSingleGroup(singleGroup.id, isMs ? { msOuterShadow: v, msShadow: v } : { clOuterShadow: v, clShadow: v })}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "boxShadow",
-                      tokenType: "boxShadow",
-                      linkedTokenId: sOuterTokId,
-                      getCurrentValue: () => ({ css: dispOuter })
-                    })}
-                  />
-                  <EcmdPlasmicShadowRow
-                    mode="inner"
-                    propKey="innerShadow"
-                    label="Inner Shadow"
-                    value={dispInner}
-                    enabled={isPropEnabled(singleGroup, "innerShadow")}
-                    onToggleEnabled={(en) => toggleSingleGroupProp(singleGroup.id, "innerShadow", en)}
-                    onChange={(v) => updateSingleGroup(singleGroup.id, isMs ? { msInnerShadow: v } : { clInnerShadow: v })}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "innerShadow",
-                      tokenType: "boxShadow",
-                      linkedTokenId: sInnerTokId,
-                      getCurrentValue: () => ({ css: dispInner, inset: true })
-                    })}
-                  />
-                  <EcmdTextShadowControl
-                    value={dispTextShd}
-                    isDarkTheme={isMs}
-                    previewTextColor={dispTxt}
-                    onChange={(nextCfg) => updateSingleGroupTextShadow(singleGroup.id, nextCfg)}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: "default",
-                      attr: "textShadow",
-                      tokenType: "textShadow",
-                      linkedTokenId: sTextShdTokId,
-                      getCurrentValue: () => ({
-                        ...(dispTextShd || {}),
-                        textShadowEnabled: true
-                      })
-                    })}
-                  />
-                  {renderFluidAutoScaleSection({
-                    enabled: isPropEnabled(singleGroup, "fluidScale"),
-                    onToggleEnabled: (en) => toggleSingleGroupProp(singleGroup.id, "fluidScale", en),
-                    fluid: singleGroup.fluidScale,
-                    onPatchFluid: (patch) => updateSingleGroupFluidScale(singleGroup.id, patch)
+                    );
                   })}
                 </div>
-                    </>
-                  );
-                })()}
-              </>
-            ) : (() => {
-              const stKey = activeState as SubGroupStateKey;
-              const stOv = singleGroup.stateOverrides?.[stKey];
-              const tVals = isMs ? stOv?.ms : stOv?.cl;
-              const tabMeta = GROUP_STATE_TABS.find((t) => t.id === stKey);
-              const hasOv = hasStateOverrides(singleGroup, stKey);
-              const stBgTokId = getGroupStateTokenId(singleGroup, stKey, "background");
-              const stTxtTokId = getGroupStateTokenId(singleGroup, stKey, "text");
-              const stBrdTokId = getGroupStateTokenId(singleGroup, stKey, "border");
-              const stRadTokId = getGroupStateTokenId(singleGroup, stKey, "borderRadius");
-              const stOuterTokId = getGroupStateTokenId(singleGroup, stKey, "boxShadow");
-              const stInnerTokId = getGroupStateTokenId(singleGroup, stKey, "innerShadow");
-              const stTextShdTokId = getGroupStateTokenId(singleGroup, stKey, "textShadow");
-              const dispStBg = resolveDisplayedStringWithToken(stBgTokId, tVals?.bg || "");
-              const dispStTxt = resolveDisplayedStringWithToken(stTxtTokId, tVals?.text || "");
-              const dispStOuter = resolveDisplayedStringWithToken(stOuterTokId, tVals?.outerShadow || "");
-              const dispStInner = resolveDisplayedStringWithToken(stInnerTokId, tVals?.innerShadow || "");
-              const dispStTextShd = resolveDisplayedTextShadowWithToken(stTextShdTokId, resolveSingleStateTextShadow(stOv));
-              return (
-                <div data-ecmd-state-editor={stKey} style={{ display: "flex", flexDirection: "column", gap: "5px", paddingTop: "3px" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", background: "rgba(13, 148, 136, 0.08)", border: "1px solid rgba(13, 148, 136, 0.22)", borderRadius: "6px", padding: "5px 8px" }}>
-                    <span style={{ fontSize: "10px", color: "#0F766E", fontWeight: 600, lineHeight: 1.3 }}>
-                      <b>{tabMeta?.label}:</b> {tabMeta?.hint}
-                    </span>
-                    {hasOv && (
-                      <button
-                        type="button"
-                        data-ecmd-clear-state-btn={stKey}
-                        onClick={() => clearSingleGroupState(singleGroup.id, stKey)}
-                        style={{ border: "none", background: "transparent", color: "#DC2626", fontSize: "10px", fontWeight: 700, cursor: "pointer", flexShrink: 0, padding: 0 }}
-                      >
-                        Clear
-                      </button>
-                    )}
-                  </div>
-
-                  <EcmdPlasmicColorRow
-                    propKey="bg"
-                    label="Background"
-                    value={dispStBg}
-                    enabled={isStatePropEnabled(singleGroup, stKey, "bg")}
-                    onToggleEnabled={(en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "bg", en)}
-                    onChange={(v) => updateSingleGroupStateTheme(singleGroup.id, stKey, "bg", v)}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "background",
-                      tokenType: "paint",
-                      linkedTokenId: stBgTokId,
-                      getCurrentValue: () => dispStBg
-                    })}
-                  />
-                  <EcmdPlasmicColorRow
-                    propKey="text"
-                    label="Text"
-                    value={dispStTxt}
-                    enabled={isStatePropEnabled(singleGroup, stKey, "text")}
-                    onToggleEnabled={(en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "text", en)}
-                    onChange={(v) => updateSingleGroupStateTheme(singleGroup.id, stKey, "text", v)}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "text",
-                      tokenType: "paint",
-                      linkedTokenId: stTxtTokId,
-                      getCurrentValue: () => dispStTxt
-                    })}
-                  />
-                  {renderBorderControlsBlock({
-                    stateTag: stKey,
-                    colorValue: tVals?.border || "",
-                    borderEnabled: isStatePropEnabled(singleGroup, stKey, "border"),
-                    onToggleBorderEnabled: (en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "border", en),
-                    onChangeColor: (v) => updateSingleGroupStateTheme(singleGroup.id, stKey, "border", v),
-                    borderWidthEnabled: isStatePropEnabled(singleGroup, stKey, "borderWidth"),
-                    onToggleBorderWidthEnabled: (en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "borderWidth", en),
-                    borderMode: stOv?.borderMode,
-                    borderNone: stOv?.borderNone,
-                    borderWidth: stOv?.borderWidth,
-                    borderStyle: stOv?.borderStyle,
-                    onPatchBorder: ({ color, ...rest }) => {
-                      const cur = state.groups[String(singleGroup.id)];
-                      if (!cur) return;
-                      const themeBucket: "cl" | "ms" = isMs ? "ms" : "cl";
-                      const prevOv = cur.stateOverrides?.[stKey] || {};
-                      const nextOv: GroupStateOverride = {
-                        ...prevOv,
-                        ...rest,
-                        ...(color !== undefined
-                          ? {
-                              [themeBucket]: {
-                                ...(prevOv[themeBucket] || {}),
-                                border: color
-                              }
-                            }
-                          : {})
-                      };
-                      const patch: Partial<DynamicGroupItem> = {
-                        stateOverrides: {
-                          ...(cur.stateOverrides || {}),
-                          [stKey]: nextOv
-                        }
-                      };
-                      if (color !== undefined && stKey === "focus") {
-                        if (isMs) patch.msFocusBorder = color;
-                        else patch.clFocusBorder = color;
-                      }
-                      updateSingleGroup(singleGroup.id, patch);
-                    },
-                    borderPaintTokenBinding: makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "border",
-                      tokenType: "paint",
-                      linkedTokenId: findDesignTokenById(designTokens, stBrdTokId)?.type === "paint" ? stBrdTokId : undefined,
-                      getCurrentValue: () => resolveDisplayedStringWithToken(stBrdTokId, tVals?.border || "")
-                    }),
-                    borderTokenBinding: makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "border",
-                      tokenType: "border",
-                      linkedTokenId: stBrdTokId,
-                      getCurrentValue: () => ({
-                        width: stOv?.borderWidth || "1px",
-                        style: stOv?.borderStyle || "solid",
-                        color: tVals?.border || "",
-                        radius: stOv?.radius || undefined,
-                        borderMode: stOv?.borderMode,
-                        borderNone: stOv?.borderNone
-                      })
-                    })
-                  })}
-                  <EcmdPlasmicColorRow propKey="icon" label="Icon Color" value={tVals?.icon || ""} enabled={isStatePropEnabled(singleGroup, stKey, "icon")} onToggleEnabled={(en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "icon", en)} onChange={(v) => updateSingleGroupStateTheme(singleGroup.id, stKey, "icon", v)} />
-
-                  {renderRadiusControlRow({
-                    stateTag: stKey,
-                    borderTop: true,
-                    enabled: isStatePropEnabled(singleGroup, stKey, "radius"),
-                    onToggleEnabled: (en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "radius", en),
-                    value: stOv?.radius || "",
-                    onChange: (v) => updateSingleGroupStateScalar(singleGroup.id, stKey, { radius: v }),
-                    tokenBinding: makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "borderRadius",
-                      tokenType: "radius",
-                      linkedTokenId: stRadTokId,
-                      getCurrentValue: () => resolveDisplayedStringWithToken(stRadTokId, stOv?.radius || "12px")
-                    })
-                  })}
-                  <div
-                    data-ecmd-prop-row="fontWeight"
-                    data-ecmd-prop-enabled={isStatePropEnabled(singleGroup, stKey, "fontWeight") ? "true" : "false"}
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", opacity: isStatePropEnabled(singleGroup, stKey, "fontWeight") ? 1 : 0.45 }}
-                  >
-                    <input type="checkbox" checked={isStatePropEnabled(singleGroup, stKey, "fontWeight")} aria-label="Enable State Font Weight" data-ecmd-prop-toggle="fontWeight" onChange={(e) => toggleSingleGroupStateProp(singleGroup.id, stKey, "fontWeight", e.target.checked)} style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }} />
-                    <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Font Weight</span>
-                    <select value={stOv?.fontWeight || ""} onChange={(e) => updateSingleGroupStateScalar(singleGroup.id, stKey, { fontWeight: e.target.value })} style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}>
-                      <option value="">Inherit Default</option>
-                      <option value="400">400 Regular</option>
-                      <option value="500">500 Google Medium</option>
-                      <option value="600">600 Semi-Bold</option>
-                      <option value="700">700 Bold</option>
-                    </select>
-                  </div>
-                  <EcmdPlasmicShadowRow
-                    mode="outer"
-                    propKey="outerShadow"
-                    label="Outer Shadow"
-                    value={dispStOuter}
-                    enabled={isStatePropEnabled(singleGroup, stKey, "outerShadow")}
-                    onToggleEnabled={(en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "outerShadow", en)}
-                    onChange={(v) => updateSingleGroupStateTheme(singleGroup.id, stKey, "outerShadow", v)}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "boxShadow",
-                      tokenType: "boxShadow",
-                      linkedTokenId: stOuterTokId,
-                      getCurrentValue: () => ({ css: dispStOuter })
-                    })}
-                  />
-                  <EcmdPlasmicShadowRow
-                    mode="inner"
-                    propKey="innerShadow"
-                    label="Inner Shadow"
-                    value={dispStInner}
-                    enabled={isStatePropEnabled(singleGroup, stKey, "innerShadow")}
-                    onToggleEnabled={(en) => toggleSingleGroupStateProp(singleGroup.id, stKey, "innerShadow", en)}
-                    onChange={(v) => updateSingleGroupStateTheme(singleGroup.id, stKey, "innerShadow", v)}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "innerShadow",
-                      tokenType: "boxShadow",
-                      linkedTokenId: stInnerTokId,
-                      getCurrentValue: () => ({ css: dispStInner, inset: true })
-                    })}
-                  />
-                  <EcmdTextShadowControl
-                    value={dispStTextShd}
-                    isDarkTheme={isMs}
-                    previewTextColor={dispStTxt || (isMs ? singleGroup.msText : singleGroup.clText)}
-                    onChange={(nextCfg) => updateSingleGroupStateTextShadow(singleGroup.id, stKey, nextCfg)}
-                    tokenBinding={makeTokenBindingForGroups({
-                      groupIds: [singleGroup.id],
-                      stateKey: stKey,
-                      attr: "textShadow",
-                      tokenType: "textShadow",
-                      linkedTokenId: stTextShdTokId,
-                      getCurrentValue: () => ({
-                        ...(dispStTextShd || {}),
-                        textShadowEnabled: true
-                      })
-                    })}
-                  />
-
-                  {stKey === "disabled" && (
-                    <div style={{ borderTop: "1px dashed #E2E8F0", paddingTop: "6px", marginTop: "2px", display: "flex", flexDirection: "column", gap: "6px" }}>
-                      <div
-                        data-ecmd-prop-row="opacity"
-                        data-ecmd-prop-enabled={isStatePropEnabled(singleGroup, "disabled", "opacity") ? "true" : "false"}
-                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", opacity: isStatePropEnabled(singleGroup, "disabled", "opacity") ? 1 : 0.45 }}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={isStatePropEnabled(singleGroup, "disabled", "opacity")}
-                          aria-label="Enable Disabled Opacity"
-                          data-ecmd-prop-toggle="opacity"
-                          onChange={(e) => toggleSingleGroupStateProp(singleGroup.id, "disabled", "opacity", e.target.checked)}
-                          style={{ width: "13px", height: "13px", margin: 0, cursor: "pointer", flexShrink: 0, accentColor: "#0D9488" }}
-                        />
-                        <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "80px", flexShrink: 0 }}>Opacity (%)</span>
-                        <input
-                          type="range"
-                          min={0}
-                          max={100}
-                          value={(() => {
-                            const n = parseFloat(String(stOv?.opacity || "").replace("%", ""));
-                            if (!Number.isFinite(n)) return 50;
-                            return n <= 1 && !String(stOv?.opacity || "").includes("%") ? Math.round(n * 100) : Math.round(n);
-                          })()}
-                          onChange={(e) => updateSingleGroupStateScalar(singleGroup.id, "disabled", { opacity: `${e.target.value}%` })}
-                          style={{ flex: 1, minWidth: 0, accentColor: "#0D9488", cursor: "pointer" }}
-                        />
-                        <input
-                          type="text"
-                          data-ecmd-disabled-opacity-input="true"
-                          value={stOv?.opacity || ""}
-                          placeholder="50%"
-                          onChange={(e) => updateSingleGroupStateScalar(singleGroup.id, "disabled", { opacity: e.target.value })}
-                          onKeyDown={(e) => e.stopPropagation()}
-                          style={{ width: "48px", padding: "3px 5px", fontSize: "11px", fontFamily: "ui-monospace, monospace", textAlign: "right", borderRadius: "5px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-                        />
-                      </div>
-                      <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", color: "#334155", fontWeight: 500, cursor: "pointer" }}>
-                        <input
-                          type="checkbox"
-                          data-ecmd-disabled-cursor-toggle="true"
-                          checked={Boolean(stOv?.cursorNotAllowed)}
-                          onChange={(e) => updateSingleGroupStateScalar(singleGroup.id, "disabled", { cursorNotAllowed: e.target.checked })}
-                          style={{ accentColor: "#0D9488" }}
-                        />
-                        <span>Apply <code>cursor: not-allowed</code> visual treatment</span>
-                      </label>
-                    </div>
-                  )}
-                </div>
-              );
-            })()}
-            </>
-            )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-              </div>
               )}
             </div>
           )
@@ -6115,126 +5963,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
             onFocus={() => focusFloatingGroupWindow(gid)}
             onClose={() => closeFloatingGroupWindow(gid)}
           >
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px", paddingBottom: "6px", borderBottom: "1px solid #F1F5F9" }}>
-              <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: 700, color: "#0F172A", cursor: "pointer" }}>
-                <input type="checkbox" checked={gObj.enabled} onChange={(e) => updateSingleGroup(gObj.id, { enabled: e.target.checked })} />
-                <span>Enabled (#{gObj.id})</span>
-              </label>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                {renderCopyAttributesTrigger(gObj)}
-                <button type="button" onClick={() => setConfirmDeleteId(gObj.id)} style={{ border: "1px solid rgba(220,38,38,0.25)", background: "rgba(239,68,68,0.10)", color: "#DC2626", borderRadius: "5px", padding: "2px 8px", fontSize: "10px", fontWeight: 700, cursor: "pointer" }}>Delete</button>
-              </div>
-            </div>
-            {renderCopyAttributesDropdownAndNotice(gObj)}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Name</span>
-              <input
-                type="text"
-                value={gObj.name}
-                placeholder={"Group " + gObj.id}
-                onChange={(e) => updateSingleGroup(gObj.id, { name: e.target.value })}
-                onKeyDown={(e) => e.stopPropagation()}
-                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11.5px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-              />
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>CSS Selector</span>
-              <input
-                type="text"
-                value={gObj.selector}
-                placeholder={".group-" + gObj.id}
-                onChange={(e) => updateSingleGroup(gObj.id, { selector: e.target.value })}
-                onKeyDown={(e) => e.stopPropagation()}
-                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-              />
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Category</span>
-              <input
-                type="text"
-                list="ecmd-group-category-suggestions"
-                value={String(gObj.category || "")}
-                placeholder="e.g. Buttons, Text, Modals..."
-                onChange={(e) => updateSingleGroup(gObj.id, { category: e.target.value })}
-                onKeyDown={(e) => e.stopPropagation()}
-                style={{ flex: 1, minWidth: 0, padding: "4px 8px", fontSize: "11px", borderRadius: "6px", border: "1px solid #E2E8F0", background: "#F8FAFC", color: "#0F172A", outline: "none" }}
-              />
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Attr Profile</span>
-              <select
-                value={gObj.attributeProfileId && attrStore.profiles.some((p) => p.id === gObj.attributeProfileId) ? gObj.attributeProfileId : ""}
-                onChange={(e) => { if (e.target.value) applyProfileToSingleGroup(gObj.id, e.target.value); }}
-                style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#0F766E", cursor: "pointer", outline: "none" }}
-              >
-                <option value="">Apply Attribute Profile...</option>
-                {attrStore.profiles.map((p) => (
-                  <option key={p.id} value={p.id}>{p.name}</option>
-                ))}
-              </select>
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "86px", flexShrink: 0 }}>Breakpoint</span>
-              <select
-                value={gObj.breakpointTarget || "all"}
-                onChange={(e) => updateSingleGroup(gObj.id, { breakpointTarget: e.target.value as ThemeGroupBreakpointTarget })}
-                style={{ flex: 1, minWidth: 0, padding: "4px 7px", fontSize: "11px", fontWeight: 600, borderRadius: "6px", border: "1px solid #CBD5E1", background: "#F8FAFC", color: "#334155", cursor: "pointer", outline: "none" }}
-              >
-                {THEME_GROUP_BREAKPOINT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>{opt.label}</option>
-                ))}
-              </select>
-            </div>
-            <EcmdPlasmicColorRow
-              propKey="bg"
-              label="Background"
-              value={isMs ? gObj.msBg : gObj.clBg}
-              enabled={isPropEnabled(gObj, "bg")}
-              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "bg", en)}
-              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msBg: v } : { clBg: v })}
-            />
-            <EcmdPlasmicColorRow
-              propKey="text"
-              label="Text"
-              value={isMs ? gObj.msText : gObj.clText}
-              enabled={isPropEnabled(gObj, "text")}
-              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "text", en)}
-              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msText: v } : { clText: v })}
-            />
-            <EcmdPlasmicColorRow
-              propKey="border"
-              label="Border"
-              value={isMs ? gObj.msBorder : gObj.clBorder}
-              enabled={isPropEnabled(gObj, "border")}
-              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "border", en)}
-              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msBorder: v } : { clBorder: v })}
-            />
-            <EcmdPlasmicColorRow
-              propKey="icon"
-              label="Icon Color"
-              value={isMs ? gObj.msIcon : gObj.clIcon}
-              enabled={isPropEnabled(gObj, "icon")}
-              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "icon", en)}
-              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msIcon: v } : { clIcon: v })}
-            />
-            <EcmdPlasmicShadowRow
-              mode="outer"
-              propKey="outerShadow"
-              label="Outer Shadow"
-              value={(isMs ? (gObj.msOuterShadow ?? gObj.msShadow) : (gObj.clOuterShadow ?? gObj.clShadow)) || ""}
-              enabled={isPropEnabled(gObj, "outerShadow")}
-              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "outerShadow", en)}
-              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msOuterShadow: v, msShadow: v } : { clOuterShadow: v, clShadow: v })}
-            />
-            <EcmdPlasmicShadowRow
-              mode="inner"
-              propKey="innerShadow"
-              label="Inner Shadow"
-              value={(isMs ? gObj.msInnerShadow : gObj.clInnerShadow) || ""}
-              enabled={isPropEnabled(gObj, "innerShadow")}
-              onToggleEnabled={(en) => toggleSingleGroupProp(gObj.id, "innerShadow", en)}
-              onChange={(v) => updateSingleGroup(gObj.id, isMs ? { msInnerShadow: v } : { clInnerShadow: v })}
-            />
+            {renderFullGroupEditorBody(gObj)}
           </EcmdFloatingGroupWindow>
         );
       })}
