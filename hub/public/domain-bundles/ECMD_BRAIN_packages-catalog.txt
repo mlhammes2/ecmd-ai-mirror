@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
-Updated: 2026-12-01T03:44:55.616Z
+Updated: 2026-12-01T03:56:14.139Z
 Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
 
 ==================== FILE: src/components/EcmdPackagesRepeater.tsx (1050L) ====================

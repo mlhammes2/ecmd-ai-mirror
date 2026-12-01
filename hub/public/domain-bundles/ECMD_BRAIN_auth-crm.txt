@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: auth-crm — Member Auth, Security, Customer Profiles, Contacts & Vehicles
-Updated: 2026-12-01T03:44:55.636Z
+Updated: 2026-12-01T03:56:14.156Z
 Mapped Supabase Tables: ecmd_wix_profile_buttons
 
 ==================== FILE: src/components/EcmdAuthModalController.tsx (844L) ====================

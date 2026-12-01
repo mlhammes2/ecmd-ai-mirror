@@ -150,7 +150,8 @@ function resolveGroupForElement(
         }
       });
 
-    const classMatch = selTokens.some((tok) => {
+    const defaultSurfaceMatch = selTokens.includes(".ecmd-automotive-paint-surface");
+    const classMatch = defaultSurfaceMatch || selTokens.some((tok) => {
       if (!tok.startsWith(".")) return false;
       return classTokens.has(tok.slice(1).toLowerCase());
     });
@@ -178,6 +179,7 @@ export function useResolvedAutoPaintGroup(
 
   useEffect(() => {
     const bump = () => setTick((t) => t + 1);
+    setTick((t) => t + 1); // post-mount
     if (typeof window !== "undefined") {
       window.addEventListener(AUTO_PAINT_GROUPS_EVENT, bump);
       window.addEventListener("resize", bump);

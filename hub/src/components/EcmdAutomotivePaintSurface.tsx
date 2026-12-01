@@ -484,9 +484,56 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
   const rafRef = useRef<number | null>(null);
 
   const grpCfg = useResolvedAutoPaintGroup(rootRef, themeGroup, customClass);
-  const finCfg = useMemo(() => parseAutoPaintPopup<AutoPaintFinishPopupConfig>(props.finishSettings), [props.finishSettings]);
-  const bezCfg = useMemo(() => parseAutoPaintPopup<AutoPaintBezelPopupConfig>(props.bezelSettings), [props.bezelSettings]);
-  const lgtCfg = useMemo(() => parseAutoPaintPopup<AutoPaintLightingPopupConfig>(props.lightingSettings), [props.lightingSettings]);
+  /* ECMD_AUTO_PAINT_GROUP_FULL_MERGE */
+  const rawFinCfg = useMemo(() => parseAutoPaintPopup<AutoPaintFinishPopupConfig>(props.finishSettings), [props.finishSettings]);
+  const finCfg = useMemo<AutoPaintFinishPopupConfig>(() => ({
+    ...rawFinCfg,
+    ...(grpCfg ? {
+      ...(grpCfg.preset !== undefined ? { preset: grpCfg.preset } : {}),
+      ...(grpCfg.paintColor ? { paintColor: grpCfg.paintColor } : {}),
+      ...(grpCfg.flopColor ? { flopColor: grpCfg.flopColor } : {}),
+      ...(grpCfg.flopStrength !== undefined ? { flopStrength: grpCfg.flopStrength } : {}),
+      ...(grpCfg.pigmentRichness !== undefined ? { pigmentRichness: grpCfg.pigmentRichness } : {}),
+      ...(grpCfg.clearcoatGloss !== undefined ? { clearcoatGloss: grpCfg.clearcoatGloss } : {}),
+      ...(grpCfg.clearcoatDepth !== undefined ? { clearcoatDepth: grpCfg.clearcoatDepth } : {}),
+      ...(grpCfg.fresnelRim !== undefined ? { fresnelRim: grpCfg.fresnelRim } : {}),
+      ...(grpCfg.flakeIntensity !== undefined ? { flakeIntensity: grpCfg.flakeIntensity } : {}),
+      ...(grpCfg.flakeScale !== undefined ? { flakeScale: grpCfg.flakeScale } : {}),
+      ...(grpCfg.transparentSurface !== undefined ? { transparentSurface: grpCfg.transparentSurface } : {}),
+    } : {}),
+  }), [rawFinCfg, grpCfg]);
+  const rawBezCfg = useMemo(() => parseAutoPaintPopup<AutoPaintBezelPopupConfig>(props.bezelSettings), [props.bezelSettings]);
+  const bezCfg = useMemo<AutoPaintBezelPopupConfig>(() => ({
+    ...rawBezCfg,
+    ...(grpCfg ? {
+      ...(grpCfg.bezelMode !== undefined ? { bezelMode: grpCfg.bezelMode } : {}),
+      ...(grpCfg.bezelWidth !== undefined ? { bezelWidth: grpCfg.bezelWidth } : {}),
+      ...(grpCfg.innerGrooveWidth !== undefined ? { innerGrooveWidth: grpCfg.innerGrooveWidth } : {}),
+      ...(grpCfg.panelDomeCurvature !== undefined ? { panelDomeCurvature: grpCfg.panelDomeCurvature } : {}),
+      ...(grpCfg.hoodCreaseIntensity !== undefined ? { hoodCreaseIntensity: grpCfg.hoodCreaseIntensity } : {}),
+      ...(grpCfg.hoodCreasePosition !== undefined ? { hoodCreasePosition: grpCfg.hoodCreasePosition } : {}),
+      ...(grpCfg.chromeTint ? { chromeTint: grpCfg.chromeTint } : {}),
+      ...(grpCfg.chromeContrast !== undefined ? { chromeContrast: grpCfg.chromeContrast } : {}),
+      ...(grpCfg.chromeGlintIntensity !== undefined ? { chromeGlintIntensity: grpCfg.chromeGlintIntensity } : {}),
+      ...(grpCfg.chromeGlintSize !== undefined ? { chromeGlintSize: grpCfg.chromeGlintSize } : {}),
+      ...(grpCfg.dropShadowDepth !== undefined ? { dropShadowDepth: grpCfg.dropShadowDepth } : {}),
+      ...(grpCfg.floorReflection !== undefined ? { floorReflection: grpCfg.floorReflection } : {}),
+    } : {}),
+  }), [rawBezCfg, grpCfg]);
+  const rawLgtCfg = useMemo(() => parseAutoPaintPopup<AutoPaintLightingPopupConfig>(props.lightingSettings), [props.lightingSettings]);
+  const lgtCfg = useMemo<AutoPaintLightingPopupConfig>(() => ({
+    ...rawLgtCfg,
+    ...(grpCfg ? {
+      ...(grpCfg.lightAngle !== undefined ? { lightAngle: grpCfg.lightAngle } : {}),
+      ...(grpCfg.horizonPosition !== undefined ? { horizonPosition: grpCfg.horizonPosition } : {}),
+      ...(grpCfg.horizonCurve !== undefined ? { horizonCurve: grpCfg.horizonCurve } : {}),
+      ...(grpCfg.softboxIntensity !== undefined ? { softboxIntensity: grpCfg.softboxIntensity } : {}),
+      ...(grpCfg.softboxSharpness !== undefined ? { softboxSharpness: grpCfg.softboxSharpness } : {}),
+      ...(grpCfg.edgeWarpStrength !== undefined ? { edgeWarpStrength: grpCfg.edgeWarpStrength } : {}),
+      ...(grpCfg.interactiveTiltGlare !== undefined ? { interactiveTiltGlare: grpCfg.interactiveTiltGlare } : {}),
+      ...(grpCfg.interactiveStrength !== undefined ? { interactiveStrength: grpCfg.interactiveStrength } : {}),
+    } : {}),
+  }), [rawLgtCfg, grpCfg]);
 
   const activePresetKey: AutoPaintPresetKey =
     (finCfg.preset && AUTO_PAINT_PRESETS[finCfg.preset] ? finCfg.preset : undefined) ??
@@ -494,7 +541,7 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
     "obsidian-black";
   const preset = AUTO_PAINT_PRESETS[activePresetKey];
 
-  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? grpCfg?.transparentSurface ?? false);
+  const resolvedTransparent = Boolean(grpCfg?.transparentSurface ?? props.transparentSurface ?? finCfg.transparentSurface ?? false);
   const resolvedPaintHex = (finCfg.paintColor ?? props.paintColor ?? preset.paintColor).trim() || preset.paintColor;
   const resolvedFlopHex = (finCfg.flopColor ?? props.flopColor ?? preset.flopColor).trim() || preset.flopColor;
   const resolvedBezelMode: AutoBezelMode = bezCfg.bezelMode ?? props.bezelMode ?? "chrome-bezel";
@@ -635,7 +682,8 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
 
   
   useEffect(() => {
-    if (resolvedTransparent || !props.enableWebglTubes) return;
+    const effWebglTubes = grpCfg?.enableWebglTubes ?? props.enableWebglTubes ?? true;
+    if (resolvedTransparent || !effWebglTubes) return;
     const glCanvas = webglTubeCanvasRef.current;
     if (!glCanvas || typeof glCanvas.getContext !== "function") return;
     const gl = glCanvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
@@ -736,9 +784,9 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(prog);
       gl.uniform2f(uPointer, pointer.x, pointer.y);
-      gl.uniform1f(uAngleDeg, Number(props.tubeAngle ?? lgtCfg.lightAngle ?? 125));
-      gl.uniform1f(uTubeCount, Number(props.tubeCount ?? 3));
-      gl.uniform1f(uIntensity, clamp(Number(props.tubeIntensity ?? 75) / 100, 0, 1));
+      gl.uniform1f(uAngleDeg, Number(grpCfg?.tubeAngle ?? props.tubeAngle ?? lgtCfg.lightAngle ?? 125));
+      gl.uniform1f(uTubeCount, Number(grpCfg?.tubeCount ?? props.tubeCount ?? 3));
+      gl.uniform1f(uIntensity, clamp(Number(grpCfg?.tubeIntensity ?? props.tubeIntensity ?? 75) / 100, 0, 1));
       gl.uniform1f(uTime, nowMs * 0.001);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       rafId = requestAnimationFrame(renderFrame);
@@ -753,7 +801,7 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [resolvedTransparent, props.enableWebglTubes, props.tubeCount, props.tubeAngle, props.tubeIntensity, lgtCfg.lightAngle, size.w, size.h, pointer.x, pointer.y]);
+  }, [resolvedTransparent, grpCfg?.enableWebglTubes, grpCfg?.tubeCount, grpCfg?.tubeAngle, grpCfg?.tubeIntensity, props.enableWebglTubes, props.tubeCount, props.tubeAngle, props.tubeIntensity, lgtCfg.lightAngle, size.w, size.h, pointer.x, pointer.y]);
 
   useEffect(() => {
     return () => {
@@ -787,25 +835,25 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
   };
 
   const resolvedTextColor = useMemo(() => {
-    if (textColor && textColor.trim()) return textColor.trim();
-    if (autoContrastText) {
+    const effTextOverride = (grpCfg?.textColor && grpCfg.textColor.trim()) || (textColor && textColor.trim()) || "";
+    if (effTextOverride) return effTextOverride;
+    const effAutoContrast = grpCfg?.autoContrastText ?? autoContrastText;
+    if (effAutoContrast) {
       const luma = (baseRgb.r * 299 + baseRgb.g * 587 + baseRgb.b * 114) / 1000;
       return luma > 150 ? "#0F172A" : "#F8FAFC";
     }
     return "#F8FAFC";
-  }, [textColor, autoContrastText, baseRgb]);
+  }, [grpCfg?.textColor, grpCfg?.autoContrastText, textColor, autoContrastText, baseRgb]);
 
   
-  const resolvedCascadeText = props.cascadeTextToChildren !== false;
-  const resolvedFontFamily = (fontFamily ?? props.font ?? "").trim();
-  const resolvedFontSizeCss =
-    fontSize !== undefined && String(fontSize).trim() !== ""
-      ? toCssMeasure(fontSize, "")
-      : "";
-  const resolvedFontWeightVal =
-    fontWeight !== undefined && String(fontWeight).trim() !== "" ? fontWeight : undefined;
-  const resolvedLineHeightVal =
-    lineHeight !== undefined && String(lineHeight).trim() !== "" ? lineHeight : undefined;
+  const resolvedCascadeText = (grpCfg?.cascadeTextToChildren ?? props.cascadeTextToChildren) !== false;
+  const resolvedFontFamily = (grpCfg?.fontFamily && grpCfg.fontFamily.trim()) || (fontFamily && fontFamily.trim()) || "inherit";
+  const effFontSize = grpCfg?.fontSize || fontSize;
+  const resolvedFontSizeCss = effFontSize !== undefined && String(effFontSize).trim() !== "" ? toCssMeasure(effFontSize, "") : "";
+  const effFontWeight = grpCfg?.fontWeight || fontWeight;
+  const resolvedFontWeightVal = effFontWeight !== undefined && String(effFontWeight).trim() !== "" ? effFontWeight : undefined;
+  const effLineHeight = grpCfg?.lineHeight || lineHeight;
+  const resolvedLineHeightVal = effLineHeight !== undefined && String(effLineHeight).trim() !== "" ? effLineHeight : undefined;
 
   const cascadeContentStyle: CSSProperties = {
     position: "relative",
@@ -917,7 +965,7 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
               display: "block",
             }}
           />
-          {props.enableWebglTubes !== false && (
+          {(grpCfg?.enableWebglTubes ?? props.enableWebglTubes) !== false && (
             <canvas
               ref={webglTubeCanvasRef}
               aria-hidden="true"

@@ -1,11 +1,11 @@
 {
-  "refCode": "TURN-128",
+  "refCode": "TURN-129",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T03:45:33.054Z",
+  "updatedAt": "2026-12-01T03:55:20.343Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
-  "tscClean": true,
+  "tscClean": false,
   "shortTitle": "Completed TURN-056 via Antigravity (agy) in 4:32",
   "humanBullets": [
     "[3:19] #64 TOOL run_command",
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-128 (Match Automotive Paint Surface Profile to Exact AttributeProfile Type & Sync)",
+  "errorsSummary": "TSC errors detected | TURN-129 (Inspect EcmdAutomotivePaintSurface.tsx Line 845)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
@@ -60,5 +60,5 @@
     "[4:12] #68 AUTO-SYNC: node C:\\ECMD\\scripts\\sync-ai-mirror.mjs --push",
     "[4:32] #69 AUTO-SYNC COMPLETE: mlhammes2/ecmd-ai-mirror updated"
   ],
-  "tscOutput": ""
+  "tscOutput": "src/components/EcmdAutomotivePaintSurface.tsx(845,4): error TS1128: Declaration or statement expected.\r\nsrc/components/EcmdAutomotivePaintSurface.tsx(845,44): error TS1005: ';' expected.\r\nsrc/components/EcmdAutomotivePaintSurface.tsx(1010,1): error TS1128: Declaration or statement expected."
 }

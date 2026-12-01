@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T03:44:55.639Z
+Updated: 2026-12-01T03:56:14.159Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (898L) ====================
@@ -91,6 +91,12 @@ export const BUILTIN_ATTRIBUTE_PROFILES: AttributeProfile[] = [
     enabledAttrs: makeAttrMap([])
   },
   {
+    id: "automotive-paint-surface",
+    name: "Automotive Paint Surface",
+    builtIn: true,
+    enabledAttrs: makeAttrMap([])
+  },
+  {
     id: "interactive-button",
     name: "Interactive Button",
     builtIn: true,
@@ -178,7 +184,7 @@ export function getDefaultAttributeProfilesStore(): AttributeProfilesStore {
   };
 }
 
-export function loadAttributeProfilesStore(): AttributeProfilesStore {
+function _rawLoadAttributeProfilesStore(): AttributeProfilesStore {
   const fallback = getDefaultAttributeProfilesStore();
   if (typeof window === "undefined") return fallback;
   try {
@@ -875,7 +881,28 @@ export function EcmdAttributeProfilesModal({
 }
 
 
-==================== FILE: src/components/EcmdAutomotivePaintThemeGroupSection.tsx (1027L) ====================
+export function loadAttributeProfilesStore(): AttributeProfilesStore {
+  /* ECMD_MERGE_AUTO_PAINT_BUILTIN */
+  const store = _rawLoadAttributeProfilesStore();
+  if (Array.isArray(store?.profiles) && !store.profiles.some((p) => p && p.id === "automotive-paint-surface")) {
+    return {
+      ...store,
+      profiles: [
+        ...store.profiles,
+        {
+    id: "automotive-paint-surface",
+    name: "Automotive Paint Surface",
+    builtIn: true,
+    enabledAttrs: makeAttrMap([])
+  },
+      ],
+    };
+  }
+  return store;
+}
+
+
+==================== FILE: src/components/EcmdAutomotivePaintThemeGroupSection.tsx (1029L) ====================
 import React, { useEffect, useState } from "react";
 import {
   AUTO_PAINT_PRESETS,

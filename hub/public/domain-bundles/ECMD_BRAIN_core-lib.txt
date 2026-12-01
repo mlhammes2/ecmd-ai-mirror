@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T03:44:55.688Z
+Updated: 2026-12-01T03:56:14.208Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -1059,7 +1059,7 @@ export function EcmdAutoPaintLightingPopupControl(props: any) {
 }
 
 
-==================== FILE: src/components/EcmdAutomotivePaintSurface.tsx (964L) ====================
+==================== FILE: src/components/EcmdAutomotivePaintSurface.tsx (1012L) ====================
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { syncDeclarativeStickToAttributes } from "../lib/ecmdStickTo";
 import { useResolvedAutoPaintGroup } from "./EcmdAutomotivePaintThemeGroupSection";

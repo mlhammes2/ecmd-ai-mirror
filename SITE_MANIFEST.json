@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T03:45:48.680Z",
-  "latestTurn": "TURN-128",
+  "generatedAt": "2026-12-01T03:56:30.163Z",
+  "latestTurn": "TURN-129",
   "counts": {
-    "totalFiles": 575,
-    "hubFiles": 429,
+    "totalFiles": 578,
+    "hubFiles": 432,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T03:45:35.213Z",
+    "exportedAt": "2026-12-01T03:56:15.861Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1011,14 +1011,14 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2361,
+      "sizeBytes": 2624,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 46323,
+      "sizeBytes": 46324,
       "purpose": "JSON data / config"
     },
     {
@@ -1235,7 +1235,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 560294,
+      "sizeBytes": 560295,
       "purpose": "Text/config file"
     },
     {
@@ -1270,7 +1270,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1208947,
+      "sizeBytes": 1209608,
       "purpose": "Text/config file"
     },
     {
@@ -1319,7 +1319,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 392712,
+      "sizeBytes": 392832,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1333,14 +1333,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1486212,
+      "sizeBytes": 1615458,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1167,
+      "sizeBytes": 4128,
       "purpose": "JSON data / config"
     },
     {
@@ -1793,6 +1793,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_autopaint_845.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_autopaint_845.mjs",
+      "sizeBytes": 2711,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_autopaint_canvas_jsx.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_autopaint_canvas_jsx.mjs",
       "sizeBytes": 1924,
@@ -2206,6 +2213,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_inspect_autopaint_845.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_autopaint_845.mjs",
+      "sizeBytes": 636,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_inspect_dynamic_repeater.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_inspect_dynamic_repeater.mjs",
       "sizeBytes": 630,
@@ -2598,6 +2612,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_wire_all_auto_paint_group_attrs.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_all_auto_paint_group_attrs.mjs",
+      "sizeBytes": 11296,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_wire_alloy_into_metal_group_and_plasmic.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_alloy_into_metal_group_and_plasmic.mjs",
       "sizeBytes": 61244,
@@ -2845,14 +2866,14 @@
       "section": "hub",
       "path": "hub/src/components/EcmdAutomotivePaintSurface.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAutomotivePaintSurface.tsx",
-      "sizeBytes": 37934,
+      "sizeBytes": 42119,
       "purpose": "exports: EcmdAutomotivePaintSurfaceProps, hexToRgbTuple, sdRoundBoxWithGrad, AutoPaintRenderParams, renderAutomotiveSurfaceBuffer"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdAutomotivePaintThemeGroupSection.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAutomotivePaintThemeGroupSection.tsx",
-      "sizeBytes": 36308,
+      "sizeBytes": 36458,
       "purpose": "exports: AUTO_PAINT_PROFILE_ID, AUTO_PAINT_GROUPS_EVENT, AutoPaintPaletteSlice, AutoPaintGroupConfig, ActiveAutoPaintThemeGroupEntry, publishActiveAutoPaintGroups"
     },
     {
