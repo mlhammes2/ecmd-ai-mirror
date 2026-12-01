@@ -3,8 +3,8 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T19:55:04.249Z",
-  "latestTurn": "TURN-147",
+  "generatedAt": "2026-12-01T19:55:40.081Z",
+  "latestTurn": "TURN-148",
   "counts": {
     "totalFiles": 607,
     "hubFiles": 461,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T19:54:50.090Z",
+    "exportedAt": "2026-12-01T19:55:27.330Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 132,
+        "row_count": 133,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1029,7 +1029,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2360,
+      "sizeBytes": 2368,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1043,7 +1043,7 @@
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 6990,
+      "sizeBytes": 13272,
       "purpose": "JSON data / config"
     },
     {
@@ -1351,7 +1351,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1531813,
+      "sizeBytes": 1577453,
       "purpose": "JSON data / config"
     },
     {
@@ -2373,7 +2373,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 6990,
+      "sizeBytes": 13272,
       "purpose": "JSON data / config"
     },
     {
@@ -5068,7 +5068,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 518274,
+      "sizeBytes": 518772,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {
