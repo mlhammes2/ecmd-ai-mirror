@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T02:50:18.304Z",
+  "generatedAt": "2026-12-01T03:45:13.314Z",
   "latestTurn": "TURN-127",
   "counts": {
-    "totalFiles": 572,
-    "hubFiles": 426,
+    "totalFiles": 575,
+    "hubFiles": 429,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T02:50:05.555Z",
+    "exportedAt": "2026-12-01T03:44:57.331Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1018,7 +1018,7 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 46318,
+      "sizeBytes": 46323,
       "purpose": "JSON data / config"
     },
     {
@@ -1235,7 +1235,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 560102,
+      "sizeBytes": 560294,
       "purpose": "Text/config file"
     },
     {
@@ -1270,7 +1270,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1206314,
+      "sizeBytes": 1208947,
       "purpose": "Text/config file"
     },
     {
@@ -1319,7 +1319,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 392832,
+      "sizeBytes": 392712,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1333,14 +1333,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1862023,
+      "sizeBytes": 1486212,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2156,
+      "sizeBytes": 1167,
       "purpose": "JSON data / config"
     },
     {
@@ -1702,6 +1702,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_ensure_auto_paint_profile_visible.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_ensure_auto_paint_profile_visible.mjs",
+      "sizeBytes": 3370,
+      "purpose": "exports: loadAttributeProfilesStore"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_finish_routes_and_results_card.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_finish_routes_and_results_card.mjs",
       "sizeBytes": 6139,
@@ -1762,6 +1769,20 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_auto_paint_group_types.mjs",
       "sizeBytes": 8028,
       "purpose": "exports: localHexToHsl, localHslToHex, LocalPaintColorSlider, PaintColorPopupPicker"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_auto_paint_profile_desc.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_auto_paint_profile_desc.mjs",
+      "sizeBytes": 550,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_fix_auto_paint_profile_shape.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_auto_paint_profile_shape.mjs",
+      "sizeBytes": 1241,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -2803,7 +2824,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdAttributeProfilesModal.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAttributeProfilesModal.tsx",
-      "sizeBytes": 29824,
+      "sizeBytes": 30485,
       "purpose": "exports: CoreAttributeKey, MappedGroupPropKey, CoreAttributeDef, CORE_STYLE_ATTRIBUTES, AttributeProfile, AttributeProfilesStore"
     },
     {

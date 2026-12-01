@@ -1,8 +1,8 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T02:49:27.295Z
+Updated: 2026-12-01T03:44:55.639Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
-==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (871L) ====================
+==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (898L) ====================
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -3921,6 +3921,7 @@ export default EcmdBrushedSteelButton;
 
 ==================== FILE: src/components/EcmdDynamicGroupManager.tsx (6240L) ====================
 import { EcmdMetalButtonThemeGroupSection, METAL_BUTTON_PROFILE_ID, type MetalButtonGroupConfig } from "./EcmdMetalButtonThemeGroupSection";
+import { EcmdAutomotivePaintThemeGroupSection, AUTO_PAINT_PROFILE_ID, type AutoPaintGroupConfig } from "./EcmdAutomotivePaintThemeGroupSection";
 ﻿import { EcmdPlasmicColorRow, EcmdPlasmicShadowRow } from "./EcmdPlasmicColorRow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -4127,6 +4128,7 @@ export interface DynamicGroupItem extends ThemeTextShadowConfig {
   disabledProps?: Record<string, boolean> | undefined;
   attributeProfileId?: string | undefined;
   metalButtonConfig?: MetalButtonGroupConfig | undefined;
+  autoPaintConfig?: AutoPaintGroupConfig | undefined;
   tokenRefs?: ThemeStateTokenRefs | undefined;
   stateOverrides?: Partial<Record<SubGroupStateKey, GroupStateOverride>> | undefined;
 }
@@ -4509,6 +4511,8 @@ export function createGroupWithAttributeProfile(
       ? prev.selector
       : profile?.id === METAL_BUTTON_PROFILE_ID
         ? (".ecmd-steel-button-root, .gm-group-" + slotId)
+        : profile?.id === AUTO_PAINT_PROFILE_ID
+          ? (".ecmd-automotive-paint-surface, .gm-group-" + slotId)
         : (".gm-group-" + slotId),
     radius: prev?.radius || "",
     spacing: prev?.spacing ?? false,
@@ -5916,6 +5920,14 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               enabled: true,
               grainStyle: "radial",
               clickBehavior: "auto",
+            },
+          }
+        : {}),
+      ...(profile.id === AUTO_PAINT_PROFILE_ID
+        ? {
+            autoPaintConfig: cur.autoPaintConfig || {
+              enabled: true,
+              preset: "obsidian-black",
             },
           }
         : {}),
@@ -8344,6 +8356,12 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   isMs={isMs}
                   onChangeConfig={(nextCfg) => updateMultipleGroups({ metalButtonConfig: nextCfg })}
                 />
+              ) : multiTargetGroups.length > 0 && multiTargetGroups.every((g) => g.attributeProfileId === AUTO_PAINT_PROFILE_ID) ? (
+                <EcmdAutomotivePaintThemeGroupSection
+                  config={multiTargetGroups[0]?.autoPaintConfig}
+                  isMs={isMs}
+                  onChangeConfig={(nextCfg) => updateMultipleGroups({ autoPaintConfig: nextCfg })}
+                />
               ) : (
                 <>
               {/* 6-State Interactive Variant Bar + Live Canvas State Preview Toggle */}
@@ -9275,6 +9293,22 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                 }}
                 onChangeConfig={(nextCfg) =>
                   updateSingleGroup(singleGroup.id, { metalButtonConfig: nextCfg })
+                }
+              />
+            ) : singleGroup.attributeProfileId === AUTO_PAINT_PROFILE_ID ? (
+              <EcmdAutomotivePaintThemeGroupSection
+                config={singleGroup.autoPaintConfig}
+                isMs={isMs}
+                currentSelector={singleGroup.selector}
+                onQuickTargetAllSurfaces={() => {
+                  const existing = (singleGroup.selector || "").trim();
+                  const nextSel = existing
+                    ? ".ecmd-automotive-paint-surface, " + existing
+                    : ".ecmd-automotive-paint-surface";
+                  updateSingleGroup(singleGroup.id, { selector: nextSel });
+                }}
+                onChangeConfig={(nextCfg) =>
+                  updateSingleGroup(singleGroup.id, { autoPaintConfig: nextCfg })
                 }
               />
             ) : (
@@ -17315,6 +17349,7 @@ export function EcmdTextShadowControl({
 
 ==================== FILE: src/components/EcmdThemeGroupController.tsx (1588L) ====================
 import { METAL_BUTTON_PROFILE_ID, publishActiveMetalButtonGroups, type ActiveMetalThemeGroupEntry } from "./EcmdMetalButtonThemeGroupSection";
+import { AUTO_PAINT_PROFILE_ID, publishActiveAutoPaintGroups, type ActiveAutoPaintThemeGroupEntry } from "./EcmdAutomotivePaintThemeGroupSection";
 ﻿import {
   buildInitialGroupsFromProps,
   resolveGroupPrimaryClass,
@@ -18406,6 +18441,21 @@ export function EcmdThemeGroupController(props: EcmdThemeGroupControllerProps) {
     publishActiveMetalButtonGroups(isMs ? "ms" : "cl", metalButtonEntries, ownerDoc);
   }, [isMs, JSON.stringify(metalButtonEntries)]);
 
+  const autoPaintEntries: ActiveAutoPaintThemeGroupEntry[] = Object.values(resolvedDynGroups)
+    .filter((g): g is NonNullable<typeof g> => Boolean(g && g.enabled && g.attributeProfileId === AUTO_PAINT_PROFILE_ID && g.autoPaintConfig))
+    .sort((a, b) => a.id - b.id)
+    .map((g) => ({
+      id: g.id,
+      selector: g.selector,
+      breakpointTarget: g.breakpointTarget,
+      config: g.autoPaintConfig!,
+    }));
+
+  useLayoutEffect(() => {
+    const ownerDoc = wrapRef.current?.ownerDocument || (typeof document !== "undefined" ? document : null);
+    publishActiveAutoPaintGroups(isMs ? "ms" : "cl", autoPaintEntries, ownerDoc);
+  }, [isMs, JSON.stringify(autoPaintEntries)]);
+
   // Live DOM engine for Theme-Aware Image Groups (<img> + <svg> + wrappers + MutationObserver for Plasmic artboards)
   useEffect(() => {
     const rootDoc = wrapRef.current?.ownerDocument || (typeof document !== "undefined" ? document : null);
@@ -18496,7 +18546,7 @@ export function EcmdThemeGroupController(props: EcmdThemeGroupControllerProps) {
     buildThemeDesignTokensRootCss(resolvedDesignTokens, activeTheme),
     transitionRule,
     ...Object.values(resolvedDynGroups)
-      .filter((g): g is NonNullable<typeof g> => Boolean(g && g.attributeProfileId !== METAL_BUTTON_PROFILE_ID))
+      .filter((g): g is NonNullable<typeof g> => Boolean(g && g.attributeProfileId !== METAL_BUTTON_PROFILE_ID && g.attributeProfileId !== AUTO_PAINT_PROFILE_ID))
       .sort((a, b) => a.id - b.id)
       .map((g) =>
         makeCssRule(

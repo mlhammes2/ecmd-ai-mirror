@@ -86,6 +86,12 @@ export const BUILTIN_ATTRIBUTE_PROFILES: AttributeProfile[] = [
     enabledAttrs: makeAttrMap([])
   },
   {
+    id: "automotive-paint-surface",
+    name: "Automotive Paint Surface",
+    builtIn: true,
+    enabledAttrs: makeAttrMap([])
+  },
+  {
     id: "interactive-button",
     name: "Interactive Button",
     builtIn: true,
@@ -173,7 +179,7 @@ export function getDefaultAttributeProfilesStore(): AttributeProfilesStore {
   };
 }
 
-export function loadAttributeProfilesStore(): AttributeProfilesStore {
+function _rawLoadAttributeProfilesStore(): AttributeProfilesStore {
   const fallback = getDefaultAttributeProfilesStore();
   if (typeof window === "undefined") return fallback;
   try {
@@ -867,4 +873,25 @@ export function EcmdAttributeProfilesModal({
 
   const portalBody = anchorDoc?.body || (typeof document !== "undefined" ? document.body : null);
   return portalBody ? createPortal(modalNode, portalBody) : modalNode;
+}
+
+
+export function loadAttributeProfilesStore(): AttributeProfilesStore {
+  /* ECMD_MERGE_AUTO_PAINT_BUILTIN */
+  const store = _rawLoadAttributeProfilesStore();
+  if (Array.isArray(store?.profiles) && !store.profiles.some((p) => p && p.id === "automotive-paint-surface")) {
+    return {
+      ...store,
+      profiles: [
+        ...store.profiles,
+        {
+    id: "automotive-paint-surface",
+    name: "Automotive Paint Surface",
+    builtIn: true,
+    enabledAttrs: makeAttrMap([])
+  },
+      ],
+    };
+  }
+  return store;
 }
