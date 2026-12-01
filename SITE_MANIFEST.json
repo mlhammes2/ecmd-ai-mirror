@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T05:55:56.776Z",
-  "latestTurn": "TURN-136",
+  "generatedAt": "2026-12-01T06:02:41.319Z",
+  "latestTurn": "TURN-137",
   "counts": {
-    "totalFiles": 589,
-    "hubFiles": 443,
+    "totalFiles": 590,
+    "hubFiles": 444,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T05:55:42.215Z",
+    "exportedAt": "2026-12-01T06:02:27.638Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 121,
+        "row_count": 122,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -757,7 +757,7 @@
     {
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 10650,
+      "sizeBytes": 10359,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, openWhatsIncludedModal, startWhatsIncludedDomEngine"
     },
     {
@@ -1017,7 +1017,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2346,
+      "sizeBytes": 2349,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1325,7 +1325,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 419037,
+      "sizeBytes": 422655,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1339,14 +1339,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1847960,
+      "sizeBytes": 2518392,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 9394,
+      "sizeBytes": 5368,
       "purpose": "JSON data / config"
     },
     {
@@ -2300,6 +2300,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_install_arch_index.mjs",
       "sizeBytes": 17204,
       "purpose": "exports: EcmdArchitectureIndexPanel"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_keep_notice_text.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_keep_notice_text.mjs",
+      "sizeBytes": 706,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -3607,7 +3614,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 10650,
+      "sizeBytes": 10359,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, openWhatsIncludedModal, startWhatsIncludedDomEngine"
     },
     {
@@ -4930,7 +4937,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 512964,
+      "sizeBytes": 513443,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-136",
+  "refCode": "TURN-137",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T05:55:40.250Z",
+  "updatedAt": "2026-12-01T06:02:25.075Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-136 (Fix EcmdModalShell Event Open Override for whatsIncludedModal)",
+  "errorsSummary": "0 final compiler errors | TURN-137 (Keep Custom Text in noticeWhatsIncluded (Toggle Visibility Only))",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",

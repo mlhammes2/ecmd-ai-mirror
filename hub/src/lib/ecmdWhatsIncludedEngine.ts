@@ -214,15 +214,7 @@ function paintWhatsIncludedDom(
   }
 
   if (noticeEl) {
-    const innerTextTarget =
-      (noticeEl.querySelector("[data-ecmd-notice-text], p, span, div") as HTMLElement | null) || noticeEl;
-    if (combinedNotices) {
-      innerTextTarget.textContent = combinedNotices;
-      setVisible(noticeEl, true);
-    } else {
-      innerTextTarget.textContent = "";
-      setVisible(noticeEl, false);
-    }
+    setVisible(noticeEl, Boolean(combinedNotices));
   }
   return true;
 }
