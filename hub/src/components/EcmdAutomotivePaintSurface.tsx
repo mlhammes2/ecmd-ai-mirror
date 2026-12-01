@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { syncDeclarativeStickToAttributes } from "../lib/ecmdStickTo";
+import { useResolvedAutoPaintGroup } from "./EcmdAutomotivePaintThemeGroupSection";
 import {
   AUTO_PAINT_PRESETS,
   parseAutoPaintPopup,
@@ -482,6 +483,7 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
   const [pointer, setPointer] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const rafRef = useRef<number | null>(null);
 
+  const grpCfg = useResolvedAutoPaintGroup(rootRef, themeGroup, customClass);
   const finCfg = useMemo(() => parseAutoPaintPopup<AutoPaintFinishPopupConfig>(props.finishSettings), [props.finishSettings]);
   const bezCfg = useMemo(() => parseAutoPaintPopup<AutoPaintBezelPopupConfig>(props.bezelSettings), [props.bezelSettings]);
   const lgtCfg = useMemo(() => parseAutoPaintPopup<AutoPaintLightingPopupConfig>(props.lightingSettings), [props.lightingSettings]);
@@ -492,7 +494,7 @@ export function EcmdAutomotivePaintSurface(props: EcmdAutomotivePaintSurfaceProp
     "obsidian-black";
   const preset = AUTO_PAINT_PRESETS[activePresetKey];
 
-  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? false);
+  const resolvedTransparent = Boolean(props.transparentSurface ?? finCfg.transparentSurface ?? grpCfg?.transparentSurface ?? false);
   const resolvedPaintHex = (finCfg.paintColor ?? props.paintColor ?? preset.paintColor).trim() || preset.paintColor;
   const resolvedFlopHex = (finCfg.flopColor ?? props.flopColor ?? preset.flopColor).trim() || preset.flopColor;
   const resolvedBezelMode: AutoBezelMode = bezCfg.bezelMode ?? props.bezelMode ?? "chrome-bezel";

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T02:16:58.295Z",
+  "generatedAt": "2026-12-01T02:49:27.201Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
-    "totalHubFiles": 159,
+    "totalHubFiles": 160,
     "registeredPlasmicComponents": 13,
     "mappedSupabaseTables": 30,
     "keyScriptsCount": 17
@@ -448,6 +448,17 @@
           ]
         },
         {
+          "path": "src/components/EcmdAutomotivePaintThemeGroupSection.tsx",
+          "lines": 1027,
+          "exports": [
+            "AUTO_PAINT_PROFILE_ID",
+            "AUTO_PAINT_GROUPS_EVENT",
+            "publishActiveAutoPaintGroups",
+            "useResolvedAutoPaintGroup",
+            "EcmdAutomotivePaintThemeGroupSection"
+          ]
+        },
+        {
           "path": "src/components/EcmdBrushedMetalButton.tsx",
           "lines": 20,
           "exports": [
@@ -473,7 +484,7 @@
         },
         {
           "path": "src/components/EcmdDynamicGroupManager.tsx",
-          "lines": 6206,
+          "lines": 6240,
           "exports": [
             "GROUP_STATE_TABS",
             "THEME_GROUP_BREAKPOINT_OPTIONS",
@@ -552,7 +563,7 @@
         },
         {
           "path": "src/components/EcmdThemeGroupController.tsx",
-          "lines": 1572,
+          "lines": 1588,
           "exports": [
             "buildFluidClampCss",
             "wrapCssWithBreakpointMedia",
@@ -1053,7 +1064,7 @@
         },
         {
           "path": "src/components/EcmdAutomotivePaintSurface.tsx",
-          "lines": 962,
+          "lines": 964,
           "exports": [
             "hexToRgbTuple",
             "sdRoundBoxWithGrad",

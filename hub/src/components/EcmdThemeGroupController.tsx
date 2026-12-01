@@ -1,4 +1,5 @@
 import { METAL_BUTTON_PROFILE_ID, publishActiveMetalButtonGroups, type ActiveMetalThemeGroupEntry } from "./EcmdMetalButtonThemeGroupSection";
+import { AUTO_PAINT_PROFILE_ID, publishActiveAutoPaintGroups, type ActiveAutoPaintThemeGroupEntry } from "./EcmdAutomotivePaintThemeGroupSection";
 ﻿import {
   buildInitialGroupsFromProps,
   resolveGroupPrimaryClass,
@@ -1090,6 +1091,21 @@ export function EcmdThemeGroupController(props: EcmdThemeGroupControllerProps) {
     publishActiveMetalButtonGroups(isMs ? "ms" : "cl", metalButtonEntries, ownerDoc);
   }, [isMs, JSON.stringify(metalButtonEntries)]);
 
+  const autoPaintEntries: ActiveAutoPaintThemeGroupEntry[] = Object.values(resolvedDynGroups)
+    .filter((g): g is NonNullable<typeof g> => Boolean(g && g.enabled && g.attributeProfileId === AUTO_PAINT_PROFILE_ID && g.autoPaintConfig))
+    .sort((a, b) => a.id - b.id)
+    .map((g) => ({
+      id: g.id,
+      selector: g.selector,
+      breakpointTarget: g.breakpointTarget,
+      config: g.autoPaintConfig!,
+    }));
+
+  useLayoutEffect(() => {
+    const ownerDoc = wrapRef.current?.ownerDocument || (typeof document !== "undefined" ? document : null);
+    publishActiveAutoPaintGroups(isMs ? "ms" : "cl", autoPaintEntries, ownerDoc);
+  }, [isMs, JSON.stringify(autoPaintEntries)]);
+
   // Live DOM engine for Theme-Aware Image Groups (<img> + <svg> + wrappers + MutationObserver for Plasmic artboards)
   useEffect(() => {
     const rootDoc = wrapRef.current?.ownerDocument || (typeof document !== "undefined" ? document : null);
@@ -1180,7 +1196,7 @@ export function EcmdThemeGroupController(props: EcmdThemeGroupControllerProps) {
     buildThemeDesignTokensRootCss(resolvedDesignTokens, activeTheme),
     transitionRule,
     ...Object.values(resolvedDynGroups)
-      .filter((g): g is NonNullable<typeof g> => Boolean(g && g.attributeProfileId !== METAL_BUTTON_PROFILE_ID))
+      .filter((g): g is NonNullable<typeof g> => Boolean(g && g.attributeProfileId !== METAL_BUTTON_PROFILE_ID && g.attributeProfileId !== AUTO_PAINT_PROFILE_ID))
       .sort((a, b) => a.id - b.id)
       .map((g) =>
         makeCssRule(
