@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-149",
+  "refCode": "TURN-150",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T19:58:17.317Z",
+  "updatedAt": "2026-12-01T20:26:30.253Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-149 (Fix Plasmic Studio Unknown Element Warning on Open Modal Canvas)",
+  "errorsSummary": "0 final compiler errors | TURN-150 (Remove AutoPaint Glare/WebGL2/AutoText & Raise /errors PS Output Cap to 2.5M Chars)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
