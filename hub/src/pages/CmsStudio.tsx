@@ -160,6 +160,8 @@ export default function CmsStudio() {
   const [levelFilter, setLevelFilter] = useState<string>("ALL");
   const [stripCodeView, setStripCodeView] = useState<boolean>(true);
   const [sortRules, setSortRules] = useState<SortRule[]>([]);
+  const [sortEnabled, setSortEnabled] = useState<boolean>(true);
+  const justDraggedColRef = useRef<boolean>(false);
   const [sortPopupOpen, setSortPopupOpen] = useState<boolean>(false);
   const [sortTriggerVersion, setSortTriggerVersion] = useState<number>(0);
 
@@ -359,7 +361,7 @@ export default function CmsStudio() {
   // Multi-column priority sort (recomputed only when sort rules or row count/trigger change so cells don't jump mid-typing!)
   const orderedIndices = useMemo(() => {
     const base = rows.map((_, idx) => idx);
-    if (sortRules.length === 0) return base;
+    if (!sortEnabled || sortRules.length === 0) return base;
     return [...base].sort((idxA, idxB) => {
       const rowA = rows[idxA] || [];
       const rowB = rows[idxB] || [];
@@ -377,7 +379,7 @@ export default function CmsStudio() {
       return idxA - idxB;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows.length, headers, sortRules, sortTriggerVersion]);
+  }, [rows.length, headers, sortEnabled, sortRules, sortTriggerVersion]);
 
   const filteredRowIndices = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -1207,6 +1209,32 @@ export default function CmsStudio() {
 
               {/* Multi-Column Priority Sort Button & Popup */}
               <div style={{ position: "relative" }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                <button
+                  type="button"
+                  data-ecmd-cms-sort-toggle="true"
+                  onClick={() => {
+                    setSortEnabled((prev) => !prev);
+                    setSortTriggerVersion((v) => v + 1);
+                  }}
+                  title={
+                    sortEnabled
+                      ? "Sort is ACTIVE — click to pause sorting (keeps your saved sort rules)"
+                      : "Sort is PAUSED — click to re-apply your saved sort rules"
+                  }
+                  style={{
+                    background: sortEnabled ? "rgba(16, 185, 129, 0.16)" : "rgba(245, 158, 11, 0.14)",
+                    color: sortEnabled ? "#6EE7B7" : "#FCD34D",
+                    border: sortEnabled ? "1px solid #10B981" : "1px solid #F59E0B",
+                    borderRadius: 8,
+                    padding: "6px 9px",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  {sortEnabled ? "⇅ Sort: ON" : "⏸ Sort: OFF"}
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -1224,8 +1252,9 @@ export default function CmsStudio() {
                     cursor: "pointer",
                   }}
                 >
-                  ⇅ Sort Priority ({sortRules.length}) ▾
+                  Priority ({sortRules.length}) ▾
                 </button>
+                </div>
 
                 {sortPopupOpen && (
                   <div
@@ -1805,14 +1834,22 @@ export default function CmsStudio() {
                       <th
                         key={h}
                         draggable
-                        onDragStart={() => setDragColName(h)}
+                        onDragStart={() => {
+                          justDraggedColRef.current = true;
+                          setDragColName(h);
+                        }}
+                        onDragEnd={() => {
+                          setDragColName(null);
+                          setTimeout(() => {
+                            justDraggedColRef.current = false;
+                          }, 80);
+                        }}
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={() => {
                           if (dragColName && dragColName !== h) moveColumnOrder(dragColName, h);
                           setDragColName(null);
                         }}
-                        onClick={(e) => handleHeaderSortClick(h, e.shiftKey)}
-                        title={`Drag header to reorder "${h}" · Click to sort · Shift+Click to add Multi-Sort priority`}
+                        title={`Drag header to reorder "${h}" (does NOT sort)`}
                         style={{
                           width: w,
                           minWidth: w,
@@ -1822,10 +1859,10 @@ export default function CmsStudio() {
                           left: leftPx,
                           zIndex: isFrozen ? 11 : 6,
                           padding: "7px 10px 7px 8px",
-                          background: activeRule ? "#112830" : "#0F172A",
-                          borderBottom: activeRule ? "2px solid #14B8A6" : "1px solid #334155",
+                          background: activeRule && sortEnabled ? "#112830" : "#0F172A",
+                          borderBottom: activeRule && sortEnabled ? "2px solid #14B8A6" : "1px solid #334155",
                           borderRight: isFrozen && vCol === frozenCount - 1 ? "2px solid #14B8A6" : "1px solid #1E293B",
-                          color: activeRule ? "#FFFFFF" : "#5EEAD4",
+                          color: activeRule && sortEnabled ? "#FFFFFF" : "#5EEAD4",
                           textAlign: "left",
                           whiteSpace: "nowrap",
                           cursor: "grab",
@@ -1837,12 +1874,34 @@ export default function CmsStudio() {
                             ⠿ {h}
                           </span>
                           <div style={{ display: "flex", alignItems: "center", gap: 3, flexShrink: 0 }}>
-                            {activeRule && (
-                              <span style={{ fontSize: 10.5, background: "#14B8A6", color: "#042F2E", borderRadius: 4, padding: "0 4px", fontWeight: 800 }}>
-                                {sortRules.length > 1 ? `${sortIdx + 1}` : ""}
-                                {activeRule.dir === "asc" ? "↑" : "↓"}
-                              </span>
-                            )}
+                            <button
+                              type="button"
+                              title={
+                                sortEnabled
+                                  ? `Sort by "${h}" (Shift+Click to add Multi-Sort priority)`
+                                  : `Sort is currently OFF (turn Sort ON to sort by "${h}")`
+                              }
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (justDraggedColRef.current || !sortEnabled) return;
+                                handleHeaderSortClick(h, e.shiftKey);
+                              }}
+                              style={{
+                                fontSize: 10.5,
+                                background: activeRule ? (sortEnabled ? "#14B8A6" : "#334155") : "rgba(30, 41, 59, 0.75)",
+                                color: activeRule ? (sortEnabled ? "#042F2E" : "#94A3B8") : "#64748B",
+                                border: "none",
+                                borderRadius: 4,
+                                padding: "1px 5px",
+                                fontWeight: 800,
+                                cursor: sortEnabled ? "pointer" : "not-allowed",
+                                opacity: sortEnabled ? 1 : 0.55,
+                              }}
+                            >
+                              {activeRule
+                                ? `${sortRules.length > 1 ? sortIdx + 1 : ""}${activeRule.dir === "asc" ? "↑" : "↓"}`
+                                : "⇅"}
+                            </button>
                             <button
                               type="button"
                               title={`Hide column "${h}"`}

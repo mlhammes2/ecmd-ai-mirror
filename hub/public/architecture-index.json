@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T21:12:58.516Z",
+  "generatedAt": "2026-12-01T21:55:29.745Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 164,
@@ -1403,7 +1403,7 @@
         },
         {
           "path": "src/pages/CmsStudio.tsx",
-          "lines": 2375,
+          "lines": 2434,
           "exports": [
             "CmsStudio"
           ],
