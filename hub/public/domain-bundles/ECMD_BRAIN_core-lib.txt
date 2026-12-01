@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T19:57:42.689Z
+Updated: 2026-12-01T20:25:53.549Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -129,7 +129,7 @@ declare module "./scripts/cms-dev-api.mjs" {
 }
 
 
-==================== FILE: src/components/EcmdAutomotivePaintPopupControls.tsx (928L) ====================
+==================== FILE: src/components/EcmdAutomotivePaintPopupControls.tsx (910L) ====================
 import React, { useEffect, useRef, useState } from "react";
 
 export type AutoPaintPresetKey =
@@ -1059,7 +1059,7 @@ export function EcmdAutoPaintLightingPopupControl(props: any) {
 }
 
 
-==================== FILE: src/components/EcmdAutomotivePaintSurface.tsx (1012L) ====================
+==================== FILE: src/components/EcmdAutomotivePaintSurface.tsx (672L) ====================
 import React, { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { syncDeclarativeStickToAttributes } from "../lib/ecmdStickTo";
 import { useResolvedAutoPaintGroup } from "./EcmdAutomotivePaintThemeGroupSection";
@@ -10298,7 +10298,7 @@ export function PlasmicHostPage() {
 export default PlasmicHostPage;
 
 
-==================== FILE: src/plasmic-init.ts (1451L) ====================
+==================== FILE: src/plasmic-init.ts (1411L) ====================
 import {
   EcmdMetalButtonLabelPopupControl,
   EcmdMetalButtonFinishPopupControl,
@@ -12669,7 +12669,7 @@ describe("App routing", () => {
 });
 
 
-==================== FILE: src/test/automotive-paint-surface.test.tsx (91L) ====================
+==================== FILE: src/test/automotive-paint-surface.test.tsx (89L) ====================
 import { describe, expect, it } from "vitest";
 import React from "react";
 import { render } from "@testing-library/react";

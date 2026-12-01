@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T19:58:33.813Z",
+  "generatedAt": "2026-12-01T20:26:09.802Z",
   "latestTurn": "TURN-149",
   "counts": {
-    "totalFiles": 608,
-    "hubFiles": 462,
+    "totalFiles": 609,
+    "hubFiles": 463,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T19:58:19.788Z",
+    "exportedAt": "2026-12-01T20:25:55.321Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1036,7 +1036,7 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 47688,
+      "sizeBytes": 47686,
       "purpose": "JSON data / config"
     },
     {
@@ -1253,21 +1253,21 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 591136,
+      "sizeBytes": 591135,
       "purpose": "Text/config file"
     },
     {
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
-      "sizeBytes": 145899,
+      "sizeBytes": 145976,
       "purpose": "Text/config file"
     },
     {
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 158780,
+      "sizeBytes": 159521,
       "purpose": "Text/config file"
     },
     {
@@ -1288,7 +1288,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1199877,
+      "sizeBytes": 1199876,
       "purpose": "Text/config file"
     },
     {
@@ -1337,7 +1337,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 423573,
+      "sizeBytes": 39431,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1351,14 +1351,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 1963597,
+      "sizeBytes": 1288433,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2770,
+      "sizeBytes": 2842,
       "purpose": "JSON data / config"
     },
     {
@@ -1605,6 +1605,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_clean_2_tests.mjs",
       "sizeBytes": 1886,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_clean_autopaint_and_raise_ps_cap.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_clean_autopaint_and_raise_ps_cap.mjs",
+      "sizeBytes": 40111,
+      "purpose": "exports: EcmdAutomotivePaintSurfaceProps, hexToRgbTuple, sdRoundBoxWithGrad, AutoPaintRenderParams, renderAutomotiveSurfaceBuffer"
     },
     {
       "section": "hub",
@@ -3059,21 +3066,21 @@
       "section": "hub",
       "path": "hub/src/components/EcmdAutomotivePaintPopupControls.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAutomotivePaintPopupControls.tsx",
-      "sizeBytes": 29109,
+      "sizeBytes": 28279,
       "purpose": "exports: AutoPaintPresetKey, AutoBezelMode, AutoPaintFinishPopupConfig, AutoPaintBezelPopupConfig, AutoPaintLightingPopupConfig, AUTO_PAINT_PRESETS"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdAutomotivePaintSurface.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAutomotivePaintSurface.tsx",
-      "sizeBytes": 42119,
+      "sizeBytes": 26867,
       "purpose": "exports: EcmdAutomotivePaintSurfaceProps, hexToRgbTuple, sdRoundBoxWithGrad, AutoPaintRenderParams, renderAutomotiveSurfaceBuffer"
     },
     {
       "section": "hub",
       "path": "hub/src/components/EcmdAutomotivePaintThemeGroupSection.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdAutomotivePaintThemeGroupSection.tsx",
-      "sizeBytes": 36458,
+      "sizeBytes": 30679,
       "purpose": "exports: AUTO_PAINT_PROFILE_ID, AUTO_PAINT_GROUPS_EVENT, AutoPaintPaletteSlice, AutoPaintGroupConfig, ActiveAutoPaintThemeGroupEntry, publishActiveAutoPaintGroups"
     },
     {
@@ -3857,7 +3864,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 77531,
+      "sizeBytes": 76613,
       "purpose": "exports: PLASMIC"
     },
     {
@@ -3990,7 +3997,7 @@
       "section": "hub",
       "path": "hub/src/test/automotive-paint-surface.test.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/test/automotive-paint-surface.test.tsx",
-      "sizeBytes": 3131,
+      "sizeBytes": 3087,
       "purpose": "Vitest automated test suite"
     },
     {

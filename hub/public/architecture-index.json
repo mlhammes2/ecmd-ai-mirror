@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T19:57:42.545Z",
+  "generatedAt": "2026-12-01T20:25:53.398Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 164,
@@ -476,7 +476,7 @@
         },
         {
           "path": "src/components/EcmdAutomotivePaintThemeGroupSection.tsx",
-          "lines": 1029,
+          "lines": 891,
           "exports": [
             "AUTO_PAINT_PROFILE_ID",
             "AUTO_PAINT_GROUPS_EVENT",
@@ -1077,7 +1077,7 @@
         },
         {
           "path": "src/components/EcmdAutomotivePaintPopupControls.tsx",
-          "lines": 928,
+          "lines": 910,
           "exports": [
             "AUTO_PAINT_PRESETS",
             "parseAutoPaintPopup",
@@ -1091,7 +1091,7 @@
         },
         {
           "path": "src/components/EcmdAutomotivePaintSurface.tsx",
-          "lines": 1012,
+          "lines": 672,
           "exports": [
             "hexToRgbTuple",
             "sdRoundBoxWithGrad",
@@ -1444,7 +1444,7 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1451,
+          "lines": 1411,
           "exports": [
             "PLASMIC"
           ],
@@ -1532,7 +1532,7 @@
         },
         {
           "path": "src/test/automotive-paint-surface.test.tsx",
-          "lines": 91,
+          "lines": 89,
           "domIds": [
             "#siteFooter"
           ]

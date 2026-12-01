@@ -49,8 +49,6 @@ describe("EcmdAutomotivePaintSurface Optical Clear-Coat & Chrome Engine", () => 
       softboxIntensity: 80,
       softboxSharpness: 88,
       edgeWarpStrength: 78,
-      pointerX: 0.2,
-      pointerY: -0.15,
     });
 
     // Center pixel should be opaque painted clearcoat

@@ -46,8 +46,6 @@ export interface AutoPaintLightingPopupConfig {
   softboxIntensity?: number | undefined;
   softboxSharpness?: number | undefined;
   edgeWarpStrength?: number | undefined;
-  interactiveTiltGlare?: boolean | undefined;
-  interactiveStrength?: number | undefined;
 }
 
 export const AUTO_PAINT_PRESETS: Record<
@@ -895,7 +893,7 @@ export function EcmdAutoPaintLightingPopupControl(props: any) {
         </div>
 
         <div style={cardStyle}>
-          <span style={secTitleStyle}>Curved-Corner Light Bending &amp; Live Cursor Motion</span>
+          <span style={secTitleStyle}>Curved-Corner Light Bending</span>
           <SliderRow
             label="Edge Normal Refraction / Glare Wrap"
             value={cur.edgeWarpStrength ?? 76}
@@ -903,22 +901,6 @@ export function EcmdAutoPaintLightingPopupControl(props: any) {
             max={100}
             unit="%"
             onChange={(n) => update({ edgeWarpStrength: n })}
-          />
-          <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 700, color: "#0F766E", cursor: "pointer" }}>
-            <input
-              type="checkbox"
-              checked={cur.interactiveTiltGlare !== false}
-              onChange={(e) => update({ interactiveTiltGlare: e.target.checked })}
-            />
-            Live Pointer Light-Glare Tracking (Reflections Move With Cursor)
-          </label>
-          <SliderRow
-            label="Interactive Glare Motion Sensitivity"
-            value={cur.interactiveStrength ?? 55}
-            min={0}
-            max={100}
-            unit="%"
-            onChange={(n) => update({ interactiveStrength: n })}
           />
         </div>
       </PopupShell>
