@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T23:47:21.701Z",
-  "latestTurn": "TURN-164",
+  "generatedAt": "2026-12-01T23:54:15.456Z",
+  "latestTurn": "TURN-165",
   "counts": {
-    "totalFiles": 724,
-    "hubFiles": 578,
+    "totalFiles": 725,
+    "hubFiles": 579,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T23:47:08.294Z",
+    "exportedAt": "2026-12-01T23:54:00.349Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 149,
+        "row_count": 150,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -703,7 +703,7 @@
     {
       "path": "hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
-      "sizeBytes": 526086,
+      "sizeBytes": 526559,
       "purpose": "JSON data / config"
     },
     {
@@ -1600,7 +1600,7 @@
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2344,
+      "sizeBytes": 2352,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1929,7 +1929,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2228,
+      "sizeBytes": 1821,
       "purpose": "JSON data / config"
     },
     {
@@ -1978,7 +1978,7 @@
       "section": "hub",
       "path": "hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
-      "sizeBytes": 526086,
+      "sizeBytes": 526559,
       "purpose": "JSON data / config"
     },
     {
@@ -3642,6 +3642,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_keep_supabase_kill_visual_and_drive.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_keep_supabase_kill_visual_and_drive.mjs",
+      "sizeBytes": 5023,
+      "purpose": "exports: stripVisualPanelInDir, slimRow"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
       "sizeBytes": 6989,
@@ -4211,7 +4218,7 @@
       "section": "hub",
       "path": "hub/scripts/build-supabase-micro-vault.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/build-supabase-micro-vault.mjs",
-      "sizeBytes": 5469,
+      "sizeBytes": 5504,
       "purpose": "exports: slimRow, walkRunner"
     },
     {
@@ -4302,7 +4309,7 @@
       "section": "hub",
       "path": "hub/scripts/run-ps-logged.ps1",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/run-ps-logged.ps1",
-      "sizeBytes": 2266,
+      "sizeBytes": 2226,
       "purpose": "PowerShell automation script"
     },
     {
@@ -5261,7 +5268,7 @@
       "section": "hub",
       "path": "hub/src/routes/errors.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/errors.tsx",
-      "sizeBytes": 392,
+      "sizeBytes": 371,
       "purpose": "exports: Route"
     },
     {
@@ -5296,7 +5303,7 @@
       "section": "hub",
       "path": "hub/src/routes/workflow.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/workflow.tsx",
-      "sizeBytes": 404,
+      "sizeBytes": 383,
       "purpose": "exports: Route"
     },
     {
@@ -6451,7 +6458,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 526559,
+      "sizeBytes": 527041,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

@@ -4,11 +4,11 @@
 > Chrome Gemini Sidebar & external architects: fetch this manifest first, then fetch any exact raw GitHub URL below on demand.
 
 ## Summary
-- **Generated At:** `2026-12-01T23:47:21.701Z`
-- **Latest Turn:** `TURN-164`
+- **Generated At:** `2026-12-01T23:54:15.456Z`
+- **Latest Turn:** `TURN-165`
 - **Manifest Raw URL:** https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md
 - **JSON Manifest Raw URL:** https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.json
-- **Mirrored Files:** **724** total (`hub/`: 578, `runner/`: 117, `supabase-mirror/`: 29)
+- **Mirrored Files:** **725** total (`hub/`: 579, `runner/`: 117, `supabase-mirror/`: 29)
 - **Secrets Scrubbed:** 86 redaction(s) applied (zero `.env*`, zero auth/PII tables exported)
 
 ## Supabase Summary (`lvynkeuceiqxafgpgdvs`)
@@ -43,7 +43,7 @@
 | `ecmd_members` | 0 | ON | Excluded (Auth/PII/Log) |
 | `ecmd_messages` | 6 | ON | Excluded (Auth/PII/Log) |
 | `ecmd_packages` | 4 | OFF | [JSON](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_packages.json) |
-| `ecmd_pen_turns` | 149 | OFF | [JSON](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json) |
+| `ecmd_pen_turns` | 150 | OFF | [JSON](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json) |
 | `ecmd_plasmic_hydration` | 1 | OFF | [JSON](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_plasmic_hydration.json) |
 | `ecmd_service_packages` | 36 | ON | [JSON](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_service_packages.json) |
 | `ecmd_site_blueprints` | 106 | ON | [JSON](https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_site_blueprints.json) |
@@ -124,7 +124,7 @@
 - `hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt` (9.7 KB) — Text/config file — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_calendar-booking.txt
 - `hub/public/wix-element-index.json` (38.3 KB) — JSON data / config — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-element-index.json
 - `hub/public/wix-legacy-vault/table__ecmd_brain.json` (674.8 KB) — JSON data / config — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_brain.json
-- `hub/public/wix-legacy-vault/table__ecmd_pen_turns.json` (513.8 KB) — JSON data / config — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json
+- `hub/public/wix-legacy-vault/table__ecmd_pen_turns.json` (514.2 KB) — JSON data / config — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json
 - `hub/public/wix-legacy-vault/table__ecmd_site_blueprints.json` (3.02 MB) — JSON data / config — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_site_blueprints.json
 - `hub/public/wix-legacy-vault/table__ecmd_wix_code_and_blueprints.json` (647.6 KB) — JSON data / config — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_wix_code_and_blueprints.json
 - `hub/public/wix-legacy-vault/wix__.eslintrc.json.txt` (50 B) — Text/config file — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/wix__.eslintrc.json.txt
@@ -260,7 +260,7 @@
 - `supabase-mirror/tables/ecmd_wix_site_buttons.json` (89.3 KB) — Supabase public.ecmd_wix_site_buttons table snapshot (scrubbed) — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_wix_site_buttons.json
 - `supabase-mirror/tables/ecmd_wix_vehicle_categories.json` (10.7 KB) — Supabase public.ecmd_wix_vehicle_categories table snapshot (scrubbed) — https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_wix_vehicle_categories.json
 
-## Files: `hub/` (578)
+## Files: `hub/` (579)
 | Path | Size | Exports / Purpose | Raw GitHub URL |
 |---|---:|---|---|
 | `hub/.gitignore` | 385 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/.gitignore |
@@ -322,14 +322,14 @@
 | `hub/public/plasmic-diagnostics.json` | 40.2 KB | Plasmic Canvas live diagnostics store | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json |
 | `hub/public/plasmic-layout-hydration.json` | 3.9 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-layout-hydration.json |
 | `hub/public/plasmic-live-dom.json` | 1.19 MB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json |
-| `hub/public/powershell-results.json` | 2.2 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json |
+| `hub/public/powershell-results.json` | 1.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json |
 | `hub/public/robots.txt` | 174 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/robots.txt |
 | `hub/public/runtime-errors.json` | 80 B | DEV browser runtime errors store | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/runtime-errors.json |
 | `hub/public/supabase-live-snapshot.json` | 448 B | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-live-snapshot.json |
 | `hub/public/supabase-micro-vault.json` | 321.5 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-micro-vault.json |
 | `hub/public/wix-element-index.json` | 38.3 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-element-index.json |
 | `hub/public/wix-legacy-vault/table__ecmd_brain.json` | 674.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_brain.json |
-| `hub/public/wix-legacy-vault/table__ecmd_pen_turns.json` | 513.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json |
+| `hub/public/wix-legacy-vault/table__ecmd_pen_turns.json` | 514.2 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json |
 | `hub/public/wix-legacy-vault/table__ecmd_site_blueprints.json` | 3.02 MB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_site_blueprints.json |
 | `hub/public/wix-legacy-vault/table__ecmd_wix_code_and_blueprints.json` | 647.6 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_wix_code_and_blueprints.json |
 | `hub/public/wix-legacy-vault/wix__.eslintrc.json.txt` | 50 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/wix__.eslintrc.json.txt |
@@ -567,6 +567,7 @@
 | `hub/scripts/_install_4way_sync.mjs` | 17.3 KB | exports: escapeSql, run, runSqlSafe, computeNextTurnCode, main | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_install_4way_sync.mjs |
 | `hub/scripts/_install_arch_index.mjs` | 16.8 KB | exports: EcmdArchitectureIndexPanel | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_install_arch_index.mjs |
 | `hub/scripts/_keep_notice_text.mjs` | 706 B | Code module | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_keep_notice_text.mjs |
+| `hub/scripts/_keep_supabase_kill_visual_and_drive.mjs` | 4.9 KB | exports: stripVisualPanelInDir, slimRow | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_keep_supabase_kill_visual_and_drive.mjs |
 | `hub/scripts/_latest_canvas_blueprint.json` | 6.8 KB | JSON data / config | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json |
 | `hub/scripts/_lock_hover_lift_brushed_steel.mjs` | 2.0 KB | Code module | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_lock_hover_lift_brushed_steel.mjs |
 | `hub/scripts/_match_dark_theme_security.mjs` | 28.2 KB | exports: SecurityPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_match_dark_theme_security.mjs |
@@ -648,7 +649,7 @@
 | `hub/scripts/_write_clean_packages.mjs` | 13.5 KB | exports: DetailScope, ServicePackageRow, PackagesPage | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_write_clean_packages.mjs |
 | `hub/scripts/ai-pin.mjs` | 3.1 KB | exports: findMatchingFilesInDir | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/ai-pin.mjs |
 | `hub/scripts/archive-wix-vault.mjs` | 9.9 KB | exports: runSql, escapeSql, getCategory, getDescription, main | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/archive-wix-vault.mjs |
-| `hub/scripts/build-supabase-micro-vault.mjs` | 5.3 KB | exports: slimRow, walkRunner | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/build-supabase-micro-vault.mjs |
+| `hub/scripts/build-supabase-micro-vault.mjs` | 5.4 KB | exports: slimRow, walkRunner | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/build-supabase-micro-vault.mjs |
 | `hub/scripts/cms-dev-api.d.mts` | 293 B | Text/config file | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/cms-dev-api.d.mts |
 | `hub/scripts/cms-dev-api.mjs` | 5.8 KB | exports: parseRfc4180, serializeRfc4180, attachEcmdCmsMiddleware | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/cms-dev-api.mjs |
 | `hub/scripts/diagnose-preview.ps1` | 3.0 KB | PowerShell automation script | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/diagnose-preview.ps1 |
@@ -798,12 +799,12 @@
 | `hub/src/router.tsx` | 631 B | exports: getRouter | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/router.tsx |
 | `hub/src/routes/__root.tsx` | 11.3 KB | exports: BENIGN_RESIZE_OBSERVER_ERROR_RE, isBenignResizeObserverError, ECMD_DEV_EARLY_ERROR_BRIDGE_SCRIPT, Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/__root.tsx |
 | `hub/src/routes/cms.tsx` | 178 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/cms.tsx |
-| `hub/src/routes/errors.tsx` | 392 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/errors.tsx |
+| `hub/src/routes/errors.tsx` | 371 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/errors.tsx |
 | `hub/src/routes/index.tsx` | 178 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/index.tsx |
 | `hub/src/routes/plasmic-host.tsx` | 1.0 KB | exports: ECMD_PLASMIC_HOST_ROOT_ID, Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/plasmic-host.tsx |
 | `hub/src/routes/README.md` | 885 B | Markdown documentation | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/README.md |
 | `hub/src/routes/security.tsx` | 192 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/security.tsx |
-| `hub/src/routes/workflow.tsx` | 404 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/workflow.tsx |
+| `hub/src/routes/workflow.tsx` | 383 B | exports: Route | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routes/workflow.tsx |
 | `hub/src/routeTree.gen.ts` | 4.7 KB | exports: FileRoutesByFullPath, FileRoutesByTo, FileRoutesById, FileRouteTypes, RootRouteChildren, routeTree | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/routeTree.gen.ts |
 | `hub/src/server.ts` | 2.3 KB | exports: getServerEntry, normalizeCatastrophicSsrResponse, isH3SwallowedErrorBody | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/server.ts |
 | `hub/src/start.ts` | 1.4 KB | exports: startInstance | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/start.ts |
@@ -976,7 +977,7 @@
 | `supabase-mirror/tables/ecmd_diagnostic_runs.json` | 662 B | Supabase public.ecmd_diagnostic_runs table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_diagnostic_runs.json |
 | `supabase-mirror/tables/ecmd_external_ai_cms.json` | 89.5 KB | Supabase public.ecmd_external_ai_cms table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_external_ai_cms.json |
 | `supabase-mirror/tables/ecmd_packages.json` | 3.1 KB | Supabase public.ecmd_packages table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_packages.json |
-| `supabase-mirror/tables/ecmd_pen_turns.json` | 514.2 KB | Supabase public.ecmd_pen_turns table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json |
+| `supabase-mirror/tables/ecmd_pen_turns.json` | 514.7 KB | Supabase public.ecmd_pen_turns table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json |
 | `supabase-mirror/tables/ecmd_plasmic_hydration.json` | 10.4 KB | Supabase public.ecmd_plasmic_hydration table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_plasmic_hydration.json |
 | `supabase-mirror/tables/ecmd_service_packages.json` | 148.3 KB | Supabase public.ecmd_service_packages table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_service_packages.json |
 | `supabase-mirror/tables/ecmd_site_blueprints.json` | 3.02 MB | Supabase public.ecmd_site_blueprints table snapshot (scrubbed) | https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_site_blueprints.json |

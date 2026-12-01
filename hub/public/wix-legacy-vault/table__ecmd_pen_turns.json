@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T23:26:06.578Z",
-  "totalRowsInDb": 148,
-  "exportedRowCount": 148,
+  "exportedAt": "2026-12-01T23:47:08.294Z",
+  "totalRowsInDb": 149,
+  "exportedRowCount": 149,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-164",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T23:47:05.44944+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-164: Fix TS4111 in Errors.tsx & Shrink 57-Table Schema Micro-Box",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-163",

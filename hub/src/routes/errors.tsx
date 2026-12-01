@@ -6,7 +6,7 @@ function ErrorsWithSupabaseRoute() {
   return (
     <>
       <Errors />
-      <EcmdSupabaseVisualPanel />
+      {null}
     </>
   );
 }

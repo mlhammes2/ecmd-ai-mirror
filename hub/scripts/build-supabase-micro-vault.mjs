@@ -24,27 +24,28 @@ const compactSchema = {};
 if (fs.existsSync(mirrorSchemaPath)) {
   try {
     const raw = JSON.parse(fs.readFileSync(mirrorSchemaPath, "utf8"));
-    const tableList = Array.isArray(raw) ? raw : Array.isArray(raw?.tables) ? raw.tables : null;
-    if (tableList) {
-      for (const tbl of tableList) {
-        const obj = typeof tbl === "string" ? JSON.parse(tbl) : tbl;
-        const tName = obj?.table_name || obj?.table;
-        if (!tName) continue;
-        if (Array.isArray(obj.columns)) {
-          compactSchema[tName] = obj.columns.map((c) => c.column_name || c.name || String(c));
-        } else if (obj.column_name) {
-          if (!compactSchema[tName]) compactSchema[tName] = [];
-          compactSchema[tName].push(obj.column_name);
-        }
-      }
-    } else if (raw && typeof raw === "object") {
-      for (const [k, v] of Object.entries(raw)) {
-        if (Array.isArray(v)) {
-          compactSchema[k] = v.map((col) => (typeof col === "string" ? col : col.column_name || col.name || ""));
-        }
-      }
+    // Dig into raw.tables (which may be an array of objects or JSON strings, or an object map)
+    const candidates = Array.isArray(raw)
+      ? raw
+      : Array.isArray(raw?.tables)
+        ? raw.tables
+        : raw?.tables && typeof raw.tables === "object"
+          ? Object.entries(raw.tables).map(([k, v]) => ({ table_name: k, ...(typeof v === "object" ? v : {}) }))
+          : [];
+
+    for (const item of candidates) {
+      const tbl = typeof item === "string" ? JSON.parse(item) : item;
+      const tName = tbl?.table_name || tbl?.table || tbl?.name;
+      if (!tName) continue;
+      const cols = Array.isArray(tbl.columns) ? tbl.columns : [];
+      compactSchema[tName] = cols.map((c) => {
+        const cObj = typeof c === "string" ? c : c?.column_name || c?.name || "";
+        return String(cObj);
+      }).filter(Boolean);
     }
-  } catch {}
+  } catch (e) {
+    console.warn("[micro-vault] schema parse warning:", e.message);
+  }
 }
 
 function slimRow(row) {
