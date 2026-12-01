@@ -25,7 +25,7 @@ import { EcmdThemeImage } from "./components/EcmdThemeImage";
 import { EcmdAuthModalController, ECMD_AUTH_LOGO_DATA_URI } from "./components/EcmdAuthModalController";
 import { EcmdSideMenuController } from "./components/EcmdSideMenuController";
 import { EcmdModalShell } from "./components/EcmdModalShell";
-import { EcmdMsbContainer } from "./components/EcmdMsbContainer";
+import { EcmdMsbContainer, EcmdVariantsManagerControl } from "./components/EcmdMsbContainer";
 import {
   EcmdShellPositionPopupControl,
   EcmdShellCardFramePopupControl,
@@ -1406,13 +1406,16 @@ registerEcmdComponent(EcmdMsbContainer, {
     position: "relative",
     width: "stretch",
     maxWidth: "100%",
+    minHeight: "80px",
   },
-  description: "Animated Variants container with built-in 3D Coverflow, Inner-Slide, and Fade transitions + Variants Site Theme Group.",
+  description: "Wix-style Multi-State Variants container with dropdown switcher, dedicated state slots, and 3D Coverflow / Inner-Slide / Fade transitions.",
   props: {
-    id: { type: "string", displayName: "HTML ID" },
+    variantsConfigJson: {
+      type: "custom",
+      displayName: "Variants",
+      control: EcmdVariantsManagerControl,
+    },
     msbId: { type: "string", displayName: "Container ID", defaultValue: "mainLightboxMsb" },
-    activeState: { type: "string", displayName: "Active Variant", defaultValue: "state1" },
-    studioShowAll: { type: "boolean", displayName: "Studio: Show All Variants", defaultValue: false },
     transitionType: {
       type: "choice",
       displayName: "Transition Type",
@@ -1434,6 +1437,14 @@ registerEcmdComponent(EcmdMsbContainer, {
       options: ["variants", "none"],
       defaultValue: "variants",
     },
-    children: { type: "slot" },
+    id: { type: "string", displayName: "HTML ID" },
+    state1: { type: "slot", displayName: "State 1" },
+    state2: { type: "slot", displayName: "State 2" },
+    state3: { type: "slot", displayName: "State 3" },
+    state4: { type: "slot", displayName: "State 4" },
+    state5: { type: "slot", displayName: "State 5" },
+    state6: { type: "slot", displayName: "State 6" },
+    state7: { type: "slot", displayName: "State 7" },
+    state8: { type: "slot", displayName: "State 8" },
   },
 });

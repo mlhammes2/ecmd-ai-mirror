@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T16:59:54.756Z
+Updated: 2026-12-01T17:45:06.012Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -2348,7 +2348,7 @@ export function EcmdFloatingGroupWindow({
 }
 
 
-==================== FILE: src/components/EcmdMsbContainer.tsx (233L) ====================
+==================== FILE: src/components/EcmdMsbContainer.tsx (450L) ====================
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 export type MsbTransitionType = "none" | "fade" | "inner-slide" | "coverflow-3d";
@@ -2545,11 +2545,9 @@ export function EcmdMsbContainer({
       data-ecmd-theme-group={resolvedThemeGroup}
       className={`ecmd-msb-container ${className}`.trim()}
       style={{
-        position: "relative",
-        width: "100%",
-        height: fixedHeight || "auto",
-        overflow: clipOverflow ? "hidden" : "visible",
-        perspective: transitionType === "coverflow-3d" ? "1100px" : undefined,
+        ...(fixedHeight && fixedHeight !== "auto" ? { height: fixedHeight } : {}),
+        ...(clipOverflow ? { overflow: "hidden" } : {}),
+        ...(transitionType === "coverflow-3d" ? { perspective: "1100px" } : {}),
         ...style,
       }}
     >
@@ -2565,8 +2563,13 @@ export function EcmdMsbContainer({
         <div
           className="ecmd-msb-stage"
           style={{
+            display: "flex",
+            flexDirection: "inherit" as any,
+            alignItems: "inherit" as any,
+            justifyContent: "inherit" as any,
+            gap: "inherit" as any,
             width: "100%",
-            height: fixedHeight && fixedHeight !== "auto" ? "100%" : "auto",
+            flex: "1 1 auto",
             transformStyle: transitionType === "coverflow-3d" ? "preserve-3d" : undefined,
             willChange: "transform, opacity",
             ...stageTransform(),
@@ -10081,7 +10084,7 @@ export function PlasmicHostPage() {
 export default PlasmicHostPage;
 
 
-==================== FILE: src/plasmic-init.ts (1440L) ====================
+==================== FILE: src/plasmic-init.ts (1451L) ====================
 import {
   EcmdMetalButtonLabelPopupControl,
   EcmdMetalButtonFinishPopupControl,
@@ -11483,6 +11486,14 @@ registerEcmdComponent(EcmdAutomotivePaintSurface, {
 registerEcmdComponent(EcmdMsbContainer, {
   name: "EcmdMsbContainer",
   displayName: "Container: Variants",
+  styleSections: true,
+  defaultStyles: {
+    display: "flex",
+    flexDirection: "column",
+    position: "relative",
+    width: "stretch",
+    maxWidth: "100%",
+  },
   description: "Animated Variants container with built-in 3D Coverflow, Inner-Slide, and Fade transitions + Variants Site Theme Group.",
   props: {
     id: { type: "string", displayName: "HTML ID" },
