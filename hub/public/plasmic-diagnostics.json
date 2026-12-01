@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T03:56:04.070Z",
+  "updatedAt": "2026-12-01T03:57:56.565Z",
   "totalActive": 3,
   "totalDismissed": 0,
   "dismissedIds": [],
@@ -5492,7 +5492,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-12-01T03:56:04.069Z"
+      "detectedAt": "2026-12-01T03:57:56.547Z"
     }
   ],
   "activeDiagnostics": [
@@ -5536,7 +5536,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for desktop-1440).",
-      "detectedAt": "2026-12-01T03:56:04.069Z"
+      "detectedAt": "2026-12-01T03:57:56.547Z"
     }
   ]
 }

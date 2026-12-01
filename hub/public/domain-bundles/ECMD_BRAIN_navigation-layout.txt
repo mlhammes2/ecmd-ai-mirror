@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: navigation-layout — Header, Side Menu, Dock, Modals & Stick-To Layout
-Updated: 2026-12-01T03:56:14.184Z
+Updated: 2026-12-01T04:01:06.450Z
 Mapped Supabase Tables: ecmd_site_menu_buttons, ecmd_wix_global_settings
 
 ==================== FILE: src/components/dock/HqDockPrimitives.tsx (271L) ====================
@@ -951,7 +951,7 @@ export function EcmdModalShell({
 export default EcmdModalShell;
 
 
-==================== FILE: src/components/EcmdModalShellPopupControls.tsx (987L) ====================
+==================== FILE: src/components/EcmdModalShellPopupControls.tsx (993L) ====================
 import React, { useEffect, useRef, useState } from "react";
 import { getEcmdGroupChoiceOptions } from "./EcmdDynamicGroupManager";
 import type {

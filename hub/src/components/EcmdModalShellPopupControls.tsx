@@ -749,7 +749,13 @@ export function EcmdShellBackdropPopupControl(props: any) {
             <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.dimBackdrop ?? true} onChange={(e) => update({ dimBackdrop: e.target.checked })} /> Dim Page Behind Modal
             </label>
-            <label style={fieldLabelStyle}>Dim Opacity (0 to 1)<input type="number" step="0.05" min="0" max="1" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Number(e.target.value) })} style={inputStyle} /></label>
+            <label style={fieldLabelStyle}>
+              <span>Dim Opacity ({Math.round((cur.dimOpacity ?? 0.65) * 100)}%)</span>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <input type="range" min="0" max="1" step="0.05" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Number(e.target.value) })} style={{ flex: 1, accentColor: "#0D9488", cursor: "pointer", margin: 0 }} />
+                <input type="number" step="0.05" min="0" max="1" value={cur.dimOpacity ?? 0.65} onChange={(e) => update({ dimOpacity: Math.max(0, Math.min(1, Number(e.target.value) || 0)) })} style={{ ...inputStyle, width: 58 }} />
+              </div>
+            </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11.5, cursor: "pointer" }}>
               <input type="checkbox" checked={cur.blurBackdrop ?? false} onChange={(e) => update({ blurBackdrop: e.target.checked })} /> Blur Page Behind Modal
             </label>
