@@ -3,6 +3,7 @@ import {
   EcmdMetalButtonFinishPopupControl,
   EcmdMetalButtonBehaviorGlowPopupControl,
   EcmdMetalButtonDepthShadowPopupControl,
+  EcmdFontFamilyPickerControl,
 } from "./components/EcmdMetalButtonPopupControls";
 import { EcmdBrushedMetalButton } from "./components/EcmdBrushedMetalButton";
 import { EcmdBrushedMetalSurface } from "./components/EcmdBrushedMetalSurface";
@@ -860,9 +861,9 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
       displayName: "Button Label",
     },
     font: {
-      type: "string",
+      type: "custom",
+      control: EcmdFontFamilyPickerControl as any,
       displayName: "Font Family",
-      placeholder: 'e.g. "DM Sans", sans-serif or inherit',
     },
     width: {
       type: "string",

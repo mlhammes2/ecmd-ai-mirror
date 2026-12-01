@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T01:20:58.711Z
+Updated: 2026-12-01T01:30:21.940Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (871L) ====================
@@ -1338,6 +1338,9 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
     const grainSize = isRadialGrain ? "160px 160px" : "180px 180px";
 
     return `
+:where([data-ecmd-metal-id="${uid}"]) {
+  border-radius: 12px;
+}
 [data-ecmd-metal-id="${uid}"] {
   --metal-tint: ${resolvedTint};
   --highlight-intensity: ${resolvedHighlight};
@@ -1399,16 +1402,21 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
     isRadialGrain,
   ]);
 
-  const rawRadiusVal =
-    geoCfg.radius !== undefined
-      ? geoCfg.radius
-      : props.radius !== undefined
-        ? props.radius
-        : borderRadius !== undefined && String(borderRadius) !== "12px" && borderRadius !== 12
-          ? borderRadius
-          : grpCfg?.radius !== undefined
-            ? grpCfg.radius
-            : (borderRadius ?? 12);
+  const hasExplicitBorderRadius =
+    borderRadius !== undefined &&
+    String(borderRadius).trim() !== "" &&
+    String(borderRadius).trim() !== "12px" &&
+    borderRadius !== 12;
+
+  const rawRadiusVal = hasExplicitBorderRadius
+    ? borderRadius
+    : props.radius !== undefined
+      ? props.radius
+      : geoCfg.radius !== undefined
+        ? geoCfg.radius
+        : grpCfg?.radius !== undefined
+          ? grpCfg.radius
+          : undefined;
 
   const resolvedFont = lblCfg.font ?? props.font ?? grpCfg?.font;
   const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? grpCfg?.fontSize;
@@ -1417,7 +1425,7 @@ export function EcmdBrushedMetalSurface(props: EcmdBrushedMetalSurfaceProps) {
   const resolvedEngraveDepth = clampNum(lblCfg.engraveDepth ?? props.engraveDepth ?? grpCfg?.engraveDepth, 0, 0, 3);
 
   const rootStyle: CSSProperties = {
-    borderRadius: toCssSize(rawRadiusVal, "12px"),
+    ...(rawRadiusVal !== undefined ? { borderRadius: toCssSize(rawRadiusVal, "12px") } : {}),
     padding: toCssSize(padding, "24px"),
     ...(minHeight !== undefined ? { minHeight: toCssSize(minHeight, "auto") } : {}),
     ...(resolvedFont && String(resolvedFont).trim() && String(resolvedFont).trim() !== "inherit"
@@ -2524,7 +2532,8 @@ export function EcmdBrushedSteelButton(props: EcmdBrushedSteelButtonProps) {
     return undefined;
   }, [rawLabelColor, isLinearGrain, hasCustomTint, resolvedTint, resolvedHighlight]);
 
-  const rawFont = lblCfg.font ?? props.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
+  const topFont = typeof props.font === "string" && props.font.trim() ? props.font.trim() : undefined;
+  const rawFont = topFont ?? lblCfg.font ?? grpCfg?.font ?? (isLinearGrain ? '"DM Sans", sans-serif' : undefined);
   const resolvedFont = rawFont && String(rawFont).trim() === "inherit" ? "inherit" : rawFont;
   const resolvedFontSize = lblCfg.fontSize ?? props.fontSize ?? grpCfg?.fontSize ?? (isLinearGrain ? 19 : undefined);
   const resolvedFontWeight = lblCfg.fontWeight ?? props.fontWeight ?? grpCfg?.fontWeight;
@@ -8962,7 +8971,7 @@ export function EcmdGroupSelectControl(props: any) {
 }
 
 
-==================== FILE: src/components/EcmdMetalButtonPopupControls.tsx (1589L) ====================
+==================== FILE: src/components/EcmdMetalButtonPopupControls.tsx (1899L) ====================
 import React, { useEffect, useRef, useState } from "react";
 
 export type ButtonClickSelectionMode =

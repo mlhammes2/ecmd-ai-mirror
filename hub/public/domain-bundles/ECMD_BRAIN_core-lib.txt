@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: core-lib — App Router, Plasmic Init, Supabase Client & Shared Utilities
-Updated: 2026-12-01T01:20:58.756Z
+Updated: 2026-12-01T01:30:21.990Z
 Mapped Supabase Tables: exportedAt, functions, projectRef, tableCount, tables
 
 ==================== FILE: src/client.tsx (116L) ====================
@@ -9524,7 +9524,7 @@ export function PlasmicHostPage() {
 export default PlasmicHostPage;
 
 
-==================== FILE: src/plasmic-init.ts (1396L) ====================
+==================== FILE: src/plasmic-init.ts (1397L) ====================
 import {
   EcmdMetalButtonLabelPopupControl,
   EcmdMetalButtonFinishPopupControl,
@@ -10385,6 +10385,11 @@ registerEcmdComponent(EcmdBrushedSteelButton, {
       type: "string",
       defaultValue: "Exterior",
       displayName: "Button Label",
+    },
+    font: {
+      type: "string",
+      displayName: "Font Family",
+      placeholder: 'e.g. "DM Sans", sans-serif or inherit',
     },
     width: {
       type: "string",

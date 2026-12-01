@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T01:21:53.011Z",
+  "generatedAt": "2026-12-01T01:30:39.447Z",
   "latestTurn": "TURN-122",
   "counts": {
-    "totalFiles": 560,
-    "hubFiles": 414,
+    "totalFiles": 562,
+    "hubFiles": 416,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T01:21:39.290Z",
+    "exportedAt": "2026-12-01T01:30:23.604Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -1018,14 +1018,14 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 45857,
+      "sizeBytes": 45900,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 6990,
+      "sizeBytes": 13272,
       "purpose": "JSON data / config"
     },
     {
@@ -1235,7 +1235,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_core-lib.txt",
-      "sizeBytes": 559945,
+      "sizeBytes": 560080,
       "purpose": "Text/config file"
     },
     {
@@ -1270,7 +1270,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1152843,
+      "sizeBytes": 1153141,
       "purpose": "Text/config file"
     },
     {
@@ -1319,7 +1319,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 399912,
+      "sizeBytes": 399938,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1333,14 +1333,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 3292510,
+      "sizeBytes": 3073544,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 3917,
+      "sizeBytes": 533,
       "purpose": "JSON data / config"
     },
     {
@@ -1447,6 +1447,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_paint_text_cascade.mjs",
       "sizeBytes": 4049,
       "purpose": "Code module"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_add_searchable_font_dropdown.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_add_searchable_font_dropdown.mjs",
+      "sizeBytes": 12668,
+      "purpose": "exports: EcmdFontFamilyPickerControl"
     },
     {
       "section": "hub",
@@ -1849,6 +1856,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_font_picker_regex.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_font_picker_regex.mjs",
+      "sizeBytes": 445,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_last_1_test.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_last_1_test.mjs",
       "sizeBytes": 1416,
@@ -2152,7 +2166,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 6990,
+      "sizeBytes": 13272,
       "purpose": "JSON data / config"
     },
     {
@@ -2796,7 +2810,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdMetalButtonPopupControls.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdMetalButtonPopupControls.tsx",
-      "sizeBytes": 60585,
+      "sizeBytes": 71045,
       "purpose": "exports: ButtonClickSelectionMode, MetalButtonFinishPreset, MetalButtonGrainStyle, MetalButtonMountingMode, MetalButtonContentMode, MetalButtonHoverDirection"
     },
     {
@@ -3510,7 +3524,7 @@
       "section": "hub",
       "path": "hub/src/plasmic-init.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/plasmic-init.ts",
-      "sizeBytes": 74676,
+      "sizeBytes": 74698,
       "purpose": "exports: PLASMIC"
     },
     {
