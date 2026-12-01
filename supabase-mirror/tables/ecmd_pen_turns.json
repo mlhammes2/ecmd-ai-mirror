@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T16:59:56.424Z",
-  "totalRowsInDb": 126,
-  "exportedRowCount": 126,
+  "exportedAt": "2026-12-01T17:00:39.504Z",
+  "totalRowsInDb": 127,
+  "exportedRowCount": 127,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-142",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T17:00:37.79554+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-142: Unlock Native Plasmic Design Tools on Container: Variants",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-141",
