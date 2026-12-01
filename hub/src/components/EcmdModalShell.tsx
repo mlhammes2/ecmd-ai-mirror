@@ -17,6 +17,8 @@ export interface ShellPositionConfig {
 }
 
 export interface ShellCardFrameConfig {
+  minWidth?: string | number | undefined;
+  minHeight?: string | number | undefined;
   maxWidth?: string | number;
   maxHeight?: string | number;
   padding?: string | number;
@@ -71,6 +73,10 @@ export interface EcmdModalShellProps {
   triggerHeight?: string | number;
   cardWidth?: string | number;
   cardHeight?: string | number;
+  cardMinWidth?: string | number | undefined;
+  cardMaxWidth?: string | number | undefined;
+  cardMinHeight?: string | number | undefined;
+  cardMaxHeight?: string | number | undefined;
   placementMode?: ShellPlacementMode;
   positionSettings?: ShellPositionConfig | string;
   cardFrameSettings?: ShellCardFrameConfig | string;

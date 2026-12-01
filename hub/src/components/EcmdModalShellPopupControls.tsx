@@ -403,6 +403,10 @@ export function EcmdShellCardFramePopupControl(props: any) {
         children: (
           <>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <label style={fieldLabelStyle}>Min Width<input type="text" value={String(cur.minWidth ?? "")} placeholder="e.g. 280px" onChange={(e) => update({ minWidth: e.target.value })} style={inputStyle} /></label>
+              <label style={fieldLabelStyle}>Min Height<input type="text" value={String(cur.minHeight ?? "")} placeholder="e.g. 160px" onChange={(e) => update({ minHeight: e.target.value })} style={inputStyle} /></label>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
               <label style={fieldLabelStyle}>Max Width<input type="text" value={String(cur.maxWidth ?? "94vw")} onChange={(e) => update({ maxWidth: e.target.value })} style={inputStyle} /></label>
               <label style={fieldLabelStyle}>Max Height<input type="text" value={String(cur.maxHeight ?? "86dvh")} onChange={(e) => update({ maxHeight: e.target.value })} style={inputStyle} /></label>
             </div>

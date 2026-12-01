@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T00:36:55.292Z",
+  "generatedAt": "2026-12-01T00:56:17.060Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 159,
@@ -728,7 +728,7 @@
         },
         {
           "path": "src/components/EcmdModalShell.tsx",
-          "lines": 506,
+          "lines": 512,
           "exports": [
             "normalizeModalCssSize",
             "EcmdModalShell"
@@ -736,7 +736,7 @@
         },
         {
           "path": "src/components/EcmdModalShellPopupControls.tsx",
-          "lines": 690,
+          "lines": 694,
           "exports": [
             "EcmdShellPositionPopupControl",
             "EcmdShellCardFramePopupControl",
@@ -1387,7 +1387,7 @@
         },
         {
           "path": "src/plasmic-init.ts",
-          "lines": 1387,
+          "lines": 1391,
           "exports": [
             "PLASMIC"
           ],
