@@ -262,3 +262,6 @@ fs.writeFileSync(outPath, JSON.stringify(indexPayload, null, 2), "utf8");
 console.log(
   `[arch-index] Generated public/architecture-index.json (${srcFiles.length} hub files, ${plasmicComponents.length} Plasmic components, ${discoveredTables.size} tables across ${Object.keys(domains).length} brains).`
 );
+
+// Auto-refresh 0ms Supabase Micro-Scroll Vault
+import("./build-supabase-micro-vault.mjs").catch(() => {});

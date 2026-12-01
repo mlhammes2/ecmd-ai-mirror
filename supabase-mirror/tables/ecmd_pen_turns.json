@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T23:14:38.109Z",
-  "totalRowsInDb": 147,
-  "exportedRowCount": 147,
+  "exportedAt": "2026-12-01T23:26:06.578Z",
+  "totalRowsInDb": 148,
+  "exportedRowCount": 148,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-163",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T23:26:03.615635+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-163: Check Diagnostics Store Exports & Build Full 25-Table Supabase Micro-Vault",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-162",
