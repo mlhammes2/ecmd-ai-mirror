@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T02:16:59.884Z",
-  "totalRowsInDb": 111,
-  "exportedRowCount": 111,
+  "exportedAt": "2026-12-01T02:17:36.536Z",
+  "totalRowsInDb": 112,
+  "exportedRowCount": 112,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-126",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T02:17:34.849958+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-126: Enforce !important Theme Group Overrides Only When Value Is Set",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-125",
