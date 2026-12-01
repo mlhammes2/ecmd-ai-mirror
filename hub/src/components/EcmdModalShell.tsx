@@ -306,7 +306,7 @@ export function EcmdModalShell({
   const isOpen = studioPreviewActive || eventForcedOpen || (isControlled ? Boolean(open) : internalOpen);
 
   useLayoutEffect(() => {
-    if (!isOpen || typeof document === "undefined") return;
+    if (!isOpen || studioPreviewActive || typeof document === "undefined") return;
     const ownerDoc = cardRef.current?.ownerDocument || rootRef.current?.ownerDocument || document;
     applyPendingWhatsIncludedDom(ownerDoc);
   }, [isOpen, triggerPayload]);
@@ -545,6 +545,7 @@ export function EcmdModalShell({
             </div>
           </div>
           );
+          if (studioPreviewActive) return dialogNode;
           const portalBody = rootRef.current?.ownerDocument?.body || (typeof document !== "undefined" ? document.body : null);
           return portalBody ? createPortal(dialogNode, portalBody) : dialogNode;
         })()}

@@ -1,3 +1,20 @@
+
+function isStaticPlasmicDesignCanvas(doc: Document): boolean {
+  try {
+    const win = doc.defaultView || window;
+    const topHref = win.top?.location?.href || "";
+    if (topHref.includes("studio.plasmic.app")) {
+      // Allow clicks when Plasmic Studio's Interactive mode is toggled ON, block only if static canvas
+      const playActive = win.top?.document?.querySelector('[data-test-id="interactive-switch"][aria-checked="true"], button[title*="Stop interactive"]');
+      if (!playActive && doc.querySelector(".__wab_placeholder__tag")) {
+        return false; // Click handlers only fire in Interactive mode anyway; safe to allow click-triggered opens
+      }
+    }
+  } catch {
+    // cross-originstudio frame
+  }
+  return false;
+}
 export interface WhatsIncludedRow {
   _id: string;
   title: string;

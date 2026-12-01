@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-12-01T19:55:25.404Z",
-  "url": "http://localhost:8080/plasmic-host#canvas=true&origin=https%3A%2F%2Fstudio.plasmic.app&staticBaseUrl=https%3A%2F%2Fstudio-static.plasmic.app%2Fstatic&componentName=Packages&globalVariants=%7B%7D&interactive=false",
+  "capturedAt": "2026-12-01T19:56:10.329Z",
+  "url": "http://localhost:8080/plasmic-host#live=true&origin=https%3A%2F%2Fstudio.plasmic.app&staticBaseUrl=https%3A%2F%2Fstudio-static.plasmic.app%2Fstatic",
   "viewport": {
     "width": 1440,
-    "height": 2117
+    "height": 921
   },
   "focusedTarget": null,
   "authRoots": [
@@ -12,7 +12,7 @@
       "rect": {
         "width": 184.29,
         "height": 39.46,
-        "x": 1245.71,
+        "x": 1229.05,
         "y": 81.93
       },
       "styles": {
@@ -39,7 +39,7 @@
           "rect": {
             "width": 184.29,
             "height": 39.46,
-            "x": 1245.71,
+            "x": 1229.05,
             "y": 81.93
           },
           "styles": {
@@ -65,7 +65,7 @@
               "rect": {
                 "width": 184.29,
                 "height": 39.46,
-                "x": 1245.71,
+                "x": 1229.05,
                 "y": 81.93
               },
               "styles": {
@@ -97,7 +97,7 @@
                   "rect": {
                     "width": 110.38,
                     "height": 23.49,
-                    "x": 1245.71,
+                    "x": 1229.05,
                     "y": 89.91
                   },
                   "styles": {
@@ -122,69 +122,12 @@
                     "opacity": "1",
                     "position": "relative"
                   },
-                  "children": [
-                    {
-                      "tag": "div",
-                      "rect": {
-                        "width": 90.38,
-                        "height": 19.5,
-                        "x": 1255.71,
-                        "y": 91.91
-                      },
-                      "styles": {
-                        "display": "block",
-                        "flexDirection": "row",
-                        "width": "90.382px",
-                        "height": "19.4965px",
-                        "color": "rgb(255, 255, 255)",
-                        "fontSize": "13px",
-                        "fontWeight": "600",
-                        "fontFamily": "Inter, sans-serif",
-                        "lineHeight": "19.5px",
-                        "textAlign": "center",
-                        "borderTopStyle": "solid",
-                        "borderTopColor": "oklch(1 0 0 / 0.09)",
-                        "opacity": "1",
-                        "position": "static"
-                      },
-                      "children": [
-                        {
-                          "tag": "span",
-                          "rect": {
-                            "width": 90.38,
-                            "height": 15.56,
-                            "x": 1255.71,
-                            "y": 93.02
-                          },
-                          "styles": {
-                            "display": "inline",
-                            "flexDirection": "row",
-                            "color": "rgb(255, 255, 255)",
-                            "fontSize": "13px",
-                            "fontWeight": "600",
-                            "fontFamily": "Inter, sans-serif",
-                            "lineHeight": "19.5px",
-                            "textAlign": "center",
-                            "borderTopStyle": "solid",
-                            "borderTopColor": "oklch(1 0 0 / 0.09)",
-                            "opacity": "1",
-                            "position": "static"
-                          },
-                          "children": [],
-                          "text": "Member Login"
-                        }
-                      ],
-                      "className": "__wab_rich_text"
-                    }
-                  ],
+                  "children": [],
                   "id": "ecmd-auth-trigger-btn",
-                  "className": "__wab_defaults__all __wab_defaults__button __wab_defaults__button__canva uid-3004942 __wab_tag textdb",
+                  "className": "plasmic_default__all plasmic_default__button plasmic_default__button__mrkoQ __wab_text AuthModel__button__kuv7L textdb",
+                  "text": "Member Login",
                   "attrs": {
-                    "data-plasmic-valkey": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-.TtddOa1NDIj5.ZZPkwoofVmCz.Kuv7LiCn96FS",
-                    "data-plasmic-classname": "__wab_defaults__all __wab_defaults__button __wab_defaults__button__canva uid-3004942 __wab_tag",
-                    "data-plasmic-canvas-envs": "1207",
-                    "data-plasmic-valowner": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-",
-                    "data-plasmic-richtext": "[object Object]"
+                    "type": "button"
                   }
                 },
                 {
@@ -192,7 +135,7 @@
                   "rect": {
                     "width": 68.91,
                     "height": 23.49,
-                    "x": 1361.09,
+                    "x": 1344.43,
                     "y": 89.91
                   },
                   "styles": {
@@ -217,82 +160,17 @@
                     "opacity": "1",
                     "position": "relative"
                   },
-                  "children": [
-                    {
-                      "tag": "div",
-                      "rect": {
-                        "width": 48.91,
-                        "height": 19.5,
-                        "x": 1371.09,
-                        "y": 91.91
-                      },
-                      "styles": {
-                        "display": "block",
-                        "flexDirection": "row",
-                        "width": "48.9062px",
-                        "height": "19.4965px",
-                        "color": "rgb(255, 255, 255)",
-                        "fontSize": "13px",
-                        "fontWeight": "600",
-                        "fontFamily": "Inter, sans-serif",
-                        "lineHeight": "19.5px",
-                        "textAlign": "center",
-                        "borderTopStyle": "solid",
-                        "borderTopColor": "oklch(1 0 0 / 0.09)",
-                        "opacity": "1",
-                        "position": "static"
-                      },
-                      "children": [
-                        {
-                          "tag": "span",
-                          "rect": {
-                            "width": 48.91,
-                            "height": 15.56,
-                            "x": 1371.09,
-                            "y": 93.02
-                          },
-                          "styles": {
-                            "display": "inline",
-                            "flexDirection": "row",
-                            "color": "rgb(255, 255, 255)",
-                            "fontSize": "13px",
-                            "fontWeight": "600",
-                            "fontFamily": "Inter, sans-serif",
-                            "lineHeight": "19.5px",
-                            "textAlign": "center",
-                            "borderTopStyle": "solid",
-                            "borderTopColor": "oklch(1 0 0 / 0.09)",
-                            "opacity": "1",
-                            "position": "static"
-                          },
-                          "children": [],
-                          "text": "Sign Up"
-                        }
-                      ],
-                      "className": "__wab_rich_text"
-                    }
-                  ],
+                  "children": [],
                   "id": "ecmd-auth-signup-trigger-btn",
-                  "className": "__wab_defaults__all __wab_defaults__button __wab_defaults__button__canva uid-3007778 __wab_tag textdb",
+                  "className": "plasmic_default__all plasmic_default__button plasmic_default__button__mrkoQ __wab_text AuthModel__button___8Ab5V textdb",
+                  "text": "Sign Up",
                   "attrs": {
-                    "data-plasmic-valkey": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-.TtddOa1NDIj5.ZZPkwoofVmCz.8Ab5VysGwf8T",
-                    "data-plasmic-classname": "__wab_defaults__all __wab_defaults__button __wab_defaults__button__canva uid-3007778 __wab_tag",
-                    "data-plasmic-canvas-envs": "1208",
-                    "data-plasmic-valowner": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-",
-                    "data-plasmic-richtext": "[object Object]"
+                    "type": "button"
                   }
                 }
               ],
               "id": "ecmd-auth-trigger-row",
-              "className": "__wab_defaults__all uid-3004916 __wab_tag",
-              "attrs": {
-                "data-plasmic-valkey": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-.TtddOa1NDIj5.ZZPkwoofVmCz",
-                "data-plasmic-classname": "__wab_defaults__all uid-3004916 __wab_tag",
-                "data-plasmic-canvas-envs": "1209",
-                "data-plasmic-valowner": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-",
-                "data-plasmic-slot-comp-key": "UHC50lVZ8cgP.3H1UH8fcDjHg.d60mKqBLP-O0.1MeaNHTis-4A.ToDtKkjMNM5k.GGjtU52sg45T.j8KgIBke0jUo.FQKbPI3-1qGV.-Ef0TSNJ3o7-.TtddOa1NDIj5",
-                "data-plasmic-slot-param": "JcoVrJAYL6DH"
-              }
+              "className": "plasmic_default__all AuthModel__freeBox__zzPkw"
             }
           ],
           "id": "ecmd-auth-trigger-slot",
@@ -302,7 +180,7 @@
           }
         }
       ],
-      "className": "ecmd-auth-modal-root __wab_instance uid-3004875 plasmic-tokens root_reset_3004453 __wab_instance uid-3004875 uid-3004884",
+      "className": "ecmd-auth-modal-root __wab_instance root_reset_mrkoQykvpZZfVbEc1yjabw plasmic_default_styles plasmic_mixins plasmic_tokens_override_mrkoQykvpZZfVbEc1yjabw plasmic_tokens_mrkoQykvpZZfVbEc1yjabw plasmic_tokens_ohDidvG9XsCeFumugENU3J AuthModel__ecmdAuthModalController__ttddO __wab_instance Packages__authModel__ef0T",
       "attrs": {
         "data-tsd-source": "/src/components/EcmdAuthModalController.tsx:360:5",
         "data-ecmd-viewport": "desktop",

@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
-Updated: 2026-12-01T19:54:48.216Z
+Updated: 2026-12-01T19:57:42.612Z
 Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
 
 ==================== FILE: src/components/EcmdPackagesRepeater.tsx (1051L) ====================
@@ -3299,7 +3299,7 @@ export function mergeSupabaseAndCsvPackages(
 }
 
 
-==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (464L) ====================
+==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (481L) ====================
 export interface WhatsIncludedRow {
   _id: string;
   title: string;
@@ -3439,6 +3439,65 @@ function setNodesExpanded(doc: Document, selectors: string, expanded: boolean): 
   });
 }
 
+function resolveSideColumnTargets(
+  doc: Document,
+  explicitSelector: string,
+  repSelector: string,
+  otherRepSelector: string
+): HTMLElement[] {
+  const explicit = Array.from(doc.querySelectorAll<HTMLElement>(explicitSelector));
+  const targets = new Set<HTMLElement>();
+
+  // If explicit #interiorFlexItem / #exteriorFlexItem exists, also check if it's wrapped inside a Plasmic Responsive Column cell that doesn't contain the other repeater
+  explicit.forEach((el) => {
+    targets.add(el);
+    const parent = el.parentElement;
+    if (parent && !parent.querySelector(otherRepSelector) && parent.parentElement?.querySelector(otherRepSelector)) {
+      targets.add(parent);
+    }
+  });
+
+  if (targets.size > 0) return Array.from(targets);
+
+  // Automatic fallback: walk up from #repInterior / #repFullInterior until right below the shared row container that holds BOTH repeaters!
+  const reps = Array.from(doc.querySelectorAll<HTMLElement>(repSelector));
+  reps.forEach((rep) => {
+    let cur: HTMLElement | null = rep;
+    while (cur && cur.parentElement) {
+      if (cur.parentElement.querySelector(otherRepSelector)) {
+        targets.add(cur);
+        break;
+      }
+      cur = cur.parentElement;
+    }
+  });
+
+  return Array.from(targets);
+}
+
+function applyColumnVisibilityAndStretch(nodes: HTMLElement[], expanded: boolean, stretchFull: boolean): void {
+  nodes.forEach((el) => {
+    if (expanded) {
+      el.style.removeProperty("display");
+      el.removeAttribute("hidden");
+      el.setAttribute("data-ecmd-collapsed", "false");
+      if (stretchFull) {
+        el.style.setProperty("flex", "1 1 100%", "important");
+        el.style.setProperty("width", "100%", "important");
+        el.style.setProperty("max-width", "100%", "important");
+      } else {
+        el.style.removeProperty("flex");
+        el.style.removeProperty("width");
+        el.style.removeProperty("max-width");
+      }
+    } else {
+      el.style.setProperty("display", "none", "important");
+      el.setAttribute("hidden", "true");
+      el.setAttribute("data-ecmd-collapsed", "true");
+    }
+  });
+}
+
 export function syncWhatsIncludedFlexAndNotice(
   doc: Document | null | undefined,
   detailType: "Interior" | "Exterior" | "Full",
@@ -3448,8 +3507,25 @@ export function syncWhatsIncludedFlexAndNotice(
   const showInterior = detailType === "Interior" || detailType === "Full";
   const showExterior = detailType === "Exterior" || detailType === "Full";
 
-  setNodesExpanded(doc, '[id="interiorFlexItem"], .interiorFlexItem', showInterior);
-  setNodesExpanded(doc, '[id="exteriorFlexItem"], .exteriorFlexItem', showExterior);
+  const intRepSel = '[id="repInterior"], [id="repFullInterior"], .repInterior, .repFullInterior';
+  const extRepSel = '[id="repExterior"], [id="repFullExterior"], .repExterior, .repFullExterior';
+
+  const intCols = resolveSideColumnTargets(
+    doc,
+    '[id="interiorFlexItem"], .interiorFlexItem',
+    intRepSel,
+    extRepSel
+  );
+  const extCols = resolveSideColumnTargets(
+    doc,
+    '[id="exteriorFlexItem"], .exteriorFlexItem',
+    extRepSel,
+    intRepSel
+  );
+
+  applyColumnVisibilityAndStretch(intCols, showInterior, showInterior && !showExterior);
+  applyColumnVisibilityAndStretch(extCols, showExterior, showExterior && !showInterior);
+
   setNodesExpanded(
     doc,
     '[id="noticeWhatsIncluded"], .noticeWhatsIncluded, [id="noticeWhatsIncluded02"], .noticeWhatsIncluded02',
