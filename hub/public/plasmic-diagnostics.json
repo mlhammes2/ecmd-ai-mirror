@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T00:56:06.293Z",
+  "updatedAt": "2026-12-01T00:56:52.054Z",
   "totalActive": 48,
   "totalDismissed": 0,
   "dismissedIds": [],
@@ -5367,7 +5367,7 @@
   "rescanResetAt": "2026-11-28T03:20:29.831Z",
   "diagnostics": [
     {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
+      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-add-to-cart-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
       "severityTier": "layout",
@@ -5375,10 +5375,10 @@
       "componentName": "EcmdBrushedSteelButton",
       "artboardTag": "mobile-430",
       "viewportMode": "mobile",
-      "element": "span.steel-face (\"Whats Included?\")",
-      "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:42:04.422Z"
+      "element": "span.steel-face (\"Add to Cart\")",
+      "message": "Horizontal overflow detected (+8px: scrollWidth=92px > clientWidth=84px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Add to Cart\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-12-01T00:56:48.538Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-whats-included:--exterior--exterior--",
@@ -5392,7 +5392,7 @@
       "element": "div (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008008-whats-included:--exterior--exterior--",
@@ -5406,7 +5406,7 @@
       "element": "div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008013-whats-included:--exterior--exterior--",
@@ -5420,7 +5420,7 @@
       "element": "div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008072-whats-included:--exterior--exterior--",
@@ -5434,7 +5434,7 @@
       "element": "div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008020-whats-included:-",
@@ -5448,7 +5448,7 @@
       "element": "div.__wab_defaults__all.uid-3008020 (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008020 (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-whats-included:-",
@@ -5462,7 +5462,7 @@
       "element": "div.__wab_rich_text (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008016---exterior--exterior--interior--exte-",
@@ -5476,7 +5476,7 @@
       "element": "div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\")",
       "message": "Horizontal overflow detected (+22px: scrollWidth=147px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008029---exterior--exterior-",
@@ -5490,7 +5490,7 @@
       "element": "div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008033---exterior---",
@@ -5504,7 +5504,7 @@
       "element": "div.__wab_defaults__all.uid-3008033 (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008033 (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---exterior---",
@@ -5518,7 +5518,7 @@
       "element": "div.__wab_rich_text (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -5532,7 +5532,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008030---interior--exterior-",
@@ -5546,7 +5546,7 @@
       "element": "div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008036---interior---",
@@ -5560,7 +5560,7 @@
       "element": "div.__wab_defaults__all.uid-3008036 (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008036 (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---interior---",
@@ -5574,7 +5574,7 @@
       "element": "div.__wab_rich_text (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-whats-included:--exterior--exterior--",
@@ -5588,7 +5588,7 @@
       "element": "div (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008008-whats-included:--exterior--exterior--",
@@ -5602,7 +5602,7 @@
       "element": "div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008013-whats-included:--exterior--exterior--",
@@ -5616,7 +5616,7 @@
       "element": "div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008072-whats-included:--exterior--exterior--",
@@ -5630,7 +5630,7 @@
       "element": "div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008020-whats-included:-",
@@ -5644,7 +5644,7 @@
       "element": "div.__wab_defaults__all.uid-3008020 (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008020 (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-whats-included:-",
@@ -5658,7 +5658,7 @@
       "element": "div.__wab_rich_text (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008016---exterior--exterior--interior--exte-",
@@ -5672,7 +5672,7 @@
       "element": "div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\")",
       "message": "Horizontal overflow detected (+22px: scrollWidth=147px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008029---exterior--exterior-",
@@ -5686,7 +5686,7 @@
       "element": "div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008033---exterior---",
@@ -5700,7 +5700,7 @@
       "element": "div.__wab_defaults__all.uid-3008033 (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008033 (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---exterior---",
@@ -5714,7 +5714,7 @@
       "element": "div.__wab_rich_text (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -5728,7 +5728,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008030---interior--exterior-",
@@ -5742,7 +5742,7 @@
       "element": "div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008036---interior---",
@@ -5756,7 +5756,7 @@
       "element": "div.__wab_defaults__all.uid-3008036 (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008036 (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---interior---",
@@ -5770,7 +5770,7 @@
       "element": "div.__wab_rich_text (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -5784,7 +5784,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-whats-included:--exterior--exterior--",
@@ -5798,7 +5798,7 @@
       "element": "div (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008008-whats-included:--exterior--exterior--",
@@ -5812,7 +5812,7 @@
       "element": "div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008013-whats-included:--exterior--exterior--",
@@ -5826,7 +5826,7 @@
       "element": "div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008072-whats-included:--exterior--exterior--",
@@ -5840,7 +5840,7 @@
       "element": "div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008020-whats-included:-",
@@ -5854,7 +5854,7 @@
       "element": "div.__wab_defaults__all.uid-3008020 (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008020 (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_rich_text-whats-included:-",
@@ -5868,7 +5868,7 @@
       "element": "div.__wab_rich_text (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008016---exterior--exterior--interior--exte-",
@@ -5882,7 +5882,7 @@
       "element": "div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\")",
       "message": "Horizontal overflow detected (+22px: scrollWidth=147px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008029---exterior--exterior-",
@@ -5896,7 +5896,7 @@
       "element": "div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008033---exterior---",
@@ -5910,7 +5910,7 @@
       "element": "div.__wab_defaults__all.uid-3008033 (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008033 (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_rich_text---exterior---",
@@ -5924,7 +5924,7 @@
       "element": "div.__wab_rich_text (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -5938,7 +5938,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008030---interior--exterior-",
@@ -5952,7 +5952,7 @@
       "element": "div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008036---interior---",
@@ -5966,7 +5966,7 @@
       "element": "div.__wab_defaults__all.uid-3008036 (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008036 (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_rich_text---interior---",
@@ -5980,7 +5980,7 @@
       "element": "div.__wab_rich_text (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::desktop-2432::collapsed_zero_size::div-ecmd-modal-shell-root-__wab_instance-data-ecmd-metal-id-ecmd-metal-r2k-",
@@ -6036,12 +6036,12 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T00:48:00.240Z"
+      "detectedAt": "2026-12-01T00:56:43.273Z"
     }
   ],
   "activeDiagnostics": [
     {
-      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-whats-included-",
+      "id": "ecmdbrushedsteelbutton::mobile-430::horizontal_overflow::span-steel-face-add-to-cart-",
       "code": "HORIZONTAL_OVERFLOW",
       "severity": "warning",
       "severityTier": "layout",
@@ -6049,10 +6049,10 @@
       "componentName": "EcmdBrushedSteelButton",
       "artboardTag": "mobile-430",
       "viewportMode": "mobile",
-      "element": "span.steel-face (\"Whats Included?\")",
-      "message": "Horizontal overflow detected (+45px: scrollWidth=129px > clientWidth=84px, overflowX=\"hidden\").",
-      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Whats Included?\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:42:04.422Z"
+      "element": "span.steel-face (\"Add to Cart\")",
+      "message": "Horizontal overflow detected (+8px: scrollWidth=92px > clientWidth=84px, overflowX=\"hidden\").",
+      "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Add to Cart\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
+      "detectedAt": "2026-12-01T00:56:48.538Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-whats-included:--exterior--exterior--",
@@ -6066,7 +6066,7 @@
       "element": "div (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008008-whats-included:--exterior--exterior--",
@@ -6080,7 +6080,7 @@
       "element": "div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008013-whats-included:--exterior--exterior--",
@@ -6094,7 +6094,7 @@
       "element": "div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008072-whats-included:--exterior--exterior--",
@@ -6108,7 +6108,7 @@
       "element": "div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008020-whats-included:-",
@@ -6122,7 +6122,7 @@
       "element": "div.__wab_defaults__all.uid-3008020 (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008020 (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-whats-included:-",
@@ -6136,7 +6136,7 @@
       "element": "div.__wab_rich_text (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008016---exterior--exterior--interior--exte-",
@@ -6150,7 +6150,7 @@
       "element": "div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\")",
       "message": "Horizontal overflow detected (+22px: scrollWidth=147px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008029---exterior--exterior-",
@@ -6164,7 +6164,7 @@
       "element": "div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008033---exterior---",
@@ -6178,7 +6178,7 @@
       "element": "div.__wab_defaults__all.uid-3008033 (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008033 (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---exterior---",
@@ -6192,7 +6192,7 @@
       "element": "div.__wab_rich_text (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -6206,7 +6206,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008030---interior--exterior-",
@@ -6220,7 +6220,7 @@
       "element": "div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008036---interior---",
@@ -6234,7 +6234,7 @@
       "element": "div.__wab_defaults__all.uid-3008036 (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008036 (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "brushedmetalsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---interior---",
@@ -6248,7 +6248,7 @@
       "element": "div.__wab_rich_text (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.244Z"
+      "detectedAt": "2026-12-01T00:56:52.020Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-whats-included:--exterior--exterior--",
@@ -6262,7 +6262,7 @@
       "element": "div (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008008-whats-included:--exterior--exterior--",
@@ -6276,7 +6276,7 @@
       "element": "div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008013-whats-included:--exterior--exterior--",
@@ -6290,7 +6290,7 @@
       "element": "div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008072-whats-included:--exterior--exterior--",
@@ -6304,7 +6304,7 @@
       "element": "div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008020-whats-included:-",
@@ -6318,7 +6318,7 @@
       "element": "div.__wab_defaults__all.uid-3008020 (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008020 (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_rich_text-whats-included:-",
@@ -6332,7 +6332,7 @@
       "element": "div.__wab_rich_text (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008016---exterior--exterior--interior--exte-",
@@ -6346,7 +6346,7 @@
       "element": "div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\")",
       "message": "Horizontal overflow detected (+22px: scrollWidth=147px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008029---exterior--exterior-",
@@ -6360,7 +6360,7 @@
       "element": "div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008033---exterior---",
@@ -6374,7 +6374,7 @@
       "element": "div.__wab_defaults__all.uid-3008033 (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008033 (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---exterior---",
@@ -6388,7 +6388,7 @@
       "element": "div.__wab_rich_text (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -6402,7 +6402,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008030---interior--exterior-",
@@ -6416,7 +6416,7 @@
       "element": "div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008036---interior---",
@@ -6430,7 +6430,7 @@
       "element": "div.__wab_defaults__all.uid-3008036 (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008036 (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "automotivepaintsurface::mobile-430::horizontal_overflow::div-__wab_rich_text---interior---",
@@ -6444,7 +6444,7 @@
       "element": "div.__wab_rich_text (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.237Z"
+      "detectedAt": "2026-12-01T00:56:51.994Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_placeholder__tag-modal:-shell-slot:-trigger-",
@@ -6458,7 +6458,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-whats-included:--exterior--exterior--",
@@ -6472,7 +6472,7 @@
       "element": "div (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008008-whats-included:--exterior--exterior--",
@@ -6486,7 +6486,7 @@
       "element": "div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+6px: scrollWidth=163px > clientWidth=157px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008008 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008013-whats-included:--exterior--exterior--",
@@ -6500,7 +6500,7 @@
       "element": "div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008013 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008072-whats-included:--exterior--exterior--",
@@ -6514,7 +6514,7 @@
       "element": "div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\")",
       "message": "Horizontal overflow detected (+14px: scrollWidth=155px > clientWidth=141px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008072 (\"Whats Included:- Exterior -Exterior-\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008020-whats-included:-",
@@ -6528,7 +6528,7 @@
       "element": "div.__wab_defaults__all.uid-3008020 (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008020 (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_rich_text-whats-included:-",
@@ -6542,7 +6542,7 @@
       "element": "div.__wab_rich_text (\"Whats Included:\")",
       "message": "Horizontal overflow detected (+10px: scrollWidth=135px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"Whats Included:\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008016---exterior--exterior--interior--exte-",
@@ -6556,7 +6556,7 @@
       "element": "div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\")",
       "message": "Horizontal overflow detected (+22px: scrollWidth=147px > clientWidth=125px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008016 (\"- Exterior -Exterior- Interior -Exte\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008029---exterior--exterior-",
@@ -6570,7 +6570,7 @@
       "element": "div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008029 (\"- Exterior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008033---exterior---",
@@ -6584,7 +6584,7 @@
       "element": "div.__wab_defaults__all.uid-3008033 (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008033 (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_rich_text---exterior---",
@@ -6598,7 +6598,7 @@
       "element": "div.__wab_rich_text (\"- Exterior -\")",
       "message": "Horizontal overflow detected (+42px: scrollWidth=91px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Exterior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::span-steel-face-exterior-",
@@ -6612,7 +6612,7 @@
       "element": "span.steel-face (\"Exterior\")",
       "message": "Horizontal overflow detected (+15px: scrollWidth=64px > clientWidth=49px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on span.steel-face (\"Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008030---interior--exterior-",
@@ -6626,7 +6626,7 @@
       "element": "div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008030 (\"- Interior -Exterior\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_defaults__all-uid-3008036---interior---",
@@ -6640,7 +6640,7 @@
       "element": "div.__wab_defaults__all.uid-3008036 (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_defaults__all.uid-3008036 (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::mobile-430::horizontal_overflow::div-__wab_rich_text---interior---",
@@ -6654,7 +6654,7 @@
       "element": "div.__wab_rich_text (\"- Interior -\")",
       "message": "Horizontal overflow detected (+31px: scrollWidth=80px > clientWidth=49px, overflowX=\"visible\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_rich_text (\"- Interior -\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for mobile-430).",
-      "detectedAt": "2026-12-01T00:56:06.250Z"
+      "detectedAt": "2026-12-01T00:56:52.042Z"
     },
     {
       "id": "ecmdmodalshell::desktop-2432::collapsed_zero_size::div-ecmd-modal-shell-root-__wab_instance-data-ecmd-metal-id-ecmd-metal-r2k-",
@@ -6710,7 +6710,7 @@
       "element": "div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\")",
       "message": "Horizontal overflow detected (+121px: scrollWidth=185px > clientWidth=64px, overflowX=\"hidden\").",
       "fixHint": "Set maxWidth: \"100%\", flexWrap: \"wrap\", or overflowX: \"auto\" on div.__wab_placeholder__tag (\"Modal: Shell Slot: trigger\") (or adjust tabletOrientation / mobileOrientation / Fluid Auto-Scale for tablet-1024).",
-      "detectedAt": "2026-12-01T00:48:00.240Z"
+      "detectedAt": "2026-12-01T00:56:43.273Z"
     }
   ]
 }
