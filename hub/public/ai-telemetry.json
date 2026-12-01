@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-120",
+  "refCode": "TURN-121",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T00:56:55.860Z",
+  "updatedAt": "2026-12-01T01:10:05.033Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-120 (Add Min/Max Width & Height Props to Modal: Shell)",
+  "errorsSummary": "0 final compiler errors | TURN-121 (Fix Steel Button Hover Stretch/Text Distortion & Default CNC Engraving)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
