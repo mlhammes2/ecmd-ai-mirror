@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T19:43:16.153Z",
+  "generatedAt": "2026-12-01T19:55:04.249Z",
   "latestTurn": "TURN-147",
   "counts": {
-    "totalFiles": 606,
-    "hubFiles": 460,
+    "totalFiles": 607,
+    "hubFiles": 461,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T19:43:03.653Z",
+    "exportedAt": "2026-12-01T19:54:50.090Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -769,7 +769,7 @@
     {
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 13044,
+      "sizeBytes": 15615,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, syncWhatsIncludedFlexAndNotice, applyPendingWhatsIncludedDom, openWhatsIncludedModal"
     },
     {
@@ -1036,14 +1036,14 @@
       "section": "hub",
       "path": "hub/public/architecture-index.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/architecture-index.json",
-      "sizeBytes": 47700,
+      "sizeBytes": 47686,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13272,
+      "sizeBytes": 6990,
       "purpose": "JSON data / config"
     },
     {
@@ -1260,14 +1260,14 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_navigation-layout.txt",
-      "sizeBytes": 145401,
+      "sizeBytes": 145899,
       "purpose": "Text/config file"
     },
     {
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_packages-catalog.txt",
-      "sizeBytes": 157109,
+      "sizeBytes": 156209,
       "purpose": "Text/config file"
     },
     {
@@ -1337,7 +1337,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 425407,
+      "sizeBytes": 397250,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1351,14 +1351,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 2898730,
+      "sizeBytes": 1531813,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 2708,
+      "sizeBytes": 2925,
       "purpose": "JSON data / config"
     },
     {
@@ -2238,6 +2238,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_wi_auto_columns_stretch.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_wi_auto_columns_stretch.mjs",
+      "sizeBytes": 3923,
+      "purpose": "exports: syncWhatsIncludedFlexAndNotice"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_wi_end_to_end.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_wi_end_to_end.mjs",
       "sizeBytes": 17688,
@@ -2366,7 +2373,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13272,
+      "sizeBytes": 6990,
       "purpose": "JSON data / config"
     },
     {
@@ -3738,7 +3745,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdWhatsIncludedEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdWhatsIncludedEngine.ts",
-      "sizeBytes": 13044,
+      "sizeBytes": 15615,
       "purpose": "exports: WhatsIncludedRow, ActiveWhatsIncludedPayload, loadWhatsIncludedData, syncWhatsIncludedFlexAndNotice, applyPendingWhatsIncludedDom, openWhatsIncludedModal"
     },
     {

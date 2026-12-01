@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: packages-catalog — Packages, Pricing, Vehicle Selector & What's Included
-Updated: 2026-12-01T19:42:25.073Z
+Updated: 2026-12-01T19:54:48.216Z
 Mapped Supabase Tables: ecmd_packages, ecmd_service_packages, ecmd_whats_included, ecmd_wix_vehicle_categories
 
 ==================== FILE: src/components/EcmdPackagesRepeater.tsx (1051L) ====================
@@ -2989,14 +2989,8 @@ export function useEcmdPackagesEngineDom() {
 
       if (target.closest('[id="packageRepWhatsIncluded"], .packageRepWhatsIncluded, [id="whatsIncludedBtn"]')) {
         setWhatsIncludedModal(null);
-        const _wiDoc = target.ownerDocument || (typeof document !== "undefined" ? document : null);
-        if (_wiDoc) {
-          const _card = target.closest(".ecmd-package-card, [data-ecmd-package-level]") as HTMLElement | null;
-          const _lvl = String(_card?.getAttribute("data-ecmd-package-level") || _card?.querySelector("#packageRepTitle")?.textContent?.split("-")[0] || "Classic").trim();
-          const _rawScope = String(_card?.getAttribute("data-ecmd-active-scope") || _card?.querySelector('[data-ecmd-scope][data-ecmd-selected="true"], [data-ecmd-scope][aria-pressed="true"]')?.getAttribute("data-ecmd-scope") || "Full");
-          const _scope = /interior/i.test(_rawScope) ? "Interior" : /exterior/i.test(_rawScope) ? "Exterior" : "Full";
-          void openWhatsIncludedModal(_wiDoc, { packageLevel: _lvl, detailType: _scope });
-        }
+        const wiDoc = target.ownerDocument || doc;
+        void openWhatsIncludedModal(wiDoc, { packageLevel: level, detailType: activeType });
         return;
       }
 
@@ -3305,7 +3299,7 @@ export function mergeSupabaseAndCsvPackages(
 }
 
 
-==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (388L) ====================
+==================== FILE: src/lib/ecmdWhatsIncludedEngine.ts (464L) ====================
 export interface WhatsIncludedRow {
   _id: string;
   title: string;
@@ -3427,10 +3421,40 @@ export async function loadWhatsIncludedData(): Promise<WhatsIncludedRow[]> {
   return inflightLoad;
 }
 
-function setVisible(el: Element | null, show: boolean): void {
-  if (!(el instanceof HTMLElement)) return;
-  el.style.display = show ? "" : "none";
-  el.setAttribute("data-ecmd-collapsed", show ? "false" : "true");
+let lastTrackedDetailType: "Interior" | "Exterior" | "Full" = "Full";
+let lastTrackedIsClassic = true;
+
+function setNodesExpanded(doc: Document, selectors: string, expanded: boolean): void {
+  const nodes = Array.from(doc.querySelectorAll<HTMLElement>(selectors));
+  nodes.forEach((el) => {
+    if (expanded) {
+      el.style.removeProperty("display");
+      el.removeAttribute("hidden");
+      el.setAttribute("data-ecmd-collapsed", "false");
+    } else {
+      el.style.setProperty("display", "none", "important");
+      el.setAttribute("hidden", "true");
+      el.setAttribute("data-ecmd-collapsed", "true");
+    }
+  });
+}
+
+export function syncWhatsIncludedFlexAndNotice(
+  doc: Document | null | undefined,
+  detailType: "Interior" | "Exterior" | "Full",
+  isClassic: boolean
+): void {
+  if (!doc) return;
+  const showInterior = detailType === "Interior" || detailType === "Full";
+  const showExterior = detailType === "Exterior" || detailType === "Full";
+
+  setNodesExpanded(doc, '[id="interiorFlexItem"], .interiorFlexItem', showInterior);
+  setNodesExpanded(doc, '[id="exteriorFlexItem"], .exteriorFlexItem', showExterior);
+  setNodesExpanded(
+    doc,
+    '[id="noticeWhatsIncluded"], .noticeWhatsIncluded, [id="noticeWhatsIncluded02"], .noticeWhatsIncluded02',
+    isClassic
+  );
 }
 
 const templateCache = new WeakMap<HTMLElement, HTMLElement>();
@@ -3467,9 +3491,9 @@ function renderRepeaterItems<T>(
   });
 }
 
-function setRepeaterButtonLabel(root: HTMLElement, buttonId: string, label: string): HTMLElement {
+function setRepeaterButtonLabel(root: HTMLElement, selector: string, label: string): HTMLElement {
   const btn =
-    (root.querySelector(`#${buttonId}`) as HTMLElement | null) ||
+    (root.querySelector(selector) as HTMLElement | null) ||
     (root.querySelector("button, [role='button']") as HTMLElement | null) ||
     root;
   const textLeaves = Array.from(btn.querySelectorAll("span, p, div")).filter(
@@ -3483,108 +3507,51 @@ function setRepeaterButtonLabel(root: HTMLElement, buttonId: string, label: stri
   return btn;
 }
 
-
-// ECMD_WI_FLEX_AND_CLASSIC_NOTICE_SYNC
-let lastTrackedDetailType: "Interior" | "Exterior" | "Full" = "Full";
-let lastTrackedIsClassic = false;
-
-function setElExpanded(el: HTMLElement | null, expanded: boolean) {
-  if (!el) return;
-  if (expanded) {
-    el.style.removeProperty("display");
-    el.removeAttribute("hidden");
-    el.setAttribute("data-ecmd-collapsed", "false");
-  } else {
-    el.style.setProperty("display", "none", "important");
-    el.setAttribute("hidden", "true");
-    el.setAttribute("data-ecmd-collapsed", "true");
-  }
-}
-
-export function syncWhatsIncludedFlexAndNotice(
-  doc: Document | null | undefined,
-  detailType: "Interior" | "Exterior" | "Full",
-  isClassic: boolean
-) {
-  if (!doc) return;
-  const intFlex = doc.getElementById("interiorFlexItem");
-  const extFlex = doc.getElementById("exteriorFlexItem");
-  const noticeEl = doc.getElementById("noticeWhatsIncluded");
-
-  if (detailType === "Exterior") {
-    setElExpanded(intFlex, false);
-    setElExpanded(extFlex, true);
-  } else if (detailType === "Interior") {
-    setElExpanded(intFlex, true);
-    setElExpanded(extFlex, false);
-  } else {
-    setElExpanded(intFlex, true);
-    setElExpanded(extFlex, true);
-  }
-
-  if (noticeEl) {
-    setElExpanded(noticeEl, isClassic);
-  }
-}
-
 function paintWhatsIncludedDom(
   doc: Document,
   safeType: "Interior" | "Exterior" | "Full",
+  isClassic: boolean,
   interiorItems: WhatsIncludedRow[],
-  exteriorItems: WhatsIncludedRow[],
-  combinedNotices: string
+  exteriorItems: WhatsIncludedRow[]
 ): boolean {
-  syncWhatsIncludedFlexAndNotice(doc, safeType, lastTrackedIsClassic);
-  const repInterior = (doc.getElementById("repInterior") || doc.getElementById("repFullInterior"));
-  const repExterior = (doc.getElementById("repExterior") || doc.getElementById("repFullExterior"));
-    if (!repInterior && !repExterior) return false;
+  syncWhatsIncludedFlexAndNotice(doc, safeType, isClassic);
 
-  const interiorFlex = doc.getElementById("interiorFlexItem");
-  const exteriorFlex = doc.getElementById("exteriorFlexItem");
-  if (safeType === "Interior") {
-    setVisible(interiorFlex, true);
-    setVisible(exteriorFlex, false);
-  } else if (safeType === "Exterior") {
-    setVisible(interiorFlex, false);
-    setVisible(exteriorFlex, true);
-  } else {
-    setVisible(interiorFlex, true);
-    setVisible(exteriorFlex, true);
-  }
+  const repInteriors = Array.from(
+    doc.querySelectorAll<HTMLElement>('[id="repInterior"], [id="repFullInterior"], .repInterior, .repFullInterior')
+  );
+  const repExteriors = Array.from(
+    doc.querySelectorAll<HTMLElement>('[id="repExterior"], [id="repFullExterior"], .repExterior, .repFullExterior')
+  );
+  if (repInteriors.length === 0 && repExteriors.length === 0) return false;
 
-  // Populate Interior & Exterior repeaters (item clicks intentionally held off until detailed UI is built)
-  if (repInterior) {
+  repInteriors.forEach((repInterior) => {
     renderRepeaterItems(repInterior, interiorItems, (el, item) => {
-      setRepeaterButtonLabel(el, "buttonFullInterior", item.buttonTitle || item.title);
+      setRepeaterButtonLabel(el, '#buttonInterior, #buttonFullInterior, .buttonInterior, .buttonFullInterior', item.buttonTitle || item.title);
     });
-  }
+  });
 
-  if (repExterior) {
+  repExteriors.forEach((repExterior) => {
     renderRepeaterItems(repExterior, exteriorItems, (el, item) => {
-      setRepeaterButtonLabel(el, "buttonFullExterior", item.buttonTitle || item.title);
+      setRepeaterButtonLabel(el, '#buttonExterior, #buttonFullExterior, .buttonExterior, .buttonFullExterior', item.buttonTitle || item.title);
     });
-  }
+  });
 
-    return true;
+  return true;
 }
 
 interface PendingWiPaint {
   safeType: "Interior" | "Exterior" | "Full";
+  isClassic: boolean;
   interiorItems: WhatsIncludedRow[];
   exteriorItems: WhatsIncludedRow[];
-  combinedNotices: string;
 }
 
 let pendingWiPaint: PendingWiPaint | null = null;
 
-/**
- * Synchronously populates #repFullInterior, #repFullExterior, and #noticeWhatsIncluded
- * inside useLayoutEffect right as the modal mounts — before the browser paints.
- */
 export function applyPendingWhatsIncludedDom(doc?: Document | null): boolean {
   if (!doc || !pendingWiPaint) return false;
-  const { safeType, interiorItems, exteriorItems, combinedNotices } = pendingWiPaint;
-  return paintWhatsIncludedDom(doc, safeType, interiorItems, exteriorItems, combinedNotices);
+  const { safeType, isClassic, interiorItems, exteriorItems } = pendingWiPaint;
+  return paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
 }
 
 export async function openWhatsIncludedModal(
@@ -3593,7 +3560,12 @@ export async function openWhatsIncludedModal(
 ): Promise<void> {
   const allData = await loadWhatsIncludedData();
   const safeLevel = String(pkg.packageLevel || "Classic").trim().toLowerCase();
-  const safeType = pkg.detailType || "Full";
+  const safeType: "Interior" | "Exterior" | "Full" =
+    pkg.detailType === "Interior" || pkg.detailType === "Exterior" ? pkg.detailType : "Full";
+  const isClassic = safeLevel.includes("classic");
+
+  lastTrackedDetailType = safeType;
+  lastTrackedIsClassic = isClassic;
 
   const inclusions = allData.filter((item) =>
     String(item.whatsIncluded || "").toLowerCase().includes(safeLevel)
@@ -3607,32 +3579,16 @@ export async function openWhatsIncludedModal(
     .filter((i) => String(i.detailType || "").includes("Exterior"))
     .sort((a, b) => String(a.sort || "").localeCompare(String(b.sort || "")));
 
-  const activeInclusions =
-    safeType === "Interior"
-      ? [...interiorItems]
-      : safeType === "Exterior"
-        ? [...exteriorItems]
-        : [...interiorItems, ...exteriorItems];
+  pendingWiPaint = { safeType, isClassic, interiorItems, exteriorItems };
 
-  const combinedNotices = Array.from(
-    new Set(
-      activeInclusions
-        .map((item) => String(item.notice || "").trim())
-        .filter(Boolean)
-    )
-  ).join("\n\n");
-
-  pendingWiPaint = { safeType, interiorItems, exteriorItems, combinedNotices };
-
-  // 1. Open #whatsIncludedModal first so its portal/children mount if currently closed
   const ev = new CustomEvent("ecmd-open-whats-included-modal", {
     detail: {
       modalId: "whatsIncludedModal",
       packageLevel: pkg.packageLevel,
       detailType: safeType,
+      isClassic,
       interiorItems,
       exteriorItems,
-      combinedNotices,
     },
   });
   doc.defaultView?.dispatchEvent(ev);
@@ -3640,13 +3596,12 @@ export async function openWhatsIncludedModal(
     window.dispatchEvent(ev);
   }
 
-  // 2. Paint immediately + retry after next frame in case the modal just mounted
-  const painted = paintWhatsIncludedDom(doc, safeType, interiorItems, exteriorItems, combinedNotices);
+  const painted = paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
   if (!painted) {
     const retry = () => {
-      if (!paintWhatsIncludedDom(doc, safeType, interiorItems, exteriorItems, combinedNotices)) {
+      if (!paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems)) {
         setTimeout(() => {
-          paintWhatsIncludedDom(doc, safeType, interiorItems, exteriorItems, combinedNotices);
+          paintWhatsIncludedDom(doc, safeType, isClassic, interiorItems, exteriorItems);
         }, 80);
       }
     };
@@ -3655,19 +3610,35 @@ export async function openWhatsIncludedModal(
   }
 }
 
-function detectPackageFromTrigger(triggerEl: HTMLElement): ActiveWhatsIncludedPayload {
-  const card = triggerEl.closest(".ecmd-package-card, [data-ecmd-package-level]") as HTMLElement | null;
+export function detectPackageFromCardOrTrigger(triggerEl: HTMLElement): ActiveWhatsIncludedPayload {
+  const card = triggerEl.closest("[data-ecmd-package-level], .ecmd-package-card, [id='packageRep']") as HTMLElement | null;
+
   const rawLevel =
     card?.getAttribute("data-ecmd-package-level") ||
-    card?.querySelector("#packageRepTitle")?.textContent?.split("-")[0]?.trim() ||
+    card?.querySelector('[id="packageRepTitle"], .packageRepTitle')?.textContent?.split("-")[0]?.trim() ||
     "Classic";
 
-  const rawScope =
+  let rawScope =
+    card?.getAttribute("data-ecmd-detail-type") ||
     card?.getAttribute("data-ecmd-active-scope") ||
-    card?.querySelector('[data-ecmd-scope][data-ecmd-selected="true"], [data-ecmd-scope][aria-pressed="true"]')?.getAttribute("data-ecmd-scope") ||
-    "Full";
+    "";
 
-  const normScope = /interior/i.test(rawScope)
+  if (!rawScope && card) {
+    const intBtn = card.querySelector('[id="packageRepInteriorButton"], .packageRepInteriorButton');
+    const extBtn = card.querySelector('[id="packageRepExteriorButton"], .packageRepExteriorButton');
+    const isPressed = (n: Element | null) =>
+      Boolean(
+        n &&
+          (n.getAttribute("data-ecmd-selected") === "true" ||
+            n.getAttribute("aria-pressed") === "true" ||
+            n.querySelector('[data-ecmd-selected="true"], [aria-pressed="true"]'))
+      );
+    if (isPressed(intBtn)) rawScope = "Interior";
+    else if (isPressed(extBtn)) rawScope = "Exterior";
+    else rawScope = lastTrackedDetailType;
+  }
+
+  const normScope: "Interior" | "Exterior" | "Full" = /interior/i.test(rawScope)
     ? "Interior"
     : /exterior/i.test(rawScope)
       ? "Exterior"
@@ -3682,33 +3653,34 @@ function detectPackageFromTrigger(triggerEl: HTMLElement): ActiveWhatsIncludedPa
 export function startWhatsIncludedDomEngine(doc?: Document | null): () => void {
   if (!doc) return () => {};
 
-  // Pre-load What's Included CSV quietly in the background on boot
   void loadWhatsIncludedData();
-
-  const onTabClick = (ev: Event) => {
-    const target = ev.target as HTMLElement | null;
-    if (!target) return;
-    if (target.closest("#packageRepExteriorButton")) {
-      lastTrackedDetailType = "Exterior";
-      syncWhatsIncludedFlexAndNotice(doc, "Exterior", lastTrackedIsClassic);
-    } else if (target.closest("#packageRepInteriorButton")) {
-      lastTrackedDetailType = "Interior";
-      syncWhatsIncludedFlexAndNotice(doc, "Interior", lastTrackedIsClassic);
-    } else if (target.closest("#packageRepFullButton")) {
-      lastTrackedDetailType = "Full";
-      syncWhatsIncludedFlexAndNotice(doc, "Full", lastTrackedIsClassic);
-    }
-  };
-  doc.addEventListener("click", onTabClick, true);
 
   const onClick = (ev: MouseEvent) => {
     const target = ev.target as HTMLElement | null;
     if (!target) return;
-    const trigger = target.closest("#packageRepWhatsIncluded, [data-ecmd-whats-included-trigger]") as HTMLElement | null;
+
+    if (target.closest('[id="packageRepExteriorButton"], .packageRepExteriorButton, [id="scopeExteriorBtn"]')) {
+      lastTrackedDetailType = "Exterior";
+      if (pendingWiPaint) pendingWiPaint.safeType = "Exterior";
+      syncWhatsIncludedFlexAndNotice(doc, "Exterior", lastTrackedIsClassic);
+      return;
+    }
+    if (target.closest('[id="packageRepInteriorButton"], .packageRepInteriorButton, [id="scopeInteriorBtn"]')) {
+      lastTrackedDetailType = "Interior";
+      if (pendingWiPaint) pendingWiPaint.safeType = "Interior";
+      syncWhatsIncludedFlexAndNotice(doc, "Interior", lastTrackedIsClassic);
+      return;
+    }
+    if (target.closest('[id="packageRepFullButton"], .packageRepFullButton, [id="scopeFullBtn"]')) {
+      lastTrackedDetailType = "Full";
+      if (pendingWiPaint) pendingWiPaint.safeType = "Full";
+      syncWhatsIncludedFlexAndNotice(doc, "Full", lastTrackedIsClassic);
+      return;
+    }
+
+    const trigger = target.closest('[id="packageRepWhatsIncluded"], .packageRepWhatsIncluded, [id="whatsIncludedBtn"], [data-ecmd-whats-included-trigger]') as HTMLElement | null;
     if (!trigger) return;
-    ev.preventDefault();
-    ev.stopPropagation();
-    const pkg = detectPackageFromTrigger(trigger);
+    const pkg = detectPackageFromCardOrTrigger(trigger);
     void openWhatsIncludedModal(doc, pkg);
   };
 
