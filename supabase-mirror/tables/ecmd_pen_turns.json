@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T01:21:00.196Z",
-  "totalRowsInDb": 107,
-  "exportedRowCount": 107,
+  "exportedAt": "2026-12-01T01:21:39.290Z",
+  "totalRowsInDb": 108,
+  "exportedRowCount": 108,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-122",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T01:21:37.63102+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-122: Fix BrushedMetalSurface Corner Radius & Add Top-Level Font Prompt to Brushed Steel Button",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-121",
