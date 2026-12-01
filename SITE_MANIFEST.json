@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T01:52:14.607Z",
+  "generatedAt": "2026-12-01T02:17:16.160Z",
   "latestTurn": "TURN-125",
   "counts": {
-    "totalFiles": 567,
-    "hubFiles": 421,
+    "totalFiles": 568,
+    "hubFiles": 422,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T01:52:00.144Z",
+    "exportedAt": "2026-12-01T02:16:59.884Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -733,7 +733,7 @@
     {
       "path": "hub/src/components/EcmdThemeGroupController.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdThemeGroupController.tsx",
-      "sizeBytes": 69424,
+      "sizeBytes": 69627,
       "purpose": "exports: PresetTheme, EcmdThemeGroupControllerProps, buildFluidClampCss, wrapCssWithBreakpointMedia"
     },
     {
@@ -1025,7 +1025,7 @@
       "section": "hub",
       "path": "hub/public/canvas-blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/canvas-blueprint.json",
-      "sizeBytes": 13272,
+      "sizeBytes": 13275,
       "purpose": "JSON data / config"
     },
     {
@@ -1270,7 +1270,7 @@
       "section": "hub",
       "path": "hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/domain-bundles/ECMD_BRAIN_theme-materials.txt",
-      "sizeBytes": 1163601,
+      "sizeBytes": 1169667,
       "purpose": "Text/config file"
     },
     {
@@ -1319,7 +1319,7 @@
       "section": "hub",
       "path": "hub/public/plasmic-diagnostics.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-diagnostics.json",
-      "sizeBytes": 399938,
+      "sizeBytes": 394426,
       "purpose": "Plasmic Canvas live diagnostics store"
     },
     {
@@ -1333,14 +1333,14 @@
       "section": "hub",
       "path": "hub/public/plasmic-live-dom.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/plasmic-live-dom.json",
-      "sizeBytes": 3367325,
+      "sizeBytes": 2066120,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 252,
+      "sizeBytes": 4152,
       "purpose": "JSON data / config"
     },
     {
@@ -1685,6 +1685,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_enforce_4way_parity_skill.mjs",
       "sizeBytes": 4485,
       "purpose": "exports: ECMD_STRICT_4WAY_SKILL"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_enforce_theme_group_important_unset_guard.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_enforce_theme_group_important_unset_guard.mjs",
+      "sizeBytes": 4105,
+      "purpose": "exports: stripCssPropertyWrapper, normCssVal"
     },
     {
       "section": "hub",
@@ -2201,7 +2208,7 @@
       "section": "hub",
       "path": "hub/scripts/_latest_canvas_blueprint.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_latest_canvas_blueprint.json",
-      "sizeBytes": 13272,
+      "sizeBytes": 13275,
       "purpose": "JSON data / config"
     },
     {
@@ -2936,7 +2943,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdThemeGroupController.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdThemeGroupController.tsx",
-      "sizeBytes": 69424,
+      "sizeBytes": 69627,
       "purpose": "exports: PresetTheme, EcmdThemeGroupControllerProps, buildFluidClampCss, wrapCssWithBreakpointMedia"
     },
     {
@@ -3454,7 +3461,7 @@
       "section": "hub",
       "path": "hub/src/lib/ecmdThemeEngine.ts",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/lib/ecmdThemeEngine.ts",
-      "sizeBytes": 143063,
+      "sizeBytes": 143085,
       "purpose": "exports: ECMD_THEME_ASSETS_BUCKET, ThemeImageObjectFit, ThemeImageVariantConfig, ThemeImageGroup, DEFAULT_THEME_PALETTE_KEYS, DEFAULT_THEME_IMAGE_CLASS_TOKENS"
     },
     {

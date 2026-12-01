@@ -213,7 +213,9 @@ function isLightColor(col?: string): boolean {
   return /white|#fff|#f8fafc|#f1f5f9|#e2e8f0/i.test(c);
 }
 function normCssVal(raw?: string): string {
-  return (raw || "").trim();
+  const s = (raw || "").trim();
+  if (!s || /^unset$/i.test(s)) return "";
+  return s;
 }
 
 const NOT_DISABLED_GUARD =
@@ -345,7 +347,10 @@ export function makeCssRule(
   const disabled = extraM3?.disabledProps;
   const isOff = (key: string): boolean => Boolean(disabled?.[key]);
   const fullSel = normalizeSelectorList(groupNum, sel);
-  const baseTokens = fullSel.split(",").map((s) => s.trim()).filter(Boolean);
+  const rawBaseTokens = fullSel.split(",").map((s) => s.trim()).filter(Boolean);
+  const boostedTokens = rawBaseTokens.map((s) => (s.includes(":not(#ecmd_none)") ? s : s + ":not(#ecmd_none)"));
+  const baseTokens = boostedTokens;
+  const boostedFullSel = boostedTokens.join(", ");
   const rules: string[] = [];
   const designTokens = extraM3?.designTokens || [];
   const activeThemeId = extraM3?.activeThemeId || (extraM3?.isMs ? "ms" : "cl");
@@ -463,7 +468,7 @@ export function makeCssRule(
     }
   }
   if (decls.length) {
-    rules.push(fullSel + " { " + decls.join(" ") + " }");
+    rules.push(boostedFullSel + " { " + decls.join(" ") + " }");
   }
   if (defaultGradRes.extraRules.length) {
     rules.push(...defaultGradRes.extraRules);
@@ -478,15 +483,15 @@ export function makeCssRule(
     const cGap = gpParts[1] ?? rGap;
     // Boost specificity with :not(#ecmd_none) so our !important beats Plasmic multi-class .__wab_flex-container > * !important rules
     const directFlexSel = baseTokens.map((s) => {
-      const b = s + ":not(#ecmd_none)";
+      const b = s;
       return b + ", " + b + " > .__wab_flex-container, " + b + " > [class*=\"flex-container\"]";
     }).join(", ");
     const wabWrapperFixSel = baseTokens.map((s) => {
-      const b = s + ":not(#ecmd_none)";
+      const b = s;
       return b + " > .__wab_flex-container, " + b + " > [class*=\"flex-container\"]";
     }).join(", ");
     const allStackChildrenSel = baseTokens.map((s) => {
-      const b = s + ":not(#ecmd_none)";
+      const b = s;
       return b + " > :not(.__wab_flex-container), " + b + " > .__wab_flex-container > *, " + b + " > [class*=\"flex-container\"] > *";
     }).join(", ");
     rules.push(directFlexSel + " { gap: " + rGap + " " + cGap + " !important; row-gap: " + rGap + " !important; column-gap: " + cGap + " !important; --plsmc-rc-col-gap: " + cGap + " !important; }");
@@ -494,7 +499,8 @@ export function makeCssRule(
     rules.push(allStackChildrenSel + " { margin-left: 0 !important; margin-top: 0 !important; }");
   }
   // Clean, zero-collateral Icon Color: ONLY sets CSS `color` (currentColor) on `.theme-icon` or direct `svg.theme-icon`
-  const effIcon = (!isOff("icon") && ico && ico.trim() && ico.trim() !== "transparent") ? ico.trim() : "";
+  const normIco = normCssVal(ico);
+  const effIcon = (!isOff("icon") && normIco && normIco.toLowerCase() !== "transparent") ? normIco : "";
   if (effIcon) {
     const iconColorSel = baseTokens.map((b) =>
       b + " .theme-icon:not([data-ecmd-img-group]):not([data-ecmd-svg-swapped=\"true\"]), " +
@@ -780,12 +786,12 @@ export function makeCssRule(
     }
 
     if (fluidDecls.length) {
-      rules.push(fullSel + " { " + fluidDecls.join(" ") + " }");
+      rules.push(boostedFullSel + " { " + fluidDecls.join(" ") + " }");
     }
     if (clampGap) {
       const fluidFlexSel = baseTokens
         .map((s) => {
-          const b = s + ":not(#ecmd_none)";
+          const b = s;
           return b + ", " + b + " > .__wab_flex-container, " + b + " > [class*=\"flex-container\"]";
         })
         .join(", ");
@@ -805,7 +811,7 @@ export function makeCssRule(
     if (fluidCfg.stackOnMobile) {
       const stackSel = baseTokens
         .map((s) => {
-          const b = s + ":not(#ecmd_none)";
+          const b = s;
           return b + ", " + b + " > .__wab_flex-container, " + b + " > [class*=\"flex-container\"]";
         })
         .join(", ");

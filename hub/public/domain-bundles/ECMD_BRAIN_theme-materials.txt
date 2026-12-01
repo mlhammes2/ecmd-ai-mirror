@@ -1,5 +1,5 @@
 ECMD DOMAIN BRAIN BUNDLE: theme-materials — Site Themes, Groups Inspector, Tokens & Brushed Metal Engine
-Updated: 2026-12-01T01:51:22.036Z
+Updated: 2026-12-01T02:16:58.372Z
 Mapped Supabase Tables: ecmd_site_blueprints, ecmd_wix_site_buttons
 
 ==================== FILE: src/components/EcmdAttributeProfilesModal.tsx (871L) ====================
@@ -3052,6 +3052,7 @@ export interface DynamicGroupItem extends ThemeTextShadowConfig {
   enabled: boolean;
   name: string;
   selector: string;
+  category?: string;
   pinned?: boolean | undefined;
   breakpointTarget?: ThemeGroupBreakpointTarget | undefined;
   fluidScale?: GroupFluidScaleConfig | undefined;
@@ -4052,6 +4053,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
   const [newGroupProfileId, setNewGroupProfileId] = useState<string>(() => loadAttributeProfilesStore().defaultProfileId);
   const [multiProfileId, setMultiProfileId] = useState<string>("");
   const [groupSearch, setGroupSearch] = useState<string>("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("__all__");
   const [groupSortBy, setGroupSortBy] = useState<ThemeListSortMode>(() => normalizeSortMode(savedInit?.groupSortBy));
   const [focusedRenameId, setFocusedRenameId] = useState<number | null>(null);
   const [frozenOrderIds, setFrozenOrderIds] = useState<number[] | null>(null);
@@ -4455,6 +4457,11 @@ export function EcmdDynamicGroupManagerControl(props: any) {
     tokensMap: designTokens,
     frozenOrderIds: focusedRenameId !== null ? frozenOrderIds || undefined : undefined,
     focusedRenameId
+  }).filter((g) => {
+    const _gCat = String(g.category || "").trim();
+    if (categoryFilter === "__uncategorized__") return !_gCat;
+    if (categoryFilter !== "__all__") return _gCat.toLowerCase() === categoryFilter.toLowerCase();
+    return true;
   });
 
   // Auto-expand when selectedId changes externally or via dropdown, and scroll/focus newly created group
@@ -6785,7 +6792,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               type="button"
               aria-label="Clear groups search"
               data-ecmd-groups-search-clear="true"
-              onClick={() => setGroupSearch("")}
+              onClick={() => { setGroupSearch(""); setCategoryFilter("__all__"); }}
               title="Clear search"
               style={{
                 position: "absolute",
@@ -6853,6 +6860,101 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               );
             })}
           </div>
+          {(() => {
+            const catCounts = new Map<string, { label: string; count: number }>();
+            let uncatCount = 0;
+            enabledGroups.forEach((g: any) => {
+              const c = String(g?.category || "").trim();
+              if (!c) {
+                uncatCount += 1;
+              } else {
+                const k = c.toLowerCase();
+                const prev = catCounts.get(k);
+                if (prev) prev.count += 1;
+                else catCounts.set(k, { label: c, count: 1 });
+              }
+            });
+            const catList = Array.from(catCounts.values()).sort((a, b) => a.label.localeCompare(b.label));
+            return (
+              <>
+                <datalist id="ecmd-group-category-suggestions">
+                  {catList.map((c) => (
+                    <option key={c.label} value={c.label} />
+                  ))}
+                </datalist>
+                <div
+                  data-ecmd-category-filter-bar="true"
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    gap: "4px",
+                    paddingTop: "2px",
+                  }}
+                >
+                  <button
+                    type="button"
+                    data-ecmd-category-pill="__all__"
+                    onClick={() => setCategoryFilter("__all__")}
+                    style={{
+                      padding: "2px 7px",
+                      borderRadius: "999px",
+                      fontSize: "10px",
+                      fontWeight: categoryFilter === "__all__" ? 700 : 600,
+                      border: categoryFilter === "__all__" ? "1px solid #0D9488" : "1px solid #CBD5E1",
+                      background: categoryFilter === "__all__" ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                      color: categoryFilter === "__all__" ? "#0F766E" : "#475569",
+                      cursor: "pointer",
+                    }}
+                  >
+                    All ({enabledGroups.length})
+                  </button>
+                  {catList.map((c) => {
+                    const isAct = categoryFilter.toLowerCase() === c.label.toLowerCase();
+                    return (
+                      <button
+                        key={c.label}
+                        type="button"
+                        data-ecmd-category-pill={c.label}
+                        onClick={() => setCategoryFilter(isAct ? "__all__" : c.label)}
+                        style={{
+                          padding: "2px 7px",
+                          borderRadius: "999px",
+                          fontSize: "10px",
+                          fontWeight: isAct ? 700 : 600,
+                          border: isAct ? "1px solid #0D9488" : "1px solid #CBD5E1",
+                          background: isAct ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                          color: isAct ? "#0F766E" : "#475569",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {c.label} ({c.count})
+                      </button>
+                    );
+                  })}
+                  {catList.length > 0 && uncatCount > 0 && (
+                    <button
+                      type="button"
+                      data-ecmd-category-pill="__uncategorized__"
+                      onClick={() => setCategoryFilter(categoryFilter === "__uncategorized__" ? "__all__" : "__uncategorized__")}
+                      style={{
+                        padding: "2px 7px",
+                        borderRadius: "999px",
+                        fontSize: "10px",
+                        fontWeight: categoryFilter === "__uncategorized__" ? 700 : 600,
+                        border: categoryFilter === "__uncategorized__" ? "1px solid #0D9488" : "1px solid #CBD5E1",
+                        background: categoryFilter === "__uncategorized__" ? "rgba(13, 148, 136, 0.14)" : "#FFFFFF",
+                        color: categoryFilter === "__uncategorized__" ? "#0F766E" : "#64748B",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Uncategorized ({uncatCount})
+                    </button>
+                  )}
+                </div>
+              </>
+            );
+          })()}
           {!isMultiMode && enabledGroups.length > 0 && (
             <div style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
               <button
@@ -7783,7 +7885,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
               <button
                 type="button"
                 data-ecmd-groups-clear-search-empty="true"
-                onClick={() => setGroupSearch("")}
+                onClick={() => { setGroupSearch(""); setCategoryFilter("__all__"); }}
                 style={{
                   border: "1px solid #0D9488",
                   background: "rgba(13, 148, 136, 0.12)",
@@ -8037,7 +8139,31 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   : "";
               const canQuickDelGroupProfile = Boolean(selectedGroupProfileId) && attrStore.profiles.length > 1;
               return (
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+                <>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
+                    <span style={{ fontSize: "10.5px", fontWeight: 600, color: "#475569", minWidth: "74px" }}>Category</span>
+                    <input
+                      type="text"
+                      list="ecmd-group-category-suggestions"
+                      data-ecmd-group-category-input={String(singleGroup.id)}
+                      value={String((singleGroup as any).category || "")}
+                      placeholder="e.g. Buttons, Text, Modals..."
+                      onChange={(e) => updateSingleGroup(singleGroup.id, { category: e.target.value } as any)}
+                      onKeyDown={(e) => e.stopPropagation()}
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        padding: "3px 7px",
+                        fontSize: "11px",
+                        borderRadius: "6px",
+                        border: "1px solid #CBD5E1",
+                        background: "#FFFFFF",
+                        color: "#0F172A",
+                        outline: "none",
+                      }}
+                    />
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                   <span style={{ fontSize: "11.5px", color: "#334155", fontWeight: 500, width: "92px", flexShrink: 0 }}>Attr Profile</span>
                   <select
                     aria-label="Apply Attribute Profile"
@@ -8082,6 +8208,7 @@ export function EcmdDynamicGroupManagerControl(props: any) {
                   >
                     </button>
                 </div>
+                  </>
               );
             })()}
 
@@ -16157,7 +16284,7 @@ export function EcmdTextShadowControl({
 }
 
 
-==================== FILE: src/components/EcmdThemeGroupController.tsx (1566L) ====================
+==================== FILE: src/components/EcmdThemeGroupController.tsx (1572L) ====================
 import { METAL_BUTTON_PROFILE_ID, publishActiveMetalButtonGroups, type ActiveMetalThemeGroupEntry } from "./EcmdMetalButtonThemeGroupSection";
 ﻿import {
   buildInitialGroupsFromProps,

@@ -1165,7 +1165,7 @@ export const RADIAL_ORIGIN_CHIPS: Array<{ value: string; label: string }> = [
 
 function stripCssPropertyWrapper(raw?: string | null): string {
   let s = (raw || "").trim();
-  if (!s) return "";
+  if (!s || /^unset$/i.test(s)) return "";
   s = s.replace(/^background(?:-image)?\s*:\s*/i, "");
   s = s.replace(/;\s*$/, "");
   return s.trim();

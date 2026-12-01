@@ -1,6 +1,6 @@
 {
   "schemaVersion": "ecmd-arch-index-v1",
-  "generatedAt": "2026-12-01T01:51:21.955Z",
+  "generatedAt": "2026-12-01T02:16:58.295Z",
   "scoutUsageHint": "Read #ecmd-architecture-index-json in 0ms on /workflow or /errors to locate exact files/tables by brain, then dump any needed file via: pwsh -File .\\scripts\\ps-scout.ps1 -Files \"<path>\" or -SupabaseTable \"<table>\"",
   "summary": {
     "totalHubFiles": 159,
@@ -552,7 +552,7 @@
         },
         {
           "path": "src/components/EcmdThemeGroupController.tsx",
-          "lines": 1566,
+          "lines": 1572,
           "exports": [
             "buildFluidClampCss",
             "wrapCssWithBreakpointMedia",
