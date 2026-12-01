@@ -1,8 +1,8 @@
 {
-  "refCode": "TURN-118",
+  "refCode": "TURN-119",
   "engine": "ECMD PEN v4.2 (Antigravity agy)",
   "status": "COMPLETE_CLEAN",
-  "updatedAt": "2026-12-01T00:21:22.245Z",
+  "updatedAt": "2026-12-01T00:37:32.950Z",
   "date": "Friday, November 27, 2026",
   "timestamp": "7:51:30 PM",
   "tscClean": true,
@@ -22,7 +22,7 @@
     "src/test/errors-page.test.tsx",
     "vite.config.ts"
   ],
-  "errorsSummary": "0 final compiler errors | TURN-118 (Fix TS2339 font Prop on EcmdAutomotivePaintSurfaceProps & Sync)",
+  "errorsSummary": "0 final compiler errors | TURN-119 (Fix resolvedFontLineHeight Variable Name in EcmdAutomotivePaintSurface.tsx & Sync)",
   "attemptsLog": [
     "[0:43] #35 TOOL run_command",
     "[0:44] #36 TOOL run_command",
