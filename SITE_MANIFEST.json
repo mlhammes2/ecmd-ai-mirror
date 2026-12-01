@@ -3,11 +3,11 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T05:37:45.463Z",
-  "latestTurn": "TURN-133",
+  "generatedAt": "2026-12-01T05:38:46.254Z",
+  "latestTurn": "TURN-134",
   "counts": {
-    "totalFiles": 586,
-    "hubFiles": 440,
+    "totalFiles": 587,
+    "hubFiles": 441,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 13,
@@ -17,7 +17,7 @@
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T05:37:32.894Z",
+    "exportedAt": "2026-12-01T05:38:33.904Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 118,
+        "row_count": 119,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -1010,14 +1010,14 @@
       "section": "hub",
       "path": "hub/package.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/package.json",
-      "sizeBytes": 3256,
+      "sizeBytes": 3364,
       "purpose": "Package manifest & scripts"
     },
     {
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2329,
+      "sizeBytes": 2349,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1346,7 +1346,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 4008,
+      "sizeBytes": 4189,
       "purpose": "JSON data / config"
     },
     {
@@ -2664,6 +2664,13 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_canvas_blueprint_sync.mjs",
       "sizeBytes": 9641,
       "purpose": "exports: BlueprintNode, serializeDomSubtree, captureCanvasBlueprints"
+    },
+    {
+      "section": "hub",
+      "path": "hub/scripts/_wire_caution_bootup.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_wire_caution_bootup.mjs",
+      "sizeBytes": 853,
+      "purpose": "Code module"
     },
     {
       "section": "hub",
@@ -4909,7 +4916,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 511555,
+      "sizeBytes": 512034,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

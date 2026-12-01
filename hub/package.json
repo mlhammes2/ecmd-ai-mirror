@@ -12,7 +12,9 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "caution": "node scripts/ecmd-caution-audit.mjs"
+    "caution": "node scripts/ecmd-caution-audit.mjs",
+    "predev": "node scripts/ecmd-caution-audit.mjs",
+    "prebuild": "node scripts/ecmd-caution-audit.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"
