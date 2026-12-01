@@ -1,7 +1,7 @@
 {
   "projectId": "mrkoQykvpZZfVbEc1yjabw",
   "tokenConfigured": true,
-  "componentsCount": 13,
+  "componentsCount": 14,
   "registeredComponents": [
     {
       "symbol": "EcmdModalShell",
@@ -123,6 +123,15 @@
       "slots": [
         "children"
       ]
+    },
+    {
+      "symbol": "EcmdMsbContainer",
+      "name": "EcmdMsbContainer",
+      "displayName": "Container: Variants",
+      "importPath": "",
+      "slots": [
+        "children"
+      ]
     }
   ],
   "imageGroupClassTokens": {
@@ -133,5 +142,5 @@
   },
   "livePages": [],
   "liveComponents": [],
-  "updatedAt": "2026-12-01T15:37:21.170Z"
+  "updatedAt": "2026-12-01T16:22:01.716Z"
 }
