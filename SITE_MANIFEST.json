@@ -3,21 +3,21 @@
   "branch": "main",
   "rawBaseUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main",
   "manifestUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/SITE_MANIFEST.md",
-  "generatedAt": "2026-12-01T23:54:15.456Z",
-  "latestTurn": "TURN-165",
+  "generatedAt": "2026-12-02T00:14:10.808Z",
+  "latestTurn": "TURN-166",
   "counts": {
-    "totalFiles": 725,
-    "hubFiles": 579,
+    "totalFiles": 893,
+    "hubFiles": 747,
     "runnerFiles": 117,
     "supabaseMirrorFiles": 29,
     "registeredPlasmicComponents": 14,
     "supabasePublicTables": 57,
     "supabaseMirroredTables": 25,
-    "secretsRedacted": 86
+    "secretsRedacted": 87
   },
   "supabase": {
     "projectRef": "lvynkeuceiqxafgpgdvs",
-    "exportedAt": "2026-12-01T23:54:00.349Z",
+    "exportedAt": "2026-12-02T00:13:54.177Z",
     "tables": [
       {
         "table_name": "ecmd_advanced_suggestions",
@@ -165,7 +165,7 @@
       },
       {
         "table_name": "ecmd_pen_turns",
-        "row_count": 150,
+        "row_count": 151,
         "rls_enabled": false,
         "mirrored": true
       },
@@ -695,6 +695,1002 @@
       "purpose": "JSON data / config"
     },
     {
+      "path": "hub/public/wix-legacy-vault/hub__client.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__client.tsx.txt",
+      "sizeBytes": 4216,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__cms-dev-api.d.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__cms-dev-api.d.ts.txt",
+      "sizeBytes": 264,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__booking-hq__index.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__booking-hq__index.ts.txt",
+      "sizeBytes": 1,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__dock__HqDockPrimitives.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__dock__HqDockPrimitives.tsx.txt",
+      "sizeBytes": 7571,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__dock__index.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__dock__index.ts.txt",
+      "sizeBytes": 37,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdArchitectureIndexPanel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdArchitectureIndexPanel.tsx.txt",
+      "sizeBytes": 14607,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAttributeProfilesModal.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAttributeProfilesModal.tsx.txt",
+      "sizeBytes": 30485,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAuthModalController.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAuthModalController.tsx.txt",
+      "sizeBytes": 29519,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintPopupControls.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintPopupControls.tsx.txt",
+      "sizeBytes": 28279,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintSurface.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintSurface.tsx.txt",
+      "sizeBytes": 26867,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintThemeGroupSection.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintThemeGroupSection.tsx.txt",
+      "sizeBytes": 30679,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalButton.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalButton.tsx.txt",
+      "sizeBytes": 598,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalSurface.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalSurface.tsx.txt",
+      "sizeBytes": 33727,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdBrushedSteelButton.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdBrushedSteelButton.tsx.txt",
+      "sizeBytes": 51873,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdDeviceGlobalContext.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdDeviceGlobalContext.tsx.txt",
+      "sizeBytes": 10703,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdDynamicGroupManager.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdDynamicGroupManager.tsx.txt",
+      "sizeBytes": 278533,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdFloatingGroupWindow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdFloatingGroupWindow.tsx.txt",
+      "sizeBytes": 8583,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdHoverTooltip.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdHoverTooltip.tsx.txt",
+      "sizeBytes": 6670,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonPopupControls.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonPopupControls.tsx.txt",
+      "sizeBytes": 71045,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonThemeGroupSection.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonThemeGroupSection.tsx.txt",
+      "sizeBytes": 59299,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdModalShell.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdModalShell.tsx.txt",
+      "sizeBytes": 22045,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdModalShellPopupControls.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdModalShellPopupControls.tsx.txt",
+      "sizeBytes": 45252,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdMsbContainer.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdMsbContainer.tsx.txt",
+      "sizeBytes": 16618,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdPackagesRepeater.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdPackagesRepeater.tsx.txt",
+      "sizeBytes": 38106,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdPlasmicColorRow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdPlasmicColorRow.tsx.txt",
+      "sizeBytes": 100066,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdPowerShellResultsCard.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdPowerShellResultsCard.tsx.txt",
+      "sizeBytes": 4007,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSideMenuController.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSideMenuController.tsx.txt",
+      "sizeBytes": 25694,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSpacingBoxControl.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSpacingBoxControl.tsx.txt",
+      "sizeBytes": 36658,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdStickTo.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdStickTo.tsx.txt",
+      "sizeBytes": 1834,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdStickToHelperModal.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdStickToHelperModal.tsx.txt",
+      "sizeBytes": 9425,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSupabaseMicroBoxes.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSupabaseMicroBoxes.tsx.txt",
+      "sizeBytes": 17078,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSupabaseVisualPanel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSupabaseVisualPanel.tsx.txt",
+      "sizeBytes": 10266,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdTextShadowControl.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdTextShadowControl.tsx.txt",
+      "sizeBytes": 21698,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeGroupController.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeGroupController.tsx.txt",
+      "sizeBytes": 70510,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeImage.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeImage.tsx.txt",
+      "sizeBytes": 2107,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeImagesTab.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeImagesTab.tsx.txt",
+      "sizeBytes": 69872,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeTokensTab.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeTokensTab.tsx.txt",
+      "sizeBytes": 47098,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdTokenBindingBar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdTokenBindingBar.tsx.txt",
+      "sizeBytes": 17021,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdVehicleDropdown.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdVehicleDropdown.tsx.txt",
+      "sizeBytes": 11885,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdWorkflowTwoWindowCard.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdWorkflowTwoWindowCard.tsx.txt",
+      "sizeBytes": 6506,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__layout__AppHeader.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__layout__AppHeader.tsx.txt",
+      "sizeBytes": 11449,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__layout__nav-links.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__layout__nav-links.ts.txt",
+      "sizeBytes": 222,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__layout__PageShell.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__layout__PageShell.tsx.txt",
+      "sizeBytes": 895,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__PsErrorsOnlyBox.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__PsErrorsOnlyBox.tsx.txt",
+      "sizeBytes": 4650,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__PsOnlyOutputPanel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__PsOnlyOutputPanel.tsx.txt",
+      "sizeBytes": 7417,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__accordion.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__accordion.tsx.txt",
+      "sizeBytes": 2066,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__alert-dialog.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__alert-dialog.tsx.txt",
+      "sizeBytes": 4298,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__alert.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__alert.tsx.txt",
+      "sizeBytes": 1638,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__aspect-ratio.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__aspect-ratio.tsx.txt",
+      "sizeBytes": 148,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__avatar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__avatar.tsx.txt",
+      "sizeBytes": 1460,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__badge.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__badge.tsx.txt",
+      "sizeBytes": 1155,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__breadcrumb.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__breadcrumb.tsx.txt",
+      "sizeBytes": 2850,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__button.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__button.tsx.txt",
+      "sizeBytes": 1943,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__calendar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__calendar.tsx.txt",
+      "sizeBytes": 7403,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__card.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__card.tsx.txt",
+      "sizeBytes": 1872,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__carousel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__carousel.tsx.txt",
+      "sizeBytes": 6440,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__chart.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__chart.tsx.txt",
+      "sizeBytes": 10901,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__checkbox.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__checkbox.tsx.txt",
+      "sizeBytes": 1069,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__collapsible.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__collapsible.tsx.txt",
+      "sizeBytes": 346,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__command.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__command.tsx.txt",
+      "sizeBytes": 5019,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__context-menu.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__context-menu.tsx.txt",
+      "sizeBytes": 7546,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__dialog.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__dialog.tsx.txt",
+      "sizeBytes": 3752,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__drawer.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__drawer.tsx.txt",
+      "sizeBytes": 3071,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__dropdown-menu.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__dropdown-menu.tsx.txt",
+      "sizeBytes": 7752,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__form.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__form.tsx.txt",
+      "sizeBytes": 4372,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__hover-card.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__hover-card.tsx.txt",
+      "sizeBytes": 1273,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__input-otp.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__input-otp.tsx.txt",
+      "sizeBytes": 2305,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__input.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__input.tsx.txt",
+      "sizeBytes": 798,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__label.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__label.tsx.txt",
+      "sizeBytes": 737,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__menubar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__menubar.tsx.txt",
+      "sizeBytes": 8743,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__navigation-menu.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__navigation-menu.tsx.txt",
+      "sizeBytes": 5272,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__pagination.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__pagination.tsx.txt",
+      "sizeBytes": 2837,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__popover.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__popover.tsx.txt",
+      "sizeBytes": 1383,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__progress.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__progress.tsx.txt",
+      "sizeBytes": 806,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__radio-group.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__radio-group.tsx.txt",
+      "sizeBytes": 1441,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__resizable.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__resizable.tsx.txt",
+      "sizeBytes": 1589,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__scroll-area.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__scroll-area.tsx.txt",
+      "sizeBytes": 1679,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__select.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__select.tsx.txt",
+      "sizeBytes": 5901,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__separator.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__separator.tsx.txt",
+      "sizeBytes": 747,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__sheet.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__sheet.tsx.txt",
+      "sizeBytes": 4370,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__sidebar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__sidebar.tsx.txt",
+      "sizeBytes": 24719,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__skeleton.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__skeleton.tsx.txt",
+      "sizeBytes": 246,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__slider.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__slider.tsx.txt",
+      "sizeBytes": 1048,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__sonner.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__sonner.tsx.txt",
+      "sizeBytes": 757,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__switch.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__switch.tsx.txt",
+      "sizeBytes": 1183,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__table.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__table.tsx.txt",
+      "sizeBytes": 2914,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__tabs.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__tabs.tsx.txt",
+      "sizeBytes": 1987,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__textarea.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__textarea.tsx.txt",
+      "sizeBytes": 698,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__toggle-group.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__toggle-group.tsx.txt",
+      "sizeBytes": 1809,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__toggle.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__toggle.tsx.txt",
+      "sizeBytes": 1576,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__tooltip.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__tooltip.tsx.txt",
+      "sizeBytes": 1310,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__engines__hqCalendar.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__engines__hqCalendar.ts.txt",
+      "sizeBytes": 2028,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__engines__profileEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__engines__profileEngine.ts.txt",
+      "sizeBytes": 1043,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__engines__stateManager.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__engines__stateManager.ts.txt",
+      "sizeBytes": 1816,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__hooks__use-mobile.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__hooks__use-mobile.tsx.txt",
+      "sizeBytes": 595,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__integrations__supabase__client.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__integrations__supabase__client.ts.txt",
+      "sizeBytes": 2335,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdBootPrompt.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdBootPrompt.ts.txt",
+      "sizeBytes": 10766,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdCanvasBlueprintCapture.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdCanvasBlueprintCapture.ts.txt",
+      "sizeBytes": 3722,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdDiagnosticsStore.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdDiagnosticsStore.ts.txt",
+      "sizeBytes": 21303,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdLiveComponentTelemetry.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdLiveComponentTelemetry.ts.txt",
+      "sizeBytes": 37816,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdPackageMatcher.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdPackageMatcher.ts.txt",
+      "sizeBytes": 19551,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngine.ts.txt",
+      "sizeBytes": 1141,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngineDom.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngineDom.ts.txt",
+      "sizeBytes": 29778,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdRootSizing.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdRootSizing.ts.txt",
+      "sizeBytes": 4017,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdRuntimeBoot.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdRuntimeBoot.ts.txt",
+      "sizeBytes": 1691,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdServicePackagesCsvLoader.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdServicePackagesCsvLoader.ts.txt",
+      "sizeBytes": 7161,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdStickTo.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdStickTo.ts.txt",
+      "sizeBytes": 12667,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdThemeEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdThemeEngine.ts.txt",
+      "sizeBytes": 143085,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdWhatsIncludedEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdWhatsIncludedEngine.ts.txt",
+      "sizeBytes": 28664,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdWixRouterMap.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdWixRouterMap.ts.txt",
+      "sizeBytes": 7989,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__error-capture.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__error-capture.ts.txt",
+      "sizeBytes": 2979,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__error-page.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__error-page.ts.txt",
+      "sizeBytes": 1401,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__lovable-error-reporting.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__lovable-error-reporting.ts.txt",
+      "sizeBytes": 2289,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__mediaCms.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__mediaCms.ts.txt",
+      "sizeBytes": 996,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__useEcmdBreakpoint.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__useEcmdBreakpoint.ts.txt",
+      "sizeBytes": 10931,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__lib__utils.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__utils.ts.txt",
+      "sizeBytes": 175,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__CmsStudio.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__CmsStudio.tsx.txt",
+      "sizeBytes": 100687,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__ecmd-brain.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__ecmd-brain.tsx.txt",
+      "sizeBytes": 1154,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__EcmdBrainLive.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__EcmdBrainLive.tsx.txt",
+      "sizeBytes": 1154,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__Errors.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__Errors.tsx.txt",
+      "sizeBytes": 11724,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__Homepage.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__Homepage.tsx.txt",
+      "sizeBytes": 3606,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__PlasmicHost.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__PlasmicHost.tsx.txt",
+      "sizeBytes": 446,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__SecurityPage.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__SecurityPage.tsx.txt",
+      "sizeBytes": 28325,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__pages__Workflow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__Workflow.tsx.txt",
+      "sizeBytes": 24062,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__plasmic-init.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__plasmic-init.ts.txt",
+      "sizeBytes": 76814,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__router.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__router.tsx.txt",
+      "sizeBytes": 631,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes____root.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes____root.tsx.txt",
+      "sizeBytes": 11563,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes__cms.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__cms.tsx.txt",
+      "sizeBytes": 178,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes__errors.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__errors.tsx.txt",
+      "sizeBytes": 371,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes__index.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__index.tsx.txt",
+      "sizeBytes": 178,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes__plasmic-host.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__plasmic-host.tsx.txt",
+      "sizeBytes": 1050,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes__security.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__security.tsx.txt",
+      "sizeBytes": 192,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routes__workflow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__workflow.tsx.txt",
+      "sizeBytes": 383,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__routeTree.gen.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routeTree.gen.ts.txt",
+      "sizeBytes": 4833,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__server.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__server.ts.txt",
+      "sizeBytes": 2324,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__start.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__start.ts.txt",
+      "sizeBytes": 1484,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__styles__ecmd-100dvh-layout.css.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__styles__ecmd-100dvh-layout.css.txt",
+      "sizeBytes": 1003,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__styles__ecmd-brushed-steel-button.css.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__styles__ecmd-brushed-steel-button.css.txt",
+      "sizeBytes": 7189,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__styles.css.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__styles.css.txt",
+      "sizeBytes": 6849,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__telemetryData.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__telemetryData.ts.txt",
+      "sizeBytes": 124,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__alloy-metal-button.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__alloy-metal-button.test.tsx.txt",
+      "sizeBytes": 3368,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__app-routing.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__app-routing.test.tsx.txt",
+      "sizeBytes": 1355,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__automotive-paint-surface.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__automotive-paint-surface.test.tsx.txt",
+      "sizeBytes": 3087,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__brushed-metal-surface-alloy.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__brushed-metal-surface-alloy.test.tsx.txt",
+      "sizeBytes": 4057,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__duplicate-trigger-audit.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__duplicate-trigger-audit.test.ts.txt",
+      "sizeBytes": 608,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__ecmd-telemetry-breakpoint.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__ecmd-telemetry-breakpoint.test.tsx.txt",
+      "sizeBytes": 19964,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__errors-page.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__errors-page.test.tsx.txt",
+      "sizeBytes": 21815,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__media-cms.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__media-cms.test.ts.txt",
+      "sizeBytes": 1875,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__packages-matrix-engine.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__packages-matrix-engine.test.tsx.txt",
+      "sizeBytes": 9025,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__packages-repeater.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__packages-repeater.test.tsx.txt",
+      "sizeBytes": 8461,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__plasmic-controllers.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__plasmic-controllers.test.tsx.txt",
+      "sizeBytes": 52164,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__plasmic-host-boot.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__plasmic-host-boot.test.tsx.txt",
+      "sizeBytes": 16872,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__plasmic-init-styles.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__plasmic-init-styles.test.ts.txt",
+      "sizeBytes": 9164,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__setup.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__setup.ts.txt",
+      "sizeBytes": 1621,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__side-menu.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__side-menu.test.tsx.txt",
+      "sizeBytes": 4948,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__supabase-visual-panel.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__supabase-visual-panel.test.tsx.txt",
+      "sizeBytes": 691,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-border-controls.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-border-controls.test.tsx.txt",
+      "sizeBytes": 12835,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-copy-attributes.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-copy-attributes.test.tsx.txt",
+      "sizeBytes": 20814,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-design-tokens.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-design-tokens.test.tsx.txt",
+      "sizeBytes": 15541,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-gradient-studio.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-gradient-studio.test.tsx.txt",
+      "sizeBytes": 11748,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-image-groups.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-image-groups.test.tsx.txt",
+      "sizeBytes": 12799,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-live-state-preview.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-live-state-preview.test.tsx.txt",
+      "sizeBytes": 11804,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-scale-navigation.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-scale-navigation.test.tsx.txt",
+      "sizeBytes": 12455,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-text-shadow.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-text-shadow.test.tsx.txt",
+      "sizeBytes": 14172,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__test__wix-vault.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__wix-vault.test.ts.txt",
+      "sizeBytes": 1645,
+      "purpose": "Text/config file"
+    },
+    {
+      "path": "hub/public/wix-legacy-vault/hub__utils__ecmdDeviceEnv.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__utils__ecmdDeviceEnv.ts.txt",
+      "sizeBytes": 4612,
+      "purpose": "Text/config file"
+    },
+    {
       "path": "hub/public/wix-legacy-vault/table__ecmd_brain.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_brain.json",
       "sizeBytes": 690955,
@@ -703,7 +1699,7 @@
     {
       "path": "hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
-      "sizeBytes": 526559,
+      "sizeBytes": 527041,
       "purpose": "JSON data / config"
     },
     {
@@ -1593,14 +2589,14 @@
       "section": "hub",
       "path": "hub/public/ai-pinned-focus.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-pinned-focus.json",
-      "sizeBytes": 51,
+      "sizeBytes": 44110,
       "purpose": "JSON data / config"
     },
     {
       "section": "hub",
       "path": "hub/public/ai-telemetry.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/ai-telemetry.json",
-      "sizeBytes": 2352,
+      "sizeBytes": 2331,
       "purpose": "ECMD PEN live turn telemetry"
     },
     {
@@ -1929,7 +2925,7 @@
       "section": "hub",
       "path": "hub/public/powershell-results.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/powershell-results.json",
-      "sizeBytes": 1821,
+      "sizeBytes": 1389,
       "purpose": "JSON data / config"
     },
     {
@@ -1957,7 +2953,7 @@
       "section": "hub",
       "path": "hub/public/supabase-micro-vault.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/supabase-micro-vault.json",
-      "sizeBytes": 329254,
+      "sizeBytes": 442591,
       "purpose": "JSON data / config"
     },
     {
@@ -1966,6 +2962,1168 @@
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-element-index.json",
       "sizeBytes": 39208,
       "purpose": "JSON data / config"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__client.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__client.tsx.txt",
+      "sizeBytes": 4216,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__cms-dev-api.d.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__cms-dev-api.d.ts.txt",
+      "sizeBytes": 264,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__booking-hq__index.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__booking-hq__index.ts.txt",
+      "sizeBytes": 1,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__dock__HqDockPrimitives.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__dock__HqDockPrimitives.tsx.txt",
+      "sizeBytes": 7571,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__dock__index.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__dock__index.ts.txt",
+      "sizeBytes": 37,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdArchitectureIndexPanel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdArchitectureIndexPanel.tsx.txt",
+      "sizeBytes": 14607,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAttributeProfilesModal.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAttributeProfilesModal.tsx.txt",
+      "sizeBytes": 30485,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAuthModalController.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAuthModalController.tsx.txt",
+      "sizeBytes": 29519,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintPopupControls.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintPopupControls.tsx.txt",
+      "sizeBytes": 28279,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintSurface.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintSurface.tsx.txt",
+      "sizeBytes": 26867,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintThemeGroupSection.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdAutomotivePaintThemeGroupSection.tsx.txt",
+      "sizeBytes": 30679,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalButton.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalButton.tsx.txt",
+      "sizeBytes": 598,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalSurface.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdBrushedMetalSurface.tsx.txt",
+      "sizeBytes": 33727,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdBrushedSteelButton.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdBrushedSteelButton.tsx.txt",
+      "sizeBytes": 51873,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdDeviceGlobalContext.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdDeviceGlobalContext.tsx.txt",
+      "sizeBytes": 10703,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdDynamicGroupManager.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdDynamicGroupManager.tsx.txt",
+      "sizeBytes": 278533,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdFloatingGroupWindow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdFloatingGroupWindow.tsx.txt",
+      "sizeBytes": 8583,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdHoverTooltip.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdHoverTooltip.tsx.txt",
+      "sizeBytes": 6670,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonPopupControls.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonPopupControls.tsx.txt",
+      "sizeBytes": 71045,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonThemeGroupSection.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdMetalButtonThemeGroupSection.tsx.txt",
+      "sizeBytes": 59299,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdModalShell.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdModalShell.tsx.txt",
+      "sizeBytes": 22045,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdModalShellPopupControls.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdModalShellPopupControls.tsx.txt",
+      "sizeBytes": 45252,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdMsbContainer.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdMsbContainer.tsx.txt",
+      "sizeBytes": 16618,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdPackagesRepeater.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdPackagesRepeater.tsx.txt",
+      "sizeBytes": 38106,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdPlasmicColorRow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdPlasmicColorRow.tsx.txt",
+      "sizeBytes": 100066,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdPowerShellResultsCard.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdPowerShellResultsCard.tsx.txt",
+      "sizeBytes": 4007,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSideMenuController.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSideMenuController.tsx.txt",
+      "sizeBytes": 25694,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSpacingBoxControl.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSpacingBoxControl.tsx.txt",
+      "sizeBytes": 36658,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdStickTo.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdStickTo.tsx.txt",
+      "sizeBytes": 1834,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdStickToHelperModal.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdStickToHelperModal.tsx.txt",
+      "sizeBytes": 9425,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSupabaseMicroBoxes.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSupabaseMicroBoxes.tsx.txt",
+      "sizeBytes": 17078,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdSupabaseVisualPanel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdSupabaseVisualPanel.tsx.txt",
+      "sizeBytes": 10266,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdTextShadowControl.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdTextShadowControl.tsx.txt",
+      "sizeBytes": 21698,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeGroupController.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeGroupController.tsx.txt",
+      "sizeBytes": 70510,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeImage.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeImage.tsx.txt",
+      "sizeBytes": 2107,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeImagesTab.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeImagesTab.tsx.txt",
+      "sizeBytes": 69872,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdThemeTokensTab.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdThemeTokensTab.tsx.txt",
+      "sizeBytes": 47098,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdTokenBindingBar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdTokenBindingBar.tsx.txt",
+      "sizeBytes": 17021,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdVehicleDropdown.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdVehicleDropdown.tsx.txt",
+      "sizeBytes": 11885,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__EcmdWorkflowTwoWindowCard.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__EcmdWorkflowTwoWindowCard.tsx.txt",
+      "sizeBytes": 6506,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__layout__AppHeader.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__layout__AppHeader.tsx.txt",
+      "sizeBytes": 11449,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__layout__nav-links.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__layout__nav-links.ts.txt",
+      "sizeBytes": 222,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__layout__PageShell.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__layout__PageShell.tsx.txt",
+      "sizeBytes": 895,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__PsErrorsOnlyBox.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__PsErrorsOnlyBox.tsx.txt",
+      "sizeBytes": 4650,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__PsOnlyOutputPanel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__PsOnlyOutputPanel.tsx.txt",
+      "sizeBytes": 7417,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__accordion.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__accordion.tsx.txt",
+      "sizeBytes": 2066,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__alert-dialog.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__alert-dialog.tsx.txt",
+      "sizeBytes": 4298,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__alert.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__alert.tsx.txt",
+      "sizeBytes": 1638,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__aspect-ratio.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__aspect-ratio.tsx.txt",
+      "sizeBytes": 148,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__avatar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__avatar.tsx.txt",
+      "sizeBytes": 1460,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__badge.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__badge.tsx.txt",
+      "sizeBytes": 1155,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__breadcrumb.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__breadcrumb.tsx.txt",
+      "sizeBytes": 2850,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__button.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__button.tsx.txt",
+      "sizeBytes": 1943,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__calendar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__calendar.tsx.txt",
+      "sizeBytes": 7403,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__card.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__card.tsx.txt",
+      "sizeBytes": 1872,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__carousel.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__carousel.tsx.txt",
+      "sizeBytes": 6440,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__chart.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__chart.tsx.txt",
+      "sizeBytes": 10901,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__checkbox.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__checkbox.tsx.txt",
+      "sizeBytes": 1069,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__collapsible.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__collapsible.tsx.txt",
+      "sizeBytes": 346,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__command.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__command.tsx.txt",
+      "sizeBytes": 5019,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__context-menu.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__context-menu.tsx.txt",
+      "sizeBytes": 7546,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__dialog.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__dialog.tsx.txt",
+      "sizeBytes": 3752,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__drawer.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__drawer.tsx.txt",
+      "sizeBytes": 3071,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__dropdown-menu.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__dropdown-menu.tsx.txt",
+      "sizeBytes": 7752,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__form.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__form.tsx.txt",
+      "sizeBytes": 4372,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__hover-card.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__hover-card.tsx.txt",
+      "sizeBytes": 1273,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__input-otp.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__input-otp.tsx.txt",
+      "sizeBytes": 2305,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__input.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__input.tsx.txt",
+      "sizeBytes": 798,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__label.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__label.tsx.txt",
+      "sizeBytes": 737,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__menubar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__menubar.tsx.txt",
+      "sizeBytes": 8743,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__navigation-menu.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__navigation-menu.tsx.txt",
+      "sizeBytes": 5272,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__pagination.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__pagination.tsx.txt",
+      "sizeBytes": 2837,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__popover.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__popover.tsx.txt",
+      "sizeBytes": 1383,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__progress.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__progress.tsx.txt",
+      "sizeBytes": 806,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__radio-group.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__radio-group.tsx.txt",
+      "sizeBytes": 1441,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__resizable.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__resizable.tsx.txt",
+      "sizeBytes": 1589,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__scroll-area.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__scroll-area.tsx.txt",
+      "sizeBytes": 1679,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__select.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__select.tsx.txt",
+      "sizeBytes": 5901,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__separator.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__separator.tsx.txt",
+      "sizeBytes": 747,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__sheet.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__sheet.tsx.txt",
+      "sizeBytes": 4370,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__sidebar.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__sidebar.tsx.txt",
+      "sizeBytes": 24719,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__skeleton.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__skeleton.tsx.txt",
+      "sizeBytes": 246,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__slider.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__slider.tsx.txt",
+      "sizeBytes": 1048,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__sonner.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__sonner.tsx.txt",
+      "sizeBytes": 757,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__switch.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__switch.tsx.txt",
+      "sizeBytes": 1183,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__table.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__table.tsx.txt",
+      "sizeBytes": 2914,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__tabs.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__tabs.tsx.txt",
+      "sizeBytes": 1987,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__textarea.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__textarea.tsx.txt",
+      "sizeBytes": 698,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__toggle-group.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__toggle-group.tsx.txt",
+      "sizeBytes": 1809,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__toggle.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__toggle.tsx.txt",
+      "sizeBytes": 1576,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__components__ui__tooltip.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__components__ui__tooltip.tsx.txt",
+      "sizeBytes": 1310,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__engines__hqCalendar.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__engines__hqCalendar.ts.txt",
+      "sizeBytes": 2028,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__engines__profileEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__engines__profileEngine.ts.txt",
+      "sizeBytes": 1043,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__engines__stateManager.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__engines__stateManager.ts.txt",
+      "sizeBytes": 1816,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__hooks__use-mobile.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__hooks__use-mobile.tsx.txt",
+      "sizeBytes": 595,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__integrations__supabase__client.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__integrations__supabase__client.ts.txt",
+      "sizeBytes": 2335,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdBootPrompt.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdBootPrompt.ts.txt",
+      "sizeBytes": 10766,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdCanvasBlueprintCapture.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdCanvasBlueprintCapture.ts.txt",
+      "sizeBytes": 3722,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdDiagnosticsStore.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdDiagnosticsStore.ts.txt",
+      "sizeBytes": 21303,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdLiveComponentTelemetry.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdLiveComponentTelemetry.ts.txt",
+      "sizeBytes": 37816,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdPackageMatcher.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdPackageMatcher.ts.txt",
+      "sizeBytes": 19551,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngine.ts.txt",
+      "sizeBytes": 1141,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngineDom.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdPackagesEngineDom.ts.txt",
+      "sizeBytes": 29778,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdRootSizing.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdRootSizing.ts.txt",
+      "sizeBytes": 4017,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdRuntimeBoot.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdRuntimeBoot.ts.txt",
+      "sizeBytes": 1691,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdServicePackagesCsvLoader.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdServicePackagesCsvLoader.ts.txt",
+      "sizeBytes": 7161,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdStickTo.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdStickTo.ts.txt",
+      "sizeBytes": 12667,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdThemeEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdThemeEngine.ts.txt",
+      "sizeBytes": 143085,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdWhatsIncludedEngine.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdWhatsIncludedEngine.ts.txt",
+      "sizeBytes": 28664,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__ecmdWixRouterMap.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__ecmdWixRouterMap.ts.txt",
+      "sizeBytes": 7989,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__error-capture.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__error-capture.ts.txt",
+      "sizeBytes": 2979,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__error-page.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__error-page.ts.txt",
+      "sizeBytes": 1401,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__lovable-error-reporting.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__lovable-error-reporting.ts.txt",
+      "sizeBytes": 2289,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__mediaCms.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__mediaCms.ts.txt",
+      "sizeBytes": 996,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__useEcmdBreakpoint.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__useEcmdBreakpoint.ts.txt",
+      "sizeBytes": 10931,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__lib__utils.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__lib__utils.ts.txt",
+      "sizeBytes": 175,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__CmsStudio.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__CmsStudio.tsx.txt",
+      "sizeBytes": 100687,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__ecmd-brain.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__ecmd-brain.tsx.txt",
+      "sizeBytes": 1154,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__EcmdBrainLive.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__EcmdBrainLive.tsx.txt",
+      "sizeBytes": 1154,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__Errors.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__Errors.tsx.txt",
+      "sizeBytes": 11724,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__Homepage.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__Homepage.tsx.txt",
+      "sizeBytes": 3606,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__PlasmicHost.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__PlasmicHost.tsx.txt",
+      "sizeBytes": 446,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__SecurityPage.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__SecurityPage.tsx.txt",
+      "sizeBytes": 28325,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__pages__Workflow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__pages__Workflow.tsx.txt",
+      "sizeBytes": 24062,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__plasmic-init.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__plasmic-init.ts.txt",
+      "sizeBytes": 76814,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__router.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__router.tsx.txt",
+      "sizeBytes": 631,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes____root.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes____root.tsx.txt",
+      "sizeBytes": 11563,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes__cms.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__cms.tsx.txt",
+      "sizeBytes": 178,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes__errors.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__errors.tsx.txt",
+      "sizeBytes": 371,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes__index.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__index.tsx.txt",
+      "sizeBytes": 178,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes__plasmic-host.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__plasmic-host.tsx.txt",
+      "sizeBytes": 1050,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes__security.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__security.tsx.txt",
+      "sizeBytes": 192,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routes__workflow.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routes__workflow.tsx.txt",
+      "sizeBytes": 383,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__routeTree.gen.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__routeTree.gen.ts.txt",
+      "sizeBytes": 4833,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__server.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__server.ts.txt",
+      "sizeBytes": 2324,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__start.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__start.ts.txt",
+      "sizeBytes": 1484,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__styles__ecmd-100dvh-layout.css.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__styles__ecmd-100dvh-layout.css.txt",
+      "sizeBytes": 1003,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__styles__ecmd-brushed-steel-button.css.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__styles__ecmd-brushed-steel-button.css.txt",
+      "sizeBytes": 7189,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__styles.css.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__styles.css.txt",
+      "sizeBytes": 6849,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__telemetryData.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__telemetryData.ts.txt",
+      "sizeBytes": 124,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__alloy-metal-button.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__alloy-metal-button.test.tsx.txt",
+      "sizeBytes": 3368,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__app-routing.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__app-routing.test.tsx.txt",
+      "sizeBytes": 1355,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__automotive-paint-surface.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__automotive-paint-surface.test.tsx.txt",
+      "sizeBytes": 3087,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__brushed-metal-surface-alloy.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__brushed-metal-surface-alloy.test.tsx.txt",
+      "sizeBytes": 4057,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__duplicate-trigger-audit.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__duplicate-trigger-audit.test.ts.txt",
+      "sizeBytes": 608,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__ecmd-telemetry-breakpoint.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__ecmd-telemetry-breakpoint.test.tsx.txt",
+      "sizeBytes": 19964,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__errors-page.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__errors-page.test.tsx.txt",
+      "sizeBytes": 21815,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__media-cms.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__media-cms.test.ts.txt",
+      "sizeBytes": 1875,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__packages-matrix-engine.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__packages-matrix-engine.test.tsx.txt",
+      "sizeBytes": 9025,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__packages-repeater.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__packages-repeater.test.tsx.txt",
+      "sizeBytes": 8461,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__plasmic-controllers.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__plasmic-controllers.test.tsx.txt",
+      "sizeBytes": 52164,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__plasmic-host-boot.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__plasmic-host-boot.test.tsx.txt",
+      "sizeBytes": 16872,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__plasmic-init-styles.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__plasmic-init-styles.test.ts.txt",
+      "sizeBytes": 9164,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__setup.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__setup.ts.txt",
+      "sizeBytes": 1621,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__side-menu.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__side-menu.test.tsx.txt",
+      "sizeBytes": 4948,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__supabase-visual-panel.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__supabase-visual-panel.test.tsx.txt",
+      "sizeBytes": 691,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-border-controls.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-border-controls.test.tsx.txt",
+      "sizeBytes": 12835,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-copy-attributes.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-copy-attributes.test.tsx.txt",
+      "sizeBytes": 20814,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-design-tokens.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-design-tokens.test.tsx.txt",
+      "sizeBytes": 15541,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-gradient-studio.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-gradient-studio.test.tsx.txt",
+      "sizeBytes": 11748,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-image-groups.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-image-groups.test.tsx.txt",
+      "sizeBytes": 12799,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-live-state-preview.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-live-state-preview.test.tsx.txt",
+      "sizeBytes": 11804,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-scale-navigation.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-scale-navigation.test.tsx.txt",
+      "sizeBytes": 12455,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__theme-text-shadow.test.tsx.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__theme-text-shadow.test.tsx.txt",
+      "sizeBytes": 14172,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__test__wix-vault.test.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__test__wix-vault.test.ts.txt",
+      "sizeBytes": 1645,
+      "purpose": "Text/config file"
+    },
+    {
+      "section": "hub",
+      "path": "hub/public/wix-legacy-vault/hub__utils__ecmdDeviceEnv.ts.txt",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/hub__utils__ecmdDeviceEnv.ts.txt",
+      "sizeBytes": 4612,
+      "purpose": "Text/config file"
     },
     {
       "section": "hub",
@@ -1978,7 +4136,7 @@
       "section": "hub",
       "path": "hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/public/wix-legacy-vault/table__ecmd_pen_turns.json",
-      "sizeBytes": 526559,
+      "sizeBytes": 527041,
       "purpose": "JSON data / config"
     },
     {
@@ -3334,6 +5492,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_fix_microboxes_regex.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_microboxes_regex.mjs",
+      "sizeBytes": 864,
+      "purpose": "Code module"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_fix_modal_shell_and_scrap_old_wi.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_fix_modal_shell_and_scrap_old_wi.mjs",
       "sizeBytes": 4190,
@@ -4062,6 +6227,13 @@
     },
     {
       "section": "hub",
+      "path": "hub/scripts/_upgrade_client_pinner_and_workflow.mjs",
+      "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_client_pinner_and_workflow.mjs",
+      "sizeBytes": 29328,
+      "purpose": "exports: EcmdSupabaseMicroBoxes"
+    },
+    {
+      "section": "hub",
       "path": "hub/scripts/_upgrade_cms_excel_studio.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/_upgrade_cms_excel_studio.mjs",
       "sizeBytes": 98253,
@@ -4204,7 +6376,7 @@
       "section": "hub",
       "path": "hub/scripts/ai-pin.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/ai-pin.mjs",
-      "sizeBytes": 3124,
+      "sizeBytes": 3234,
       "purpose": "exports: findMatchingFilesInDir"
     },
     {
@@ -4218,8 +6390,8 @@
       "section": "hub",
       "path": "hub/scripts/build-supabase-micro-vault.mjs",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/scripts/build-supabase-micro-vault.mjs",
-      "sizeBytes": 5504,
-      "purpose": "exports: slimRow, walkRunner"
+      "sizeBytes": 6396,
+      "purpose": "exports: slimRow, walkRunner, walkHubSrc"
     },
     {
       "section": "hub",
@@ -4582,7 +6754,7 @@
       "section": "hub",
       "path": "hub/src/components/EcmdSupabaseMicroBoxes.tsx",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/hub/src/components/EcmdSupabaseMicroBoxes.tsx",
-      "sizeBytes": 12131,
+      "sizeBytes": 17090,
       "purpose": "exports: EcmdSupabaseMicroBoxes"
     },
     {
@@ -6458,7 +8630,7 @@
       "section": "supabase-mirror",
       "path": "supabase-mirror/tables/ecmd_pen_turns.json",
       "rawUrl": "https://raw.githubusercontent.com/mlhammes2/ecmd-ai-mirror/main/supabase-mirror/tables/ecmd_pen_turns.json",
-      "sizeBytes": 527041,
+      "sizeBytes": 527502,
       "purpose": "Supabase public.ecmd_pen_turns table snapshot (scrubbed)"
     },
     {

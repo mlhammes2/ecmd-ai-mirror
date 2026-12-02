@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 interface OnDemandItem {
   label: string;
+  refKey?: string;
   url: string;
 }
 
@@ -9,6 +10,14 @@ interface PinnedItem {
   ref: string;
   chars: number;
   content: string;
+}
+
+interface ElementIndexPayload {
+  totalElements?: number;
+  totalStates?: number;
+  totalFilesIndexed?: number;
+  elements?: Record<string, string[]>;
+  states?: Record<string, string[]>;
 }
 
 interface MicroVaultPayload {
@@ -20,24 +29,26 @@ interface MicroVaultPayload {
 }
 
 const BRAIN_BUNDLES: OnDemandItem[] = [
-  { label: "[Brain] packages-catalog", url: "/domain-bundles/ECMD_BRAIN_packages-catalog.txt" },
-  { label: "[Brain] navigation-layout", url: "/domain-bundles/ECMD_BRAIN_navigation-layout.txt" },
-  { label: "[Brain] theme-materials", url: "/domain-bundles/ECMD_BRAIN_theme-materials.txt" },
-  { label: "[Brain] calendar-booking", url: "/domain-bundles/ECMD_BRAIN_calendar-booking.txt" },
-  { label: "[Brain] checkout-payments", url: "/domain-bundles/ECMD_BRAIN_checkout-payments.txt" },
-  { label: "[Brain] auth-crm", url: "/domain-bundles/ECMD_BRAIN_auth-crm.txt" },
-  { label: "[Brain] payroll-contractors", url: "/domain-bundles/ECMD_BRAIN_payroll-contractors.txt" },
-  { label: "[Brain] ai-diagnostics", url: "/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt" },
-  { label: "[Brain] core-lib", url: "/domain-bundles/ECMD_BRAIN_core-lib.txt" },
+  { label: "[Brain] packages-catalog", refKey: "brain:packages-catalog", url: "/domain-bundles/ECMD_BRAIN_packages-catalog.txt" },
+  { label: "[Brain] navigation-layout", refKey: "brain:navigation-layout", url: "/domain-bundles/ECMD_BRAIN_navigation-layout.txt" },
+  { label: "[Brain] theme-materials", refKey: "brain:theme-materials", url: "/domain-bundles/ECMD_BRAIN_theme-materials.txt" },
+  { label: "[Brain] calendar-booking", refKey: "brain:calendar-booking", url: "/domain-bundles/ECMD_BRAIN_calendar-booking.txt" },
+  { label: "[Brain] checkout-payments", refKey: "brain:checkout-payments", url: "/domain-bundles/ECMD_BRAIN_checkout-payments.txt" },
+  { label: "[Brain] auth-crm", refKey: "brain:auth-crm", url: "/domain-bundles/ECMD_BRAIN_auth-crm.txt" },
+  { label: "[Brain] payroll-contractors", refKey: "brain:payroll-contractors", url: "/domain-bundles/ECMD_BRAIN_payroll-contractors.txt" },
+  { label: "[Brain] ai-diagnostics", refKey: "brain:ai-diagnostics", url: "/domain-bundles/ECMD_BRAIN_ai-diagnostics.txt" },
+  { label: "[Brain] core-lib", refKey: "brain:core-lib", url: "/domain-bundles/ECMD_BRAIN_core-lib.txt" },
 ];
 
 export function EcmdSupabaseMicroBoxes() {
   const [vault, setVault] = useState<MicroVaultPayload | null>(null);
+  const [elIndex, setElIndex] = useState<ElementIndexPayload | null>(null);
   const [elIndexJson, setElIndexJson] = useState<string>("{}");
-  const [elStats, setElStats] = useState<{ els: number; states: number; files: number }>({ els: 0, states: 0, files: 0 });
   const [pinned, setPinned] = useState<PinnedItem[]>([]);
+  const [pinnedTerms, setPinnedTerms] = useState<string[]>([]);
   const [pinInput, setPinInput] = useState<string>("");
   const [pinBusy, setPinBusy] = useState<boolean>(false);
+  const [pinMsg, setPinMsg] = useState<string>("");
   const [feederUrl, setFeederUrl] = useState<string>("");
   const [feederText, setFeederText] = useState<string>("");
   const [feederFilter, setFeederFilter] = useState<string>("");
@@ -53,7 +64,7 @@ export function EcmdSupabaseMicroBoxes() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) {
-          setElStats({ els: d.totalElements || 0, states: d.totalStates || 0, files: d.totalFilesIndexed || 0 });
+          setElIndex(d);
           setElIndexJson(JSON.stringify(d));
         }
       })
@@ -62,7 +73,10 @@ export function EcmdSupabaseMicroBoxes() {
     fetch("/ai-pinned-focus.json?t=" + t)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d && Array.isArray(d.items)) setPinned(d.items);
+        if (d && Array.isArray(d.items) && d.items.length > 0) {
+          setPinned(d.items);
+          if (Array.isArray(d.query)) setPinnedTerms(d.query);
+        }
       })
       .catch(() => {});
   };
@@ -71,16 +85,86 @@ export function EcmdSupabaseMicroBoxes() {
     refreshAll();
   }, []);
 
-  const triggerPin = async (terms: string[]) => {
-    setPinBusy(true);
-    try {
-      await fetch("/__ecmd_cms_api?action=pin_files", {
+  const allOnDemand = useMemo(
+    () => [...BRAIN_BUNDLES, ...(vault?.onDemandFiles || [])],
+    [vault?.onDemandFiles]
+  );
+
+  // Instant 100% Client-Side Pinning + Table Grid Shifting!
+  const triggerPin = async (rawTerms: string[]) => {
+    const terms = rawTerms.map((s) => s.replace(/^#/, "").trim()).filter(Boolean);
+    if (terms.length === 0) {
+      setPinned([]);
+      setPinnedTerms([]);
+      setPinMsg("");
+      fetch("/__ecmd_cms_api?action=pin_files", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ terms }),
-      });
-      refreshAll();
-    } catch {}
+        body: JSON.stringify({ terms: [] }),
+      }).catch(() => {});
+      return;
+    }
+
+    setPinBusy(true);
+    setPinnedTerms(terms);
+
+    const matchedItems = new Map<string, OnDemandItem>();
+    for (const term of terms) {
+      const qLower = term.toLowerCase();
+
+      // 1. Check exact or case-insensitive #elementId / MSB State hits in element index
+      const exactRefs: string[] = [];
+      if (elIndex?.elements) {
+        for (const [k, refs] of Object.entries(elIndex.elements)) {
+          if (k.toLowerCase() === qLower) exactRefs.push(...refs);
+        }
+      }
+      if (elIndex?.states) {
+        for (const [k, refs] of Object.entries(elIndex.states)) {
+          if (k.toLowerCase() === qLower) exactRefs.push(...refs);
+        }
+      }
+
+      for (const ref of exactRefs) {
+        const hit = allOnDemand.find(
+          (o) => o.refKey === ref || o.label.toLowerCase().includes(ref.replace("wix/", "").replace("hub:src/", "").toLowerCase())
+        );
+        if (hit) matchedItems.set(hit.url, hit);
+      }
+
+      // 2. Match by filename / brain / DB table substring
+      for (const item of allOnDemand) {
+        if (item.label.toLowerCase().includes(qLower) || (item.refKey && item.refKey.toLowerCase().includes(qLower))) {
+          matchedItems.set(item.url, item);
+        }
+      }
+    }
+
+    const loaded: PinnedItem[] = [];
+    const targets = Array.from(matchedItems.values()).slice(0, 12);
+    await Promise.all(
+      targets.map(async (tItem) => {
+        try {
+          const res = await fetch(tItem.url + "?t=" + Date.now());
+          if (res.ok) {
+            const content = await res.text();
+            loaded.push({
+              ref: tItem.label,
+              chars: content.length,
+              content: content.slice(0, 110000),
+            });
+          }
+        } catch {}
+      })
+    );
+
+    setPinned(loaded);
+    const shiftedTablesCount = Object.keys(vault?.tables || {}).filter((tName) =>
+      terms.some((term) => tName.toLowerCase().includes(term.toLowerCase()))
+    ).length;
+    setPinMsg(
+      `Pinned ${loaded.length} source file(s) to top${shiftedTablesCount > 0 ? ` + shifted ${shiftedTablesCount} table box(es) to #1` : ""}!`
+    );
     setPinBusy(false);
   };
 
@@ -96,15 +180,29 @@ export function EcmdSupabaseMicroBoxes() {
       .catch((e) => setFeederText(String(e)));
   };
 
-  const tableEntries = Object.entries(vault?.tables || {});
-  const allOnDemand = [...BRAIN_BUNDLES, ...(vault?.onDemandFiles || [])];
+  // Dynamically reorder Supabase micro-boxes so pinned table matches physically jump to #1!
+  const sortedTableEntries = useMemo(() => {
+    const entries = Object.entries(vault?.tables || {});
+    if (pinnedTerms.length === 0) return entries.map(([tName, rows]) => ({ tName, rows, isPinned: false }));
+    return entries
+      .map(([tName, rows]) => ({
+        tName,
+        rows,
+        isPinned: pinnedTerms.some((term) => tName.toLowerCase().includes(term.toLowerCase())),
+      }))
+      .sort((a, b) => {
+        if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
+        return a.tName.localeCompare(b.tName);
+      });
+  }, [vault?.tables, pinnedTerms]);
+
   const filteredOptions = feederFilter.trim()
     ? allOnDemand.filter((o) => o.label.toLowerCase().includes(feederFilter.trim().toLowerCase()))
     : allOnDemand;
 
   return (
     <section id="ecmd-ai-vault-root" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      {/* POSITION #1: Priority Pinned Files + On-Demand Wix/Brain/Element Feeder */}
+      {/* POSITION #1: Instant Client-Side Priority Pinner + On-Demand Wix/Hub/Brain Feeder */}
       <div
         style={{
           padding: "8px 10px",
@@ -118,18 +216,18 @@ export function EcmdSupabaseMicroBoxes() {
       >
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
           <span style={{ fontSize: 10.5, fontWeight: 800, color: "#5EEAD4" }}>
-            📌 PRIORITY PINNER (Element ID or Filename):
+            📌 PRIORITY PINNER (Element ID, Table, or File):
           </span>
           <input
             type="text"
             value={pinInput}
             onChange={(e) => setPinInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && pinInput.trim()) {
-                void triggerPin(pinInput.trim().split(/[\s,]+/));
+              if (e.key === "Enter") {
+                void triggerPin(pinInput.trim() ? pinInput.trim().split(/[\s,]+/) : []);
               }
             }}
-            placeholder="e.g. packageEditsLightboxState, cartEngine, fileSummary..."
+            placeholder="e.g. whatsIncluded, packageRep, Workflow, cartEngine..."
             style={{
               flex: 1,
               minWidth: 210,
@@ -158,7 +256,7 @@ export function EcmdSupabaseMicroBoxes() {
           >
             {pinBusy ? "Pinning..." : "Pin to Top"}
           </button>
-          {pinned.length > 0 && (
+          {(pinned.length > 0 || pinnedTerms.length > 0) && (
             <button
               type="button"
               onClick={() => {
@@ -172,10 +270,11 @@ export function EcmdSupabaseMicroBoxes() {
                 borderRadius: 5,
                 padding: "4px 8px",
                 fontSize: 11,
+                fontWeight: 700,
                 cursor: "pointer",
               }}
             >
-              Clear ({pinned.length})
+              ✕ Unpin ({pinned.length})
             </button>
           )}
           <input
@@ -197,7 +296,7 @@ export function EcmdSupabaseMicroBoxes() {
             value={feederUrl}
             onChange={(e) => loadFeederTarget(e.target.value)}
             style={{
-              maxWidth: 260,
+              maxWidth: 270,
               background: "#060D14",
               color: "#F8FAFC",
               border: "1px solid #334155",
@@ -224,25 +323,31 @@ export function EcmdSupabaseMicroBoxes() {
           )}
         </div>
 
+        {pinMsg && (
+          <div style={{ fontSize: 11, color: "#6EE7B7", fontWeight: 600 }}>
+            ✓ {pinMsg}
+          </div>
+        )}
+
         {pinned.length > 0 && (
           <pre
             id="ecmd-pinned-focus-box"
             style={{
               margin: 0,
-              maxHeight: 54,
+              maxHeight: 68,
               overflow: "auto",
-              padding: 4,
-              borderRadius: 4,
+              padding: 6,
+              borderRadius: 5,
               background: "#04080F",
               border: "1px solid #10B981",
-              fontSize: 7.5,
-              lineHeight: 1.15,
+              fontSize: 8,
+              lineHeight: 1.2,
               color: "#6EE7B7",
               whiteSpace: "pre-wrap",
-              wordBreak: "break-all",
+              wordBreak: "break-word",
             }}
           >
-            {pinned.map((p) => `=== PINNED FILE: ${p.ref} (${p.chars} chars) ===\n${p.content}`).join("\n\n")}
+            {pinned.map((p) => `=== PINNED SOURCE: ${p.ref} (${p.chars} chars) ===\n${p.content}`).join("\n\n")}
           </pre>
         )}
 
@@ -251,17 +356,17 @@ export function EcmdSupabaseMicroBoxes() {
             id="ecmd-active-brain-source"
             style={{
               margin: 0,
-              maxHeight: 54,
+              maxHeight: 68,
               overflow: "auto",
-              padding: 4,
-              borderRadius: 4,
+              padding: 6,
+              borderRadius: 5,
               background: "#04080F",
               border: "1px solid #38BDF8",
-              fontSize: 7.5,
-              lineHeight: 1.15,
+              fontSize: 8,
+              lineHeight: 1.2,
               color: "#7DD3FC",
               whiteSpace: "pre-wrap",
-              wordBreak: "break-all",
+              wordBreak: "break-word",
             }}
           >
             {feederText}
@@ -269,7 +374,7 @@ export function EcmdSupabaseMicroBoxes() {
         )}
       </div>
 
-      {/* ALL MICRO-SCROLL BOXES (Site-Wide Element Index + 57-Table Schema + Live Supabase Tables) */}
+      {/* ALL MICRO-SCROLL BOXES (Pinned Tables Shift to #1!) */}
       <div
         style={{
           padding: "6px 8px",
@@ -280,7 +385,7 @@ export function EcmdSupabaseMicroBoxes() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
           <span style={{ fontSize: 10, fontWeight: 800, color: "#14B8A6" }}>
-            0ms AI MICRO-VAULT: {elStats.els} WIX/HUB ELEMENTS ({elStats.files} FILES) · {tableEntries.length} SUPABASE TABLES · {vault?.schemaTableCount ?? 57}-TABLE SCHEMA
+            0ms AI MICRO-VAULT: {elIndex?.totalElements ?? 0} WIX/HUB ELEMENTS ({elIndex?.totalFilesIndexed ?? 0} FILES) · {sortedTableEntries.length} SUPABASE TABLES · {vault?.schemaTableCount ?? 57}-TABLE SCHEMA
           </span>
           <button
             type="button"
@@ -292,10 +397,35 @@ export function EcmdSupabaseMicroBoxes() {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(135px, 1fr))", gap: 4 }}>
-          {/* Box 0: Site-Wide Wix + Hub Element-to-File Index */}
+          {/* Pinned Supabase Tables Shift Right Here to Position #1! */}
+          {sortedTableEntries
+            .filter((e) => e.isPinned)
+            .map(({ tName, rows }) => (
+              <div
+                key={tName}
+                style={{
+                  background: "rgba(16, 185, 129, 0.14)",
+                  border: "1.5px solid #10B981",
+                  borderRadius: 4,
+                  padding: 3,
+                }}
+              >
+                <div style={{ fontSize: 8, fontWeight: 800, color: "#6EE7B7", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={tName}>
+                  📌 {tName}
+                </div>
+                <pre
+                  id={`ecmd-micro-table-${tName}`}
+                  style={{ margin: 0, height: 22, overflow: "auto", fontSize: 6.5, lineHeight: 1.1, color: "#A7F3D0", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
+                >
+                  {JSON.stringify(rows)}
+                </pre>
+              </div>
+            ))}
+
+          {/* Site-Wide Wix + Hub Element-to-File Index */}
           <div style={{ background: "#04080F", border: "1px solid #0D9488", borderRadius: 4, padding: 3 }}>
             <div style={{ fontSize: 8, fontWeight: 700, color: "#5EEAD4" }}>
-              wix+hub elements ({elStats.els})
+              wix+hub elements ({elIndex?.totalElements ?? 0})
             </div>
             <pre
               id="ecmd-element-index-json"
@@ -305,7 +435,7 @@ export function EcmdSupabaseMicroBoxes() {
             </pre>
           </div>
 
-          {/* Box 1: Compact 57-Table Schema */}
+          {/* Compact 57-Table Schema */}
           <div style={{ background: "#04080F", border: "1px solid #1E293B", borderRadius: 4, padding: 3 }}>
             <div style={{ fontSize: 8, fontWeight: 700, color: "#5EEAD4" }}>
               db_schema ({vault?.schemaTableCount ?? 57} tables)
@@ -318,20 +448,22 @@ export function EcmdSupabaseMicroBoxes() {
             </pre>
           </div>
 
-          {/* Boxes 2..N: Every Safe Supabase Table */}
-          {tableEntries.map(([tName, rows]) => (
-            <div key={tName} style={{ background: "#04080F", border: "1px solid #1E293B", borderRadius: 4, padding: 3 }}>
-              <div style={{ fontSize: 8, fontWeight: 700, color: "#94A3B8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={tName}>
-                {tName}
+          {/* Remaining Unpinned Live Supabase Tables */}
+          {sortedTableEntries
+            .filter((e) => !e.isPinned)
+            .map(({ tName, rows }) => (
+              <div key={tName} style={{ background: "#04080F", border: "1px solid #1E293B", borderRadius: 4, padding: 3 }}>
+                <div style={{ fontSize: 8, fontWeight: 700, color: "#94A3B8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={tName}>
+                  {tName}
+                </div>
+                <pre
+                  id={`ecmd-micro-table-${tName}`}
+                  style={{ margin: 0, height: 22, overflow: "auto", fontSize: 6.5, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
+                >
+                  {JSON.stringify(rows)}
+                </pre>
               </div>
-              <pre
-                id={`ecmd-micro-table-${tName}`}
-                style={{ margin: 0, height: 22, overflow: "auto", fontSize: 6.5, lineHeight: 1.1, color: "#475569", whiteSpace: "pre-wrap", wordBreak: "break-all" }}
-              >
-                {JSON.stringify(rows)}
-              </pre>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </section>

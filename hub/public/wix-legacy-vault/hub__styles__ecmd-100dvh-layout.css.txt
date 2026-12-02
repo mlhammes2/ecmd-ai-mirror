@@ -1,0 +1,47 @@
+/* ECMD 100dvh Dynamic Viewport Root & Above-Footer Layout Helpers */
+:root {
+  --ecmd-header-height: 72px;
+  --ecmd-footer-height: 84px;
+}
+
+/* Master page root: fills at least 100dvh without locking height or clipping scroll */
+.ecmd-page-root,
+[data-ecmd-page-root="true"] {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+/* Sticky header support */
+[data-ecmd-sticky-header="true"],
+.ecmd-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Container sitting directly above a normal-flow footer */
+[data-ecmd-above-footer="true"],
+.ecmd-above-footer {
+  margin-top: auto;
+}
+
+/* Optional fixed bottom footer + container stacked directly above it */
+[data-ecmd-fixed-footer="true"],
+.ecmd-fixed-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+}
+
+[data-ecmd-fixed-above-footer="true"],
+.ecmd-fixed-above-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--ecmd-footer-height, 84px);
+  z-index: 95;
+}

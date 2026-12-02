@@ -72,7 +72,7 @@ for (const ref of resolvedPaths) {
 
 fs.writeFileSync(
   outPinFile,
-  JSON.stringify({ updatedAt: new Date().toISOString(), query: args, items: pinnedItems }, null, 2),
+  JSON.stringify({ updatedAt: new Date().toISOString(), source: "ai-pin", exitCode: 0, query: args, items: pinnedItems, output: pinnedItems.map((p) => `=== ${p.ref} ===\n${p.content}`).join("\n\n") }, null, 2),
   "utf8"
 );
 console.log(`[ai-pin] Pinned ${pinnedItems.length} file(s) to Position #1 on /errors for query: ${args.join(", ")}`);

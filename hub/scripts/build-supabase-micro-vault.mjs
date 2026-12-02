@@ -77,7 +77,7 @@ if (fs.existsSync(mirrorTablesDir)) {
       const arr = Array.isArray(parsed) ? parsed : parsed?.rows || parsed;
       const slim = Array.isArray(arr) ? arr.map(slimRow) : slimRow(arr);
       const sLen = JSON.stringify(slim).length;
-      if (sLen <= 48000) {
+      if (sLen <= 95000) {
         compactTables[tableName] = slim;
       } else if (Array.isArray(slim)) {
         // Keep compact summary if a table exceeds 48KB
@@ -118,11 +118,30 @@ function walkRunner(dir, relBase = "") {
     } else if (/\.(js|jsw|mjs|json)$/i.test(ent.name) && ent.name !== "package-lock.json") {
       const safeFile = "wix__" + rel.replace(/[^a-zA-Z0-9._-]/g, "__") + ".txt";
       fs.copyFileSync(full, path.join(legacyOutDir, safeFile));
-      onDemandFiles.push({ label: `[Wix] ${rel}`, url: `/wix-legacy-vault/${safeFile}` });
+      onDemandFiles.push({ label: `[Wix] ${rel}`, refKey: `wix/${rel.replace(/^src\//, "")}`, url: `/wix-legacy-vault/${safeFile}` });
     }
   }
 }
 walkRunner(mirrorRunnerDir);
+
+// Also mirror all Hub src/ files so [Pin to Top] & Quick Load work 100% client-side in 10ms!
+function walkHubSrc(dir, relBase = "") {
+  if (!fs.existsSync(dir)) return;
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (ent.name === "node_modules" || ent.name === ".git") continue;
+    const full = path.join(dir, ent.name);
+    const rel = relBase ? `${relBase}/${ent.name}` : ent.name;
+    if (ent.isDirectory()) {
+      walkHubSrc(full, rel);
+    } else if (/\.(ts|tsx|css|json)$/i.test(ent.name)) {
+      const safeFile = "hub__" + rel.replace(/[^a-zA-Z0-9._-]/g, "__") + ".txt";
+      fs.copyFileSync(full, path.join(legacyOutDir, safeFile));
+      onDemandFiles.push({ label: `[Hub] src/${rel}`, refKey: `hub:src/${rel}`, url: `/wix-legacy-vault/${safeFile}` });
+    }
+  }
+}
+walkHubSrc(path.join(hubRoot, "src"));
+
 
 const payload = {
   generatedAt: new Date().toISOString(),

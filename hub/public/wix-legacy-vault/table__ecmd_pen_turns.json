@@ -1,9 +1,24 @@
 {
   "table": "ecmd_pen_turns",
-  "exportedAt": "2026-12-01T23:47:08.294Z",
-  "totalRowsInDb": 149,
-  "exportedRowCount": 149,
+  "exportedAt": "2026-12-01T23:54:00.349Z",
+  "totalRowsInDb": 150,
+  "exportedRowCount": 150,
   "rows": [
+    {
+      "status": "COMPLETE_CLEAN",
+      "ref_code": "TURN-165",
+      "tsc_clean": true,
+      "created_at": "2026-12-01T23:53:57.478017+00:00",
+      "date_label": null,
+      "time_label": null,
+      "tsc_output": null,
+      "short_title": "TURN-165: Keep Supabase Auto-Sync, Remove Visual Grounding Box & Google Drive",
+      "task_prompt": null,
+      "files_changed": null,
+      "human_bullets": null,
+      "errors_summary": null,
+      "raw_cli_output": null
+    },
     {
       "status": "COMPLETE_CLEAN",
       "ref_code": "TURN-164",
